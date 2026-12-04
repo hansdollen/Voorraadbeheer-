@@ -3,6 +3,7 @@ package nl.voorraad.invoice
 
 import nl.voorraad.common.ApiException
 import nl.voorraad.common.NotFoundException
+import nl.voorraad.product.LineMatcher
 import nl.voorraad.storage.FileStore
 import nl.voorraad.storage.SIGNED_URL_TTL
 import nl.voorraad.tenant.TenantTx
@@ -31,6 +32,8 @@ data class InvoiceLineView(
     val id: UUID, val lineNo: Int, val rawDescription: String, val supplierSku: String?, val quantity: BigDecimal, val unitRaw: String?,
     val unitPriceCents: Long?, val discountCents: Long, val lineTotalCents: Long?, val vatRate: BigDecimal?, val lineType: String,
     val productId: UUID?, val matchStatus: String?, val aiConfidence: BigDecimal?, val unitsPerPack: BigDecimal?, val editedByUser: Boolean,
+    /** DR6: staat de koppeling klaar (anders alleen als optie tonen). */
+    val preselected: Boolean = LineMatcher.preselected(matchStatus, aiConfidence),
 )
 
 data class FileLink(val url: String, val expiresAt: Instant, val mime: String)

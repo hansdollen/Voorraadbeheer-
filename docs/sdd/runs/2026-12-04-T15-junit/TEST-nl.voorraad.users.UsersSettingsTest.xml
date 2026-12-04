@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="nl.voorraad.users.UsersSettingsTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-04T12:32:25.823Z" hostname="vm" time="2.838">
+  <properties/>
+  <testcase name="AC19: twee R1 degraderen elkaar tegelijk -&gt; er blijft altijd minstens één actieve R1 (race)" classname="nl.voorraad.users.UsersSettingsTest" time="1.191"/>
+  <testcase name="AC10: instellingen zijn per praktijk; een andere praktijk ziet ze niet" classname="nl.voorraad.users.UsersSettingsTest" time="0.193"/>
+  <testcase name="A20: R2 mag gebruikers niet zien of beheren (403); R1 kan geen gebruiker van een andere praktijk wijzigen (404)" classname="nl.voorraad.users.UsersSettingsTest" time="0.198"/>
+  <testcase name="A21: PATCH /api/me wijzigt eigen naam en notify_email (R1 en R2); rol/status via /me -&gt; 400" classname="nl.voorraad.users.UsersSettingsTest" time="0.159"/>
+  <testcase name="AC20: R1 deactiveert een gebruiker via A20 -&gt; diens open sessie 401 bij volgend request; login geweigerd" classname="nl.voorraad.users.UsersSettingsTest" time="0.185"/>
+  <testcase name="A20: R1 nodigt uit via POST /api/users -&gt; 201, status invited, mail; lijst toont geen hashes" classname="nl.voorraad.users.UsersSettingsTest" time="0.134"/>
+  <testcase name="AC19: wie zichzelf degradeert of wordt gedegradeerd, heeft bij het volgende request geen R1-sessie meer" classname="nl.voorraad.users.UsersSettingsTest" time="0.137"/>
+  <testcase name="AC10: P2 (R2) PUT /api/settings -&gt; 403, GET -&gt; 200; niets gewijzigd" classname="nl.voorraad.users.UsersSettingsTest" time="0.134"/>
+  <testcase name="AC19: enige actieve R1 deactiveert zichzelf of degradeert naar R2 -&gt; 422, niets gewijzigd" classname="nl.voorraad.users.UsersSettingsTest" time="0.174"/>
+  <testcase name="AC19: met 2 actieve R1 is degraderen/deactiveren toegestaan + audit; daarna is de laatste weer beschermd" classname="nl.voorraad.users.UsersSettingsTest" time="0.158"/>
+  <testcase name="AC10: default_lead_time_days 0 en 60 ok, 61 en -1 -&gt; 400 (grenswaarden)" classname="nl.voorraad.users.UsersSettingsTest" time="0.153"/>
+  <system-out><![CDATA[{"@timestamp":"2026-12-04T12:32:25.824906379Z","log":{"level":"INFO","logger":"org.springframework.test.context.support.AnnotationConfigContextLoaderUtils"},"process":{"pid":10913,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Could not detect default configuration classes for test class [nl.voorraad.users.UsersSettingsTest]: UsersSettingsTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T12:32:25.825441996Z","log":{"level":"INFO","logger":"org.springframework.test.context.support.AnnotationConfigContextLoaderUtils"},"process":{"pid":10913,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Could not detect default configuration classes for test class [nl.voorraad.support.SpringIT]: SpringIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T12:32:25.831864583Z","log":{"level":"INFO","logger":"org.springframework.boot.test.context.SpringBootTestContextBootstrapper"},"process":{"pid":10913,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Found @SpringBootConfiguration nl.voorraad.VoorraadApplication for test class nl.voorraad.users.UsersSettingsTest","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T12:32:27.876328659Z","log":{"level":"WARN","logger":"org.hibernate.orm.jdbc.error"},"process":{"pid":10913,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"HHH000247: ErrorCode: 0, SQLState: 23505","correlation_id":"5f44756c-288f-4a01-976b-46757f3f55c1","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T12:32:27.876840456Z","log":{"level":"WARN","logger":"org.hibernate.orm.jdbc.error"},"process":{"pid":10913,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"ERROR: duplicate key value violates unique constraint \"app_user_practice_email_uq\"","correlation_id":"5f44756c-288f-4a01-976b-46757f3f55c1","ecs":{"version":"8.11"}}
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

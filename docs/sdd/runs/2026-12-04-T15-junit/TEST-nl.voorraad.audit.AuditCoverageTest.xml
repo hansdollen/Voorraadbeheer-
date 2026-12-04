@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="nl.voorraad.audit.AuditCoverageTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-04T12:31:08.180Z" hostname="vm" time="0.499">
+  <properties/>
+  <testcase name="AC7: audit-bewaker — geslaagde mutatie zonder (juiste) audit is een overtreding; met audit, mislukt of vrijgesteld niet" classname="nl.voorraad.audit.AuditCoverageTest" time="0.237"/>
+  <testcase name="AC7: elke actie uit security.audit.actions bestaat als AuditAction; extra acties zijn expliciet gemarkeerd" classname="nl.voorraad.audit.AuditCoverageTest" time="0.006"/>
+  <testcase name="AC7: elke muterende route heeft audit-acties of een vrijstelling met reden; spec-acties zijn aan een route of job gekoppeld" classname="nl.voorraad.audit.AuditCoverageTest" time="0.004"/>
+  <system-out><![CDATA[12:31:08.591 [Test worker] ERROR nl.voorraad.audit.AuditGuardFilter -- audit ontbreekt: PUT /api/settings (A17): verwacht [settings.update], geschreven []
+12:31:08.602 [Test worker] ERROR nl.voorraad.audit.AuditGuardFilter -- audit ontbreekt: PUT /api/settings (A17): verwacht [settings.update], geschreven [user.invite]
+12:31:08.604 [Test worker] ERROR nl.voorraad.audit.AuditGuardFilter -- audit ontbreekt: POST /api/onbekend (?): geen permissieregel
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -124,7 +124,9 @@ class ReviewTest : SpringIT() {
             .andExpect(jsonPath("$.lines[0].editedByUser").value(true)).andExpect(jsonPath("$.lines[1].editedByUser").value(false))
         val l = row("SELECT quantity::text q, unit_price_cents, line_total_cents FROM invoice_line WHERE invoice_id = ? AND line_no = 1", id)
         assertEquals("10.500", l["q"]); assertEquals(700L, l["unit_price_cents"]); assertEquals(7350L, l["line_total_cents"])
-        put(sa, id, """{"version":4,"lines":[{"lineNo":1,"lineTotalCents":6950}]}""").andExpect(status().isOk).andExpect(jsonPath("$.sumCheck").value("ok"))
+        put(sa, id, """{"version":4,"lines":[{"lineNo":1,"lineTotalCents":6950},{"lineNo":2,"quantity":1,"unitPriceCents":750,"lineType":"shipping"}]}""")
+            .andExpect(status().isOk).andExpect(jsonPath("$.sumCheck").value("ok")).andExpect(jsonPath("$.lines[1].editedByUser").value(false))
+        put(sa, id, """{"version":5,"lines":[{"lineNo":2,"quantity":1}]}""").andExpect(status().isOk).andExpect(jsonPath("$.version").value(5))
         assertEquals(1, count("SELECT count(*) FROM audit_event WHERE entity_id = ? AND action = 'invoice.lines_edit'", id).coerceAtMost(1))
     }
 
@@ -155,6 +157,7 @@ class ReviewTest : SpringIT() {
         val (b, _) = Pg.newPractice()
         val foreign = product(b, "Product B")
         val foreignCat = UUID.randomUUID().also { sql("INSERT INTO category(id, practice_id, name) VALUES (?, ?, 'Eigen cat B')", it, b) }
+        product(a.practiceId, "Eigen product") // praktijk A heeft zelf ook producten: de controle moet op id + praktijk gaan
         put(sa, id, """{"version":3,"lines":[{"lineNo":1,"productId":"$foreign"}]}""").andExpect(status().isUnprocessableContent)
             .andExpect(jsonPath("$.message").value("Onbekend product"))
         put(sa, id, """{"version":3,"lines":[{"lineNo":1,"newProduct":{"name":"X","categoryId":"$foreignCat","stockUnit":"st"}}]}""")

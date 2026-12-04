@@ -3,6 +3,8 @@ package nl.voorraad.extraction
 
 import nl.voorraad.common.UuidV7
 import nl.voorraad.invoice.SumCheck
+import nl.voorraad.product.Article
+import nl.voorraad.product.LineMatcher
 import nl.voorraad.storage.FileStore
 import nl.voorraad.tenant.TenantContext
 import nl.voorraad.tenant.TenantTx
@@ -146,19 +148,28 @@ class ExtractionSteps(private val jdbc: JdbcTemplate, private val clock: Clock) 
         if (!stillOurs(claim)) return "verouderd, genegeerd"
         val now = clock.instant()
         val practiceId = TenantContext.current()
+        val supplierId = matchSupplier(practiceId, x.supplierName, x.supplierVat)
+        val article = { supplier: UUID, sku: String ->
+            jdbc.query(
+                "SELECT a.product_id, a.units_per_pack FROM supplier_article a JOIN product p ON p.id = a.product_id AND p.status = 'active' " +
+                    "WHERE a.practice_id = ? AND a.supplier_id = ? AND a.supplier_sku = ?",
+                { rs, _ -> Article(rs.getObject(1, UUID::class.java), rs.getBigDecimal(2)) }, practiceId, supplier, sku,
+            ).firstOrNull()
+        }
         // regels komen er precies één keer in: alleen de geldige claim (stillOurs) rondt af, daarna is de status needs_review
         for (l in x.lines) {
             // E5: negatief aantal bij creditnota; onleesbaar aantal -> 0, de controleur vult het in (T15)
             val qty = (l.quantity ?: BigDecimal.ZERO).let { if (x.isCreditNote && it.signum() > 0) it.negate() else it }
+            val m = LineMatcher.match(l.supplierSku, supplierId, l.productId, l.confidence, article)
             jdbc.update(
                 """
                 INSERT INTO invoice_line (id, practice_id, invoice_id, line_no, raw_description, supplier_sku, quantity, unit_raw,
-                    unit_price_cents, discount_cents, line_total_cents, vat_rate, line_type, product_id, match_status, ai_confidence)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    unit_price_cents, discount_cents, line_total_cents, vat_rate, line_type, product_id, match_status, ai_confidence, units_per_pack)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """.trimIndent(),
                 UuidV7.next(now.toEpochMilli()), practiceId, claim.invoiceId, l.lineNo, l.description, l.supplierSku, qty, l.unit,
                 l.unitPriceCents, l.discountCents, l.lineTotalCents, l.vatRate, l.lineType,
-                l.productId, l.productId?.let { "ai_suggested" }, l.productId?.let { l.confidence },
+                m.productId, m.status, m.confidence, m.unitsPerPack,
             )
         }
         val sum = SumCheck.check(x.lines.map { it.lineTotalCents }, x.totalExclCents)
@@ -169,7 +180,7 @@ class ExtractionSteps(private val jdbc: JdbcTemplate, private val clock: Clock) 
                    extraction_error = NULL, next_attempt_at = NULL, updated_at = ?, version = version + 1
             WHERE id = ?
             """.trimIndent(),
-            matchSupplier(practiceId, x.supplierName, x.supplierVat), x.invoiceNumber, x.invoiceDate?.let(Date::valueOf), x.isCreditNote,
+            supplierId, x.invoiceNumber, x.invoiceDate?.let(Date::valueOf), x.isCreditNote,
             x.totalExclCents, x.vatCents, x.totalInclCents, sum, model.take(100), promptVersion, Timestamp.from(now), claim.invoiceId,
         )
         if (sum == "mismatch") alert(claim.invoiceId, "sum_mismatch")

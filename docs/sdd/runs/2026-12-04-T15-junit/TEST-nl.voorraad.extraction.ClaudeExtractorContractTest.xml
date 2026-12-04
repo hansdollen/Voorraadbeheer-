@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="nl.voorraad.extraction.ClaudeExtractorContractTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-04T12:31:29.720Z" hostname="vm" time="1.706">
+  <properties/>
+  <testcase name="AC27: stop_reason refusal en max_tokens -&gt; extraction_failed (niet opnieuw), nooit ruwe vendortekst" classname="nl.voorraad.extraction.ClaudeExtractorContractTest" time="0.781"/>
+  <testcase name="AC27: 400 -&gt; failed zonder retry, zonder vendortekst" classname="nl.voorraad.extraction.ClaudeExtractorContractTest" time="0.01"/>
+  <testcase name="AC27: 200 -&gt; ruwe JSON volgens schema; verzoek = claude-opus-5-5, adaptive thinking, effort medium, JSON-schema, fallbacks default, PDF als document-blok" classname="nl.voorraad.extraction.ClaudeExtractorContractTest" time="0.021"/>
+  <testcase name="AC27: afbeelding gaat als JPEG-beeldblok (genormaliseerd), niet als document" classname="nl.voorraad.extraction.ClaudeExtractorContractTest" time="0.502"/>
+  <testcase name="AC27: StubExtractor geeft hetzelfde contract (Ok met prompt-versie) zonder netwerk" classname="nl.voorraad.extraction.ClaudeExtractorContractTest" time="0.002"/>
+  <testcase name="AC27: 429 en 500 -&gt; opnieuw geprobeerd (SDK, max 2 retries); daarna retryable fout zonder vendortekst" classname="nl.voorraad.extraction.ClaudeExtractorContractTest" time="0.092"/>
+  <system-out><![CDATA[{"@timestamp":"2026-12-04T12:31:30.806040027Z","log":{"level":"WARN","logger":"nl.voorraad.extraction.ClaudeExtractor"},"process":{"pid":10913,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"extractie mislukt: AI-dienst gaf status 400","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T12:31:31.401671040Z","log":{"level":"WARN","logger":"nl.voorraad.extraction.ClaudeExtractor"},"process":{"pid":10913,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"extractie mislukt: AI-dienst gaf status 500","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T12:31:31.426671248Z","log":{"level":"WARN","logger":"nl.voorraad.extraction.ClaudeExtractor"},"process":{"pid":10913,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"extractie mislukt: AI-dienst gaf status 429","ecs":{"version":"8.11"}}
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

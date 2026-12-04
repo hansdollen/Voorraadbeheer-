@@ -48,7 +48,9 @@ broken_impl:
   - {date: 2026-12-04, phase: P2, source: docs/sdd/runs/2026-12-04-T12-broken-impl.yaml, summary: "10 breuken T12 (paginagrootte, sortering, NULLS, filters, regelvolgorde, duplicaat-hints, URL-geldigheid): alle gevangen"}
   - {date: 2026-12-04, phase: P2, source: docs/sdd/runs/2026-12-04-T13-broken-impl.yaml, summary: "30 breuken T13 (modelparameters, retries 429/5xx, vendortekst in log, refusal/max_tokens, TH3-prompt, schema, validatorgrenzen, beeldnormalisatie): 28 gevangen (2 na aanscherping, DV20), 2 gelijkwaardig"}
   - {date: 2026-12-04, phase: P2, source: docs/sdd/runs/2026-12-04-T14-broken-impl.yaml, summary: "24 breuken T14 (backoff, aantal pogingen, meldingen, X7 bestand blijft, lease, verouderde claim, kandidaten 300/volgorde/praktijk, leveranciersalias, DR4-tolerantie): 21 gevangen (2 na aanscherping DV21, 1 na herformulering), 3 gelijkwaardig (RLS/lease als tweede laag)"}
+  - {date: 2026-12-04, phase: P2, source: docs/sdd/runs/2026-12-04-T15-broken-impl.yaml, summary: "25 breuken T15 (rij-lock, versie, status, praktijkcontrole product/categorie, grenzen, keuzes, edited_by_user, sum_check, audit, DR6-drempel 0,60, E7 in J2): 24 gevangen (2 na aanscherping DV23), 1 niet getest (gearchiveerd product, T18/T26)"}
 accepted_changes:
+  backend/src/test/kotlin/nl/voorraad/invoice/ReviewTest.kt: {hash: 1e44cbaaa9b5dce8, deviation: DV23}
   backend/src/test/kotlin/nl/voorraad/extraction/ExtractionJobTest.kt: {hash: 1869b9a0702b2d16, deviation: DV21}
   backend/src/test/kotlin/nl/voorraad/extraction/ClaudeExtractorContractTest.kt: {hash: 56c7834c17e2b1f1, deviation: DV20}
   backend/src/test/kotlin/nl/voorraad/extraction/ExtractionValidatorTest.kt: {hash: 44a5f266477a90ab, deviation: DV19}

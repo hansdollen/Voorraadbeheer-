@@ -1,0 +1,25 @@
+- {break: "geen rij-lock", red: 1, tests: ['AC34: gelijktijdig met dezelfde version -> precies één 200 e']}
+- {break: "geen versiecheck", red: 2, tests: ['AC34: gelijktijdig met dezelfde version -> precies één 200 e', 'AC34: twee gebruikers met version 3 -> eerste 200 (version 4']}
+- {break: "version niet opgehoogd", red: 4, tests: ['AC34: gelijktijdig met dezelfde version -> precies één 200 e', 'AC34: twee gebruikers met version 3 -> eerste 200 (version 4', 'A4: aantal/prijs/type/totaal bewerken -> opgeslagen, alleen ', 'A4/DR6: eigen product kiezen -> confirmed; nieuw product -> ']}
+- {break: "geboekt bewerkbaar", red: 1, tests: ["AC35: factuur geboekt -> 422 'Factuur is niet meer te bewerk"]}
+- {break: "statuslabel Engels", red: 1, tests: ["AC35: factuur geboekt -> 422 'Factuur is niet meer te bewerk"]}
+- {break: "geen categoriecheck", red: 1, tests: ['A4/TH6: product of categorie van een andere praktijk -> 422;']}
+- {break: "aantal-grens 10001", red: 1, tests: ['A4/TH6: product of categorie van een andere praktijk -> 422;']}
+- {break: "prijsgrens +1", red: 1, tests: ['A4/TH6: product of categorie van een andere praktijk -> 422;']}
+- {break: "regeltype niet gecontroleerd", red: 1, tests: ['A4/TH6: product of categorie van een andere praktijk -> 422;']}
+- {break: "units 0 toegestaan", red: 1, tests: ['A4/TH6: product of categorie van een andere praktijk -> 422;']}
+- {break: "twee keuzes toegestaan", red: 1, tests: ['A4/TH6: product of categorie van een andere praktijk -> 422;']}
+- {break: "onbekende regel genegeerd", red: 1, tests: ['A4/TH6: product of categorie van een andere praktijk -> 422;']}
+- {break: "nieuw product units niet 1", red: 1, tests: ['A4/DR6: eigen product kiezen -> confirmed; nieuw product -> ']}
+- {break: "kies bestaand -> ai_suggested", red: 1, tests: ['A4/DR6: eigen product kiezen -> confirmed; nieuw product -> ']}
+- {break: "sum_check niet herberekend", red: 1, tests: ['A4: aantal/prijs/type/totaal bewerken -> opgeslagen, alleen ']}
+- {break: "geen audit product.create", red: 1, tests: ['A4/DR6: eigen product kiezen -> confirmed; nieuw product -> ']}
+- {break: "drempel 0,59", red: 2, tests: ['AC36/DR6: AI-suggestie 0,60 voorgeselecteerd; 0,59 alleen al', 'DR6: voorselectie per status: auto_sku/confirmed/new_product']}
+- {break: "drempel strikt groter", red: 2, tests: ['AC36/DR6: AI-suggestie 0,60 voorgeselecteerd; 0,59 alleen al', 'DR6: voorselectie per status: auto_sku/confirmed/new_product']}
+- {break: "AI wint van SKU", red: 1, tests: ['AC36/DR6: (leverancier, sku) bekend in E7 -> auto_sku met un']}
+- {break: "sku niet getrimd", red: 1, tests: ['AC36/DR6: (leverancier, sku) bekend in E7 -> auto_sku met un']}
+- {break: "lage suggestie weggegooid", red: 1, tests: ['AC36/DR6: AI-suggestie 0,60 voorgeselecteerd; 0,59 alleen al']}
+- {break: "product andere praktijk toegestaan", red: 1, tests: ['A4/TH6: product of categorie van een andere praktijk -> 422;'], note: "na aanscherping (DV23)"}
+- {break: "edited_by_user op alle regels", red: 1, tests: ['A4: aantal/prijs/type/totaal bewerken -> opgeslagen, alleen '], note: "na aanscherping (DV23)"}
+- {break: "J2 zonder E7-lookup", red: 1, tests: ['AC36: J2 met bekende (leverancier, sku) in E7 -> regel auto_'], note: "eerste run had een fout testfilter in het breukscript; opnieuw gedraaid"}
+- {break: "J2 E7 van gearchiveerd product", red: 0, tests: [], note: "niet getest: extra voorzorg (gearchiveerd product niet automatisch koppelen); archiveren/samenvoegen komt in T18/T26"}

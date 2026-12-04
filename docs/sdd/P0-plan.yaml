@@ -217,8 +217,8 @@ files:
   - {path: tools/risk_lane.py, phase: P0, task: T2, purpose: "lane (gekopieerd uit skill, self-test 28/28)", implements: [P0]}
   # P1 / T3-T5
   - {path: backend/src/main/resources/db/migration/V1__practice_user_category_supplier.sql, phase: P1, task: T3, implements: [E1, E2, E3, E8, AS11]}
-  - {path: backend/src/main/resources/db/migration/V2__invoice.sql, phase: P1, task: T3, implements: [E4, E5, DR5]}
-  - {path: backend/src/main/resources/db/migration/V3__product_article.sql, phase: P1, task: T3, implements: [E6, E7, DR8, DR9]}
+  - {path: backend/src/main/resources/db/migration/V3__invoice.sql, phase: P1, task: T3, implements: [E4, E5, DR5]}  # volgorde gewisseld: invoice_line verwijst naar product
+  - {path: backend/src/main/resources/db/migration/V2__product_article.sql, phase: P1, task: T3, implements: [E6, E7, DR8, DR9]}
   - {path: backend/src/main/resources/db/migration/V4__ledger_counts_estimate_alert.sql, phase: P1, task: T3, implements: [E9, E10, E11, E12]}
   - {path: backend/src/main/resources/db/migration/V5__audit_joblock_roles.sql, phase: P1, task: T3, implements: [E13, AC1]}
   - {path: backend/src/main/resources/db/migration/V6__rls.sql, phase: P1, task: T4, implements: [TH1, AC3]}

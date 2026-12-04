@@ -1,0 +1,7 @@
+- {break: "raw @Transactional in productiecode", red: 1, tests: ['AC5: geen @Transactional direct in productiecode; alleen @Te']}
+- {break: "set_config weggelaten", red: 1, tests: ['AC3: transactie onder praktijk A ziet alleen producten van A']}
+- {break: "tenant-guard uit", red: 1, tests: ['AC5: tenant-transactie zonder praktijk-context wordt geweige']}
+- {break: "banker's rounding", red: 4, tests: ['DR4: "0.5" x "1" ct = "1" ct (half-up)', 'DR4: "2.5" x "1" ct = "3" ct (half-up)', 'DR4: "-0.5" x "1" ct = "-1" ct (half-up)', 'DR4: "1.005" x "100" ct = "101" ct (half-up)']}
+- {break: "onbekende velden toegestaan", red: 1, tests: ['AC8: onbekend veld wordt geweigerd']}
+- {break: "correlation-id niet in MDC", red: 1, tests: ['AC9: fout-log bevat correlation-id maar geen e-mail, naam, t']}
+- {break: "unique-violation -> 500", red: 1, tests: ['status_map: unique-violation in de database -> 409, check-vi']}

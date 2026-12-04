@@ -1,0 +1,79 @@
+// implements: [errors.status_map, AC8, AC9, T5] — één foutformaat: {status, code, message (nl), field?, correlationId}
+package nl.voorraad.web
+
+import nl.voorraad.common.ApiException
+import org.slf4j.LoggerFactory
+import org.slf4j.MDC
+import org.springframework.dao.DataIntegrityViolationException
+import org.springframework.dao.OptimisticLockingFailureException
+import org.springframework.http.HttpStatus
+import org.springframework.http.ResponseEntity
+import org.springframework.http.converter.HttpMessageNotReadableException
+import org.springframework.web.bind.MethodArgumentNotValidException
+import org.springframework.web.bind.annotation.ExceptionHandler
+import org.springframework.web.bind.annotation.RestControllerAdvice
+import tools.jackson.core.JacksonException
+import tools.jackson.databind.exc.MismatchedInputException
+import tools.jackson.databind.exc.UnrecognizedPropertyException
+import java.sql.SQLException
+
+data class ApiError(
+    val status: Int,
+    val code: String,
+    val message: String,
+    val field: String? = null,
+    val correlationId: String? = null,
+)
+
+@RestControllerAdvice
+class ErrorHandler {
+    private val log = LoggerFactory.getLogger(javaClass)
+
+    private fun body(status: HttpStatus, code: String, message: String, field: String? = null) =
+        ResponseEntity.status(status).body(ApiError(status.value(), code, message, field, MDC.get(CORRELATION_MDC)))
+
+    @ExceptionHandler(ApiException::class)
+    fun api(e: ApiException) = body(e.status, e.code, e.message, e.field)
+
+    @ExceptionHandler(HttpMessageNotReadableException::class)
+    fun unreadable(e: HttpMessageNotReadableException): ResponseEntity<ApiError> {
+        val cause = generateSequence(e.cause) { it.cause }.filterIsInstance<JacksonException>().firstOrNull()
+        val field = cause?.path?.lastOrNull()?.propertyName
+        val message = when (cause) {
+            is UnrecognizedPropertyException -> "Onbekend veld"
+            is MismatchedInputException -> if (cause.message?.contains("missing", ignoreCase = true) == true ||
+                cause.message?.contains("null", ignoreCase = true) == true
+            ) "Verplicht veld ontbreekt" else "Ongeldige waarde"
+            else -> "Ongeldige invoer"
+        }
+        return body(HttpStatus.BAD_REQUEST, "validatie", message, field)
+    }
+
+    @ExceptionHandler(MethodArgumentNotValidException::class)
+    fun invalid(e: MethodArgumentNotValidException): ResponseEntity<ApiError> {
+        val fe = e.bindingResult.fieldErrors.firstOrNull()
+        return body(HttpStatus.BAD_REQUEST, "validatie", fe?.defaultMessage ?: "Ongeldige invoer", fe?.field)
+    }
+
+    @ExceptionHandler(OptimisticLockingFailureException::class)
+    fun stale(@Suppress("UNUSED_PARAMETER") e: OptimisticLockingFailureException) =
+        body(HttpStatus.CONFLICT, "versieconflict", "Iemand anders heeft dit gewijzigd — herladen")
+
+    @ExceptionHandler(DataIntegrityViolationException::class)
+    fun integrity(e: DataIntegrityViolationException): ResponseEntity<ApiError> {
+        val state = generateSequence<Throwable>(e) { it.cause }.filterIsInstance<SQLException>().firstOrNull()?.sqlState
+        return when (state) {
+            "23505" -> body(HttpStatus.CONFLICT, "conflict", "Bestaat al")
+            "23514", "23502", "23503" -> body(HttpStatus.UNPROCESSABLE_CONTENT, "bedrijfsregel", "Bedrijfsregel geschonden")
+            else -> unexpected(e)
+        }
+    }
+
+    @ExceptionHandler(Exception::class)
+    fun unexpected(e: Exception): ResponseEntity<ApiError> {
+        // Alleen klasse + plaats: exception-teksten kunnen invoer of SQL-waarden bevatten (observability.logs)
+        val where = e.stackTrace.firstOrNull()?.let { "${it.className}.${it.methodName}:${it.lineNumber}" }
+        log.error("onverwachte fout {} bij {}", e.javaClass.name, where)
+        return body(HttpStatus.INTERNAL_SERVER_ERROR, "onverwacht", "Er ging iets mis. Noem deze code bij contact met support.")
+    }
+}

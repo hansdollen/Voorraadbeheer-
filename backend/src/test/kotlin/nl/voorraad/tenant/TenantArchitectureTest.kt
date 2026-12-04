@@ -21,7 +21,8 @@ class TenantArchitectureTest {
     @DisplayName("AC5: geen @Transactional direct in productiecode; alleen @TenantTx of @SystemTx (tenant-guard + rollbackFor)")
     fun noRawTransactional() {
         noMethods().should().beAnnotatedWith(Transactional::class.java).check(main)
-        noClasses().should().beAnnotatedWith(Transactional::class.java).check(main)
+        // de annotaties TenantTx/SystemTx zelf dragen @Transactional als meta-annotatie
+        noClasses().that().areNotAnnotations().should().beAnnotatedWith(Transactional::class.java).check(main)
     }
 
     @Test

@@ -1,0 +1,28 @@
+# T33 opzettelijke breuken: A23 bestellijst en CSV
+# gelijkwaardige mutant (niet meegeteld): "binnenkort ook op de lijst" - Reorder.need geeft null voor reorder_soon, dus de tweede guard vangt het
+- {break: "alleen uitgeraakt", red: 4, tests: ["AC106 (DR7): voorstel = ceil(punt + verbruik x 14 - ver", "AC107: A23 voor P1 en P2, niet zonder login, en alleen ", "AC105: A23 groepeert reorder_now/out per leverancier va", "AC108: ?format=csv geeft een UTF-8 CSV (BOM, ; als sche"]}
+- {break: "gearchiveerd ook", red: 1, tests: ["AC105: A23 groepeert reorder_now/out per leverancier va"]}
+- {break: "niet gevolgd ook", red: 1, tests: ["AC105: A23 groepeert reorder_now/out per leverancier va"]}
+- {break: "leverancier van eerste ontvangst", red: 1, tests: ["AC105: leverancier = die van de laatste niet-teruggedra"]}
+- {break: "teruggedraaide ontvangst telt mee", red: 1, tests: ["AC105: leverancier = die van de laatste niet-teruggedra"]}
+- {break: "artikel zonder sku-voorkeur", red: 1, tests: ["AC105: leverancier = die van de laatste niet-teruggedra"]}
+- {break: "verpakkingen = voorstel", red: 3, tests: ["AC105: leverancier = die van de laatste niet-teruggedra", "AC105: A23 groepeert reorder_now/out per leverancier va", "AC108: ?format=csv geeft een UTF-8 CSV (BOM, ; als sche"]}
+- {break: "regeltotaal zonder verpakking", red: 3, tests: ["AC105: leverancier = die van de laatste niet-teruggedra", "AC105: A23 groepeert reorder_now/out per leverancier va", "AC108: ?format=csv geeft een UTF-8 CSV (BOM, ; als sche"]}
+- {break: "regeltotaal naar beneden afgerond", red: 1, tests: ["AC105: leverancier = die van de laatste niet-teruggedra"]}
+- {break: "subtotaal = max", red: 1, tests: ["AC105: A23 groepeert reorder_now/out per leverancier va"]}
+- {break: "totaal telt 1 extra", red: 1, tests: ["AC105: A23 groepeert reorder_now/out per leverancier va"]}
+- {break: "onbekende leverancier eerst", red: 1, tests: ["AC105: A23 groepeert reorder_now/out per leverancier va"]}
+- {break: "reorder_now voor uitgeraakt", red: 1, tests: ["AC106 (DR7): voorstel = ceil(punt + verbruik x 14 - ver"]}
+- {break: "bevestigde melding niet getoond", red: 1, tests: ["AC106 (DR7): voorstel = ceil(punt + verbruik x 14 - ver"]}
+- {break: "CSV zonder BOM", red: 1, tests: ["AC108: ?format=csv geeft een UTF-8 CSV (BOM, ; als sche"]}
+- {break: "CSV scheiding komma", red: 1, tests: ["AC108: ?format=csv geeft een UTF-8 CSV (BOM, ; als sche"]}
+- {break: "CSV = niet onschadelijk", red: 1, tests: ["AC108: ?format=csv geeft een UTF-8 CSV (BOM, ; als sche"]}
+- {break: "CSV + niet onschadelijk", red: 1, tests: ["AC108: ?format=csv geeft een UTF-8 CSV (BOM, ; als sche"]}
+- {break: "CSV - niet onschadelijk", red: 1, tests: ["AC108: ?format=csv geeft een UTF-8 CSV (BOM, ; als sche"]}
+- {break: "CSV @ niet onschadelijk", red: 1, tests: ["AC108: ?format=csv geeft een UTF-8 CSV (BOM, ; als sche"]}
+- {break: "CSV puntkomma niet aangehaald", red: 1, tests: ["AC108: ?format=csv geeft een UTF-8 CSV (BOM, ; als sche"]}
+- {break: "CSV aanhalingsteken niet aangehaald", red: 1, tests: ["AC108: ?format=csv geeft een UTF-8 CSV (BOM, ; als sche"]}
+- {break: "CSV decimaalpunt", red: 1, tests: ["AC108: ?format=csv geeft een UTF-8 CSV (BOM, ; als sche"]}
+- {break: "CSV verwacht met punt", red: 1, tests: ["AC108: ?format=csv geeft een UTF-8 CSV (BOM, ; als sche"]}
+- {break: "CSV bestandsnaam", red: 1, tests: ["AC108: ?format=csv geeft een UTF-8 CSV (BOM, ; als sche"]}
+- {break: "formaatvalidatie weg", red: 1, tests: ["AC107: A23 voor P1 en P2, niet zonder login, en alleen "]}

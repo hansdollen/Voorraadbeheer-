@@ -11,7 +11,7 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    get: operations['list_7'];
+    get: operations['list_8'];
     put?: never;
     post?: never;
     delete?: never;
@@ -59,7 +59,7 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    get: operations['list_6'];
+    get: operations['list_7'];
     put?: never;
     post?: never;
     delete?: never;
@@ -354,6 +354,22 @@ export interface paths {
     options?: never;
     head?: never;
     patch: operations['me_1'];
+    trace?: never;
+  };
+  '/api/order-list': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['list_6'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
     trace?: never;
   };
   '/api/products': {
@@ -1116,7 +1132,7 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
-  list_7: {
+  list_8: {
     parameters: {
       query?: {
         status?: string;
@@ -1186,7 +1202,7 @@ export interface operations {
       };
     };
   };
-  list_6: {
+  list_7: {
     parameters: {
       query?: {
         page?: number;
@@ -1699,6 +1715,28 @@ export interface operations {
         };
         content: {
           '*/*': components['schemas']['UserView'];
+        };
+      };
+    };
+  };
+  list_6: {
+    parameters: {
+      query?: {
+        format?: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': Record<string, never>;
         };
       };
     };

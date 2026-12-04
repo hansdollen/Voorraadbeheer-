@@ -79,7 +79,7 @@ class ReversalTest : SpringIT() {
     private fun post(s: MockHttpSession, path: String, body: String) = Sessions.send(mvc, POST, path, s, body)
 
     @Test
-    @DisplayName("AC46/W7: geboekte factuur (+10, +2) terugdraaien met reden -> reversal -10 en -2, status reversed, origineel blijft; zelfde bestand daarna opnieuw te uploaden")
+    @DisplayName("AC46/W7: geboekte factuur (+10, +2 = 1 doos x 2) terugdraaien met reden -> reversal -10 en -2, status reversed, origineel blijft; zelfde bestand daarna opnieuw te uploaden")
     fun reverse() {
         val t = team()
         val pdf = TestFiles.pdf(1, salt = "w7-${UUID.randomUUID()}")
@@ -89,17 +89,18 @@ class ReversalTest : SpringIT() {
         val desinfectie = product(t, "Desinfectie 1L")
         sql("UPDATE invoice SET status = 'needs_review', next_attempt_at = NULL, total_excl_cents = 9450 WHERE id = ?", id)
         sql("INSERT INTO invoice_line(id, practice_id, invoice_id, line_no, raw_description, quantity, line_total_cents, line_type, product_id, match_status, units_per_pack) VALUES (?, ?, ?, 1, 'nitril', 10, 6950, 'product', ?, 'confirmed', 1)", UUID.randomUUID(), t.practice, id, nitril)
-        sql("INSERT INTO invoice_line(id, practice_id, invoice_id, line_no, raw_description, quantity, line_total_cents, line_type, product_id, match_status, units_per_pack) VALUES (?, ?, ?, 2, 'desinfectie', 2, 2500, 'product', ?, 'confirmed', 1)", UUID.randomUUID(), t.practice, id, desinfectie)
+        sql("INSERT INTO invoice_line(id, practice_id, invoice_id, line_no, raw_description, quantity, line_total_cents, line_type, product_id, match_status, units_per_pack) VALUES (?, ?, ?, 2, 'desinfectie', 1, 2500, 'product', ?, 'confirmed', 2)", UUID.randomUUID(), t.practice, id, desinfectie)
         post(t.r2, "/api/invoices/$id/book", "{}").andExpect(status().isOk)
 
         post(t.r1, "/api/invoices/$id/reverse", """{"reason":"Dubbel geboekt via foto en PDF"}""").andExpect(status().isOk)
             .andExpect(jsonPath("$.status").value("reversed")).andExpect(jsonPath("$.statusReason").value("Dubbel geboekt via foto en PDF"))
         val m = rows(
-            "SELECT m.type, m.qty_delta::text q, m.order_qty::text o, m.units_per_pack_used::text u, m.product_id, m.user_id FROM stock_movement m JOIN invoice_line l ON l.id = m.invoice_line_id WHERE l.invoice_id = ? ORDER BY l.line_no, m.created_at, m.type DESC",
+            "SELECT m.type, m.qty_delta::text q, m.order_qty::text o, m.units_per_pack_used::text u, m.product_id, m.user_id FROM stock_movement m JOIN invoice_line l ON l.id = m.invoice_line_id WHERE l.invoice_id = ? ORDER BY l.line_no, m.created_at, m.type",
             id,
         )
         assertEquals(listOf("receipt" to "10.000", "reversal" to "-10.000", "receipt" to "2.000", "reversal" to "-2.000"), m.map { it["type"] to it["q"] })
         assertEquals(t.owner, m[1]["user_id"]); assertEquals("1.000000", m[1]["u"]); assertEquals(nitril, m[1]["product_id"])
+        assertEquals("2.000000", m[3]["u"], "tegenboeking houdt de upp-snapshot van de ontvangst"); assertEquals("-1.000", m[3]["o"])
         val net = row("SELECT sum(qty_delta)::text s FROM stock_movement WHERE product_id = ?", nitril)["s"]
         assertEquals("0.000", net)
         assertEquals(1, (row("SELECT count(*) c FROM audit_event WHERE entity_id = ? AND action = 'invoice.reverse'", id)["c"] as Number).toInt())

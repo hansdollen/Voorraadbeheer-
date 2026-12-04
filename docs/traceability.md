@@ -1,6 +1,6 @@
 # Traceability (gegenereerd door tools/trace_check.py)
 
-Fouten: 0 · gaten: 27
+Fouten: 0 · gaten: 24
 
 | F | T | AC | risk | status | tests | proof |
 |---|---|---|---|---|---|---|
@@ -49,9 +49,9 @@ Fouten: 0 · gaten: 27
 | F4 | T16 | AC43 | high | pass | 2 | broken-impl,n/a |
 | F4 | T16 | AC44 | high | pass | 1 | broken-impl |
 | F4 | T16 | AC45 | high | pass | 1 | broken-impl |
-| F5 | T17 | AC46 | high | pending | 0 |  |
-| F5 | T17 | AC47 | high | pending | 0 |  |
-| F5 | T17 | AC48 | mid | pending | 0 |  |
+| F5 | T17 | AC46 | high | pass | 1 | broken-impl |
+| F5 | T17 | AC47 | high | pass | 1 | broken-impl |
+| F5 | T17 | AC48 | mid | pass | 1 | broken-impl |
 | F6 | T18 | AC49 | high | pending | 0 |  |
 | F6 | T18 | AC50 | low | pending | 0 |  |
 | F6 | T18 | AC51 | high | pending | 0 |  |
@@ -74,9 +74,6 @@ Fouten: 0 · gaten: 27
 - [test] AC4 heeft geen test
 - [proof] AC29 (high) zonder niet-zwak bewijs
 - [test] AC33 heeft geen test
-- [test] AC46 heeft geen test
-- [test] AC47 heeft geen test
-- [test] AC48 heeft geen test
 - [test] AC49 heeft geen test
 - [test] AC50 heeft geen test
 - [test] AC51 heeft geen test
@@ -97,4 +94,4 @@ Fouten: 0 · gaten: 27
 - [test] TEST72 (backend/src/test/kotlin/nl/voorraad/extraction/ImageNormaliz) zonder covers en zonder reden
 - [test] TEST73 (backend/src/test/kotlin/nl/voorraad/extraction/ImageNormaliz) zonder covers en zonder reden
 - [test] TEST74 (backend/src/test/kotlin/nl/voorraad/extraction/ImageNormaliz) zonder covers en zonder reden
-- [test] TEST152 (backend/src/test/kotlin/nl/voorraad/users/UserTransitionsTes) zonder covers en zonder reden
+- [test] TEST155 (backend/src/test/kotlin/nl/voorraad/users/UserTransitionsTes) zonder covers en zonder reden

@@ -1,0 +1,16 @@
+- {break: "reverse niet alleen geboekt", red: 2, tests: ["AC47: needs_review terugdraaien -> 422 'Alleen geboekte fact", 'AC46/W7: geboekte factuur (+10, +2) terugdraaien met reden -']}
+- {break: "geen tegenboeking", red: 1, tests: ['AC46/W7: geboekte factuur (+10, +2) terugdraaien met reden -']}
+- {break: "tegenboeking zelfde teken", red: 1, tests: ['AC46/W7: geboekte factuur (+10, +2) terugdraaien met reden -']}
+- {break: "user niet gezet", red: 1, tests: ['AC46/W7: geboekte factuur (+10, +2) terugdraaien met reden -']}
+- {break: "status niet reversed", red: 1, tests: ['AC46/W7: geboekte factuur (+10, +2) terugdraaien met reden -']}
+- {break: "reden niet verplicht", red: 2, tests: ['AC48: needs_review afwijzen met reden -> rejected + audit + ', "AC47: needs_review terugdraaien -> 422 'Alleen geboekte fact"]}
+- {break: "reden niet getrimd", red: 1, tests: ["AC47: needs_review terugdraaien -> 422 'Alleen geboekte fact"]}
+- {break: "reden-max 501", red: 1, tests: ['AC48: needs_review afwijzen met reden -> rejected + audit + ']}
+- {break: "geen audit reverse", red: 1, tests: ['AC46/W7: geboekte factuur (+10, +2) terugdraaien met reden -']}
+- {break: "geboekt afwijsbaar", red: 1, tests: ['AC48: needs_review afwijzen met reden -> rejected + audit + ']}
+- {break: "extraction_failed niet afwijsbaar", red: 1, tests: ['AC48: needs_review afwijzen met reden -> rejected + audit + ']}
+- {break: "meldingen niet afgehandeld", red: 1, tests: ['AC48: needs_review afwijzen met reden -> rejected + audit + ']}
+- {break: "reverse open voor P2", red: 1, tests: ["AC47: needs_review terugdraaien -> 422 'Alleen geboekte fact"]}
+- {break: "sha-blokkade ook na reverse", red: 1, tests: ['AC46/W7: geboekte factuur (+10, +2) terugdraaien met reden -']}
+- {break: "geen upp-snapshot", red: 1, tests: ['AC46/W7: geboekte factuur (+10, +2 = 1 doos x 2) terugdraaie'], note: "na aanscherping (DV25)"}
+- {break: "ook tegenboeking op tegenboeking", red: 0, tests: [], note: "gelijkwaardig: een factuur kan maar één keer van booked naar reversed, dus er bestaan nog geen tegenboekingen"}

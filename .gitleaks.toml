@@ -2,7 +2,8 @@
 # Gecontroleerd 2026-12-04 (242 + 8 meldingen, allemaal rule generic-api-key):
 #  1. docs/sdd/runs/**: gearchiveerde testuitvoer (willekeurige dev-wachtwoorden van Spring in test-containers, test-only sleutels).
 #  2. testcode en E2E-harnas: bewust test-only waarden (testwachtwoord, lokale S3-/TOTP-sleutel van de E2E-stack). Alle echte waarden komen uit .env of de secret manager.
-# Productiecode, compose, Dockerfile en CI vallen NIET onder deze uitzonderingen.
+#  3. compose.yaml: alleen de lokale dev-sleutels van de S3-mock (VOORRAAD_S3_ACCESS_KEY/SECRET_KEY; profiel dev/app, nooit productie); toegevoegd na de eerste CI-run.
+# Productiecode, Dockerfile en CI vallen NIET onder deze uitzonderingen.
 title = "voorraad"
 
 [extend]
@@ -19,3 +20,10 @@ paths = [
   '''^frontend/src/.*\.spec\.ts$''',
   '''^frontend/e2e/.*''',
 ]
+
+[[allowlists]]
+description = "lokale dev-sleutels van de S3-mock in compose.yaml"
+condition = "AND"
+paths = ['''^compose\.yaml$''']
+regexTarget = "line"
+regexes = ['''VOORRAAD_S3_(ACCESS|SECRET)_KEY''']

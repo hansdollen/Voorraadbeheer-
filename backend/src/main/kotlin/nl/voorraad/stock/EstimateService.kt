@@ -2,6 +2,7 @@
 package nl.voorraad.stock
 
 import nl.voorraad.common.PracticeTime
+import nl.voorraad.common.UuidV7
 import nl.voorraad.tenant.TenantContext
 import org.springframework.jdbc.core.JdbcTemplate
 import org.springframework.stereotype.Service
@@ -49,6 +50,7 @@ class EstimateService(private val jdbc: JdbcTemplate, private val clock: Clock) 
         ).firstOrNull()
         if (p == null || p.status == "merged" || !p.tracking) {
             jdbc.update("DELETE FROM consumption_estimate WHERE product_id = ? AND practice_id = ?", productId, practiceId)
+            resolveAlerts(practiceId, productId, null)
             return
         }
         val today = PracticeTime.today(clock, s.zone)
@@ -70,6 +72,38 @@ class EstimateService(private val jdbc: JdbcTemplate, private val clock: Clock) 
             a.reorderPoint?.setScale(3, java.math.RoundingMode.HALF_UP), a.predictedStockoutOn?.let(Date::valueOf), a.status.name.lowercase(),
             Timestamp.from(clock.instant()), usage.countInconsistent,
         )
+        syncAlerts(practiceId, productId, a.status)
+    }
+
+    /** E12: status reorder_now/out opent een melding (max 1 per product+soort); ok/reorder_soon sluit ze; unknown laat ze zoals ze zijn. */
+    private fun syncAlerts(practiceId: UUID, productId: UUID, status: StockStatus) {
+        val kind = when (status) {
+            StockStatus.REORDER_NOW -> "reorder_now"
+            StockStatus.OUT -> "out_of_stock"
+            StockStatus.OK, StockStatus.REORDER_SOON -> { resolveAlerts(practiceId, productId, null); return }
+            StockStatus.UNKNOWN -> return
+        }
+        resolveAlerts(practiceId, productId, kind)
+        val now = Timestamp.from(clock.instant())
+        jdbc.update(
+            "INSERT INTO alert (id, practice_id, product_id, kind, status, created_at) VALUES (?, ?, ?, ?, 'open', ?) ON CONFLICT DO NOTHING",
+            UuidV7.next(now.time), practiceId, productId, kind, now,
+        )
+    }
+
+    /** Sluit de open meldingen van het product, behalve die van soort [keep]. */
+    private fun resolveAlerts(practiceId: UUID, productId: UUID, keep: String?) {
+        jdbc.update(
+            "UPDATE alert SET status = 'resolved', resolved_at = ? WHERE practice_id = ? AND product_id = ? AND status IN ('open', 'acknowledged', 'snoozed') AND (?::text IS NULL OR kind <> ?)",
+            Timestamp.from(clock.instant()), practiceId, productId, keep, keep,
+        )
+    }
+
+    /** DR3: doorlooptijd in dagen van het product (product > laatste leverancier > praktijk). */
+    fun leadDays(productId: UUID): Int {
+        val practiceId = TenantContext.current()
+        val own = jdbc.query("SELECT lead_time_days FROM product WHERE id = ? AND practice_id = ?", { rs, _ -> rs.getInt(1).takeUnless { rs.wasNull() } }, productId, practiceId).firstOrNull()
+        return Reorder.leadTimeDays(own, lastSupplierLead(practiceId, productId), settings(practiceId).leadDays)
     }
 
     private data class Loaded(val counts: List<Count>, val own: List<Movement>, val merged: List<Movement>)

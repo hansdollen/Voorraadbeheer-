@@ -1,0 +1,29 @@
+# T31 opzettelijke breuken: J1, meldingen (E12/AS25), digest (W4)
+- {break: "reorder_now opent geen melding", red: 5, tests: ["AC99 (TH6/TH13): twee praktijken: de digest van A bevat", "AC98: digest op notify_time: één mail per actieve gebru", "AC96: J1 draait per praktijk vanaf 06:30 lokale tijd, é", "AC98b: mislukt versturen aan één ontvanger stopt de and", "AC95: E11 opent een melding bij reorder_now/out (max 1 "]}
+- {break: "out opent verkeerde soort", red: 1, tests: ["AC95: E11 opent een melding bij reorder_now/out (max 1 "]}
+- {break: "ok/soon sluit niet", red: 2, tests: ["AC97: snooze verloopt -> open als de voorwaarde nog gel", "AC95: E11 opent een melding bij reorder_now/out (max 1 "]}
+- {break: "unknown sluit meldingen", red: 1, tests: ["AC95: E11 opent een melding bij reorder_now/out (max 1 "]}
+- {break: "keep-soort genegeerd", red: 3, tests: ["AC97: snooze verloopt -> open als de voorwaarde nog gel", "AC98: digest op notify_time: één mail per actieve gebru", "AC95: E11 opent een melding bij reorder_now/out (max 1 "]}
+- {break: "sluit alleen open, niet acknowledged/snoozed", red: 2, tests: ["AC97: snooze verloopt -> open als de voorwaarde nog gel", "AC95: E11 opent een melding bij reorder_now/out (max 1 "]}
+- {break: "niet gevolgd sluit niet", red: 1, tests: ["AC95: E11 opent een melding bij reorder_now/out (max 1 "]}
+- {break: "doorlooptijd product +20", red: 1, tests: ["AC97: snooze verloopt -> open als de voorwaarde nog gel"]}
+- {break: "J1 start 05:30", red: 1, tests: ["AC96: J1 draait per praktijk vanaf 06:30 lokale tijd, é"]}
+- {break: "J1 zonder claim", red: 4, tests: ["AC99 (TH6/TH13): twee praktijken: de digest van A bevat", "AC98: digest op notify_time: één mail per actieve gebru", "AC96: J1 draait per praktijk vanaf 06:30 lokale tijd, é", "AC98b: mislukt versturen aan één ontvanger stopt de and"]}
+- {break: "claim <= (meerdere runs per dag)", red: 3, tests: ["AC98: digest op notify_time: één mail per actieve gebru", "AC96: J1 draait per praktijk vanaf 06:30 lokale tijd, é", "AC98b: mislukt versturen aan één ontvanger stopt de and"]}
+- {break: "geen E11-herberekening", red: 6, tests: ["AC99 (TH6/TH13): twee praktijken: de digest van A bevat", "AC97: snooze verloopt -> open als de voorwaarde nog gel", "AC100 (N4): J1 voor 2.000 producten in minder dan 60 se", "AC98: digest op notify_time: één mail per actieve gebru", "AC96: J1 draait per praktijk vanaf 06:30 lokale tijd, é", "AC98b: mislukt versturen aan één ontvanger stopt de and"]}
+- {break: "snooze-wake exclusief", red: 1, tests: ["AC97: snooze verloopt -> open als de voorwaarde nog gel"]}
+- {break: "snooze-wake laat snoozed_until staan", red: 1, tests: ["AC97: snooze verloopt -> open als de voorwaarde nog gel"]}
+- {break: "AS25 grace 2 dagen", red: 1, tests: ["AC97: snooze verloopt -> open als de voorwaarde nog gel"]}
+- {break: "AS25 pas na de dag", red: 1, tests: ["AC97: snooze verloopt -> open als de voorwaarde nog gel"]}
+- {break: "AS25 zet overdue niet", red: 1, tests: ["AC97: snooze verloopt -> open als de voorwaarde nog gel"]}
+- {break: "AS25 wist acknowledged_at niet", red: 1, tests: ["AC97: snooze verloopt -> open als de voorwaarde nog gel"]}
+- {break: "AS25 negeert doorlooptijd van product", red: 1, tests: ["AC97: snooze verloopt -> open als de voorwaarde nog gel"]}
+- {break: "digest een uur te vroeg", red: 1, tests: ["AC98: digest op notify_time: één mail per actieve gebru"]}
+- {break: "digest ook acknowledged/snoozed", red: 1, tests: ["AC98: digest op notify_time: één mail per actieve gebru"]}
+- {break: "digest ook zonder notify_email", red: 2, tests: ["AC98: digest op notify_time: één mail per actieve gebru", "AC98b: mislukt versturen aan één ontvanger stopt de and"]}
+- {break: "digest ook gedeactiveerd", red: 1, tests: ["AC98: digest op notify_time: één mail per actieve gebru"]}
+- {break: "digest ook uitgenodigd", red: 1, tests: ["AC98: digest op notify_time: één mail per actieve gebru"]}
+- {break: "digest ook zonder meldingen", red: 1, tests: ["AC98: digest op notify_time: één mail per actieve gebru"]}
+- {break: "digest volgorde omgekeerd", red: 1, tests: ["AC98: digest op notify_time: één mail per actieve gebru"]}
+- {break: "levering-uitgebleven omgekeerd", red: 1, tests: ["AC98: digest op notify_time: één mail per actieve gebru"]}
+- {break: "verzendfout stopt alles", red: 1, tests: ["AC98b: mislukt versturen aan één ontvanger stopt de and"]}

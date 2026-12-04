@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="nl.voorraad.stock.StockCountTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-04T20:59:34.275Z" hostname="vm" time="1.46">
+  <properties/>
+  <testcase name="AC84: ongeldige regel in een batch -&gt; 422 'Regel &lt;n&gt;: ...', lege lijst 400, niets opgeslagen (alles-of-niets)" classname="nl.voorraad.stock.StockCountTest" time="0.285"/>
+  <testcase name="AC89: audit stock.count per regel (voor/na) en stock.adjust, voor P1 en P2; mislukte batch schrijft niets" classname="nl.voorraad.stock.StockCountTest" time="0.32"/>
+  <testcase name="AC88: A14 historie met bewegingen, tellingen, ontvangsten (prijs, leverancier), verbruik en reeks; nieuwste eerst; vreemd/onbekend product 404" classname="nl.voorraad.stock.StockCountTest" time="0.243"/>
+  <testcase name="AC85: correctie = geteld - verwacht (snapshot 10 -&gt; -2); gelijk aan verwacht geen beweging; vandaag en verleden ok; latere ontvangsten en het dan bekende verbruik tellen na een gedateerde telling mee" classname="nl.voorraad.stock.StockCountTest" time="0.256"/>
+  <testcase name="AC87: A13 correctie: reden 3-200 getrimd, aantal 0 -&gt; 400, onbekend/vreemd product 404, E11 herberekend (10 - 3 = 7)" classname="nl.voorraad.stock.StockCountTest" time="0.24"/>
+  <testcase name="AC86/W3: na telling is verwacht = geteld en E11 herberekend; twee tellingen -&gt; methode counts, verbruik (10-4)/10 = 0,6" classname="nl.voorraad.stock.StockCountTest" time="0.097"/>
+  <system-out><![CDATA[{"@timestamp":"2026-12-04T20:59:34.276893234Z","log":{"level":"INFO","logger":"org.springframework.test.context.support.AnnotationConfigContextLoaderUtils"},"process":{"pid":17609,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Could not detect default configuration classes for test class [nl.voorraad.stock.StockCountTest]: StockCountTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T20:59:34.277627073Z","log":{"level":"INFO","logger":"org.springframework.test.context.support.AnnotationConfigContextLoaderUtils"},"process":{"pid":17609,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Could not detect default configuration classes for test class [nl.voorraad.support.SpringIT]: SpringIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T20:59:34.286843536Z","log":{"level":"INFO","logger":"org.springframework.boot.test.context.SpringBootTestContextBootstrapper"},"process":{"pid":17609,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Found @SpringBootConfiguration nl.voorraad.VoorraadApplication for test class nl.voorraad.stock.StockCountTest","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -85,6 +85,12 @@ Fouten: 0 · gaten: 11
 | F8 | T30 | AC92 | high | pass | 1 | broken-impl |
 | F8 | T30 | AC93 | mid | pass | 1 | broken-impl |
 | F8 | T30 | AC94 | mid | pass | 1 | broken-impl |
+| F11 | T31 | AC95 | high | pass | 1 | broken-impl |
+| F11 | T31 | AC96 | high | pass | 1 | broken-impl |
+| F11 | T31 | AC97 | high | pass | 1 | broken-impl |
+| F11 | T31 | AC98 | high | pass | 2 | broken-impl,n/a |
+| F11 | T31 | AC99 | high | pass | 1 | broken-impl |
+| F11 | T31 | AC100 | mid | pass | 1 | broken-impl |
 | F1 | T20 | AC53 | low | pass | 3 | broken-impl,n/a |
 | F2 | T21 | AC54 | low | pass | 3 | broken-impl |
 | F4 | T22 | AC55 | high | pass | 3 | broken-impl |
@@ -108,4 +114,4 @@ Fouten: 0 · gaten: 11
 - [test] TEST270 (backend/src/test/kotlin/nl/voorraad/extraction/ImageNormaliz) zonder covers en zonder reden
 - [test] TEST271 (backend/src/test/kotlin/nl/voorraad/extraction/ImageNormaliz) zonder covers en zonder reden
 - [test] TEST272 (backend/src/test/kotlin/nl/voorraad/extraction/ImageNormaliz) zonder covers en zonder reden
-- [test] TEST397 (backend/src/test/kotlin/nl/voorraad/users/UserTransitionsTes) zonder covers en zonder reden
+- [test] TEST404 (backend/src/test/kotlin/nl/voorraad/users/UserTransitionsTes) zonder covers en zonder reden

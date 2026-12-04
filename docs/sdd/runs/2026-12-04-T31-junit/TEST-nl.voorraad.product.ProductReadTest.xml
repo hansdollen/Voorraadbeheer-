@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="nl.voorraad.product.ProductReadTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-04T20:59:28.172Z" hostname="vm" time="0.346">
+  <properties/>
+  <testcase name="A25: GET /api/supplier-articles?productId= -&gt; artikelen met leveranciersnaam en upp als string; andere praktijk leeg; zonder productId 400" classname="nl.voorraad.product.ProductReadTest" time="0.189"/>
+  <testcase name="A8: GET /api/products/{id} eigen product -&gt; 200 met velden; product van andere praktijk -&gt; 404" classname="nl.voorraad.product.ProductReadTest" time="0.144"/>
+  <system-out><![CDATA[{"@timestamp":"2026-12-04T20:59:28.174069087Z","log":{"level":"INFO","logger":"org.springframework.test.context.support.AnnotationConfigContextLoaderUtils"},"process":{"pid":17609,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Could not detect default configuration classes for test class [nl.voorraad.product.ProductReadTest]: ProductReadTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T20:59:28.174642239Z","log":{"level":"INFO","logger":"org.springframework.test.context.support.AnnotationConfigContextLoaderUtils"},"process":{"pid":17609,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Could not detect default configuration classes for test class [nl.voorraad.support.SpringIT]: SpringIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T20:59:28.182023216Z","log":{"level":"INFO","logger":"org.springframework.boot.test.context.SpringBootTestContextBootstrapper"},"process":{"pid":17609,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Found @SpringBootConfiguration nl.voorraad.VoorraadApplication for test class nl.voorraad.product.ProductReadTest","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

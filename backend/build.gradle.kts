@@ -42,6 +42,7 @@ dependencies {
     implementation(libs.bouncycastle)
     implementation(libs.pdfbox)
     implementation(libs.awssdk.s3)
+    implementation(libs.anthropic)
     implementation("org.flywaydb:flyway-database-postgresql")
     implementation("tools.jackson.module:jackson-module-kotlin")
     implementation("org.jetbrains.kotlin:kotlin-reflect")

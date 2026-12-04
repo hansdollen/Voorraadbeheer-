@@ -1,0 +1,32 @@
+{
+  "name": "max-tokens",
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1/messages"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json",
+      "request-id": "req_stub"
+    },
+    "jsonBody": {
+      "id": "msg_stub",
+      "type": "message",
+      "role": "assistant",
+      "model": "claude-opus-5-5",
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"supplier_name\": \"VENDOR-SECRET"
+        }
+      ],
+      "stop_reason": "max_tokens",
+      "stop_sequence": null,
+      "usage": {
+        "input_tokens": 1200,
+        "output_tokens": 800
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "bad-request-400",
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1/messages"
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "Content-Type": "application/json",
+      "request-id": "req_stub"
+    },
+    "jsonBody": {
+      "type": "error",
+      "error": {
+        "type": "invalid_request_error",
+        "message": "VENDOR-SECRET invalid"
+      },
+      "request_id": "req_stub"
+    }
+  }
+}

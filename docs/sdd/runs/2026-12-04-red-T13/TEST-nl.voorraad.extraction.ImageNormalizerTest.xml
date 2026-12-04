@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="nl.voorraad.extraction.ImageNormalizerTest" tests="3" skipped="0" failures="3" errors="0" timestamp="2026-12-04T11:42:10.820Z" hostname="vm" time="0.642">
+  <properties/>
+  <testcase name="ai_extraction.input: lange zijde verkleind tot 2.000 px als JPEG; kleiner beeld houdt zijn maat" classname="nl.voorraad.extraction.ImageNormalizerTest" time="0.369">
+    <failure message="kotlin.NotImplementedError: An operation is not implemented: T13" type="kotlin.NotImplementedError">kotlin.NotImplementedError: An operation is not implemented: T13
+	at nl.voorraad.extraction.ImageNormalizer.toJpeg(ImageNormalizer.kt:7)
+	at nl.voorraad.extraction.ImageNormalizerTest.resize(ImageNormalizerTest.kt:18)
+</failure>
+  </testcase>
+  <testcase name="ai_extraction.input: HEIC kan de server niet decoderen -&gt; duidelijke fout (DV18)" classname="nl.voorraad.extraction.ImageNormalizerTest" time="0.019">
+    <failure message="org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: &lt;nl.voorraad.extraction.UnsupportedImageException&gt; but was: &lt;kotlin.NotImplementedError&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: &lt;nl.voorraad.extraction.UnsupportedImageException&gt; but was: &lt;kotlin.NotImplementedError&gt;
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3234)
+	at nl.voorraad.extraction.ImageNormalizerTest.heic(ImageNormalizerTest.kt:31)
+Caused by: kotlin.NotImplementedError: An operation is not implemented: T13
+	at nl.voorraad.extraction.ImageNormalizer.toJpeg(ImageNormalizer.kt:7)
+	at nl.voorraad.extraction.ImageNormalizerTest.heic$lambda$0(ImageNormalizerTest.kt:31)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:54)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	... 2 more
+</failure>
+  </testcase>
+  <testcase name="ai_extraction.input: EXIF-oriëntatie 6 (telefoon rechtop) wordt rechtgezet: 4000x3000 -&gt; 1500x2000" classname="nl.voorraad.extraction.ImageNormalizerTest" time="0.251">
+    <failure message="kotlin.NotImplementedError: An operation is not implemented: T13" type="kotlin.NotImplementedError">kotlin.NotImplementedError: An operation is not implemented: T13
+	at nl.voorraad.extraction.ImageNormalizer.toJpeg(ImageNormalizer.kt:7)
+	at nl.voorraad.extraction.ImageNormalizerTest.exifRotation(ImageNormalizerTest.kt:25)
+</failure>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

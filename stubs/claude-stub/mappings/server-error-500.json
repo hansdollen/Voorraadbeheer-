@@ -1,0 +1,23 @@
+{
+  "name": "server-error-500",
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1/messages"
+  },
+  "response": {
+    "status": 500,
+    "headers": {
+      "Content-Type": "application/json",
+      "request-id": "req_stub",
+      "retry-after-ms": "5"
+    },
+    "jsonBody": {
+      "type": "error",
+      "error": {
+        "type": "api_error",
+        "message": "VENDOR-SECRET internal"
+      },
+      "request_id": "req_stub"
+    }
+  }
+}

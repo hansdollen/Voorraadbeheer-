@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="nl.voorraad.extraction.ClaudeExtractorContractTest" tests="6" skipped="0" failures="6" errors="0" timestamp="2026-12-04T11:42:10.014Z" hostname="vm" time="0.748">
+  <properties/>
+  <testcase name="AC27: stop_reason refusal en max_tokens -&gt; extraction_failed (niet opnieuw), nooit ruwe vendortekst" classname="nl.voorraad.extraction.ClaudeExtractorContractTest" time="0.111">
+    <failure message="kotlin.NotImplementedError: An operation is not implemented: T13" type="kotlin.NotImplementedError">kotlin.NotImplementedError: An operation is not implemented: T13
+	at nl.voorraad.extraction.ClaudeExtractor.extract(ClaudeExtractor.kt:7)
+	at nl.voorraad.extraction.ClaudeExtractorContractTest.refusalAndMaxTokens(ClaudeExtractorContractTest.kt:97)
+</failure>
+  </testcase>
+  <testcase name="AC27: 400 -&gt; failed zonder retry, zonder vendortekst" classname="nl.voorraad.extraction.ClaudeExtractorContractTest" time="0.001">
+    <failure message="kotlin.NotImplementedError: An operation is not implemented: T13" type="kotlin.NotImplementedError">kotlin.NotImplementedError: An operation is not implemented: T13
+	at nl.voorraad.extraction.ClaudeExtractor.extract(ClaudeExtractor.kt:7)
+	at nl.voorraad.extraction.ClaudeExtractorContractTest.badRequest(ClaudeExtractorContractTest.kt:87)
+</failure>
+  </testcase>
+  <testcase name="AC27: 200 -&gt; ruwe JSON volgens schema; verzoek = claude-opus-5-5, adaptive thinking, effort medium, JSON-schema, fallbacks default, PDF als document-blok" classname="nl.voorraad.extraction.ClaudeExtractorContractTest" time="0.001">
+    <failure message="kotlin.NotImplementedError: An operation is not implemented: T13" type="kotlin.NotImplementedError">kotlin.NotImplementedError: An operation is not implemented: T13
+	at nl.voorraad.extraction.ClaudeExtractor.extract(ClaudeExtractor.kt:7)
+	at nl.voorraad.extraction.ClaudeExtractorContractTest.ok(ClaudeExtractorContractTest.kt:38)
+</failure>
+  </testcase>
+  <testcase name="AC27: afbeelding gaat als JPEG-beeldblok (genormaliseerd), niet als document" classname="nl.voorraad.extraction.ClaudeExtractorContractTest" time="0.078">
+    <failure message="kotlin.NotImplementedError: An operation is not implemented: T13" type="kotlin.NotImplementedError">kotlin.NotImplementedError: An operation is not implemented: T13
+	at nl.voorraad.extraction.ClaudeExtractor.extract(ClaudeExtractor.kt:7)
+	at nl.voorraad.extraction.ClaudeExtractorContractTest.image(ClaudeExtractorContractTest.kt:64)
+</failure>
+  </testcase>
+  <testcase name="AC27: StubExtractor geeft hetzelfde contract (Ok met prompt-versie) zonder netwerk" classname="nl.voorraad.extraction.ClaudeExtractorContractTest" time="0.005">
+    <failure message="kotlin.NotImplementedError: An operation is not implemented: T13" type="kotlin.NotImplementedError">kotlin.NotImplementedError: An operation is not implemented: T13
+	at nl.voorraad.extraction.StubExtractor.extract(StubExtractor.kt:7)
+	at nl.voorraad.extraction.ClaudeExtractorContractTest.stubAdapter(ClaudeExtractorContractTest.kt:110)
+</failure>
+  </testcase>
+  <testcase name="AC27: 429 en 500 -&gt; opnieuw geprobeerd (SDK, max 2 retries); daarna retryable fout zonder vendortekst" classname="nl.voorraad.extraction.ClaudeExtractorContractTest" time="0.002">
+    <failure message="kotlin.NotImplementedError: An operation is not implemented: T13" type="kotlin.NotImplementedError">kotlin.NotImplementedError: An operation is not implemented: T13
+	at nl.voorraad.extraction.ClaudeExtractor.extract(ClaudeExtractor.kt:7)
+	at nl.voorraad.extraction.ClaudeExtractorContractTest.retries(ClaudeExtractorContractTest.kt:74)
+</failure>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

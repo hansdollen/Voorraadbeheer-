@@ -46,6 +46,22 @@ object TestFiles {
         return if (html) bytes + "\n%<html><body><script>alert(document.cookie)</script></body></html>\n".toByteArray() else bytes
     }
 
+    /** Echt decodeerbare beelden (voor normalisatie). */
+    fun realJpeg(w: Int, h: Int): ByteArray =
+        ByteArrayOutputStream().also { ImageIO.write(BufferedImage(w, h, BufferedImage.TYPE_INT_RGB), "jpg", it) }.toByteArray()
+
+    fun realPng(w: Int, h: Int): ByteArray =
+        ByteArrayOutputStream().also { ImageIO.write(BufferedImage(w, h, BufferedImage.TYPE_INT_RGB), "png", it) }.toByteArray()
+
+    /** Voegt na SOI een APP1-Exif-segment in met alleen de Orientation-tag (big endian TIFF). */
+    fun withExifOrientation(jpeg: ByteArray, orientation: Int): ByteArray {
+        val tiff = ByteBuffer.allocate(26).put("MM".toByteArray()).putShort(42).putInt(8)
+            .putShort(1).putShort(0x0112).putShort(3).putInt(1).putShort(orientation.toShort()).putShort(0).putInt(0).array()
+        val payload = "Exif".toByteArray() + byteArrayOf(0, 0) + tiff
+        val seg = ByteBuffer.allocate(4 + payload.size).put(0xFF.toByte()).put(0xE1.toByte()).putShort((payload.size + 2).toShort()).put(payload).array()
+        return jpeg.copyOfRange(0, 2) + seg + jpeg.copyOfRange(2, jpeg.size)
+    }
+
     fun docx(): ByteArray = byteArrayOf(0x50, 0x4B, 0x03, 0x04) + ByteArray(200)
 
     /** Minimale HEIC: ftyp 'heic' + meta/iprp/ipco/ispe met w x h. */

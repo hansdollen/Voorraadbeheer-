@@ -1,0 +1,23 @@
+{
+  "name": "rate-limited-429",
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1/messages"
+  },
+  "response": {
+    "status": 429,
+    "headers": {
+      "Content-Type": "application/json",
+      "request-id": "req_stub",
+      "retry-after-ms": "5"
+    },
+    "jsonBody": {
+      "type": "error",
+      "error": {
+        "type": "rate_limit_error",
+        "message": "VENDOR-SECRET rate limited"
+      },
+      "request_id": "req_stub"
+    }
+  }
+}

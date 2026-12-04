@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="nl.voorraad.invoice.UploadTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-04T16:35:56.878Z" hostname="vm" time="1.723">
+  <properties/>
+  <testcase name="AC24: 60 uploads in het laatste uur -&gt; 61e 429 met Retry-After; uploads van &gt;1 uur geleden tellen niet" classname="nl.voorraad.invoice.UploadTest" time="0.189"/>
+  <testcase name="AC22: PDF met JavaScript en polyglot PDF/HTML -&gt; 415; .pdf-naam met PNG-bytes -&gt; opgeslagen als image/png onder willekeurige sleutel" classname="nl.voorraad.invoice.UploadTest" time="0.177"/>
+  <testcase name="AC21: exact 20 MB -&gt; 202 {id, status uploaded}; 20 MB + 1 byte -&gt; 413" classname="nl.voorraad.invoice.UploadTest" time="0.212"/>
+  <testcase name="AC21: .docx -&gt; 415; PDF 10 pagina's -&gt; 202, 11 -&gt; 415 met reden" classname="nl.voorraad.invoice.UploadTest" time="0.205"/>
+  <testcase name="AC21: foto 40 MP -&gt; 202; boven 40 MP (JPEG 40.000.005 px, PNG 40.000.001 px) -&gt; 415 met reden; HEIC leest afmetingen" classname="nl.voorraad.invoice.UploadTest" time="0.264"/>
+  <testcase name="AC24: 500e upload van de maand -&gt; 202 + melding aan de praktijkhouder (soft cap); 499e en 501e geen melding" classname="nl.voorraad.invoice.UploadTest" time="0.292"/>
+  <testcase name="AC23: zelfde bestand opnieuw -&gt; 409 'Deze factuur is al geüpload op 3-11-2026' met verwijzing; na terugdraaien weer toegestaan (W7)" classname="nl.voorraad.invoice.UploadTest" time="0.358"/>
+  <system-out><![CDATA[{"@timestamp":"2026-12-04T16:35:56.879772550Z","log":{"level":"INFO","logger":"org.springframework.test.context.support.AnnotationConfigContextLoaderUtils"},"process":{"pid":9665,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Could not detect default configuration classes for test class [nl.voorraad.invoice.UploadTest]: UploadTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T16:35:56.880679719Z","log":{"level":"INFO","logger":"org.springframework.test.context.support.AnnotationConfigContextLoaderUtils"},"process":{"pid":9665,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Could not detect default configuration classes for test class [nl.voorraad.support.SpringIT]: SpringIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T16:35:56.890725081Z","log":{"level":"INFO","logger":"org.springframework.boot.test.context.SpringBootTestContextBootstrapper"},"process":{"pid":9665,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Found @SpringBootConfiguration nl.voorraad.VoorraadApplication for test class nl.voorraad.invoice.UploadTest","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T16:35:58.199802921Z","log":{"level":"WARN","logger":"nl.voorraad.invoice.UploadWriter"},"process":{"pid":9665,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"upload soft cap bereikt: 500 uploads deze maand","correlation_id":"be06c3f2-a235-45bc-a985-a8d45ece4349","ecs":{"version":"8.11"}}
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

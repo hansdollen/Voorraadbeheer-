@@ -1397,8 +1397,24 @@
       }
     },
     "/api/me" : {
-      "patch" : {
+      "get" : {
         "operationId" : "me",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/UserView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "user-controller" ]
+      },
+      "patch" : {
+        "operationId" : "me_1",
         "requestBody" : {
           "content" : {
             "application/json" : {

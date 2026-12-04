@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="nl.voorraad.product.MasterDataTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-04T16:35:58.608Z" hostname="vm" time="1.651">
+  <properties/>
+  <testcase name="AC50: q=nitril vindt 'Handschoenen nitril M' en 'NITRIL masker' (bevat, hoofdletterongevoelig) en via leveranciersomschrijving; filters categorie/status; voorraad = som bewegingen" classname="nl.voorraad.product.MasterDataTest" time="0.378"/>
+  <testcase name="A9: grenzen (levertijd 0-60, veiligheid 0-90, verbruik &gt;= 0), categorie en status; verbruik handmatig -&gt; audit product.usage_override; archiveren/heractiveren" classname="nl.voorraad.product.MasterDataTest" time="0.267"/>
+  <testcase name="A18: leverancier aanmaken/wijzigen met aliassen (getrimd, ontdubbeld) en levertijd 0-60; andere praktijk -&gt; 404" classname="nl.voorraad.product.MasterDataTest" time="0.275"/>
+  <testcase name="AC51/DR8: artikel C upp 2 met 1 ontvangst -&gt; PATCH upp 3 -&gt; oude snapshot blijft 2; nieuwe factuur 5 doos -&gt; +15; grenzen 0/10001 -&gt; 400" classname="nl.voorraad.product.MasterDataTest" time="0.32"/>
+  <testcase name="AC49/AS29: stock_unit wijzigen zonder bewegingen ok; met &gt;= 1 beweging -&gt; 422; andere velden blijven wijzigbaar" classname="nl.voorraad.product.MasterDataTest" time="0.2"/>
+  <testcase name="AC52/AS11: lege praktijk ziet 12 systeemcategorieën; eigen categorie alleen voor eigen praktijk; dubbele naam (ook systeem) -&gt; 409" classname="nl.voorraad.product.MasterDataTest" time="0.188"/>
+  <system-out><![CDATA[{"@timestamp":"2026-12-04T16:35:58.609418409Z","log":{"level":"INFO","logger":"org.springframework.test.context.support.AnnotationConfigContextLoaderUtils"},"process":{"pid":9665,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Could not detect default configuration classes for test class [nl.voorraad.product.MasterDataTest]: MasterDataTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T16:35:58.609883028Z","log":{"level":"INFO","logger":"org.springframework.test.context.support.AnnotationConfigContextLoaderUtils"},"process":{"pid":9665,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Could not detect default configuration classes for test class [nl.voorraad.support.SpringIT]: SpringIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T16:35:58.622413525Z","log":{"level":"INFO","logger":"org.springframework.boot.test.context.SpringBootTestContextBootstrapper"},"process":{"pid":9665,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Found @SpringBootConfiguration nl.voorraad.VoorraadApplication for test class nl.voorraad.product.MasterDataTest","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

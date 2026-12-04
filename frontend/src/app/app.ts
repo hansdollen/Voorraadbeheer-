@@ -18,6 +18,8 @@ import { AuthService } from './auth/auth.service';
             <a routerLink="/facturen" routerLinkActive="active" ariaCurrentWhenActive="page">Facturen
               @if (invoices.reviewCount() > 0) { <span class="badge" [attr.aria-label]="invoices.reviewCount() + ' te controleren'">{{ invoices.reviewCount() }}</span> }
             </a>
+            <a routerLink="/producten" routerLinkActive="active" ariaCurrentWhenActive="page">Producten</a>
+            <a routerLink="/instellingen" routerLinkActive="active" ariaCurrentWhenActive="page">Instellingen</a>
           </nav>
           <button type="button" (click)="logout()">Uitloggen</button>
         </header>

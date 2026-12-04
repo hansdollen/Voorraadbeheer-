@@ -154,6 +154,11 @@ describe('S4 productdetail', () => {
     expect(row.textContent).toContain('6033A2');
     expect((row.querySelector('#upp-a1') as HTMLInputElement).value).toBe('100');
     expect(el.textContent).toContain('geldt voor nieuwe ontvangsten');
+    type(row, '#upp-a1', '0');
+    btn(row, 'Opslaan')!.click();
+    await settle(f);
+    expect(row.querySelector('#upp-a1-fout')?.textContent).toContain('0 en 10.000');
+    http.expectNone((q) => q.method === 'PATCH');
     type(row, '#upp-a1', '10001');
     btn(row, 'Opslaan')!.click();
     await settle(f);

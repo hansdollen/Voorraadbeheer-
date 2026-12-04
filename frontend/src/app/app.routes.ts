@@ -10,6 +10,9 @@ export const routes: Routes = [
   { path: 'wachtwoord-vergeten', title: 'Wachtwoord vergeten · Voorraad', loadComponent: () => import('./auth/pages/reset-request.page').then((m) => m.ResetRequestPage) },
   { path: 'facturen', title: 'Facturen · Voorraad', canActivate: [authGuard], loadComponent: () => import('./invoices/invoices.page').then((m) => m.InvoicesPage) },
   { path: 'facturen/:id', title: 'Factuur controleren · Voorraad', canActivate: [authGuard], loadComponent: () => import('./invoices/review.page').then((m) => m.ReviewPage) },
+  { path: 'producten', title: 'Producten · Voorraad', canActivate: [authGuard], loadComponent: () => import('./products/products.page').then((m) => m.ProductsPage) },
+  { path: 'producten/:id', title: 'Product · Voorraad', canActivate: [authGuard], loadComponent: () => import('./products/product.page').then((m) => m.ProductPage) },
+  { path: 'instellingen', title: 'Instellingen · Voorraad', canActivate: [authGuard], loadComponent: () => import('./admin/settings.page').then((m) => m.SettingsPage) },
   // S1-dashboard komt in B2; tot dan is Facturen de startpagina
   { path: '', pathMatch: 'full', redirectTo: 'facturen' },
   { path: '**', redirectTo: '' },

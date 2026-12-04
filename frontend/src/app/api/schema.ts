@@ -283,13 +283,13 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    get?: never;
+    get: operations['me'];
     put?: never;
     post?: never;
     delete?: never;
     options?: never;
     head?: never;
-    patch: operations['me'];
+    patch: operations['me_1'];
     trace?: never;
   };
   '/api/products': {
@@ -1204,6 +1204,26 @@ export interface operations {
     };
   };
   me: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['UserView'];
+        };
+      };
+    };
+  };
+  me_1: {
     parameters: {
       query?: never;
       header?: never;

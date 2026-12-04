@@ -1,0 +1,32 @@
+# T23 opzettelijke breuken: S7 invoerregels en scherm, S4 lijst en detail, backend A8/A25/A21
+- {break: "lead-grens 60->61", red: 1, tests: ['validateSettings (A17: levertijd 0-60, veiligheid 0-90, tijd HH:mm) > ']}
+- {break: "veiligheid-grens 90->91", red: 1, tests: ['validateSettings (A17: levertijd 0-60, veiligheid 0-90, tijd HH:mm) > ']}
+- {break: "tijd 24:00 geldig", red: 1, tests: ['validateSettings (A17: levertijd 0-60, veiligheid 0-90, tijd HH:mm) > ']}
+- {break: "alias dubbelen hoofdlettergevoelig", red: 1, tests: ['parseAliases (A18: max 20 aliassen van max 200 tekens, dubbelen zonder']}
+- {break: "max 20 aliassen -> 21", red: 1, tests: ['parseAliases (A18: max 20 aliassen van max 200 tekens, dubbelen zonder']}
+- {break: "alias-lengte 200 -> 201", red: 1, tests: ['parseAliases (A18: max 20 aliassen van max 200 tekens, dubbelen zonder']}
+- {break: "uitnodiging zonder e-mailcontrole", red: 1, tests: ['validateInvite (A20) > naam, e-mail en rol vereist']}
+- {break: "eenheid wijzigbaar na bewegingen", red: 1, tests: ['diffProduct (A9 PATCH: alleen gewijzigde velden; eenheid niet meer na ']}
+- {break: "alle velden in PATCH", red: 2, tests: ['diffProduct (A9 PATCH: alleen gewijzigde velden; eenheid niet meer na ', 'diffProduct (A9 PATCH: alleen gewijzigde velden; eenheid niet meer na ']}
+- {break: "leeg levertijd wordt 0", red: 3, tests: ['diffProduct (A9 PATCH: alleen gewijzigde velden; eenheid niet meer na ', 'diffProduct (A9 PATCH: alleen gewijzigde velden; eenheid niet meer na ', 'diffProduct (A9 PATCH: alleen gewijzigde velden; eenheid niet meer na ']}
+- {break: "archiveren stuurt niets", red: 2, tests: ['diffProduct (A9 PATCH: alleen gewijzigde velden; eenheid niet meer na ', 'diffProduct (A9 PATCH: alleen gewijzigde velden; eenheid niet meer na ']}
+- {break: "naam niet getrimd", red: 2, tests: ['diffProduct (A9 PATCH: alleen gewijzigde velden; eenheid niet meer na ', 'diffProduct (A9 PATCH: alleen gewijzigde velden; eenheid niet meer na ']}
+- {break: "P2 ziet gebruikersbeheer", red: 4, tests: ['S7 instellingen en gebruikers > AC66: P2 ziet geen gebruikersbeheer, g', 'S7 instellingen en gebruikers > leverancier: aliassen opslaan (gedubbe', 'S7 instellingen en gebruikers > categorieën: standaard-markering, toev', 'S7 instellingen en gebruikers > mijn gegevens: PATCH naam en e-mailmel']}
+- {break: "zoeken zonder debounce", red: 1, tests: ['S4 producten > lijst: naam als link, categorie, voorraad nl-notatie me']}
+- {break: "archief negeert filter", red: 1, tests: ['S4 producten > statusfilter: standaard actief; "Gearchiveerd tonen" st']}
+- {break: "voorraad met punt", red: 1, tests: ['S4 producten > lijst: naam als link, categorie, voorraad nl-notatie me']}
+- {break: "lege zoekterm meesturen", red: 1, tests: ['S4 producten > lijst: naam als link, categorie, voorraad nl-notatie me']}
+- {break: "eenheid niet vergrendeld", red: 1, tests: ['S4 productdetail > AS29: eenheid is vergrendeld na voorraadbewegingen,']}
+- {break: "geen-wijzigingen stuurt toch PATCH", red: 1, tests: ['S4 productdetail > toont velden; stuurt niets als er niets gewijzigd i']}
+- {break: "upp-grens 10.000 -> 10.001", red: 1, tests: ['S4 productdetail > AC51: artikelen per leverancier met per verpakking ']}
+- {break: "upp als float", red: 1, tests: ['S4 productdetail > AC51: artikelen per leverancier met per verpakking ']}
+- {break: "backendfout niet getoond", red: 1, tests: ['S4 productdetail > archiveren: checkbox -> status archived; backend-fo']}
+- {break: "formatDecimalNl houdt nullen", red: 3, tests: ['S4 producten > lijst: naam als link, categorie, voorraad nl-notatie me', 'S4 productdetail > toont velden; stuurt niets als er niets gewijzigd i', 'S4 productdetail > AC51: artikelen per leverancier met per verpakking ']}
+- {break: "product van andere praktijk leesbaar", red: 0, tests: [], note: "gelijkwaardig: RLS weigert dezelfde rij al (tweede laag, zie DV23)"}
+- {break: "artikelen zonder productfilter", red: 1, tests: ['A25: GET /api/supplier-articles?productId= -> artikelen met leverancie']}
+- {break: "/api/me geeft ander profiel", red: 1, tests: ['A21: GET /api/me geeft de eigen naam, rol en notifyEmail; anoniem -> 4']}
+- {break: "instellingen zonder validatie", red: 1, tests: ['S7 instellingen en gebruikers > instellingen opslaan: PUT met getallen']}
+- {break: "actie zonder leesbare naam", red: 1, tests: ['S7 instellingen en gebruikers > activiteit: nieuwste eerst, leesbare a']}
+- {break: "deactiveren zonder bevestiging", red: 1, tests: ['S7 instellingen en gebruikers > deactiveren: bevestigingsdialoog noemt']}
+- {break: "upp 0 toegestaan", red: 0, tests: [], note: "overleefde; products.spec.ts aangescherpt met invoer 0 (DV30), daarna rood"}
+- {break: "activiteit filter zonder paginareset", red: 1, tests: ['S7 instellingen en gebruikers > activiteit: nieuwste eerst, leesbare a'], note: "overleefde eerst (test begon op pagina 0); test aangescherpt (DV30), daarna rood"}

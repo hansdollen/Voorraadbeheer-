@@ -9,6 +9,7 @@ import { AuthService } from '../auth/auth.service';
 const flushAll = () => new Promise((r) => setTimeout(r, 0));
 const user = (id: string, over: Record<string, unknown> = {}) => ({ id, email: `${id}@praktijk.nl`, name: `Naam ${id}`, role: 'R2', status: 'active', notifyEmail: true, lastLoginAt: '2026-11-03T08:00:00Z', ...over });
 const base = (): Record<string, unknown> => ({
+  'GET /api/me': user('u1', { name: 'Eigen naam', notifyEmail: true }),
   'GET /api/settings': { defaultLeadTimeDays: 7, defaultSafetyDays: 2, notifyTime: '07:30' },
   'GET /api/suppliers': [{ id: 's1', name: 'Henry Schein', vatNumber: 'NL001', aliases: ['Schein'], leadTimeDays: null }],
   'GET /api/categories': [{ id: 'c1', name: 'Handschoenen', system: true }, { id: 'c2', name: 'Eigen cat', system: false }],
@@ -214,6 +215,8 @@ describe('S7 instellingen en gebruikers', () => {
 
   it('mijn gegevens: PATCH naam en e-mailmeldingen', async () => {
     const { f, el } = await open('R2');
+    expect((el.querySelector('#me-name') as HTMLInputElement).value).toBe('Eigen naam');
+    expect((el.querySelector('#me-notify') as HTMLInputElement).checked).toBe(true);
     type(el, '#me-name', 'Nieuwe naam');
     (el.querySelector('#me-notify') as HTMLInputElement).click();
     btn(el, 'Gegevens opslaan')!.click();
@@ -222,12 +225,19 @@ describe('S7 instellingen en gebruikers', () => {
   });
 
   it('activiteit: nieuwste eerst, leesbare actienaam, datum+tijd nl; filter op actie stuurt action mee en gaat terug naar pagina 0', async () => {
-    const { f, el } = await open('R1');
+    const routes = base();
+    routes['GET /api/audit'] = { ...(routes['GET /api/audit'] as object), total: 120 };
+    const { f, el } = await open('R1', routes);
     const rows = [...el.querySelectorAll('table.activity tbody tr')];
     expect(rows[0]!.textContent).toContain('Factuur teruggedraaid');
     expect(rows[0]!.textContent).toContain('Naam u1');
     expect(rows[0]!.textContent).toContain('3-11-2026');
     expect(rows[1]!.textContent).toContain('Gebruiker uitgenodigd');
+    btn(el, 'Volgende')!.click();
+    await settle(f);
+    http.expectOne((q) => q.url === '/api/audit' && q.params.get('page') === '1').flush({ items: [{ id: 'a3', action: 'user.invite', at: '2026-10-01T09:00:00Z', entity: 'app_user', entityId: 'u2', userId: 'u1', userName: 'Naam u1' }], page: 1, size: 50, total: 120 });
+    await settle(f);
+    expect(el.textContent).toContain('Pagina 2 van 3');
     type(el, '#act-filter', 'invoice.reverse');
     await settle(f);
     const r = http.expectOne((q) => q.url === '/api/audit' && q.params.get('action') === 'invoice.reverse' && q.params.get('page') === '0');

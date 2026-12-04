@@ -1,5 +1,6 @@
 # implements: [T2] — handmatige feiten voor de trace (trace.md 'Manual facts'), toegepast door tools/trace_gen/post.py
 red_run:
+  backend/src/test/kotlin/nl/voorraad/users/MeReadTest.kt: {date: 2026-12-04, hash: f264b9f692092740, result: '1/1 rood: GET /api/me 405', log: docs/sdd/runs/2026-12-04-red-T23}
   frontend/src/app/admin/admin-model.spec.ts: {date: 2026-12-04, hash: 95a9c717ca3858ec, result: '22/22 rood: skelet T23', log: docs/sdd/runs/2026-12-04-red-T23}
   frontend/src/app/admin/settings.page.spec.ts: {date: 2026-12-04, hash: 723d51384ce8ca28, result: '11/11 rood: skelet T23', log: docs/sdd/runs/2026-12-04-red-T23}
   frontend/src/app/products/products.spec.ts: {date: 2026-12-04, hash: d1cc2a14e596c4f0, result: '10/10 rood: skelet T23', log: docs/sdd/runs/2026-12-04-red-T23}
@@ -81,8 +82,11 @@ broken_impl:
   - {date: 2026-12-04, phase: P3, source: docs/sdd/runs/2026-12-04-T20-broken-impl.yaml, summary: "29 breuken T20 (nl-NL decimaal invoer/weergave, foutmeldingen 0/429/5xx/ruwe body, CSRF vóór en na login + headernaam, sessie laden/logout, guards anon/MFA/P1, open redirect, wachtwoordregels, MFA-code, token uit fragment, api:check, OpenAPI-snapshot, CSP-check): alle gevangen; 1 pas na testaanscherping (DV27)"}
   - {date: 2026-12-04, phase: P3, source: docs/sdd/runs/2026-12-04-T21-broken-impl.yaml, summary: "25 breuken T21 (20 MB-grens, leeg bestand, toegestane types, HEIC omzetten/naam/grootte, statuslabels en iconen, teller, voortgang, duplicaatlink, query, bedrag/datum nl, polling aan/uit/annuleren, filter/paginering, drop, voorbereiding, verversen na upload, camera-capture): alle gevangen; 2 pas na testaanscherping (DV28)"}
   - {date: 2026-12-04, phase: P3, source: docs/sdd/runs/2026-12-04-T22-broken-impl.yaml, summary: "42 breuken T22 (HALF_UP/float/centen, badges, boekblokkades, A4-diff, somtolerantie, omrekening, concept per versie, 401-afhandeling, combobox debounce/aria/Esc, S3 opslaan-dan-boeken, mismatchdialoog, 409 herladen, reden verplicht, terugdraaien alleen P1, alleen-lezen, veldfouten, iframe no-referrer, URL-controle, backend productinfo/CSP/OpenAPI-decimal): 39 gevangen (5 na testaanscherping, DV29), 3 gelijkwaardig"}
+  - {date: 2026-12-04, phase: P3, source: docs/sdd/runs/2026-12-04-T23-broken-impl.yaml, summary: "31 breuken T23 (invoerregels, S7-scherm, S4-lijst en detail, A8/A25/A21): 29 gevangen, 2 na aanscherping (upp 0; paginareset activiteit), 1 gelijkwaardig (praktijkfilter A8: RLS weigert dezelfde rij al)"}
 accepted_changes:
   backend/src/test/kotlin/nl/voorraad/product/ProductReadTest.kt: {hash: f7ab127251f6b2b1, deviation: DV30}
+  frontend/src/app/admin/settings.page.spec.ts: {hash: 733b3d7649ca8a06, deviation: DV30}
+  frontend/src/app/products/products.spec.ts: {hash: 3b0b0af51e66d1bd, deviation: DV30}
   backend/src/test/kotlin/nl/voorraad/security/CspFileOriginTest.kt: {hash: f4776e4796b7bc9a, deviation: DV29}
   frontend/src/app/invoices/review-model.spec.ts: {hash: d8a27824992f7c29, deviation: DV29}
   frontend/src/app/invoices/review.page.spec.ts: {hash: 3e2b60b08e0def23, deviation: DV29}

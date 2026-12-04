@@ -1,0 +1,33 @@
+// implements: [A26, S7, T23] — leesbare namen voor audit-acties (code uit backend AuditAction)
+export const AUDIT_LABELS: Record<string, string> = {
+  'invoice.upload': 'Factuur geüpload',
+  'invoice.book': 'Factuur geboekt',
+  'invoice.book_with_mismatch': 'Factuur geboekt met afwijkend totaal',
+  'invoice.reject': 'Factuur afgewezen',
+  'invoice.reverse': 'Factuur teruggedraaid',
+  'invoice.lines_edit': 'Factuurregels aangepast',
+  'product.create': 'Product aangemaakt',
+  'product.update': 'Product gewijzigd',
+  'product.merge': 'Producten samengevoegd',
+  'product.usage_override': 'Verbruik handmatig ingesteld',
+  'stock.count': 'Telling opgeslagen',
+  'stock.adjust': 'Voorraad gecorrigeerd',
+  'alert.ack': 'Melding afgehandeld',
+  'alert.snooze': 'Melding uitgesteld',
+  'user.invite': 'Gebruiker uitgenodigd',
+  'user.invite_accepted': 'Uitnodiging geaccepteerd',
+  'user.role_change': 'Rol gewijzigd',
+  'user.deactivate': 'Gebruiker gedeactiveerd',
+  'user.reactivate': 'Gebruiker geactiveerd',
+  'settings.update': 'Instellingen gewijzigd',
+  'auth.login_failed': 'Mislukte inlogpoging',
+  'auth.mfa_reset': 'Tweestapsverificatie gereset',
+  'auth.mfa_enabled': 'Tweestapsverificatie ingesteld',
+  'auth.password_reset': 'Wachtwoord hersteld',
+  'supplier.create': 'Leverancier aangemaakt',
+  'supplier.update': 'Leverancier gewijzigd',
+  'category.create': 'Categorie aangemaakt',
+  'supplier_article.update': 'Artikel gewijzigd',
+};
+
+export const auditLabel = (code: string): string => AUDIT_LABELS[code] ?? code;

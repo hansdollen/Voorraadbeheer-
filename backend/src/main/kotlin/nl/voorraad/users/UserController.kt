@@ -104,6 +104,9 @@ class UserAdmin(
         return user.view()
     }
 
+    @TenantTx(readOnly = true)
+    fun me(userId: UUID): UserView = users.findById(userId).orElseThrow { NotFoundException() }.view()
+
     @TenantTx
     fun updateMe(userId: UUID, patch: MePatch): UserView {
         val user = users.findById(userId).orElseThrow { NotFoundException() }
@@ -125,6 +128,9 @@ class UserController(private val admin: UserAdmin) {
 
     @PatchMapping("/users/{id}")
     fun update(@PathVariable id: UUID, @Valid @RequestBody body: UserPatch): UserView = admin.update(currentSessionUser().userId, id, body)
+
+    @GetMapping("/me")
+    fun me(): UserView = admin.me(currentSessionUser().userId)
 
     @PatchMapping("/me")
     fun me(@Valid @RequestBody body: MePatch): UserView = admin.updateMe(currentSessionUser().userId, body)

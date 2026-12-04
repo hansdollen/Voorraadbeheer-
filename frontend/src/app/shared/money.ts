@@ -13,3 +13,12 @@ export function formatIsoDate(iso: string | null | undefined): string {
   const m = iso?.match(/^(\d{4})-(\d{2})-(\d{2})$/);
   return m ? `${Number(m[3])}-${Number(m[2])}-${m[1]}` : '—';
 }
+
+/** Decimale string van de backend ("12.500") -> nl-weergave zonder overbodige nullen ("12,5"), duizendtallen met punt. */
+export function formatDecimalNl(s: string | null | undefined): string {
+  const m = s?.trim().match(/^(-?)(\d+)(?:\.(\d+))?$/);
+  if (!m) return '—';
+  const frac = (m[3] ?? '').replace(/0+$/, '');
+  const int = m[2]!.replace(/^0+(?=\d)/, '').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  return `${m[1] && (int !== '0' || frac) ? '-' : ''}${int}${frac ? ',' + frac : ''}`;
+}

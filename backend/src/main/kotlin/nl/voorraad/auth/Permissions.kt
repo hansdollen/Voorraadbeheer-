@@ -78,6 +78,7 @@ object Permissions {
         r("A20", GET, "/api/users", Access.OWNER),
         r("A20", POST, "/api/users", Access.OWNER, USER_INVITE),
         r("A20", PATCH, "/api/users/{id}", Access.OWNER, USER_ROLE_CHANGE, USER_DEACTIVATE, USER_REACTIVATE),
+        r("A21", GET, "/api/me", Access.BOTH), // T23: eigen gegevens lezen
         exempt("A21", PATCH, "/api/me", Access.BOTH, "eigen naam/notify_email; geen voorraad- of factuurdata"),
         r("A26", GET, "/api/audit", Access.OWNER),
     )

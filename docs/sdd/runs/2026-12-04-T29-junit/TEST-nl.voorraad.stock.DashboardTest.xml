@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="nl.voorraad.stock.DashboardTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-04T20:13:30.771Z" hostname="vm" time="2.231">
+  <properties/>
+  <testcase name="AC82/N1: 2.000 producten, A11 p95 &lt; 800 ms (rooktest; k6 volgt in T36)" classname="nl.voorraad.stock.DashboardTest" time="1.698"/>
+  <testcase name="AC81: A11 per product met alle velden, tellers, sortering, filters en alleen eigen praktijk (P1 en P2); zonder E11-rij unknown; samengevoegd en niet-gevolgd ontbreken" classname="nl.voorraad.stock.DashboardTest" time="0.516"/>
+  <system-out><![CDATA[{"@timestamp":"2026-12-04T20:13:30.772296118Z","log":{"level":"INFO","logger":"org.springframework.test.context.support.AnnotationConfigContextLoaderUtils"},"process":{"pid":8035,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Could not detect default configuration classes for test class [nl.voorraad.stock.DashboardTest]: DashboardTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T20:13:30.772734542Z","log":{"level":"INFO","logger":"org.springframework.test.context.support.AnnotationConfigContextLoaderUtils"},"process":{"pid":8035,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Could not detect default configuration classes for test class [nl.voorraad.support.SpringIT]: SpringIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T20:13:30.783397638Z","log":{"level":"INFO","logger":"org.springframework.boot.test.context.SpringBootTestContextBootstrapper"},"process":{"pid":8035,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Found @SpringBootConfiguration nl.voorraad.VoorraadApplication for test class nl.voorraad.stock.DashboardTest","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

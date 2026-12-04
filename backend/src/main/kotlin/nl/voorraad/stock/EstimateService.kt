@@ -9,6 +9,7 @@ import java.math.BigDecimal
 import java.sql.Date
 import java.sql.Timestamp
 import java.time.Clock
+import java.time.LocalDate
 import java.time.ZoneId
 import java.util.UUID
 
@@ -51,17 +52,7 @@ class EstimateService(private val jdbc: JdbcTemplate, private val clock: Clock) 
             return
         }
         val today = PracticeTime.today(clock, s.zone)
-        val counts = jdbc.query(
-            "SELECT kind, counted_qty, counted_on FROM stock_count WHERE product_id = ? AND practice_id = ? ORDER BY counted_on, created_at",
-            { rs, i -> Count(if (rs.getString(1) == "merge") CountKind.MERGE else CountKind.PHYSICAL, rs.getBigDecimal(2), rs.getDate(3).toLocalDate(), i.toLong()) },
-            productId, practiceId,
-        )
-        val own = movements(practiceId, productId, BigDecimal.ONE)
-        // DR2: ontvangsten van samengevoegde producten tellen x merge_factor mee (DR9); de voorraadsom van dit product (DR1) start uit de merge-telling
-        val merged = jdbc.query(
-            "SELECT id, merge_factor FROM product WHERE merged_into = ? AND practice_id = ? AND status = 'merged'", { rs, _ -> rs.getObject(1, UUID::class.java) to rs.getBigDecimal(2) },
-            productId, practiceId,
-        ).flatMap { (id, factor) -> movements(practiceId, id, factor) }
+        val (counts, own, merged) = load(practiceId, productId)
         val usage = ConsumptionEstimator.usage(today, p.override, counts, own + merged)
         val expected = Expected.qty(today, counts, own, usage.perDay)
         val lead = Reorder.leadTimeDays(p.lead, lastSupplierLead(practiceId, productId), s.leadDays)
@@ -79,6 +70,45 @@ class EstimateService(private val jdbc: JdbcTemplate, private val clock: Clock) 
             a.reorderPoint?.setScale(3, java.math.RoundingMode.HALF_UP), a.predictedStockoutOn?.let(Date::valueOf), a.status.name.lowercase(),
             Timestamp.from(clock.instant()), usage.countInconsistent,
         )
+    }
+
+    private data class Loaded(val counts: List<Count>, val own: List<Movement>, val merged: List<Movement>)
+
+    private fun load(practiceId: UUID, productId: UUID): Loaded {
+        val counts = jdbc.query(
+            "SELECT kind, counted_qty, counted_on FROM stock_count WHERE product_id = ? AND practice_id = ? ORDER BY counted_on, created_at",
+            { rs, i -> Count(if (rs.getString(1) == "merge") CountKind.MERGE else CountKind.PHYSICAL, rs.getBigDecimal(2), rs.getDate(3).toLocalDate(), i.toLong()) },
+            productId, practiceId,
+        )
+        val own = movements(practiceId, productId, BigDecimal.ONE)
+        // DR2: ontvangsten van samengevoegde producten tellen x merge_factor mee (DR9); de voorraadsom van dit product (DR1) start uit de merge-telling
+        val merged = jdbc.query(
+            "SELECT id, merge_factor FROM product WHERE merged_into = ? AND practice_id = ? AND status = 'merged'", { rs, _ -> rs.getObject(1, UUID::class.java) to rs.getBigDecimal(2) },
+            productId, practiceId,
+        ).flatMap { (id, factor) -> movements(practiceId, id, factor) }
+        return Loaded(counts, own, merged)
+    }
+
+    private fun overrideOf(practiceId: UUID, productId: UUID): BigDecimal? =
+        jdbc.query("SELECT usage_override_per_day FROM product WHERE id = ? AND practice_id = ?", { rs, _ -> rs.getBigDecimal(1) }, productId, practiceId).firstOrNull()
+
+    /** DR1 op een willekeurige datum met het verbruik zoals het nu bekend is (snapshot voor A12; AANNAME bij teruggedateerde tellingen). */
+    fun expectedOn(productId: UUID, on: LocalDate): BigDecimal {
+        val practiceId = TenantContext.current()
+        val today = PracticeTime.today(clock, settings(practiceId).zone)
+        val (counts, own, merged) = load(practiceId, productId)
+        val usage = ConsumptionEstimator.usage(today, overrideOf(practiceId, productId), counts, own + merged)
+        return Expected.qty(on, counts, own, usage.perDay)
+    }
+
+    /** A14: verbruik nu en de verwachte voorraad per [stepDays] over de laatste [spanDays] dagen (+ vandaag). */
+    fun series(productId: UUID, spanDays: Int = 84, stepDays: Int = 7): Pair<Usage, List<Pair<LocalDate, BigDecimal>>> {
+        val practiceId = TenantContext.current()
+        val today = PracticeTime.today(clock, settings(practiceId).zone)
+        val (counts, own, merged) = load(practiceId, productId)
+        val usage = ConsumptionEstimator.usage(today, overrideOf(practiceId, productId), counts, own + merged)
+        val dates = (spanDays downTo 1 step stepDays).map { today.minusDays(it.toLong()) } + today
+        return usage to dates.map { it to Expected.qty(it, counts, own, usage.perDay) }
     }
 
     private fun movements(practiceId: UUID, productId: UUID, factor: BigDecimal): List<Movement> = jdbc.query(

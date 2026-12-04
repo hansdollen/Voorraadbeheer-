@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="nl.voorraad.tenant.RlsTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-04T20:14:00.524Z" hostname="vm" time="0.236">
+  <properties/>
+  <testcase name="AC3: met app.practice_id = A ziet de app-rol alleen data van A" classname="nl.voorraad.tenant.RlsTest" time="0.055"/>
+  <testcase name="AC3/TH1: schrijven in een andere praktijk wordt door RLS (WITH CHECK) geweigerd" classname="nl.voorraad.tenant.RlsTest" time="0.037"/>
+  <testcase name="AC3/TH1: UPDATE op rijen van een andere praktijk raakt 0 rijen" classname="nl.voorraad.tenant.RlsTest" time="0.039"/>
+  <testcase name="TH1: elke tabel met practice_id heeft RLS aan én FORCE en minstens één policy (coverage, geen exempties)" classname="nl.voorraad.tenant.RlsTest" time="0.024"/>
+  <testcase name="AC3: zonder app.practice_id ziet de app-rol 0 rijen in elke tenant-tabel" classname="nl.voorraad.tenant.RlsTest" time="0.037"/>
+  <testcase name="AS11/E8: systeemcategorieën zichtbaar voor elke praktijk, eigen categorie alleen voor eigen praktijk" classname="nl.voorraad.tenant.RlsTest" time="0.04"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

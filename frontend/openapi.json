@@ -1,6 +1,47 @@
 {
   "components" : {
     "schemas" : {
+      "AdjustRequest" : {
+        "properties" : {
+          "productId" : {
+            "format" : "uuid",
+            "type" : [ "string", "null" ]
+          },
+          "qtyDelta" : {
+            "type" : [ "string", "null" ],
+            "format" : "decimal"
+          },
+          "reason" : {
+            "type" : [ "string", "null" ]
+          }
+        },
+        "type" : "object"
+      },
+      "AdjustResult" : {
+        "properties" : {
+          "expectedQty" : {
+            "type" : "string",
+            "format" : "decimal"
+          },
+          "movementId" : {
+            "format" : "uuid",
+            "type" : "string"
+          },
+          "productId" : {
+            "format" : "uuid",
+            "type" : "string"
+          },
+          "qtyDelta" : {
+            "type" : "string",
+            "format" : "decimal"
+          },
+          "status" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "expectedQty", "movementId", "productId", "qtyDelta", "status" ],
+        "type" : "object"
+      },
       "AuditItem" : {
         "properties" : {
           "action" : {
@@ -92,6 +133,88 @@
           }
         },
         "required" : [ "id", "name", "system" ],
+        "type" : "object"
+      },
+      "CountLine" : {
+        "properties" : {
+          "countedOn" : {
+            "format" : "date",
+            "type" : [ "string", "null" ]
+          },
+          "countedQty" : {
+            "type" : [ "string", "null" ],
+            "format" : "decimal"
+          },
+          "productId" : {
+            "format" : "uuid",
+            "type" : [ "string", "null" ]
+          }
+        },
+        "type" : "object"
+      },
+      "CountResult" : {
+        "properties" : {
+          "correction" : {
+            "type" : "string",
+            "format" : "decimal"
+          },
+          "countId" : {
+            "format" : "uuid",
+            "type" : "string"
+          },
+          "countedOn" : {
+            "format" : "date",
+            "type" : "string"
+          },
+          "countedQty" : {
+            "type" : "string",
+            "format" : "decimal"
+          },
+          "expectedAfter" : {
+            "type" : "string",
+            "format" : "decimal"
+          },
+          "expectedBefore" : {
+            "type" : "string",
+            "format" : "decimal"
+          },
+          "productId" : {
+            "format" : "uuid",
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "correction", "countId", "countedOn", "countedQty", "expectedAfter", "expectedBefore", "productId", "status" ],
+        "type" : "object"
+      },
+      "CountView" : {
+        "properties" : {
+          "countedOn" : {
+            "format" : "date",
+            "type" : "string"
+          },
+          "countedQty" : {
+            "type" : "string",
+            "format" : "decimal"
+          },
+          "expectedQtyAtCount" : {
+            "type" : "string",
+            "format" : "decimal"
+          },
+          "id" : {
+            "format" : "uuid",
+            "type" : "string"
+          },
+          "kind" : {
+            "type" : "string"
+          },
+          "userName" : {
+            "type" : [ "string", "null" ]
+          }
+        },
+        "required" : [ "countedOn", "countedQty", "expectedQtyAtCount", "id", "kind" ],
         "type" : "object"
       },
       "CsrfToken" : {
@@ -513,6 +636,48 @@
         "required" : [ "code" ],
         "type" : "object"
       },
+      "MovementView" : {
+        "properties" : {
+          "createdAt" : {
+            "type" : "string"
+          },
+          "id" : {
+            "format" : "uuid",
+            "type" : "string"
+          },
+          "invoiceId" : {
+            "format" : "uuid",
+            "type" : [ "string", "null" ]
+          },
+          "occurredOn" : {
+            "format" : "date",
+            "type" : "string"
+          },
+          "orderQty" : {
+            "type" : [ "string", "null" ],
+            "format" : "decimal"
+          },
+          "qtyDelta" : {
+            "type" : "string",
+            "format" : "decimal"
+          },
+          "reason" : {
+            "type" : [ "string", "null" ]
+          },
+          "type" : {
+            "type" : "string"
+          },
+          "unitsPerPackUsed" : {
+            "type" : [ "string", "null" ],
+            "format" : "decimal"
+          },
+          "userName" : {
+            "type" : [ "string", "null" ]
+          }
+        },
+        "required" : [ "createdAt", "id", "occurredOn", "qtyDelta", "type" ],
+        "type" : "object"
+      },
       "NewProduct" : {
         "properties" : {
           "categoryId" : {
@@ -526,6 +691,42 @@
             "type" : [ "string", "null" ]
           }
         },
+        "type" : "object"
+      },
+      "ProductHistory" : {
+        "properties" : {
+          "counts" : {
+            "items" : {
+              "$ref" : "#/components/schemas/CountView"
+            },
+            "type" : "array"
+          },
+          "movements" : {
+            "items" : {
+              "$ref" : "#/components/schemas/MovementView"
+            },
+            "type" : "array"
+          },
+          "receipts" : {
+            "items" : {
+              "$ref" : "#/components/schemas/ReceiptView"
+            },
+            "type" : "array"
+          },
+          "series" : {
+            "items" : {
+              "$ref" : "#/components/schemas/SeriesPoint"
+            },
+            "type" : "array"
+          },
+          "truncated" : {
+            "type" : "boolean"
+          },
+          "usage" : {
+            "$ref" : "#/components/schemas/UsageView"
+          }
+        },
+        "required" : [ "counts", "movements", "receipts", "series", "truncated", "usage" ],
         "type" : "object"
       },
       "ProductPage" : {
@@ -616,6 +817,35 @@
         },
         "type" : "object"
       },
+      "ReceiptView" : {
+        "properties" : {
+          "invoiceId" : {
+            "format" : "uuid",
+            "type" : [ "string", "null" ]
+          },
+          "occurredOn" : {
+            "format" : "date",
+            "type" : "string"
+          },
+          "orderQty" : {
+            "type" : [ "string", "null" ],
+            "format" : "decimal"
+          },
+          "qty" : {
+            "type" : "string",
+            "format" : "decimal"
+          },
+          "supplierName" : {
+            "type" : [ "string", "null" ]
+          },
+          "unitPriceCents" : {
+            "format" : "int64",
+            "type" : [ "integer", "null" ]
+          }
+        },
+        "required" : [ "occurredOn", "qty" ],
+        "type" : "object"
+      },
       "ResetRequest" : {
         "properties" : {
           "email" : {
@@ -625,6 +855,20 @@
           }
         },
         "required" : [ "email" ],
+        "type" : "object"
+      },
+      "SeriesPoint" : {
+        "properties" : {
+          "date" : {
+            "format" : "date",
+            "type" : "string"
+          },
+          "expectedQty" : {
+            "type" : "string",
+            "format" : "decimal"
+          }
+        },
+        "required" : [ "date", "expectedQty" ],
         "type" : "object"
       },
       "SessionInfo" : {
@@ -881,6 +1125,30 @@
           }
         },
         "required" : [ "id", "status" ],
+        "type" : "object"
+      },
+      "UsageView" : {
+        "properties" : {
+          "countInconsistent" : {
+            "type" : "boolean"
+          },
+          "dataPoints" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "method" : {
+            "type" : "string"
+          },
+          "perDay" : {
+            "type" : [ "string", "null" ],
+            "format" : "decimal"
+          },
+          "windowDays" : {
+            "format" : "int32",
+            "type" : "integer"
+          }
+        },
+        "required" : [ "countInconsistent", "dataPoints", "method", "windowDays" ],
         "type" : "object"
       },
       "UserPatch" : {
@@ -1719,6 +1987,33 @@
         "tags" : [ "product-controller" ]
       }
     },
+    "/api/products/{id}/history" : {
+      "get" : {
+        "operationId" : "history",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "format" : "uuid",
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProductHistory"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "stock-controller" ]
+      }
+    },
     "/api/settings" : {
       "get" : {
         "operationId" : "get",
@@ -1761,6 +2056,68 @@
           }
         },
         "tags" : [ "settings-controller" ]
+      }
+    },
+    "/api/stock-adjustments" : {
+      "post" : {
+        "operationId" : "adjust",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AdjustRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AdjustResult"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "tags" : [ "stock-controller" ]
+      }
+    },
+    "/api/stock-counts" : {
+      "post" : {
+        "operationId" : "count",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "items" : {
+                  "$ref" : "#/components/schemas/CountLine"
+                },
+                "type" : "array"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "items" : {
+                    "$ref" : "#/components/schemas/CountResult"
+                  },
+                  "type" : "array"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "tags" : [ "stock-controller" ]
       }
     },
     "/api/supplier-articles" : {

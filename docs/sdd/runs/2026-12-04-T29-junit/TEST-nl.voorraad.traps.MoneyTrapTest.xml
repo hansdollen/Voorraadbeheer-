@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="nl.voorraad.traps.MoneyTrapTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-04T20:14:15.039Z" hostname="vm" time="2.268">
+  <properties/>
+  <testcase name="DR4: &quot;10&quot; x &quot;695&quot; ct = &quot;6950&quot; ct (half-up)" classname="nl.voorraad.traps.MoneyTrapTest" time="0.013"/>
+  <testcase name="DR4: &quot;2&quot; x &quot;1250&quot; ct = &quot;2500&quot; ct (half-up)" classname="nl.voorraad.traps.MoneyTrapTest" time="0.001"/>
+  <testcase name="DR4: &quot;0.5&quot; x &quot;1&quot; ct = &quot;1&quot; ct (half-up)" classname="nl.voorraad.traps.MoneyTrapTest" time="0.0"/>
+  <testcase name="DR4: &quot;2.5&quot; x &quot;1&quot; ct = &quot;3&quot; ct (half-up)" classname="nl.voorraad.traps.MoneyTrapTest" time="0.001"/>
+  <testcase name="DR4: &quot;-0.5&quot; x &quot;1&quot; ct = &quot;-1&quot; ct (half-up)" classname="nl.voorraad.traps.MoneyTrapTest" time="0.0"/>
+  <testcase name="DR4: &quot;0.333&quot; x &quot;300&quot; ct = &quot;100&quot; ct (half-up)" classname="nl.voorraad.traps.MoneyTrapTest" time="0.0"/>
+  <testcase name="DR4: &quot;1.005&quot; x &quot;100&quot; ct = &quot;101&quot; ct (half-up)" classname="nl.voorraad.traps.MoneyTrapTest" time="0.001"/>
+  <testcase name="trap: BigDecimal vergelijken met compareTo (2.0 == 2.00), niet equals" classname="nl.voorraad.traps.MoneyTrapTest" time="0.0"/>
+  <testcase name="trap: productiecode gebruikt nooit new BigDecimal(double) of double/float voor geld" classname="nl.voorraad.traps.MoneyTrapTest" time="2.19"/>
+  <testcase name="AS7: overflow bij qty x prijs geeft fout i.p.v. stil omslaan" classname="nl.voorraad.traps.MoneyTrapTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

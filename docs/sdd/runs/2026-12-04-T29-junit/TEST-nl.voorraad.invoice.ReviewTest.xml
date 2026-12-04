@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="nl.voorraad.invoice.ReviewTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-04T20:13:23.824Z" hostname="vm" time="1.307">
+  <properties/>
+  <testcase name="AC34: gelijktijdig met dezelfde version -&gt; precies één 200 en één 409" classname="nl.voorraad.invoice.ReviewTest" time="0.163"/>
+  <testcase name="AC36: J2 met bekende (leverancier, sku) in E7 -&gt; regel auto_sku met units_per_pack; A3 toont voorselectie (0,60 ja, 0,59 nee)" classname="nl.voorraad.invoice.ReviewTest" time="0.145"/>
+  <testcase name="AC34: twee gebruikers met version 3 -&gt; eerste 200 (version 4), tweede 409 'Iemand anders heeft deze factuur gewijzigd — herladen'" classname="nl.voorraad.invoice.ReviewTest" time="0.168"/>
+  <testcase name="A4/TH6: product of categorie van een andere praktijk -&gt; 422; onbekend regelnummer, aantal 10.001 of twee keuzes tegelijk -&gt; 400" classname="nl.voorraad.invoice.ReviewTest" time="0.304"/>
+  <testcase name="A4: aantal/prijs/type/totaal bewerken -&gt; opgeslagen, alleen gewijzigde regel edited_by_user, sum_check opnieuw berekend" classname="nl.voorraad.invoice.ReviewTest" time="0.15"/>
+  <testcase name="AC35: factuur geboekt -&gt; 422 'Factuur is niet meer te bewerken (status geboekt)'; ook bij afgewezen en tijdens lezen" classname="nl.voorraad.invoice.ReviewTest" time="0.191"/>
+  <testcase name="A4/DR6: eigen product kiezen -&gt; confirmed; nieuw product -&gt; aangemaakt, new_product, units_per_pack 1; negeren -&gt; ignored" classname="nl.voorraad.invoice.ReviewTest" time="0.167"/>
+  <system-out><![CDATA[{"@timestamp":"2026-12-04T20:13:23.825849934Z","log":{"level":"INFO","logger":"org.springframework.test.context.support.AnnotationConfigContextLoaderUtils"},"process":{"pid":8035,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Could not detect default configuration classes for test class [nl.voorraad.invoice.ReviewTest]: ReviewTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T20:13:23.826451160Z","log":{"level":"INFO","logger":"org.springframework.test.context.support.AnnotationConfigContextLoaderUtils"},"process":{"pid":8035,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Could not detect default configuration classes for test class [nl.voorraad.support.SpringIT]: SpringIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T20:13:23.833423255Z","log":{"level":"INFO","logger":"org.springframework.boot.test.context.SpringBootTestContextBootstrapper"},"process":{"pid":8035,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Found @SpringBootConfiguration nl.voorraad.VoorraadApplication for test class nl.voorraad.invoice.ReviewTest","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T20:13:24.123980964Z","log":{"level":"INFO","logger":"nl.voorraad.extraction.ExtractionJob"},"process":{"pid":8035,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"factuur 0fea53dc-5914-4e59-8b57-a0ef021e68b8 poging 1: needs_review (3 regels, som ok, 0 waarschuwingen)","ecs":{"version":"8.11"}}
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

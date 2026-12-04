@@ -340,6 +340,22 @@ export interface paths {
     patch: operations['update_3'];
     trace?: never;
   };
+  '/api/products/{id}/history': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['history'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/settings': {
     parameters: {
       query?: never;
@@ -350,6 +366,38 @@ export interface paths {
     get: operations['get'];
     put: operations['put'];
     post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/stock-adjustments': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['adjust'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/stock-counts': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['count'];
     delete?: never;
     options?: never;
     head?: never;
@@ -456,6 +504,24 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
   schemas: {
+    AdjustRequest: {
+      /** Format: uuid */
+      productId?: string | null;
+      /** Format: decimal */
+      qtyDelta?: string | null;
+      reason?: string | null;
+    };
+    AdjustResult: {
+      /** Format: decimal */
+      expectedQty: string;
+      /** Format: uuid */
+      movementId: string;
+      /** Format: uuid */
+      productId: string;
+      /** Format: decimal */
+      qtyDelta: string;
+      status: string;
+    };
     AuditItem: {
       action: string;
       after?: components['schemas']['JsonNode'] | null;
@@ -488,6 +554,43 @@ export interface components {
       id: string;
       name: string;
       system: boolean;
+    };
+    CountLine: {
+      /** Format: date */
+      countedOn?: string | null;
+      /** Format: decimal */
+      countedQty?: string | null;
+      /** Format: uuid */
+      productId?: string | null;
+    };
+    CountResult: {
+      /** Format: decimal */
+      correction: string;
+      /** Format: uuid */
+      countId: string;
+      /** Format: date */
+      countedOn: string;
+      /** Format: decimal */
+      countedQty: string;
+      /** Format: decimal */
+      expectedAfter: string;
+      /** Format: decimal */
+      expectedBefore: string;
+      /** Format: uuid */
+      productId: string;
+      status: string;
+    };
+    CountView: {
+      /** Format: date */
+      countedOn: string;
+      /** Format: decimal */
+      countedQty: string;
+      /** Format: decimal */
+      expectedQtyAtCount: string;
+      /** Format: uuid */
+      id: string;
+      kind: string;
+      userName?: string | null;
     };
     CsrfToken: {
       headerName?: string;
@@ -646,11 +749,37 @@ export interface components {
     MfaVerifyRequest: {
       code: string;
     };
+    MovementView: {
+      createdAt: string;
+      /** Format: uuid */
+      id: string;
+      /** Format: uuid */
+      invoiceId?: string | null;
+      /** Format: date */
+      occurredOn: string;
+      /** Format: decimal */
+      orderQty?: string | null;
+      /** Format: decimal */
+      qtyDelta: string;
+      reason?: string | null;
+      type: string;
+      /** Format: decimal */
+      unitsPerPackUsed?: string | null;
+      userName?: string | null;
+    };
     NewProduct: {
       /** Format: uuid */
       categoryId?: string | null;
       name?: string | null;
       stockUnit?: string | null;
+    };
+    ProductHistory: {
+      counts: components['schemas']['CountView'][];
+      movements: components['schemas']['MovementView'][];
+      receipts: components['schemas']['ReceiptView'][];
+      series: components['schemas']['SeriesPoint'][];
+      truncated: boolean;
+      usage: components['schemas']['UsageView'];
     };
     ProductPage: {
       items: components['schemas']['ProductView'][];
@@ -688,8 +817,27 @@ export interface components {
     ReasonRequest: {
       reason?: string | null;
     };
+    ReceiptView: {
+      /** Format: uuid */
+      invoiceId?: string | null;
+      /** Format: date */
+      occurredOn: string;
+      /** Format: decimal */
+      orderQty?: string | null;
+      /** Format: decimal */
+      qty: string;
+      supplierName?: string | null;
+      /** Format: int64 */
+      unitPriceCents?: number | null;
+    };
     ResetRequest: {
       email: string;
+    };
+    SeriesPoint: {
+      /** Format: date */
+      date: string;
+      /** Format: decimal */
+      expectedQty: string;
     };
     SessionInfo: {
       mfaPending: boolean;
@@ -787,6 +935,16 @@ export interface components {
       /** Format: uuid */
       id: string;
       status: string;
+    };
+    UsageView: {
+      countInconsistent: boolean;
+      /** Format: int32 */
+      dataPoints: number;
+      method: string;
+      /** Format: decimal */
+      perDay?: string | null;
+      /** Format: int32 */
+      windowDays: number;
     };
     UserPatch: {
       role?: string | null;
@@ -1426,6 +1584,28 @@ export interface operations {
       };
     };
   };
+  history: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ProductHistory'];
+        };
+      };
+    };
+  };
   get: {
     parameters: {
       query?: never;
@@ -1466,6 +1646,54 @@ export interface operations {
         };
         content: {
           '*/*': components['schemas']['SettingsView'];
+        };
+      };
+    };
+  };
+  adjust: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['AdjustRequest'];
+      };
+    };
+    responses: {
+      /** @description Created */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['AdjustResult'];
+        };
+      };
+    };
+  };
+  count: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CountLine'][];
+      };
+    };
+    responses: {
+      /** @description Created */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['CountResult'][];
         };
       };
     };

@@ -1,0 +1,18 @@
+# T29 opzettelijke breuken: A12 tellen, A13 correcties, A14 historie
+- {break: "negatief aantal toegestaan", red: 1, tests: ["AC84: ongeldige regel in een batch -> 422 'Regel <n>: ...', "]}
+- {break: "datum morgen toegestaan", red: 2, tests: ["AC84: ongeldige regel in een batch -> 422 'Regel <n>: ...', ", "AC85: correctie = geteld - verwacht (snapshot 10 -> -2); gel"]}
+- {break: "vreemd/onbekend product toegestaan bij telling", red: 1, tests: ["AC84: ongeldige regel in een batch -> 422 'Regel <n>: ...', "]}
+- {break: "samengevoegd product toegestaan", red: 1, tests: ["AC84: ongeldige regel in een batch -> 422 'Regel <n>: ...', "]}
+- {break: "dubbel product toegestaan", red: 1, tests: ["AC84: ongeldige regel in een batch -> 422 'Regel <n>: ...', "]}
+- {break: "4 decimalen toegestaan", red: 1, tests: ["AC84: ongeldige regel in een batch -> 422 'Regel <n>: ...', "]}
+- {break: "correctie omgekeerd", red: 1, tests: ["AC85: correctie = geteld - verwacht (snapshot 10 -> -2); gel"]}
+- {break: "altijd een correctiebeweging", red: 1, tests: ["AC85: correctie = geteld - verwacht (snapshot 10 -> -2); gel"]}
+- {break: "E11 niet herberekend na telling", red: 1, tests: ["AC86/W3: na telling is verwacht = geteld en E11 herberekend;"]}
+- {break: "audit stock.count onder verkeerde actie", red: 5, tests: ["AC84: ongeldige regel in een batch -> 422 'Regel <n>: ...', ", "AC89: audit stock.count per regel (voor/na) en stock.adjust,", "AC88: A14 historie met bewegingen, tellingen, ontvangsten (p", "AC85: correctie = geteld - verwacht (snapshot 10 -> -2); gel", "AC86/W3: na telling is verwacht = geteld en E11 herberekend;"]}
+- {break: "reden niet getrimd", red: 1, tests: ["AC87: A13 correctie: reden 3-200 getrimd, aantal 0 -> 400, o"]}
+- {break: "reden minimaal 2", red: 1, tests: ["AC87: A13 correctie: reden 3-200 getrimd, aantal 0 -> 400, o"]}
+- {break: "reden maximaal 201", red: 1, tests: ["AC87: A13 correctie: reden 3-200 getrimd, aantal 0 -> 400, o"]}
+- {break: "aantal 0 toegestaan", red: 1, tests: ["AC87: A13 correctie: reden 3-200 getrimd, aantal 0 -> 400, o"]}
+- {break: "vreemd product bij correctie toegestaan", red: 1, tests: ["AC87: A13 correctie: reden 3-200 getrimd, aantal 0 -> 400, o"]}
+- {break: "historie van vreemd product geeft 200", red: 1, tests: ["AC88: A14 historie met bewegingen, tellingen, ontvangsten (p"]}
+- {break: "historie oudste eerst", red: 1, tests: ["AC88: A14 historie met bewegingen, tellingen, ontvangsten (p"]}

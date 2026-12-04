@@ -1,0 +1,36 @@
+<testsuites id="" name="" tests="11" failures="0" skipped="0" errors="0" time="73.10998599999999">
+<testsuite name="01-w6-uitnodigen.spec.ts" timestamp="2026-12-04T17:12:11.399Z" hostname="chromium" tests="1" failures="0" skipped="0" time="2.965" errors="0">
+<testcase name="AC58 W6: uitnodigen als R1, link uit de mail, wachtwoord + MFA, inloggen als R2" classname="01-w6-uitnodigen.spec.ts" time="2.965">
+</testcase>
+</testsuite>
+<testsuite name="02-w2-nieuw-product.spec.ts" timestamp="2026-12-04T17:12:11.399Z" hostname="chromium" tests="1" failures="0" skipped="0" time="27.865" errors="0">
+<testcase name="AC58 W2: nieuwe producten vanuit factuurregels; mismatch bevestigen; boeken; voorraad in S4" classname="02-w2-nieuw-product.spec.ts" time="27.865">
+</testcase>
+</testsuite>
+<testsuite name="03-w1-bekende-regels.spec.ts" timestamp="2026-12-04T17:12:11.399Z" hostname="chromium" tests="1" failures="0" skipped="0" time="11.075" errors="0">
+<testcase name="AC58 W1: bekende artikelen worden vanzelf gekoppeld en omgerekend; boeken verhoogt de voorraad" classname="03-w1-bekende-regels.spec.ts" time="11.075">
+</testcase>
+</testsuite>
+<testsuite name="04-w10-ander-merk.spec.ts" timestamp="2026-12-04T17:12:11.399Z" hostname="chromium" tests="1" failures="0" skipped="0" time="16.212" errors="0">
+<testcase name="AC58 W10: AI-voorstel bevestigen, verpakkingsgrootte invullen, boeken op het bestaande product" classname="04-w10-ander-merk.spec.ts" time="16.212">
+</testcase>
+</testsuite>
+<testsuite name="05-w7-terugdraaien.spec.ts" timestamp="2026-12-04T17:12:11.399Z" hostname="chromium" tests="1" failures="0" skipped="0" time="1.085" errors="0">
+<testcase name="AC58 W7: alleen de praktijkhouder kan terugdraaien; tegenboeking haalt de voorraad terug" classname="05-w7-terugdraaien.spec.ts" time="1.085">
+</testcase>
+</testsuite>
+<testsuite name="06-a11y.spec.ts" timestamp="2026-12-04T17:12:11.399Z" hostname="chromium" tests="6" failures="0" skipped="0" time="12.664" errors="0">
+<testcase name="S8 zonder sessie › AC58 axe inloggen" classname="06-a11y.spec.ts" time="0.546">
+</testcase>
+<testcase name="S8 zonder sessie › AC58 axe wachtwoord vergeten" classname="06-a11y.spec.ts" time="0.503">
+</testcase>
+<testcase name="S8 zonder sessie › AC58 axe uitnodiging" classname="06-a11y.spec.ts" time="0.502">
+</testcase>
+<testcase name="S8 zonder sessie › AC58 axe reset" classname="06-a11y.spec.ts" time="0.533">
+</testcase>
+<testcase name="ingelogd als P1 › AC58 axe S2 facturen, S3 controleren, S4 producten en detail, S7 instellingen" classname="06-a11y.spec.ts" time="3.379">
+</testcase>
+<testcase name="ingelogd als P1 › AC58 axe S3 met openstaande regels en dialoog" classname="06-a11y.spec.ts" time="7.201">
+</testcase>
+</testsuite>
+</testsuites>

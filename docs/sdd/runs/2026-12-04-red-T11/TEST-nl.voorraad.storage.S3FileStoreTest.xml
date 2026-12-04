@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="nl.voorraad.storage.S3FileStoreTest" tests="2" skipped="0" failures="2" errors="0" timestamp="2026-12-04T11:13:43.304Z" hostname="vm" time="23.548">
+  <properties/>
+  <testcase name="AC26: signed URL is 5:00 min geldig; daarna 403 (klok van de ondertekening 5 min terug)" classname="nl.voorraad.storage.S3FileStoreTest" time="0.002">
+    <failure message="kotlin.NotImplementedError: An operation is not implemented: T11" type="kotlin.NotImplementedError">kotlin.NotImplementedError: An operation is not implemented: T11
+	at nl.voorraad.storage.S3FileStore.put(FileStore.kt:18)
+	at nl.voorraad.storage.S3FileStoreTest.expiry(S3FileStoreTest.kt:69)
+</failure>
+  </testcase>
+  <testcase name="AC26: put/get/delete via S3; signed URL geeft het bestand met geforceerd content-type en inline" classname="nl.voorraad.storage.S3FileStoreTest" time="0.001">
+    <failure message="kotlin.NotImplementedError: An operation is not implemented: T11" type="kotlin.NotImplementedError">kotlin.NotImplementedError: An operation is not implemented: T11
+	at nl.voorraad.storage.S3FileStore.put(FileStore.kt:18)
+	at nl.voorraad.storage.S3FileStoreTest.roundTrip(S3FileStoreTest.kt:52)
+</failure>
+  </testcase>
+  <system-out><![CDATA[{"@timestamp":"2026-12-04T11:13:43.397645738Z","log":{"level":"INFO","logger":"tc.chrislusf/seaweedfs:3.97"},"process":{"pid":1385,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Creating container for image: chrislusf/seaweedfs:3.97","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T11:13:43.398875389Z","log":{"level":"INFO","logger":"org.testcontainers.utility.RegistryAuthLocator"},"process":{"pid":1385,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: chrislusf/seaweedfs:3.97, configFile: /root/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /root/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T11:13:43.518139791Z","log":{"level":"INFO","logger":"tc.chrislusf/seaweedfs:3.97"},"process":{"pid":1385,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Container chrislusf/seaweedfs:3.97 is starting: 5d8a975d9600c54b1b986ef66bf4704e7bc356fd0c1679d945d5f491fba406b4","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T11:14:06.846926922Z","log":{"level":"INFO","logger":"tc.chrislusf/seaweedfs:3.97"},"process":{"pid":1385,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Container chrislusf/seaweedfs:3.97 started in PT23.449266977S","ecs":{"version":"8.11"}}
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

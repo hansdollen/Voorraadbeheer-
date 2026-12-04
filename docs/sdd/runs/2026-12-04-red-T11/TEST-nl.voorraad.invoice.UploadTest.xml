@@ -1,0 +1,642 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="nl.voorraad.invoice.UploadTest" tests="7" skipped="0" failures="7" errors="0" timestamp="2026-12-04T11:13:26.770Z" hostname="vm" time="16.524">
+  <properties/>
+  <testcase name="AC24: 60 uploads in het laatste uur -&gt; 61e 429 met Retry-After; uploads van &gt;1 uur geleden tellen niet" classname="nl.voorraad.invoice.UploadTest" time="1.299">
+    <failure message="java.lang.AssertionError: Status expected:&lt;202&gt; but was:&lt;404&gt;" type="java.lang.AssertionError">java.lang.AssertionError: Status expected:&lt;202&gt; but was:&lt;404&gt;
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:62)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:129)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$0(StatusResultMatchers.java:600)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:212)
+	at nl.voorraad.invoice.UploadTest.hourlyLimit(UploadTest.kt:164)
+</failure>
+  </testcase>
+  <testcase name="AC22: PDF met JavaScript en polyglot PDF/HTML -&gt; 415; .pdf-naam met PNG-bytes -&gt; opgeslagen als image/png onder willekeurige sleutel" classname="nl.voorraad.invoice.UploadTest" time="0.22">
+    <failure message="java.lang.AssertionError: Status expected:&lt;415&gt; but was:&lt;404&gt;" type="java.lang.AssertionError">java.lang.AssertionError: Status expected:&lt;415&gt; but was:&lt;404&gt;
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:62)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:129)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$0(StatusResultMatchers.java:600)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:212)
+	at nl.voorraad.invoice.UploadTest.activeContent(UploadTest.kt:126)
+</failure>
+  </testcase>
+  <testcase name="AC21: exact 20 MB -&gt; 202 {id, status uploaded}; 20 MB + 1 byte -&gt; 413" classname="nl.voorraad.invoice.UploadTest" time="0.278">
+    <failure message="java.lang.AssertionError: Status expected:&lt;202&gt; but was:&lt;404&gt;" type="java.lang.AssertionError">java.lang.AssertionError: Status expected:&lt;202&gt; but was:&lt;404&gt;
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:62)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:129)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$0(StatusResultMatchers.java:600)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:212)
+	at nl.voorraad.invoice.UploadTest.sizeBoundary(UploadTest.kt:91)
+</failure>
+  </testcase>
+  <testcase name="AC21: .docx -&gt; 415; PDF 10 pagina's -&gt; 202, 11 -&gt; 415 met reden" classname="nl.voorraad.invoice.UploadTest" time="0.169">
+    <failure message="java.lang.AssertionError: Status expected:&lt;415&gt; but was:&lt;404&gt;" type="java.lang.AssertionError">java.lang.AssertionError: Status expected:&lt;415&gt; but was:&lt;404&gt;
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:62)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:129)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$0(StatusResultMatchers.java:600)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:212)
+	at nl.voorraad.invoice.UploadTest.typeAndPages(UploadTest.kt:103)
+</failure>
+  </testcase>
+  <testcase name="AC21: foto 40 MP -&gt; 202; boven 40 MP (JPEG 40.000.005 px, PNG 40.000.001 px) -&gt; 415 met reden; HEIC leest afmetingen" classname="nl.voorraad.invoice.UploadTest" time="0.202">
+    <failure message="java.lang.AssertionError: Status expected:&lt;202&gt; but was:&lt;404&gt;" type="java.lang.AssertionError">java.lang.AssertionError: Status expected:&lt;202&gt; but was:&lt;404&gt;
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:62)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:129)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$0(StatusResultMatchers.java:600)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:212)
+	at nl.voorraad.invoice.UploadTest.megapixels(UploadTest.kt:113)
+</failure>
+  </testcase>
+  <testcase name="AC24: 500e upload van de maand -&gt; 202 + melding aan de praktijkhouder (soft cap); 499e en 501e geen melding" classname="nl.voorraad.invoice.UploadTest" time="0.302">
+    <failure message="java.lang.AssertionError: Status expected:&lt;202&gt; but was:&lt;404&gt;" type="java.lang.AssertionError">java.lang.AssertionError: Status expected:&lt;202&gt; but was:&lt;404&gt;
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:62)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:129)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$0(StatusResultMatchers.java:600)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:212)
+	at nl.voorraad.invoice.UploadTest.monthlySoftCap(UploadTest.kt:176)
+</failure>
+  </testcase>
+  <testcase name="AC23: zelfde bestand opnieuw -&gt; 409 'Deze factuur is al geüpload op 3-11-2026' met verwijzing; na terugdraaien weer toegestaan (W7)" classname="nl.voorraad.invoice.UploadTest" time="0.14">
+    <failure message="java.lang.AssertionError: Status expected:&lt;202&gt; but was:&lt;404&gt;" type="java.lang.AssertionError">java.lang.AssertionError: Status expected:&lt;202&gt; but was:&lt;404&gt;
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:62)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:129)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$0(StatusResultMatchers.java:600)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:212)
+	at nl.voorraad.invoice.UploadTest.duplicate(UploadTest.kt:147)
+</failure>
+  </testcase>
+  <system-out><![CDATA[11:13:27.052 [Test worker] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [nl.voorraad.invoice.UploadTest]: UploadTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+11:13:27.063 [Test worker] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [nl.voorraad.support.SpringIT]: SpringIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+11:13:28.001 [Test worker] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration nl.voorraad.VoorraadApplication for test class nl.voorraad.invoice.UploadTest
+{"@timestamp":"2026-12-04T11:13:28.847118837Z","log":{"level":"INFO","logger":"org.testcontainers.images.PullPolicy"},"process":{"pid":1385,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Image pull policy will be performed by: DefaultPullPolicy()","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T11:13:28.873255248Z","log":{"level":"INFO","logger":"org.testcontainers.utility.ImageNameSubstitutor"},"process":{"pid":1385,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T11:13:28.897337977Z","log":{"level":"INFO","logger":"org.testcontainers.DockerClientFactory"},"process":{"pid":1385,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Testcontainers version: 2.0.5","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T11:13:29.338055796Z","log":{"level":"INFO","logger":"org.testcontainers.dockerclient.DockerClientProviderStrategy"},"process":{"pid":1385,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Loaded org.testcontainers.dockerclient.UnixSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T11:13:29.996088125Z","log":{"level":"INFO","logger":"org.testcontainers.dockerclient.DockerClientProviderStrategy"},"process":{"pid":1385,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Found Docker environment with local Unix socket (unix:///var/run/docker.sock)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T11:13:29.999125636Z","log":{"level":"INFO","logger":"org.testcontainers.DockerClientFactory"},"process":{"pid":1385,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Docker host IP address is localhost","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T11:13:30.025851555Z","log":{"level":"INFO","logger":"org.testcontainers.DockerClientFactory"},"process":{"pid":1385,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Connected to docker: \n  Server Version: 29.9.3\n  API Version: 1.56\n  Operating System: Ubuntu 24.04.5 LTS\n  Total Memory: 16087 MB","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T11:13:30.029783690Z","log":{"level":"WARN","logger":"org.testcontainers.utility.ResourceReaper"},"process":{"pid":1385,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"\n********************************************************************************\nRyuk has been disabled. This can cause unexpected behavior in your environment.\n********************************************************************************","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T11:13:30.035404337Z","log":{"level":"INFO","logger":"org.testcontainers.DockerClientFactory"},"process":{"pid":1385,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Checking the system...","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T11:13:30.036819378Z","log":{"level":"INFO","logger":"org.testcontainers.DockerClientFactory"},"process":{"pid":1385,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"✔︎ Docker server version should be at least 1.6.0","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T11:13:30.137669160Z","log":{"level":"INFO","logger":"tc.mirror.gcr.io/library/postgres:17-alpine"},"process":{"pid":1385,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Creating container for image: mirror.gcr.io/library/postgres:17-alpine","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T11:13:30.144796785Z","log":{"level":"INFO","logger":"org.testcontainers.utility.RegistryAuthLocator"},"process":{"pid":1385,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: mirror.gcr.io/library/postgres:17-alpine, configFile: /root/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /root/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T11:13:30.365012707Z","log":{"level":"INFO","logger":"tc.mirror.gcr.io/library/postgres:17-alpine"},"process":{"pid":1385,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Container mirror.gcr.io/library/postgres:17-alpine is starting: fdca82e2f37c906bc79e050a550000322da338d04de73da9ebef67b9e2fe95b9","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T11:13:31.790092022Z","log":{"level":"INFO","logger":"tc.mirror.gcr.io/library/postgres:17-alpine"},"process":{"pid":1385,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Container mirror.gcr.io/library/postgres:17-alpine started in PT1.65238625S","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T11:13:31.791535697Z","log":{"level":"INFO","logger":"tc.mirror.gcr.io/library/postgres:17-alpine"},"process":{"pid":1385,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Container is started (JDBC URL: jdbc:postgresql://localhost:32840/voorraad?loggerLevel=OFF)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T11:13:32.325444376Z","log":{"level":"INFO","logger":"org.flywaydb.core.FlywayExecutor"},"process":{"pid":1385,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Database: jdbc:postgresql://localhost:32840/voorraad?loggerLevel=OFF (PostgreSQL 17.12)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T11:13:32.430276271Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory"},"process":{"pid":1385,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Schema history table \"public\".\"flyway_schema_history\" does not exist yet","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T11:13:32.435894712Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbValidate"},"process":{"pid":1385,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Successfully validated 8 migrations (execution time 00:00.028s)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T11:13:32.450449230Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory"},"process":{"pid":1385,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Creating Schema History table \"public\".\"flyway_schema_history\" ...","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T11:13:32.507794139Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbMigrate"},"process":{"pid":1385,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Current version of schema \"public\": << Empty Schema >>","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T11:13:32.523637470Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbMigrate"},"process":{"pid":1385,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Migrating schema \"public\" to version \"1 - practice user category supplier\"","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T11:13:32.577518343Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbMigrate"},"process":{"pid":1385,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Migrating schema \"public\" to version \"2 - product article\"","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T11:13:32.609926555Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbMigrate"},"process":{"pid":1385,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Migrating schema \"public\" to version \"3 - invoice\"","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T11:13:32.644647768Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbMigrate"},"process":{"pid":1385,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Migrating schema \"public\" to version \"4 - ledger counts estimate alert\"","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T11:13:32.694984364Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbMigrate"},"process":{"pid":1385,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Migrating schema \"public\" to version \"5 - audit joblock roles\"","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T11:13:32.728250595Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbMigrate"},"process":{"pid":1385,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Migrating schema \"public\" to version \"6 - rls\"","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T11:13:32.756190197Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbMigrate"},"process":{"pid":1385,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Migrating schema \"public\" to version \"7 - auth lookup\"","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T11:13:32.779799735Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbMigrate"},"process":{"pid":1385,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Migrating schema \"public\" to version \"8 - auth token\"","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T11:13:32.808067446Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbMigrate"},"process":{"pid":1385,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Successfully applied 8 migrations to schema \"public\", now at version v8 (execution time 00:00.182s)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T11:13:32.824758295Z","log":{"level":"INFO","logger":"nl.voorraad.invoice.UploadTest"},"process":{"pid":1385,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Starting UploadTest using Java 25.0.5.1 with PID 1385 (started by root in /home/user/voorraad/backend)","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T11:13:32.826412610Z","log":{"level":"INFO","logger":"nl.voorraad.invoice.UploadTest"},"process":{"pid":1385,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"No active profile set, falling back to 1 default profile: \"default\"","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T11:13:33.915084778Z","log":{"level":"INFO","logger":"org.springframework.data.repository.config.RepositoryConfigurationDelegate"},"process":{"pid":1385,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Bootstrapping Spring Data JPA repositories in DEFAULT mode.","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T11:13:34.003218602Z","log":{"level":"INFO","logger":"org.springframework.data.repository.config.RepositoryConfigurationDelegate"},"process":{"pid":1385,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Finished Spring Data repository scanning in 77 ms. Found 13 JPA repository interfaces.","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T11:13:34.724752450Z","log":{"level":"INFO","logger":"org.flywaydb.core.FlywayExecutor"},"process":{"pid":1385,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Database: jdbc:postgresql://localhost:32840/voorraad?loggerLevel=OFF (PostgreSQL 17.12)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T11:13:34.751150821Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbValidate"},"process":{"pid":1385,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Successfully validated 8 migrations (execution time 00:00.011s)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T11:13:34.769679714Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbMigrate"},"process":{"pid":1385,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Current version of schema \"public\": 8","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T11:13:34.770619710Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbMigrate"},"process":{"pid":1385,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Schema \"public\" is up to date. No migration necessary.","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T11:13:34.965550705Z","log":{"level":"INFO","logger":"org.hibernate.orm.jpa"},"process":{"pid":1385,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"HHH008540: Processing PersistenceUnitInfo [name: default]","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T11:13:35.051421656Z","log":{"level":"INFO","logger":"org.hibernate.orm.core"},"process":{"pid":1385,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"HHH000001: Hibernate ORM core version 7.4.15.Final","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T11:13:35.671526710Z","log":{"level":"INFO","logger":"org.springframework.orm.jpa.persistenceunit.SpringPersistenceUnitInfo"},"process":{"pid":1385,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"No LoadTimeWeaver setup: ignoring JPA class transformer","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T11:13:35.716813464Z","log":{"level":"INFO","logger":"com.zaxxer.hikari.HikariDataSource"},"process":{"pid":1385,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"HikariPool-1 - Starting...","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T11:13:35.743006597Z","log":{"level":"INFO","logger":"com.zaxxer.hikari.pool.HikariPool"},"process":{"pid":1385,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@27bfff74","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T11:13:35.745151321Z","log":{"level":"INFO","logger":"com.zaxxer.hikari.HikariDataSource"},"process":{"pid":1385,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"HikariPool-1 - Start completed.","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T11:13:35.880355992Z","log":{"level":"INFO","logger":"org.hibernate.orm.connections.pooling"},"process":{"pid":1385,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"HHH10001005: Database info:\n\tDatabase JDBC URL [jdbc:postgresql://localhost:32840/voorraad?loggerLevel=OFF]\n\tDatabase driver: PostgreSQL JDBC Driver\n\tDatabase dialect: PostgreSQLDialect\n\tDatabase version: 17.12\n\tDefault catalog/schema: voorraad/public\n\tAutocommit mode: undefined/unknown\n\tIsolation level: READ_COMMITTED [default READ_COMMITTED]\n\tJDBC fetch size: none\n\tPool: DataSourceConnectionProvider\n\tMinimum pool size: undefined/unknown\n\tMaximum pool size: undefined/unknown","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T11:13:37.704195927Z","log":{"level":"INFO","logger":"org.hibernate.orm.core"},"process":{"pid":1385,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T11:13:37.779324502Z","log":{"level":"INFO","logger":"org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean"},"process":{"pid":1385,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Initialized JPA EntityManagerFactory for persistence unit 'default'","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T11:13:37.871367219Z","log":{"level":"INFO","logger":"org.springframework.data.jpa.repository.query.QueryEnhancerFactories"},"process":{"pid":1385,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Hibernate is in classpath; If applicable, HQL parser will be used.","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T11:13:39.303918826Z","log":{"level":"WARN","logger":"org.springframework.boot.security.autoconfigure.UserDetailsServiceAutoConfiguration"},"process":{"pid":1385,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"\n\nUsing generated security password: 2526e0a5-c43f-4148-8820-ca05be21e63f\n\nThis generated password is for development use only. Your security configuration must be updated before running your application in production.\n","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T11:13:39.315389363Z","log":{"level":"INFO","logger":"org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer"},"process":{"pid":1385,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T11:13:40.393682758Z","log":{"level":"INFO","logger":"org.springframework.boot.test.mock.web.SpringBootMockServletContext"},"process":{"pid":1385,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Initializing Spring TestDispatcherServlet ''","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T11:13:40.394213385Z","log":{"level":"INFO","logger":"org.springframework.test.web.servlet.TestDispatcherServlet"},"process":{"pid":1385,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Initializing Servlet ''","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T11:13:40.408353318Z","log":{"level":"INFO","logger":"org.springframework.boot.actuate.endpoint.web.EndpointLinksResolver"},"process":{"pid":1385,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Exposing 1 endpoint beneath base path '/actuator'","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T11:13:40.417908140Z","log":{"level":"INFO","logger":"org.springframework.test.web.servlet.TestDispatcherServlet"},"process":{"pid":1385,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Completed initialization in 23 ms","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T11:13:40.599797694Z","log":{"level":"INFO","logger":"nl.voorraad.invoice.UploadTest"},"process":{"pid":1385,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Started UploadTest in 12.334 seconds (process running for 15.684)","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /api/auth/csrf
+       Parameters = {}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=SessionAuthentication [Principal=SessionUser(userId=f179e0bf-df8f-4311-9550-a89ce2c9ad95, practiceId=3844f110-2d21-4e7f-b48d-5d698a96ffbd, role=R2, mfaPending=false, authenticatedAt=2026-12-04T09:01:00Z, mfaSetupRequired=false), Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_R2]]]}
+
+Handler:
+             Type = nl.voorraad.auth.AuthController
+           Method = nl.voorraad.auth.AuthController#csrf(CsrfToken)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [X-Correlation-Id:"64fcfa5d-6321-41f9-862c-7876733c9d6e", Set-Cookie:"XSRF-TOKEN=78b8bbb2-29f4-4dd3-b9dc-4c46285d891d; Path=/", Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'", Referrer-Policy:"no-referrer"]
+     Content type = application/json
+             Body = {"headerName":"X-XSRF-TOKEN"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = [[Cookie@4535ca0e name = 'XSRF-TOKEN', value = '78b8bbb2-29f4-4dd3-b9dc-4c46285d891d', comment = [null], domain = [null], maxAge = -1, path = '/', secure = false, version = 0, httpOnly = false]]
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/invoices
+       Parameters = {}
+          Headers = [Content-Type:"multipart/form-data;charset=UTF-8", X-XSRF-TOKEN:"78b8bbb2-29f4-4dd3-b9dc-4c46285d891d", Cookie:"XSRF-TOKEN=78b8bbb2-29f4-4dd3-b9dc-4c46285d891d"]
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=SessionAuthentication [Principal=SessionUser(userId=f179e0bf-df8f-4311-9550-a89ce2c9ad95, practiceId=3844f110-2d21-4e7f-b48d-5d698a96ffbd, role=R2, mfaPending=false, authenticatedAt=2026-12-04T09:01:00Z, mfaSetupRequired=false), Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_R2]]]}
+
+Handler:
+             Type = org.springframework.web.servlet.resource.ResourceHttpRequestHandler
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.servlet.resource.NoResourceFoundException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 404
+    Error message = null
+          Headers = [X-Correlation-Id:"faf7e4f8-8335-4819-af59-8a9271c14d98", Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'", Referrer-Policy:"no-referrer"]
+     Content type = application/json
+             Body = {"status":404,"code":"niet_gevonden","message":"Niet gevonden","field":null,"correlationId":"faf7e4f8-8335-4819-af59-8a9271c14d98"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /api/auth/csrf
+       Parameters = {}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=SessionAuthentication [Principal=SessionUser(userId=7f5e4e0b-8f59-4554-bf1e-8ec8fe772566, practiceId=3f14d441-dd9a-49cf-9658-2148e104bd37, role=R2, mfaPending=false, authenticatedAt=2026-12-04T09:02:00Z, mfaSetupRequired=false), Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_R2]]]}
+
+Handler:
+             Type = nl.voorraad.auth.AuthController
+           Method = nl.voorraad.auth.AuthController#csrf(CsrfToken)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [X-Correlation-Id:"c31cf488-c8b7-4e62-87b9-73c294865c34", Set-Cookie:"XSRF-TOKEN=131d5a12-2d25-4c56-acda-08d68fb2ba42; Path=/", Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'", Referrer-Policy:"no-referrer"]
+     Content type = application/json
+             Body = {"headerName":"X-XSRF-TOKEN"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = [[Cookie@5b4182d4 name = 'XSRF-TOKEN', value = '131d5a12-2d25-4c56-acda-08d68fb2ba42', comment = [null], domain = [null], maxAge = -1, path = '/', secure = false, version = 0, httpOnly = false]]
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/invoices
+       Parameters = {}
+          Headers = [Content-Type:"multipart/form-data;charset=UTF-8", X-XSRF-TOKEN:"131d5a12-2d25-4c56-acda-08d68fb2ba42", Cookie:"XSRF-TOKEN=131d5a12-2d25-4c56-acda-08d68fb2ba42"]
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=SessionAuthentication [Principal=SessionUser(userId=7f5e4e0b-8f59-4554-bf1e-8ec8fe772566, practiceId=3f14d441-dd9a-49cf-9658-2148e104bd37, role=R2, mfaPending=false, authenticatedAt=2026-12-04T09:02:00Z, mfaSetupRequired=false), Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_R2]]]}
+
+Handler:
+             Type = org.springframework.web.servlet.resource.ResourceHttpRequestHandler
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.servlet.resource.NoResourceFoundException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 404
+    Error message = null
+          Headers = [X-Correlation-Id:"6926e864-c99b-4335-b2bb-a556d75664fb", Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'", Referrer-Policy:"no-referrer"]
+     Content type = application/json
+             Body = {"status":404,"code":"niet_gevonden","message":"Niet gevonden","field":null,"correlationId":"6926e864-c99b-4335-b2bb-a556d75664fb"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /api/auth/csrf
+       Parameters = {}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=SessionAuthentication [Principal=SessionUser(userId=b2f98639-5f96-4700-b356-89ff3b687551, practiceId=2331568c-cea0-43d4-9e77-3cbfc4748113, role=R2, mfaPending=false, authenticatedAt=2026-12-04T09:03:00Z, mfaSetupRequired=false), Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_R2]]]}
+
+Handler:
+             Type = nl.voorraad.auth.AuthController
+           Method = nl.voorraad.auth.AuthController#csrf(CsrfToken)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [X-Correlation-Id:"c82e56d9-9dd3-4134-bc53-090e72709db0", Set-Cookie:"XSRF-TOKEN=d29bc31b-4ba2-44ad-914e-653090931c6e; Path=/", Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'", Referrer-Policy:"no-referrer"]
+     Content type = application/json
+             Body = {"headerName":"X-XSRF-TOKEN"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = [[Cookie@23343ef4 name = 'XSRF-TOKEN', value = 'd29bc31b-4ba2-44ad-914e-653090931c6e', comment = [null], domain = [null], maxAge = -1, path = '/', secure = false, version = 0, httpOnly = false]]
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/invoices
+       Parameters = {}
+          Headers = [Content-Type:"multipart/form-data;charset=UTF-8", X-XSRF-TOKEN:"d29bc31b-4ba2-44ad-914e-653090931c6e", Cookie:"XSRF-TOKEN=d29bc31b-4ba2-44ad-914e-653090931c6e"]
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=SessionAuthentication [Principal=SessionUser(userId=b2f98639-5f96-4700-b356-89ff3b687551, practiceId=2331568c-cea0-43d4-9e77-3cbfc4748113, role=R2, mfaPending=false, authenticatedAt=2026-12-04T09:03:00Z, mfaSetupRequired=false), Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_R2]]]}
+
+Handler:
+             Type = org.springframework.web.servlet.resource.ResourceHttpRequestHandler
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.servlet.resource.NoResourceFoundException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 404
+    Error message = null
+          Headers = [X-Correlation-Id:"83c3df50-68a0-43d9-a899-3aebba9e9dd7", Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'", Referrer-Policy:"no-referrer"]
+     Content type = application/json
+             Body = {"status":404,"code":"niet_gevonden","message":"Niet gevonden","field":null,"correlationId":"83c3df50-68a0-43d9-a899-3aebba9e9dd7"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /api/auth/csrf
+       Parameters = {}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=SessionAuthentication [Principal=SessionUser(userId=b976a7b9-ec4f-4ded-8981-2d7dcf088e2f, practiceId=b1fbfcca-f47c-4394-8ff1-88b08cb92909, role=R2, mfaPending=false, authenticatedAt=2026-12-04T09:04:00Z, mfaSetupRequired=false), Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_R2]]]}
+
+Handler:
+             Type = nl.voorraad.auth.AuthController
+           Method = nl.voorraad.auth.AuthController#csrf(CsrfToken)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [X-Correlation-Id:"5dad3f72-7e42-45ed-932a-b0239b87079a", Set-Cookie:"XSRF-TOKEN=15d6bd36-5f60-4493-9358-b70931b301e9; Path=/", Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'", Referrer-Policy:"no-referrer"]
+     Content type = application/json
+             Body = {"headerName":"X-XSRF-TOKEN"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = [[Cookie@100a4310 name = 'XSRF-TOKEN', value = '15d6bd36-5f60-4493-9358-b70931b301e9', comment = [null], domain = [null], maxAge = -1, path = '/', secure = false, version = 0, httpOnly = false]]
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/invoices
+       Parameters = {}
+          Headers = [Content-Type:"multipart/form-data;charset=UTF-8", X-XSRF-TOKEN:"15d6bd36-5f60-4493-9358-b70931b301e9", Cookie:"XSRF-TOKEN=15d6bd36-5f60-4493-9358-b70931b301e9"]
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=SessionAuthentication [Principal=SessionUser(userId=b976a7b9-ec4f-4ded-8981-2d7dcf088e2f, practiceId=b1fbfcca-f47c-4394-8ff1-88b08cb92909, role=R2, mfaPending=false, authenticatedAt=2026-12-04T09:04:00Z, mfaSetupRequired=false), Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_R2]]]}
+
+Handler:
+             Type = org.springframework.web.servlet.resource.ResourceHttpRequestHandler
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.servlet.resource.NoResourceFoundException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 404
+    Error message = null
+          Headers = [X-Correlation-Id:"b116b8e9-7df9-4bf3-9681-a18b66b7303c", Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'", Referrer-Policy:"no-referrer"]
+     Content type = application/json
+             Body = {"status":404,"code":"niet_gevonden","message":"Niet gevonden","field":null,"correlationId":"b116b8e9-7df9-4bf3-9681-a18b66b7303c"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /api/auth/csrf
+       Parameters = {}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=SessionAuthentication [Principal=SessionUser(userId=8f9ed7eb-cbfb-4761-8bfa-d63eff1de2f3, practiceId=2a01cc06-1b18-401b-81f7-bed03db4ebac, role=R2, mfaPending=false, authenticatedAt=2026-12-04T09:05:00Z, mfaSetupRequired=false), Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_R2]]]}
+
+Handler:
+             Type = nl.voorraad.auth.AuthController
+           Method = nl.voorraad.auth.AuthController#csrf(CsrfToken)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [X-Correlation-Id:"6e75926b-6ea7-4c41-ae8c-98d2eaa3c9c3", Set-Cookie:"XSRF-TOKEN=a655aeb5-76ee-4dc6-b9cc-6859ac6942dc; Path=/", Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'", Referrer-Policy:"no-referrer"]
+     Content type = application/json
+             Body = {"headerName":"X-XSRF-TOKEN"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = [[Cookie@1e3ae77a name = 'XSRF-TOKEN', value = 'a655aeb5-76ee-4dc6-b9cc-6859ac6942dc', comment = [null], domain = [null], maxAge = -1, path = '/', secure = false, version = 0, httpOnly = false]]
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/invoices
+       Parameters = {}
+          Headers = [Content-Type:"multipart/form-data;charset=UTF-8", X-XSRF-TOKEN:"a655aeb5-76ee-4dc6-b9cc-6859ac6942dc", Cookie:"XSRF-TOKEN=a655aeb5-76ee-4dc6-b9cc-6859ac6942dc"]
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=SessionAuthentication [Principal=SessionUser(userId=8f9ed7eb-cbfb-4761-8bfa-d63eff1de2f3, practiceId=2a01cc06-1b18-401b-81f7-bed03db4ebac, role=R2, mfaPending=false, authenticatedAt=2026-12-04T09:05:00Z, mfaSetupRequired=false), Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_R2]]]}
+
+Handler:
+             Type = org.springframework.web.servlet.resource.ResourceHttpRequestHandler
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.servlet.resource.NoResourceFoundException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 404
+    Error message = null
+          Headers = [X-Correlation-Id:"f6ceb66a-cbce-42f4-9280-b8c986cfbb2e", Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'", Referrer-Policy:"no-referrer"]
+     Content type = application/json
+             Body = {"status":404,"code":"niet_gevonden","message":"Niet gevonden","field":null,"correlationId":"f6ceb66a-cbce-42f4-9280-b8c986cfbb2e"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /api/auth/csrf
+       Parameters = {}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=SessionAuthentication [Principal=SessionUser(userId=ae86a1ba-23be-4fb5-8748-ba82c850a2a6, practiceId=3cc915a7-55bf-4fe5-8342-c708d1989b1d, role=R2, mfaPending=false, authenticatedAt=2026-12-04T09:06:00Z, mfaSetupRequired=false), Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_R2]]]}
+
+Handler:
+             Type = nl.voorraad.auth.AuthController
+           Method = nl.voorraad.auth.AuthController#csrf(CsrfToken)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [X-Correlation-Id:"ac70d8f3-72fa-4820-9422-e761b6a030f5", Set-Cookie:"XSRF-TOKEN=d859f7f3-26a5-4df3-ac15-f65f3e3a2d8f; Path=/", Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'", Referrer-Policy:"no-referrer"]
+     Content type = application/json
+             Body = {"headerName":"X-XSRF-TOKEN"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = [[Cookie@13afa97b name = 'XSRF-TOKEN', value = 'd859f7f3-26a5-4df3-ac15-f65f3e3a2d8f', comment = [null], domain = [null], maxAge = -1, path = '/', secure = false, version = 0, httpOnly = false]]
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/invoices
+       Parameters = {}
+          Headers = [Content-Type:"multipart/form-data;charset=UTF-8", X-XSRF-TOKEN:"d859f7f3-26a5-4df3-ac15-f65f3e3a2d8f", Cookie:"XSRF-TOKEN=d859f7f3-26a5-4df3-ac15-f65f3e3a2d8f"]
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=SessionAuthentication [Principal=SessionUser(userId=ae86a1ba-23be-4fb5-8748-ba82c850a2a6, practiceId=3cc915a7-55bf-4fe5-8342-c708d1989b1d, role=R2, mfaPending=false, authenticatedAt=2026-12-04T09:06:00Z, mfaSetupRequired=false), Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_R2]]]}
+
+Handler:
+             Type = org.springframework.web.servlet.resource.ResourceHttpRequestHandler
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.servlet.resource.NoResourceFoundException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 404
+    Error message = null
+          Headers = [X-Correlation-Id:"66300638-d0fd-4a5d-9118-fe61e3f37067", Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'", Referrer-Policy:"no-referrer"]
+     Content type = application/json
+             Body = {"status":404,"code":"niet_gevonden","message":"Niet gevonden","field":null,"correlationId":"66300638-d0fd-4a5d-9118-fe61e3f37067"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /api/auth/csrf
+       Parameters = {}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=SessionAuthentication [Principal=SessionUser(userId=3b78c6bc-1d64-4919-8834-1fbd710da4a6, practiceId=33421894-2773-4bfa-a539-5d0f6792b77a, role=R2, mfaPending=false, authenticatedAt=2026-12-04T09:07:00Z, mfaSetupRequired=false), Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_R2]]]}
+
+Handler:
+             Type = nl.voorraad.auth.AuthController
+           Method = nl.voorraad.auth.AuthController#csrf(CsrfToken)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [X-Correlation-Id:"ae05095c-0b4a-4e74-8432-e69bb2d35745", Set-Cookie:"XSRF-TOKEN=348176d4-be79-4d27-8dbf-2dd0b1eba915; Path=/", Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'", Referrer-Policy:"no-referrer"]
+     Content type = application/json
+             Body = {"headerName":"X-XSRF-TOKEN"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = [[Cookie@34f188f8 name = 'XSRF-TOKEN', value = '348176d4-be79-4d27-8dbf-2dd0b1eba915', comment = [null], domain = [null], maxAge = -1, path = '/', secure = false, version = 0, httpOnly = false]]
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/invoices
+       Parameters = {}
+          Headers = [Content-Type:"multipart/form-data;charset=UTF-8", X-XSRF-TOKEN:"348176d4-be79-4d27-8dbf-2dd0b1eba915", Cookie:"XSRF-TOKEN=348176d4-be79-4d27-8dbf-2dd0b1eba915"]
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=SessionAuthentication [Principal=SessionUser(userId=3b78c6bc-1d64-4919-8834-1fbd710da4a6, practiceId=33421894-2773-4bfa-a539-5d0f6792b77a, role=R2, mfaPending=false, authenticatedAt=2026-12-04T09:07:00Z, mfaSetupRequired=false), Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_R2]]]}
+
+Handler:
+             Type = org.springframework.web.servlet.resource.ResourceHttpRequestHandler
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.servlet.resource.NoResourceFoundException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 404
+    Error message = null
+          Headers = [X-Correlation-Id:"80c49e24-96c9-491e-a7a5-d5a8c094fe83", Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'", Referrer-Policy:"no-referrer"]
+     Content type = application/json
+             Body = {"status":404,"code":"niet_gevonden","message":"Niet gevonden","field":null,"correlationId":"80c49e24-96c9-491e-a7a5-d5a8c094fe83"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+]]></system-out>
+  <system-err><![CDATA[Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (/root/.gradle/caches/modules-2/files-2.1/net.bytebuddy/byte-buddy-agent/1.18.17/16c2b8827ef3d3bd0009885203ab81498b04b0a8/byte-buddy-agent-1.18.17.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+]]></system-err>
+</testsuite>

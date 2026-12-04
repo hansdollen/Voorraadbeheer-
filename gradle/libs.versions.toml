@@ -7,6 +7,8 @@ archunit = "1.5.1"
 shedlock = "7.12.0"
 anthropic = "3.17.0"
 bouncycastle = "1.87"
+pdfbox = "3.0.8"          # preflight 2026-12-04 Maven Central (T11)
+awssdk = "2.59.16"        # preflight 2026-12-04 Maven Central (T11)
 
 [libraries]
 archunit = { module = "com.tngtech.archunit:archunit-junit5", version.ref = "archunit" }
@@ -14,6 +16,9 @@ shedlock-spring = { module = "net.javacrumbs.shedlock:shedlock-spring", version.
 shedlock-jdbc = { module = "net.javacrumbs.shedlock:shedlock-provider-jdbc-template", version.ref = "shedlock" }
 anthropic = { module = "com.anthropic:anthropic-java", version.ref = "anthropic" }
 bouncycastle = { module = "org.bouncycastle:bcprov-jdk18on", version.ref = "bouncycastle" }
+
+pdfbox = { module = "org.apache.pdfbox:pdfbox", version.ref = "pdfbox" }
+awssdk-s3 = { module = "software.amazon.awssdk:s3", version.ref = "awssdk" }
 
 [plugins]
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }

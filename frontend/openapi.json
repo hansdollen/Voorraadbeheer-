@@ -250,7 +250,8 @@
       "InvoiceLineView" : {
         "properties" : {
           "aiConfidence" : {
-            "type" : [ "number", "null" ]
+            "type" : [ "string", "null" ],
+            "format" : "decimal"
           },
           "discountCents" : {
             "format" : "int64",
@@ -284,8 +285,15 @@
             "format" : "uuid",
             "type" : [ "string", "null" ]
           },
+          "productName" : {
+            "type" : [ "string", "null" ]
+          },
+          "productStockUnit" : {
+            "type" : [ "string", "null" ]
+          },
           "quantity" : {
-            "type" : "number"
+            "type" : "string",
+            "format" : "decimal"
           },
           "rawDescription" : {
             "type" : "string"
@@ -301,10 +309,12 @@
             "type" : [ "string", "null" ]
           },
           "unitsPerPack" : {
-            "type" : [ "number", "null" ]
+            "type" : [ "string", "null" ],
+            "format" : "decimal"
           },
           "vatRate" : {
-            "type" : [ "number", "null" ]
+            "type" : [ "string", "null" ],
+            "format" : "decimal"
           }
         },
         "required" : [ "discountCents", "editedByUser", "id", "lineNo", "lineType", "preselected", "quantity", "rawDescription" ],
@@ -410,14 +420,16 @@
             "type" : [ "string", "null" ]
           },
           "quantity" : {
-            "type" : [ "number", "null" ]
+            "type" : [ "string", "null" ],
+            "format" : "decimal"
           },
           "unitPriceCents" : {
             "format" : "int64",
             "type" : [ "integer", "null" ]
           },
           "unitsPerPack" : {
-            "type" : [ "number", "null" ]
+            "type" : [ "string", "null" ],
+            "format" : "decimal"
           }
         },
         "type" : "object"
@@ -575,7 +587,8 @@
             "type" : "string"
           },
           "stockOnHand" : {
-            "type" : "number"
+            "type" : "string",
+            "format" : "decimal"
           },
           "stockUnit" : {
             "type" : "string"
@@ -584,7 +597,8 @@
             "type" : "boolean"
           },
           "usageOverridePerDay" : {
-            "type" : [ "number", "null" ]
+            "type" : [ "string", "null" ],
+            "format" : "decimal"
           },
           "version" : {
             "format" : "int32",
@@ -698,7 +712,8 @@
             "type" : [ "string", "null" ]
           },
           "unitsPerPack" : {
-            "type" : "number"
+            "type" : "string",
+            "format" : "decimal"
           }
         },
         "required" : [ "confirmedCount", "id", "normalizedDescription", "orderUnit", "productId", "supplierId", "unitsPerPack" ],

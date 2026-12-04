@@ -37,9 +37,28 @@ class OpenApiSnapshotTest : SpringIT() {
 
     /** Sorteert objecten recursief zodat de snapshot niet afhangt van de volgorde waarin Spring beans vindt. */
     private fun canonical(n: JsonNode): JsonNode = when {
-        n.isObject -> mapper.createObjectNode().also { o -> n.properties().sortedBy { it.key }.forEach { (k, v) -> o.set(k, canonical(v)) } }
+        n.isObject -> mapper.createObjectNode().also { o ->
+            n.properties().sortedBy { it.key }.forEach { (k, v) -> o.set(k, canonical(v)) }
+            decimalAsString(o)
+        }
         n.isArray -> mapper.createArrayNode().also { a -> n.forEach { a.add(canonical(it)) } }
         else -> n
+    }
+
+    /**
+     * JacksonConfig schrijft BigDecimal als JSON-string (stack trap: precisie in JS); springdoc beschrijft hem als "number"
+     * zonder format. Zonder deze correctie zou de gegenereerde client aantallen als number typen terwijl er "5.000" binnenkomt.
+     * Long/Int hebben altijd format int64/int32 en blijven getallen.
+     */
+    private fun decimalAsString(o: ObjectNode) {
+        val t = o.get("type") ?: return
+        if (o.has("format")) return
+        if (t.isString && t.asString() == "number") {
+            o.put("type", "string"); o.put("format", "decimal")
+        } else if (t.isArray && t.any { it.asString() == "number" }) {
+            o.set("type", mapper.createArrayNode().apply { t.forEach { add(if (it.asString() == "number") "string" else it.asString()) } })
+            o.put("format", "decimal")
+        }
     }
 
     private fun generated(): String {
@@ -57,6 +76,16 @@ class OpenApiSnapshotTest : SpringIT() {
         if (System.getProperty("voorraad.openapi.update") == "true") OPENAPI_SNAPSHOT.writeText(now)
         assertTrue(OPENAPI_SNAPSHOT.exists(), "frontend/openapi.json ontbreekt; draai met -Dvoorraad.openapi.update=true")
         assertEquals(OPENAPI_SNAPSHOT.readText(), now, "API gewijzigd zonder nieuwe client: draai ./gradlew :backend:test -Dvoorraad.openapi.update=true en daarna npm run api:gen in frontend/")
+    }
+
+    @Test
+    @DisplayName("AC53: BigDecimal-velden staan als string (decimal) in de OpenAPI, net als op de draad; geen kale number")
+    fun decimalsAreStrings() {
+        val text = generated()
+        assertTrue(!Regex("\"type\"\\s*:\\s*(\"number\"|\\[[^]]*\"number\")").containsMatchIn(text), "kale number in OpenAPI")
+        val qty = mapper.readTree(text).at("/components/schemas/InvoiceLineView/properties/quantity")
+        assertEquals("string", qty.get("type").asString())
+        assertEquals("decimal", qty.get("format").asString())
     }
 
     @Test

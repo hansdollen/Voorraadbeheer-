@@ -50,6 +50,7 @@ management:
 
 voorraad:
   files: ${VOORRAAD_FILES:s3}
+  file-origin: ${VOORRAAD_FILE_ORIGIN:}   # origin van de signed URLs (CSP img-src/frame-src), bv. https://bucket.s3.nl-ams.scw.cloud
   s3:
     endpoint: ${VOORRAAD_S3_ENDPOINT:}
     region: ${VOORRAAD_S3_REGION:nl-ams}

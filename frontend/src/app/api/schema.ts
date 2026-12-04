@@ -514,7 +514,8 @@ export interface components {
       version: number;
     };
     InvoiceLineView: {
-      aiConfidence?: number | null;
+      /** Format: decimal */
+      aiConfidence?: string | null;
       /** Format: int64 */
       discountCents: number;
       editedByUser: boolean;
@@ -529,14 +530,19 @@ export interface components {
       preselected: boolean;
       /** Format: uuid */
       productId?: string | null;
-      quantity: number;
+      productName?: string | null;
+      productStockUnit?: string | null;
+      /** Format: decimal */
+      quantity: string;
       rawDescription: string;
       supplierSku?: string | null;
       /** Format: int64 */
       unitPriceCents?: number | null;
       unitRaw?: string | null;
-      unitsPerPack?: number | null;
-      vatRate?: number | null;
+      /** Format: decimal */
+      unitsPerPack?: string | null;
+      /** Format: decimal */
+      vatRate?: string | null;
     };
     InvoicePage: {
       items: components['schemas']['InvoiceSummary'][];
@@ -577,10 +583,12 @@ export interface components {
       newProduct?: components['schemas']['NewProduct'] | null;
       /** Format: uuid */
       productId?: string | null;
-      quantity?: number | null;
+      /** Format: decimal */
+      quantity?: string | null;
       /** Format: int64 */
       unitPriceCents?: number | null;
-      unitsPerPack?: number | null;
+      /** Format: decimal */
+      unitsPerPack?: string | null;
     };
     LinesUpdate: {
       lines?: components['schemas']['LineEdit'][] | null;
@@ -636,10 +644,12 @@ export interface components {
       /** Format: int32 */
       safetyDays?: number | null;
       status: string;
-      stockOnHand: number;
+      /** Format: decimal */
+      stockOnHand: string;
       stockUnit: string;
       tracking: boolean;
-      usageOverridePerDay?: number | null;
+      /** Format: decimal */
+      usageOverridePerDay?: string | null;
       /** Format: int32 */
       version: number;
     };
@@ -681,7 +691,8 @@ export interface components {
       /** Format: uuid */
       supplierId: string;
       supplierSku?: string | null;
-      unitsPerPack: number;
+      /** Format: decimal */
+      unitsPerPack: string;
     };
     SupplierView: {
       aliases: string[];

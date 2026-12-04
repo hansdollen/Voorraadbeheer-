@@ -23,7 +23,10 @@ class SecurityConfig {
     private val health = arrayOf("/actuator/health", "/actuator/health/**")
 
     @Bean
-    fun api(http: HttpSecurity, clock: Clock, users: UserStatus, json: JsonMapper): SecurityFilterChain {
+    fun api(
+        http: HttpSecurity, clock: Clock, users: UserStatus, json: JsonMapper,
+        @org.springframework.beans.factory.annotation.Value("\${voorraad.file-origin:}") filesOrigin: String,
+    ): SecurityFilterChain {
         fun write(res: jakarta.servlet.http.HttpServletResponse, status: Int, code: String, message: String) {
             res.status = status
             res.contentType = "application/json"
@@ -61,11 +64,25 @@ class SecurityConfig {
             .httpBasic { it.disable() }
             .logout { it.disable() }
             .headers { h ->
-                h.contentSecurityPolicy { it.policyDirectives("default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'") }
+                h.contentSecurityPolicy { it.policyDirectives(csp(filesOrigin)) }
                 h.referrerPolicy { it.policy(org.springframework.security.web.header.writers.ReferrerPolicyHeaderWriter.ReferrerPolicy.NO_REFERRER) }
             }
             .addFilterAfter(SessionGuardFilter(clock, users, json), SecurityContextHolderFilter::class.java)
             .build()
+    }
+
+    /**
+     * TH11 + S3 (T22): de bestandsviewer laadt de factuur via een signed URL van de opslag (AC22: nooit vanaf het app-domein),
+     * dus img-src/frame-src krijgen precies die origin. Geen unsafe-inline (de SPA heeft geen inline code, csp-check bewaakt dat).
+     */
+    internal fun csp(filesOrigin: String): String {
+        val origin = filesOrigin.trim().trimEnd('/')
+        require(origin.isEmpty() || Regex("^https://[a-z0-9.-]+(:[0-9]+)?$").matches(origin) || Regex("^http://(localhost|127\\.0\\.0\\.1)(:[0-9]+)?$").matches(origin)) {
+            "voorraad.file-origin moet https://host[:poort] zijn"
+        }
+        val files = if (origin.isEmpty()) "" else " $origin"
+        val frame = if (origin.isEmpty()) "'none'" else origin
+        return "default-src 'self'; img-src 'self'$files; frame-src $frame; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"
     }
 
     /** AC7: audit-bewaker om elke request heen; strikt (overtreding verzamelen) alleen in tests. */

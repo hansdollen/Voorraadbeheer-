@@ -1,5 +1,13 @@
 # implements: [T2] — handmatige feiten voor de trace (trace.md 'Manual facts'), toegepast door tools/trace_gen/post.py
 red_run:
+  frontend/src/app/shared/decimal-math.spec.ts: {date: 2026-12-04, hash: 03e7b8731879e180, result: '18/18 rood: skelet T22', log: docs/sdd/runs/2026-12-04-red-T22}
+  frontend/src/app/invoices/review-model.spec.ts: {date: 2026-12-04, hash: bbef4ba6552fbf6c, result: '10/10 rood: skelet T22', log: docs/sdd/runs/2026-12-04-red-T22}
+  frontend/src/app/invoices/draft-store.spec.ts: {date: 2026-12-04, hash: 6fb4720deacf3435, result: '4/4 rood: skelet T22', log: docs/sdd/runs/2026-12-04-red-T22}
+  frontend/src/app/auth/unauthorized.interceptor.spec.ts: {date: 2026-12-04, hash: 3b1c64af1af82eb8, result: '1/3 rood: redirect ontbreekt; geen-redirect-gevallen groen op skelet dat niets doet', log: docs/sdd/runs/2026-12-04-red-T22}
+  frontend/src/app/invoices/product-picker.spec.ts: {date: 2026-12-04, hash: 1cab2eeabf0ec025, result: '5/5 rood: skelet T22', log: docs/sdd/runs/2026-12-04-red-T22}
+  frontend/src/app/invoices/review.page.spec.ts: {date: 2026-12-04, hash: 28dea9f557a00ec7, result: '12/12 rood: skelet T22', log: docs/sdd/runs/2026-12-04-red-T22}
+  backend/src/test/kotlin/nl/voorraad/invoice/DetailProductInfoTest.kt: {date: 2026-12-04, hash: c5250b2a707354a7, result: '1/1 rood: productName ontbreekt in regel', log: docs/sdd/runs/2026-12-04-red-T22}
+  backend/src/test/kotlin/nl/voorraad/security/CspFileOriginTest.kt: {date: 2026-12-04, hash: 9aec02f43a072669, result: '1/1 rood: CSP zonder img-src/frame-src', log: docs/sdd/runs/2026-12-04-red-T22}
   frontend/src/app/invoices/invoices.page.spec.ts: {date: 2026-12-04, hash: 5aa498f7ba3037d8, result: '10/10 rood: S2 leeg (skelet)', log: docs/sdd/runs/2026-12-04-red-T21}
   frontend/src/app/invoices/invoice.service.spec.ts: {date: 2026-12-04, hash: 026e9eeaa30333c3, result: '5/5 rood: InvoiceService skelet', log: docs/sdd/runs/2026-12-04-red-T21}
   frontend/src/app/invoices/invoice-status.spec.ts: {date: 2026-12-04, hash: 7ab4fcf6b39aaa8c, result: '4/4 rood: statuskaart leeg', log: docs/sdd/runs/2026-12-04-red-T21}
@@ -69,6 +77,7 @@ broken_impl:
   - {date: 2026-12-04, phase: P3, source: docs/sdd/runs/2026-12-04-T20-broken-impl.yaml, summary: "29 breuken T20 (nl-NL decimaal invoer/weergave, foutmeldingen 0/429/5xx/ruwe body, CSRF vóór en na login + headernaam, sessie laden/logout, guards anon/MFA/P1, open redirect, wachtwoordregels, MFA-code, token uit fragment, api:check, OpenAPI-snapshot, CSP-check): alle gevangen; 1 pas na testaanscherping (DV27)"}
   - {date: 2026-12-04, phase: P3, source: docs/sdd/runs/2026-12-04-T21-broken-impl.yaml, summary: "25 breuken T21 (20 MB-grens, leeg bestand, toegestane types, HEIC omzetten/naam/grootte, statuslabels en iconen, teller, voortgang, duplicaatlink, query, bedrag/datum nl, polling aan/uit/annuleren, filter/paginering, drop, voorbereiding, verversen na upload, camera-capture): alle gevangen; 2 pas na testaanscherping (DV28)"}
 accepted_changes:
+  backend/src/test/kotlin/nl/voorraad/api/OpenApiSnapshotTest.kt: {hash: e3ad083912c5074f, deviation: DV29}
   frontend/src/app/invoices/invoices.page.spec.ts: {hash: b0b2ea54efead9a0, deviation: DV28}
   frontend/src/app/auth/auth.service.spec.ts: {hash: 55a3f102a1a3562d, deviation: DV27}
   backend/src/test/kotlin/nl/voorraad/product/MasterDataTest.kt: {hash: 36d15cb56d51c7d5, deviation: DV26}

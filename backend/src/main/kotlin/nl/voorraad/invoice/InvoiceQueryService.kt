@@ -32,6 +32,8 @@ data class InvoiceLineView(
     val id: UUID, val lineNo: Int, val rawDescription: String, val supplierSku: String?, val quantity: BigDecimal, val unitRaw: String?,
     val unitPriceCents: Long?, val discountCents: Long, val lineTotalCents: Long?, val vatRate: BigDecimal?, val lineType: String,
     val productId: UUID?, val matchStatus: String?, val aiConfidence: BigDecimal?, val unitsPerPack: BigDecimal?, val editedByUser: Boolean,
+    /** S3 (T22): naam en voorraadeenheid van het gekoppelde product, voor de combobox en de live omrekening. */
+    val productName: String? = null, val productStockUnit: String? = null,
     /** DR6: staat de koppeling klaar (anders alleen als optie tonen). */
     val preselected: Boolean = LineMatcher.preselected(matchStatus, aiConfidence),
 )
@@ -83,12 +85,17 @@ class InvoiceQueryService(private val jdbc: JdbcTemplate, private val files: Fil
     fun detail(id: UUID): InvoiceDetail {
         val head = jdbc.query("SELECT i.*, s.name AS supplier_name FROM invoice i LEFT JOIN supplier s ON s.id = i.supplier_id WHERE i.id = ?", { rs, _ -> rs.toMap() }, id)
             .firstOrNull() ?: throw NotFoundException()
-        val lines = jdbc.query("SELECT * FROM invoice_line WHERE invoice_id = ? ORDER BY line_no", { rs, _ ->
+        // LEFT JOIN onder RLS: een product van een andere praktijk is onzichtbaar, dus naam/eenheid blijven dan leeg (DV23)
+        val lines = jdbc.query(
+            "SELECT l.*, p.name AS product_name, p.stock_unit AS product_stock_unit FROM invoice_line l " +
+                "LEFT JOIN product p ON p.id = l.product_id AND p.practice_id = l.practice_id WHERE l.invoice_id = ? ORDER BY l.line_no",
+            { rs, _ ->
             InvoiceLineView(
                 rs.uuid("id")!!, rs.getInt("line_no"), rs.getString("raw_description"), rs.getString("supplier_sku"), rs.getBigDecimal("quantity"),
                 rs.getString("unit_raw"), rs.longOrNull("unit_price_cents"), rs.getLong("discount_cents"), rs.longOrNull("line_total_cents"),
                 rs.getBigDecimal("vat_rate"), rs.getString("line_type"), rs.uuid("product_id"), rs.getString("match_status"),
                 rs.getBigDecimal("ai_confidence"), rs.getBigDecimal("units_per_pack"), rs.getBoolean("edited_by_user"),
+                rs.getString("product_name"), rs.getString("product_stock_unit"),
             )
         }, id)
         val supplierId = head["supplier_id"] as UUID?

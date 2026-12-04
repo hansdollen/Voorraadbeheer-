@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="nl.voorraad.tenant.TenantArchitectureTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-04T21:17:44.104Z" hostname="vm" time="10.276">
+  <properties/>
+  <testcase name="AC5: geen @Transactional direct in productiecode; alleen @TenantTx of @SystemTx (tenant-guard + rollbackFor)" classname="nl.voorraad.tenant.TenantArchitectureTest" time="0.086"/>
+  <testcase name="AC5: elke @SystemTx staat met reden op de exemptielijst; lijst groeit niet stil en bevat geen dode regels" classname="nl.voorraad.tenant.TenantArchitectureTest" time="0.005"/>
+  <testcase name="AC5: controllers en web-laag praten niet direct met repositories" classname="nl.voorraad.tenant.TenantArchitectureTest" time="0.067"/>
+  <system-out><![CDATA[{"@timestamp":"2026-12-04T21:17:44.116625622Z","log":{"level":"INFO","logger":"com.tngtech.archunit.core.PluginLoader"},"process":{"pid":1362,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Detected Java version 25.0.5.1","ecs":{"version":"8.11"}}
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

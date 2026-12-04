@@ -4,6 +4,54 @@
  */
 
 export interface paths {
+  '/api/alerts': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['list_7'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/alerts/{id}/ack': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['ack'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/alerts/{id}/snooze': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['snooze'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/audit': {
     parameters: {
       query?: never;
@@ -554,6 +602,28 @@ export interface components {
       qtyDelta: string;
       status: string;
     };
+    AlertView: {
+      acknowledgedAt?: string | null;
+      createdAt: string;
+      /** Format: decimal */
+      expectedQty?: string | null;
+      /** Format: uuid */
+      id: string;
+      /** Format: uuid */
+      invoiceId?: string | null;
+      invoiceNumber?: string | null;
+      kind: string;
+      overdue: boolean;
+      predictedStockoutOn?: string | null;
+      /** Format: uuid */
+      productId?: string | null;
+      productName?: string | null;
+      resolvedAt?: string | null;
+      snoozedUntil?: string | null;
+      status: string;
+      stockStatus?: string | null;
+      unit?: string | null;
+    };
     AuditItem: {
       action: string;
       after?: components['schemas']['JsonNode'] | null;
@@ -932,6 +1002,9 @@ export interface components {
       defaultSafetyDays: number;
       notifyTime: string;
     };
+    SnoozeRequest: {
+      until?: string | null;
+    };
     StockCounters: {
       /** Format: int32 */
       ok: number;
@@ -1043,6 +1116,76 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+  list_7: {
+    parameters: {
+      query?: {
+        status?: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['AlertView'][];
+        };
+      };
+    };
+  };
+  ack: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['AlertView'];
+        };
+      };
+    };
+  };
+  snooze: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['SnoozeRequest'];
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['AlertView'];
+        };
+      };
+    };
+  };
   list_6: {
     parameters: {
       query?: {

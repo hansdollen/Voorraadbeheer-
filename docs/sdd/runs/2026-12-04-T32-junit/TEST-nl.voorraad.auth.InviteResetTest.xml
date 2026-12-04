@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="nl.voorraad.auth.InviteResetTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-04T21:16:43.332Z" hostname="vm" time="1.209">
+  <properties/>
+  <testcase name="AC17: token staat alleen gehasht in de database" classname="nl.voorraad.auth.InviteResetTest" time="0.111"/>
+  <testcase name="AC18/TH13: gedeactiveerde gebruiker krijgt geen reset-mail (zelfde antwoord)" classname="nl.voorraad.auth.InviteResetTest" time="0.122"/>
+  <testcase name="AC17: op 72:00 verlopen; tweede gebruik van een token ongeldig" classname="nl.voorraad.auth.InviteResetTest" time="0.31"/>
+  <testcase name="AC18: reset-token 59:59 geldig, 60:00 verlopen; na reset inloggen met nieuw wachtwoord" classname="nl.voorraad.auth.InviteResetTest" time="0.223"/>
+  <testcase name="AC17/AC12: zwak of gelekt wachtwoord bij accepteren -&gt; 400, token blijft bruikbaar" classname="nl.voorraad.auth.InviteResetTest" time="0.133"/>
+  <testcase name="AC18: reset-request: bestaand en onbekend adres -&gt; zelfde status en body; alleen bestaand krijgt mail" classname="nl.voorraad.auth.InviteResetTest" time="0.103"/>
+  <testcase name="AC17: uitnodiging accepteren op 71:59 ok, daarna inloggen als R2 (W6)" classname="nl.voorraad.auth.InviteResetTest" time="0.179"/>
+  <system-out><![CDATA[{"@timestamp":"2026-12-04T21:16:43.334344602Z","log":{"level":"INFO","logger":"org.springframework.test.context.support.AnnotationConfigContextLoaderUtils"},"process":{"pid":1362,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Could not detect default configuration classes for test class [nl.voorraad.auth.InviteResetTest]: InviteResetTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T21:16:43.334987976Z","log":{"level":"INFO","logger":"org.springframework.test.context.support.AnnotationConfigContextLoaderUtils"},"process":{"pid":1362,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Could not detect default configuration classes for test class [nl.voorraad.support.SpringIT]: SpringIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T21:16:43.350870880Z","log":{"level":"INFO","logger":"org.springframework.boot.test.context.SpringBootTestContextBootstrapper"},"process":{"pid":1362,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Found @SpringBootConfiguration nl.voorraad.VoorraadApplication for test class nl.voorraad.auth.InviteResetTest","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

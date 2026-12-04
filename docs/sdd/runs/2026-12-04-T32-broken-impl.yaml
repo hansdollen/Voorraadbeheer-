@@ -1,0 +1,20 @@
+# T32 opzettelijke breuken: A15 lijst, A16 bevestigen en snoozen
+- {break: "standaard alle statussen", red: 2, tests: ["AC104 (W5): melding -> bevestigd blijft bevestigd bij e", "AC101: A15 geeft standaard de open meldingen (uitgeraak"]}
+- {break: "onbekende status toegestaan", red: 1, tests: ["AC101: A15 geeft standaard de open meldingen (uitgeraak"]}
+- {break: "volgorde reorder_now voor uitgeraakt", red: 1, tests: ["AC101: A15 geeft standaard de open meldingen (uitgeraak"]}
+- {break: "all-filter stuk", red: 1, tests: ["AC101: A15 geeft standaard de open meldingen (uitgeraak"]}
+- {break: "ack vanuit snoozed toegestaan", red: 1, tests: ["AC102: A16 ack: open -> acknowledged (acknowledged_at n"]}
+- {break: "opnieuw bevestigen toegestaan", red: 1, tests: ["AC102: A16 ack: open -> acknowledged (acknowledged_at n"]}
+- {break: "ack vanuit resolved toegestaan (DB-CHECK vangt dezelfde 422; test controleert nu de melding)", red: 1, tests: ["AC102: A16 ack: open -> acknowledged (acknowledged_at nu, audit alert.ack met voor/na), "]}
+- {break: "acknowledged_at fout", red: 1, tests: ["AC102: A16 ack: open -> acknowledged (acknowledged_at n"]}
+- {break: "ack-audit onder verkeerde actie", red: 2, tests: ["AC104 (W5): melding -> bevestigd blijft bevestigd bij e", "AC102: A16 ack: open -> acknowledged (acknowledged_at n"]}
+- {break: "snooze vandaag toegestaan", red: 1, tests: ["AC103: A16 snooze: tot vandaag+1..+30 (praktijk-tijdzon"]}
+- {break: "snooze +31 toegestaan", red: 1, tests: ["AC103: A16 snooze: tot vandaag+1..+30 (praktijk-tijdzon"]}
+- {break: "snooze +30 geweigerd", red: 1, tests: ["AC103: A16 snooze: tot vandaag+1..+30 (praktijk-tijdzon"]}
+- {break: "snooze in UTC i.p.v. praktijk-tijdzone", red: 1, tests: ["AC103: A16 snooze: tot vandaag+1..+30 (praktijk-tijdzon"]}
+- {break: "snooze vanuit snoozed toegestaan", red: 1, tests: ["AC103: A16 snooze: tot vandaag+1..+30 (praktijk-tijdzon"]}
+- {break: "snooze wist acknowledged_at niet", red: 1, tests: ["AC103: A16 snooze: tot vandaag+1..+30 (praktijk-tijdzon"]}
+- {break: "snooze slaat verkeerde datum op", red: 1, tests: ["AC103: A16 snooze: tot vandaag+1..+30 (praktijk-tijdzon"]}
+- {break: "ontbrekende datum toegestaan", red: 1, tests: ["AC103: A16 snooze: tot vandaag+1..+30 (praktijk-tijdzon"]}
+- {break: "snooze-audit onder verkeerde actie", red: 2, tests: ["AC103: A16 snooze: tot vandaag+1..+30 (praktijk-tijdzon", "AC104 (W5): melding -> bevestigd blijft bevestigd bij e"]}
+- {break: "snooze-audit zonder datum", red: 1, tests: ["AC103: A16 snooze: tot vandaag+1..+30 (praktijk-tijdzon"]}

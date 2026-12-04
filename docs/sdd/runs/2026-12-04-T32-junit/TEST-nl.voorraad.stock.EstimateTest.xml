@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="nl.voorraad.stock.EstimateTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-04T21:17:23.086Z" hostname="vm" time="1.093">
+  <properties/>
+  <testcase name="AC83: ontvangsten van een samengevoegd product tellen x merge_factor mee voor het verbruik, maar niet in de voorraadsom van het doelproduct" classname="nl.voorraad.stock.EstimateTest" time="0.202"/>
+  <testcase name="AC80: doorlooptijd product &gt; leverancier (laatste ontvangst) &gt; praktijk; marge product (ook 0) &gt; praktijk; zichtbaar in bestelpunt en status" classname="nl.voorraad.stock.EstimateTest" time="0.35"/>
+  <testcase name="AC79: terugdraaien herberekent E11: verwacht terug, en de teruggedraaide ontvangst telt niet meer mee in het verbruik" classname="nl.voorraad.stock.EstimateTest" time="0.233"/>
+  <testcase name="AC78: boeken zet synchroon per geraakt product een E11-rij; een mislukte boeking laat geen E11-rij achter" classname="nl.voorraad.stock.EstimateTest" time="0.289"/>
+  <system-out><![CDATA[{"@timestamp":"2026-12-04T21:17:23.088215376Z","log":{"level":"INFO","logger":"org.springframework.test.context.support.AnnotationConfigContextLoaderUtils"},"process":{"pid":1362,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Could not detect default configuration classes for test class [nl.voorraad.stock.EstimateTest]: EstimateTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T21:17:23.089031287Z","log":{"level":"INFO","logger":"org.springframework.test.context.support.AnnotationConfigContextLoaderUtils"},"process":{"pid":1362,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Could not detect default configuration classes for test class [nl.voorraad.support.SpringIT]: SpringIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T21:17:23.097674645Z","log":{"level":"INFO","logger":"org.springframework.boot.test.context.SpringBootTestContextBootstrapper"},"process":{"pid":1362,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Found @SpringBootConfiguration nl.voorraad.VoorraadApplication for test class nl.voorraad.stock.EstimateTest","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

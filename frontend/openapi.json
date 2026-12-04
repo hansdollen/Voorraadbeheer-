@@ -42,6 +42,64 @@
         "required" : [ "expectedQty", "movementId", "productId", "qtyDelta", "status" ],
         "type" : "object"
       },
+      "AlertView" : {
+        "properties" : {
+          "acknowledgedAt" : {
+            "type" : [ "string", "null" ]
+          },
+          "createdAt" : {
+            "type" : "string"
+          },
+          "expectedQty" : {
+            "type" : [ "string", "null" ],
+            "format" : "decimal"
+          },
+          "id" : {
+            "format" : "uuid",
+            "type" : "string"
+          },
+          "invoiceId" : {
+            "format" : "uuid",
+            "type" : [ "string", "null" ]
+          },
+          "invoiceNumber" : {
+            "type" : [ "string", "null" ]
+          },
+          "kind" : {
+            "type" : "string"
+          },
+          "overdue" : {
+            "type" : "boolean"
+          },
+          "predictedStockoutOn" : {
+            "type" : [ "string", "null" ]
+          },
+          "productId" : {
+            "format" : "uuid",
+            "type" : [ "string", "null" ]
+          },
+          "productName" : {
+            "type" : [ "string", "null" ]
+          },
+          "resolvedAt" : {
+            "type" : [ "string", "null" ]
+          },
+          "snoozedUntil" : {
+            "type" : [ "string", "null" ]
+          },
+          "status" : {
+            "type" : "string"
+          },
+          "stockStatus" : {
+            "type" : [ "string", "null" ]
+          },
+          "unit" : {
+            "type" : [ "string", "null" ]
+          }
+        },
+        "required" : [ "createdAt", "id", "kind", "overdue", "status" ],
+        "type" : "object"
+      },
       "AuditItem" : {
         "properties" : {
           "action" : {
@@ -1020,6 +1078,14 @@
         "required" : [ "defaultLeadTimeDays", "defaultSafetyDays", "notifyTime" ],
         "type" : "object"
       },
+      "SnoozeRequest" : {
+        "properties" : {
+          "until" : {
+            "type" : [ "string", "null" ]
+          }
+        },
+        "type" : "object"
+      },
       "StockCounters" : {
         "properties" : {
           "ok" : {
@@ -1293,6 +1359,99 @@
   },
   "openapi" : "3.1.0",
   "paths" : {
+    "/api/alerts" : {
+      "get" : {
+        "operationId" : "list_7",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "status",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "items" : {
+                    "$ref" : "#/components/schemas/AlertView"
+                  },
+                  "type" : "array"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "alert-controller" ]
+      }
+    },
+    "/api/alerts/{id}/ack" : {
+      "post" : {
+        "operationId" : "ack",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "format" : "uuid",
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AlertView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "alert-controller" ]
+      }
+    },
+    "/api/alerts/{id}/snooze" : {
+      "post" : {
+        "operationId" : "snooze",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "format" : "uuid",
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/SnoozeRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AlertView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "alert-controller" ]
+      }
+    },
     "/api/audit" : {
       "get" : {
         "operationId" : "list_6",

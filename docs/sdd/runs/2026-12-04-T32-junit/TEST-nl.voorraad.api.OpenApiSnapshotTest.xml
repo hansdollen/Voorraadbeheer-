@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="nl.voorraad.api.OpenApiSnapshotTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-04T21:16:40.092Z" hostname="vm" time="2.417">
+  <properties/>
+  <testcase name="AC53: OpenAPI uit de backend wijkt niet af van frontend/openapi.json (anders client opnieuw genereren)" classname="nl.voorraad.api.OpenApiSnapshotTest" time="2.115"/>
+  <testcase name="AC53: BigDecimal-velden staan als string (decimal) in de OpenAPI, net als op de draad; geen kale number" classname="nl.voorraad.api.OpenApiSnapshotTest" time="0.159"/>
+  <testcase name="AC53: snapshot bevat elke gebouwde /api-route (client mist geen endpoint)" classname="nl.voorraad.api.OpenApiSnapshotTest" time="0.11"/>
+  <system-out><![CDATA[{"@timestamp":"2026-12-04T21:16:40.094040140Z","log":{"level":"INFO","logger":"org.springframework.test.context.support.AnnotationConfigContextLoaderUtils"},"process":{"pid":1362,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Could not detect default configuration classes for test class [nl.voorraad.api.OpenApiSnapshotTest]: OpenApiSnapshotTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T21:16:40.095886499Z","log":{"level":"INFO","logger":"org.springframework.test.context.support.AnnotationConfigContextLoaderUtils"},"process":{"pid":1362,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Could not detect default configuration classes for test class [nl.voorraad.support.SpringIT]: SpringIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T21:16:40.114486208Z","log":{"level":"INFO","logger":"org.springframework.boot.test.context.SpringBootTestContextBootstrapper"},"process":{"pid":1362,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Found @SpringBootConfiguration nl.voorraad.VoorraadApplication for test class nl.voorraad.api.OpenApiSnapshotTest","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T21:16:41.915884210Z","log":{"level":"INFO","logger":"org.springdoc.api.AbstractOpenApiResource"},"process":{"pid":1362,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Init duration for springdoc-openapi is: 1699 ms","correlation_id":"a52ebc2e-ff49-474e-b6c0-2e903b2ac49d","ecs":{"version":"8.11"}}
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

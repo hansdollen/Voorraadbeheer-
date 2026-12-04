@@ -56,6 +56,7 @@ class CrossTenantIdTest : SpringIT() {
                 it, b.practiceId, supplier, it.toString(), UUID.randomUUID().toString().replace("-", "").repeat(2), b.id,
             )
         }
+        val alert = UUID.randomUUID().also { sql("INSERT INTO alert(id, practice_id, product_id, kind, status) VALUES (?, ?, ?, 'reorder_now', 'open')", it, b.practiceId, product) }
         val unknown = UUID.randomUUID()
         val calls = listOf(
             Triple(GET, "/api/invoices/%s", null),
@@ -70,7 +71,11 @@ class CrossTenantIdTest : SpringIT() {
             ).map { it to product } +
             listOf(Triple(PATCH, "/api/suppliers/%s", """{"name":"gekaapt"}""")).map { it to supplier } +
             listOf(Triple(PATCH, "/api/supplier-articles/%s", """{"unitsPerPack":2}""")).map { it to article } +
-            listOf(Triple(PATCH, "/api/users/%s", """{"status":"deactivated"}""")).map { it to b.id }
+            listOf(Triple(PATCH, "/api/users/%s", """{"status":"deactivated"}""")).map { it to b.id } +
+            listOf(
+                Triple(POST, "/api/alerts/%s/ack", "{}"),
+                Triple(POST, "/api/alerts/%s/snooze", """{"until":"2026-12-10"}"""),
+            ).map { it to alert }
         calls.forEach { (c, foreign) ->
             val (m, tpl, body) = c
             val real = statusOf(m, tpl.format(foreign), sa, body)

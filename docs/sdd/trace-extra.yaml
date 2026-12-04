@@ -12,6 +12,9 @@ red_run:
   backend/src/test/kotlin/nl/voorraad/traps/TransactionTrapTest.kt: {date: 2026-12-04, hash: f9d79537ab9a54df, result: 'rood: compileert niet, productiecode ontbreekt (64 fouten)', log: docs/sdd/runs/2026-12-04-red-T4T5.log}
   backend/src/test/kotlin/nl/voorraad/web/ErrorHandlerTest.kt: {date: 2026-12-04, hash: 525eff4c4f528c0a, result: 'rood: compileert niet, productiecode ontbreekt (64 fouten)', log: docs/sdd/runs/2026-12-04-red-T4T5.log}
   backend/src/test/kotlin/nl/voorraad/web/LogHygieneTest.kt: {date: 2026-12-04, hash: d3c2eb45d71b017e, result: 'rood: compileert niet, productiecode ontbreekt (64 fouten)', log: docs/sdd/runs/2026-12-04-red-T4T5.log}
+  backend/src/test/kotlin/nl/voorraad/auth/LoginTest.kt: {date: 2026-12-04, hash: 418dd00dc4385991, result: 'rood: compileert niet (LoginRateLimiter, PasswordPolicy, HibpBreachedPasswords ontbreken)', log: docs/sdd/runs/2026-12-04-red-T6.log}
+  backend/src/test/kotlin/nl/voorraad/auth/PasswordPolicyTest.kt: {date: 2026-12-04, hash: 7ea33123206b6c3d, result: 'rood: compileert niet (LoginRateLimiter, PasswordPolicy, HibpBreachedPasswords ontbreken)', log: docs/sdd/runs/2026-12-04-red-T6.log}
+  backend/src/test/kotlin/nl/voorraad/auth/HibpAdapterTest.kt: {date: 2026-12-04, hash: d33130a987b29000, result: 'rood: compileert niet (LoginRateLimiter, PasswordPolicy, HibpBreachedPasswords ontbreken)', log: docs/sdd/runs/2026-12-04-red-T6.log}
 deferred:
   F8: {batch: B2, reason: 'DV2 akkoord Hans 2026-12-04'}
 broken_impl:

@@ -1,5 +1,7 @@
 # implements: [T2] — handmatige feiten voor de trace (trace.md 'Manual facts'), toegepast door tools/trace_gen/post.py
 red_run:
+  scripts/smoke.sh: {date: 2026-12-04, hash: a9f2f4fd801ae887, result: '1/1 rood: smoke tegen omgeving met onjuist smoke-account (login 401); geen rode run vóór het script bestond, zie DV32', log: docs/sdd/runs/2026-12-04-red-T25}
+  backend/src/test/kotlin/nl/voorraad/security/SpaServingTest.kt: {date: 2026-12-04, hash: de45a496eb5e655f, result: '2/4 rood: SPA niet geserveerd (alleen de twee tests die het ontbrekende gedrag eisen)', log: docs/sdd/runs/2026-12-04-red-T25}
   frontend/e2e/01-w6-uitnodigen.spec.ts: {date: 2026-12-04, hash: 40a3fc3e29c694b0, result: 'rood tegen kapotte omgeving (zonder nep-AI, mail-sink en sessiebestanden); zie DV31 — geen rode run vóór implementatie, de E2E toetst bestaande T20-T23', log: docs/sdd/runs/2026-12-04-red-T24}
   frontend/e2e/02-w2-nieuw-product.spec.ts: {date: 2026-12-04, hash: e10d9624445ee063, result: 'rood tegen kapotte omgeving (zonder nep-AI, mail-sink en sessiebestanden); zie DV31 — geen rode run vóór implementatie, de E2E toetst bestaande T20-T23', log: docs/sdd/runs/2026-12-04-red-T24}
   frontend/e2e/03-w1-bekende-regels.spec.ts: {date: 2026-12-04, hash: 3bac2023c1f93f20, result: 'rood tegen kapotte omgeving (zonder nep-AI, mail-sink en sessiebestanden); zie DV31 — geen rode run vóór implementatie, de E2E toetst bestaande T20-T23', log: docs/sdd/runs/2026-12-04-red-T24}
@@ -90,7 +92,9 @@ broken_impl:
   - {date: 2026-12-04, phase: P3, source: docs/sdd/runs/2026-12-04-T22-broken-impl.yaml, summary: "42 breuken T22 (HALF_UP/float/centen, badges, boekblokkades, A4-diff, somtolerantie, omrekening, concept per versie, 401-afhandeling, combobox debounce/aria/Esc, S3 opslaan-dan-boeken, mismatchdialoog, 409 herladen, reden verplicht, terugdraaien alleen P1, alleen-lezen, veldfouten, iframe no-referrer, URL-controle, backend productinfo/CSP/OpenAPI-decimal): 39 gevangen (5 na testaanscherping, DV29), 3 gelijkwaardig"}
   - {date: 2026-12-04, phase: P3, source: docs/sdd/runs/2026-12-04-T23-broken-impl.yaml, summary: "31 breuken T23 (invoerregels, S7-scherm, S4-lijst en detail, A8/A25/A21): 29 gevangen, 2 na aanscherping (upp 0; paginareset activiteit), 1 gelijkwaardig (praktijkfilter A8: RLS weigert dezelfde rij al)"}
   - {date: 2026-12-04, phase: P3, source: docs/sdd/runs/2026-12-04-T24-broken-impl.yaml, summary: "3 breuken tegen de E2E-suite (terugdraaien voor R2, label weg op login, boeken met blokkades): elk door minstens 1 E2E-test gevangen"}
+  - {date: 2026-12-04, phase: P5, source: docs/sdd/runs/2026-12-04-T25-broken-impl.yaml, summary: "4 breuken SPA-serving (index voor .js, index voor /api, matcher laat /api toe, POST op SPA-pad): alle gevangen, 2 pas na aanscherping (DV32)"}
 accepted_changes:
+  backend/src/test/kotlin/nl/voorraad/security/SpaServingTest.kt: {hash: 34a26d63fc11767a, deviation: DV32}
   backend/src/test/kotlin/nl/voorraad/product/ProductReadTest.kt: {hash: f7ab127251f6b2b1, deviation: DV30}
   frontend/src/app/admin/settings.page.spec.ts: {hash: 733b3d7649ca8a06, deviation: DV30}
   frontend/src/app/products/products.spec.ts: {hash: 3b0b0af51e66d1bd, deviation: DV30}

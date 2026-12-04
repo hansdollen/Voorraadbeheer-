@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="nl.voorraad.audit.AuditReadTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-04T17:50:40.323Z" hostname="vm" time="0.72">
+  <properties/>
+  <testcase name="AC67: P2 -&gt; 403; R1 van een andere praktijk ziet 0 items" classname="nl.voorraad.audit.AuditReadTest" time="0.394"/>
+  <testcase name="AC67: filter op actie en datum (praktijkdag Europe/Amsterdam, tot en met)" classname="nl.voorraad.audit.AuditReadTest" time="0.161"/>
+  <testcase name="AC67: P1 ziet 60 events als 50 + 10, at aflopend, met before/after als JSON en naam van de gebruiker" classname="nl.voorraad.audit.AuditReadTest" time="0.132"/>
+  <system-out><![CDATA[{"@timestamp":"2026-12-04T17:50:40.325868570Z","log":{"level":"INFO","logger":"org.springframework.test.context.support.AnnotationConfigContextLoaderUtils"},"process":{"pid":15662,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Could not detect default configuration classes for test class [nl.voorraad.audit.AuditReadTest]: AuditReadTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T17:50:40.326630634Z","log":{"level":"INFO","logger":"org.springframework.test.context.support.AnnotationConfigContextLoaderUtils"},"process":{"pid":15662,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Could not detect default configuration classes for test class [nl.voorraad.support.SpringIT]: SpringIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T17:50:40.348582149Z","log":{"level":"INFO","logger":"org.springframework.boot.test.context.SpringBootTestContextBootstrapper"},"process":{"pid":15662,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Found @SpringBootConfiguration nl.voorraad.VoorraadApplication for test class nl.voorraad.audit.AuditReadTest","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

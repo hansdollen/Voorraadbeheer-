@@ -100,7 +100,7 @@ tasks:
   T22: {feature: F4, title: "Frontend S3: viewer + regels, productkoppeling, per-verpakking-veld met live omrekening, somcontrole-balk, boeken/afwijzen/terugdraaien", status: done}
   T23: {feature: F6, title: "Frontend S7 (gebruikers, instellingen, leveranciers, categorieën) en S4-basis (product, artikelen met units_per_pack)", status: done}
   T24: {feature: F4, title: "E2E Playwright W1, W6, W7 (+ W2, W10) met StubExtractor; axe a11y per scherm", status: done}
-  T25: {feature: F7, title: "P5 B1: Dockerfile (multi-stage, non-root, digest), compose-profielen, CI volledig, smoke-script live tegen compose", status: todo}
+  T25: {feature: F7, title: "P5 B1: Dockerfile (multi-stage, non-root, digest), compose-profielen, CI volledig, smoke-script live tegen compose", status: done}
 
   # ---- B2 (AC volgen bij start B2, zelfde P0-plan uitgebreid) ----
   T26: {feature: F9,  title: "DR1 verwachte voorraad + DR2 dagverbruik (puur, golden cases)", status: todo, batch: B2}

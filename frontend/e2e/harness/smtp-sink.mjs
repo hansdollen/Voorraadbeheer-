@@ -39,7 +39,7 @@ net.createServer((sock) => {
     }
   });
   sock.on('error', () => undefined);
-}).listen(smtpPort, '127.0.0.1', () => console.log(`smtp-sink op ${smtpPort}`));
+}).listen(smtpPort, process.env.SMTP_SINK_HOST ?? '127.0.0.1', () => console.log(`smtp-sink op ${smtpPort}`));
 
 function decode(raw) {
   const i = raw.indexOf('\r\n\r\n');
@@ -55,4 +55,4 @@ http.createServer((req, res) => {
   res.writeHead(200, { 'Content-Type': 'application/json' });
   const to = url.searchParams.get('to');
   res.end(JSON.stringify(to ? mails.filter((m) => m.to.includes(to)) : mails));
-}).listen(httpPort, '127.0.0.1', () => console.log(`smtp-sink http op ${httpPort}`));
+}).listen(httpPort, process.env.SMTP_SINK_HOST ?? '127.0.0.1', () => console.log(`smtp-sink http op ${httpPort}`));

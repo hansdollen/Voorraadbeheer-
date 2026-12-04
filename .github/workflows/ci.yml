@@ -1,0 +1,127 @@
+# implements: [T1, T25, AC60, deployment.cicd] — on_pr: build + unit + integratie, elke high-risk check eigen stap, gitleaks, SCA, Trivy image, Semgrep, E2E, smoke, trace-gate.
+# Actions staan op versietag; Renovate pint ze op digest (renovate.json). NIET gedraaid op GitHub vanuit de bouwsessie: eerste echte run = bewijs voor AC60.
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  TESTCONTAINERS_RYUK_DISABLED: "true"
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: "25"}
+      - uses: gradle/actions/setup-gradle@v4
+      # high-risk checks elk als eigen stap: een rode stap noemt meteen welke controle faalde
+      - name: rol-matrix (AC6, AC7)
+        run: ./gradlew :backend:test --tests '*RbacMatrixTest*'
+      - name: tenant-isolatie (RLS, TenantTx, architectuur)
+        run: ./gradlew :backend:test --tests '*RlsTest*' --tests '*TenantArchitectureTest*' --tests '*TenantTransactionTest*' --tests '*SelfInvocationTest*'
+      - name: domeinregels (verpakking, som, boeken, terugdraaien)
+        run: ./gradlew :backend:test --tests '*PackConversionTest*' --tests '*SumCheckTest*' --tests '*BookingTest*' --tests '*ReversalTest*'
+      - name: volledige backend-suite
+        run: ./gradlew :backend:test
+      - name: OpenAPI-snapshot bijgewerkt?
+        run: git diff --exit-code frontend/openapi.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: junit-backend, path: backend/build/test-results/test/*.xml}
+
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults: {run: {working-directory: frontend}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: "22", cache: npm, cache-dependency-path: frontend/package-lock.json}
+      - run: npm ci --no-audit --no-fund
+      - run: npm run api:check
+      - run: npm test
+      - run: npm run build
+      - run: npm run csp:check
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: junit-frontend, path: frontend/build/test-results/junit.xml}
+
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: "25"}
+      - uses: gradle/actions/setup-gradle@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: "22", cache: npm, cache-dependency-path: frontend/package-lock.json}
+      - run: npm ci --no-audit --no-fund && npm run build
+        working-directory: frontend
+      - run: npx playwright install --with-deps chromium
+        working-directory: frontend
+      - name: stack starten (postgres, S3-mock, nep-AI, SMTP-sink, backend, SPA)
+        run: bash frontend/e2e/harness/stack.sh up
+        env: {PG_IMAGE: "postgres:17-alpine"}
+      - name: E2E (W1, W2, W6, W7, W10 + axe)
+        run: npm run e2e
+        working-directory: frontend
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: junit-e2e, path: frontend/build/test-results/e2e-junit.xml}
+
+  secrets-and-sca:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - name: gitleaks (blokkeert op elke melding)
+        run: docker run --rm -v "$PWD":/repo ghcr.io/gitleaks/gitleaks:latest detect --source /repo --no-banner --redact -c /repo/.gitleaks.toml
+      - name: SCA, afhankelijkheden (Trivy, blokkeert op HIGH/CRITICAL met fix)
+        run: docker run --rm -v "$PWD":/repo aquasec/trivy:latest fs /repo --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 --skip-dirs frontend/node_modules
+      - name: Semgrep SAST (blokkeert op ERROR)
+        run: docker run --rm -v "$PWD":/src semgrep/semgrep semgrep scan --config p/default --severity ERROR --error --exclude node_modules --exclude docs
+
+  image-and-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: image bouwen (multi-stage, alles in de image)
+        run: docker build -t voorraad:local .
+      - name: Trivy image-scan (blokkeert op CRITICAL, en HIGH met fix)
+        run: docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:latest image --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 voorraad:local
+      - name: compose omhoog met dit image
+        run: docker compose --profile app up -d --no-build
+      - name: seed smoke-account en smoke (AC59)
+        run: |
+          until [ "$(docker inspect -f '{{.State.Health.Status}}' voorraad-app-1)" = healthy ]; do sleep 3; done
+          docker compose --profile app exec -T postgres psql -q -U voorraad_owner -d voorraad < deploy/seed-smoke.sql
+          SMOKE_JUNIT=build/smoke-junit.xml scripts/smoke.sh http://localhost:8080
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: junit-smoke, path: build/smoke-junit.xml}
+
+  trace-gate:
+    needs: [backend, frontend, e2e, image-and-smoke]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: junit}
+      - run: |
+          mkdir -p all && find junit -name '*.xml' -exec cp {} all/ \;
+          python3 tools/trace_build.py all --date "$(date +%F)"
+          python3 -m pytest -q tools
+          python3 tools/trace_check.py --batch B1 --strict-on red_run,techniek,risico

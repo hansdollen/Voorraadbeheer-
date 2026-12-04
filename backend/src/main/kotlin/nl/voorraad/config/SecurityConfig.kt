@@ -38,6 +38,8 @@ class SecurityConfig {
             .sessionManagement { it.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED) }
             .authorizeHttpRequests {
                 it.requestMatchers(*health).permitAll()
+                // T25: de gebouwde SPA (statische bestanden en client-routes) is openbaar; de API en overige actuator-paden blijven achter de regels hieronder
+                it.requestMatchers(org.springframework.security.web.util.matcher.RequestMatcher { req -> req.method == "GET" && !req.requestURI.startsWith("/api") && !req.requestURI.startsWith("/actuator") }).permitAll()
                 // AC6: autorisatie komt uit één tabel (Permissions); RbacMatrixTest bewijst hem per rol.
                 Permissions.routes.forEach { r ->
                     val m = it.requestMatchers(r.method, r.pattern)

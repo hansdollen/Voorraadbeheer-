@@ -18,6 +18,8 @@ def test_file(classname, root):
         if not os.path.exists(os.path.join(root, path)) and os.path.exists(os.path.join(root, "frontend/e2e", classname)):
             return "frontend/e2e/" + classname
         return path
+    if classname.startswith("scripts."):  # shell-tests (T25): classname scripts.smoke -> scripts/smoke.sh
+        return "scripts/" + classname.split(".", 1)[1] + ".sh"
     parts = classname.split(".")
     base = os.path.join(root, "backend/src/test/kotlin", *parts[:-1], parts[-1].split("$")[0] + ".kt")
     return os.path.relpath(base, root)

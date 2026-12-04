@@ -1,0 +1,13 @@
+**/build
+**/dist
+**/node_modules
+**/.gradle
+**/.kotlin
+**/.angular
+**/test-results
+.git
+.env
+.env.*
+docs
+spec
+!backend/build/libs/app.jar

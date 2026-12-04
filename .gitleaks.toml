@@ -1,0 +1,21 @@
+# implements: [AC60, T25] — gitleaks blokkeert alles (block_any) behalve twee gecontroleerde plekken.
+# Gecontroleerd 2026-12-04 (242 + 8 meldingen, allemaal rule generic-api-key):
+#  1. docs/sdd/runs/**: gearchiveerde testuitvoer (willekeurige dev-wachtwoorden van Spring in test-containers, test-only sleutels).
+#  2. testcode en E2E-harnas: bewust test-only waarden (testwachtwoord, lokale S3-/TOTP-sleutel van de E2E-stack). Alle echte waarden komen uit .env of de secret manager.
+# Productiecode, compose, Dockerfile en CI vallen NIET onder deze uitzonderingen.
+title = "voorraad"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "archief testruns (JUnit-XML met teststdout)"
+paths = ['''^docs/sdd/runs/.*\.(xml|log)$''']
+
+[[allowlists]]
+description = "test-only waarden in testcode en het E2E-harnas"
+paths = [
+  '''^backend/src/test/.*''',
+  '''^frontend/src/.*\.spec\.ts$''',
+  '''^frontend/e2e/.*''',
+]

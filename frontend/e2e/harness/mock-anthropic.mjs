@@ -33,4 +33,4 @@ http.createServer((req, res) => {
     }
     json(404, { error: 'onbekend' });
   });
-}).listen(port, '127.0.0.1', () => console.log(`mock-anthropic op ${port}`));
+}).listen(port, process.env.MOCK_ANTHROPIC_HOST ?? '127.0.0.1', () => console.log(`mock-anthropic op ${port}`));

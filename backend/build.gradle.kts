@@ -71,3 +71,9 @@ tasks.test {
 }
 
 tasks.jacocoTestReport { reports { xml.required = true } }
+
+// implements: [deployment.containers, T25] — één jar met de gebouwde SPA (frontend/dist, gebouwd door npm run build) als statics
+tasks.bootJar {
+    archiveFileName = "app.jar"
+    from(layout.projectDirectory.dir("../frontend/dist")) { into("BOOT-INF/classes/static") }
+}

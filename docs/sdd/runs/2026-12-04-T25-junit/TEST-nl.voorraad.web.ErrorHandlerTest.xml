@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="nl.voorraad.web.ErrorHandlerTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-04T17:51:51.722Z" hostname="vm" time="0.079">
+  <properties/>
+  <testcase name="status_map: unique-violation in de database -&gt; 409, check-violation -&gt; 422, niet 500" classname="nl.voorraad.web.ErrorHandlerTest" time="0.015"/>
+  <testcase name="AC8: onbekend veld -&gt; 400 met veld en Nederlandse reden" classname="nl.voorraad.web.ErrorHandlerTest" time="0.014"/>
+  <testcase name="AC8: ontbrekend verplicht getal -&gt; 400 met veld, nooit stil 0" classname="nl.voorraad.web.ErrorHandlerTest" time="0.005"/>
+  <testcase name="status_map: onverwachte fout -&gt; 500 met correlation-id, geen stacktrace of interne tekst" classname="nl.voorraad.web.ErrorHandlerTest" time="0.007"/>
+  <testcase name="AC8: bean-validatie -&gt; 400 met veld en reden" classname="nl.voorraad.web.ErrorHandlerTest" time="0.008"/>
+  <testcase name="status_map: niet gevonden -&gt; 404" classname="nl.voorraad.web.ErrorHandlerTest" time="0.004"/>
+  <system-out><![CDATA[{"@timestamp":"2026-12-04T17:51:51.724089322Z","log":{"level":"INFO","logger":"org.springframework.test.context.support.AnnotationConfigContextLoaderUtils"},"process":{"pid":15662,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Could not detect default configuration classes for test class [nl.voorraad.web.ErrorHandlerTest]: ErrorHandlerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T17:51:51.724744617Z","log":{"level":"INFO","logger":"org.springframework.test.context.support.AnnotationConfigContextLoaderUtils"},"process":{"pid":15662,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Could not detect default configuration classes for test class [nl.voorraad.support.SpringIT]: SpringIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T17:51:51.739943928Z","log":{"level":"INFO","logger":"org.springframework.boot.test.context.SpringBootTestContextBootstrapper"},"process":{"pid":15662,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Found @SpringBootConfiguration nl.voorraad.VoorraadApplication for test class nl.voorraad.web.ErrorHandlerTest","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T17:51:51.783189297Z","log":{"level":"WARN","logger":"nl.voorraad.web.TestEndpoints"},"process":{"pid":15662,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"LOG-CANARY-boom","correlation_id":"e4ec7f1e-2c4e-47f9-b74f-cc8a51df8152","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T17:51:51.784872618Z","log":{"level":"ERROR","logger":"nl.voorraad.web.ErrorHandler"},"process":{"pid":15662,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"onverwachte fout java.lang.IllegalStateException bij nl.voorraad.web.TestEndpoints.boom:36","correlation_id":"e4ec7f1e-2c4e-47f9-b74f-cc8a51df8152","ecs":{"version":"8.11"}}
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

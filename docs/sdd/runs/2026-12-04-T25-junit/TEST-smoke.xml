@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="smoke.sh" tests="1" failures="0" errors="0" time="12">
+  <testcase classname="scripts.smoke" name="AC59: smoke tegen draaiende omgeving: readiness, SPA, login, upload -> needs_review" time="12">
+  </testcase>
+</testsuite>

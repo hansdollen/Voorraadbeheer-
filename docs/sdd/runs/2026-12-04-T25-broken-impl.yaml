@@ -1,0 +1,5 @@
+# T25 opzettelijke breuken: SPA-serving in de backend
+- {break: "ontbrekende .js valt terug op index.html", red: 1, tests: ['AC59: bestaand bestand wordt geserveerd; ontbrekend bestand ']}
+- {break: "SPA-matcher laat ook /api toe", red: 1, tests: ['TH2: de API valt niet terug op index.html: onbekende /api-ro']}
+- {break: "API valt terug op index.html (opnieuw)", red: 1, tests: ['TH2: ook ingelogd valt een onbekende /api-route niet terug o'], note: "overleefde eerst; test aangescherpt (DV32)"}
+- {break: "POST op SPA-pad toegestaan (opnieuw)", red: 1, tests: ['TH2: een POST naar een SPA-pad is niet toegestaan zonder log'], note: "overleefde eerst; test aangescherpt (DV32)"}

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="nl.voorraad.extraction.ExtractionValidatorTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-04T17:50:53.780Z" hostname="vm" time="0.025">
+  <properties/>
+  <testcase name="AC28: aantal 10.000 ok; 10.001 en 10.000,001 en negatief -&gt; null + waarschuwing" classname="nl.voorraad.extraction.ExtractionValidatorTest" time="0.003"/>
+  <testcase name="AC28: datum en tekst begrensd; ongeldige JSON -&gt; fout (niets opgeslagen); &gt; 200 regels -&gt; afgekapt + waarschuwing" classname="nl.voorraad.extraction.ExtractionValidatorTest" time="0.012"/>
+  <testcase name="AC29: '1.234,56' op de factuur -&gt; stub geeft 123456 -&gt; opgeslagen 123456 cent (long); float of string -&gt; null + waarschuwing" classname="nl.voorraad.extraction.ExtractionValidatorTest" time="0.001"/>
+  <testcase name="AC28: prijs 100.000,00 EUR ok; 100.000,01 EUR -&gt; null + waarschuwing; kortingsregel mag negatief totaal hebben" classname="nl.voorraad.extraction.ExtractionValidatorTest" time="0.001"/>
+  <testcase name="AC28/TH3: extra veld (ook in regel) wordt nooit opgeslagen -&gt; genegeerd + waarschuwing; onbekend regeltype -&gt; other; btw 19 -&gt; null" classname="nl.voorraad.extraction.ExtractionValidatorTest" time="0.004"/>
+  <testcase name="AC28: onbekend product_id -&gt; geen match; bekend id blijft; confidence buiten 0-1 -&gt; geen match" classname="nl.voorraad.extraction.ExtractionValidatorTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

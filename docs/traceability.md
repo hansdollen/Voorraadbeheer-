@@ -1,6 +1,6 @@
 # Traceability (gegenereerd door tools/trace_check.py)
 
-Fouten: 0 · gaten: 13
+Fouten: 0 · gaten: 12
 
 | F | T | AC | risk | status | tests | proof |
 |---|---|---|---|---|---|---|
@@ -64,7 +64,7 @@ Fouten: 0 · gaten: 13
 | F4 | T22 | AC56 | high | pass | 3 | broken-impl |
 | F4 | T22 | AC57 | mid | pass | 1 | broken-impl |
 | F4 | T24 | AC58 | mid | pass | 11 | n/a |
-| F7 | T25 | AC59 | mid | pending | 0 |  |
+| F7 | T25 | AC59 | mid | pass | 3 | broken-impl,n/a |
 | F7 | T1 | AC60 | high | pending | 0 |  |
 | F7 | T2 | AC61 | mid | pending | 0 |  |
 
@@ -74,7 +74,6 @@ Fouten: 0 · gaten: 13
 - [test] AC4 heeft geen test
 - [proof] AC29 (high) zonder niet-zwak bewijs
 - [test] AC33 heeft geen test
-- [test] AC59 heeft geen test
 - [test] AC60 heeft geen test
 - [test] AC61 heeft geen test
 - [test] TEST255 (backend/src/test/kotlin/nl/voorraad/extraction/ExtractionJob) zonder covers en zonder reden
@@ -83,4 +82,4 @@ Fouten: 0 · gaten: 13
 - [test] TEST270 (backend/src/test/kotlin/nl/voorraad/extraction/ImageNormaliz) zonder covers en zonder reden
 - [test] TEST271 (backend/src/test/kotlin/nl/voorraad/extraction/ImageNormaliz) zonder covers en zonder reden
 - [test] TEST272 (backend/src/test/kotlin/nl/voorraad/extraction/ImageNormaliz) zonder covers en zonder reden
-- [test] TEST364 (backend/src/test/kotlin/nl/voorraad/users/UserTransitionsTes) zonder covers en zonder reden
+- [test] TEST369 (backend/src/test/kotlin/nl/voorraad/users/UserTransitionsTes) zonder covers en zonder reden

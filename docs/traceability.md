@@ -1,6 +1,6 @@
 # Traceability (gegenereerd door tools/trace_check.py)
 
-Fouten: 0 · gaten: 35
+Fouten: 0 · gaten: 27
 
 | F | T | AC | risk | status | tests | proof |
 |---|---|---|---|---|---|---|
@@ -40,15 +40,15 @@ Fouten: 0 · gaten: 35
 | F4 | T15 | AC34 | high | pass | 2 | broken-impl |
 | F4 | T15 | AC35 | high | pass | 1 | broken-impl |
 | F4 | T15 | AC36 | high | pass | 3 | broken-impl |
-| F4 | T16 | AC37 | high | pending | 0 |  |
-| F4 | T16 | AC38 | high | pass | 2 | broken-impl |
-| F4 | T16 | AC39 | high | pending | 0 |  |
-| F4 | T16 | AC40 | high | pending | 0 |  |
-| F4 | T16 | AC41 | high | pending | 0 |  |
-| F4 | T16 | AC42 | high | pending | 0 |  |
-| F4 | T16 | AC43 | high | pending | 0 |  |
-| F4 | T16 | AC44 | high | pending | 0 |  |
-| F4 | T16 | AC45 | high | pending | 0 |  |
+| F4 | T16 | AC37 | high | pass | 1 | broken-impl |
+| F4 | T16 | AC38 | high | pass | 3 | broken-impl |
+| F4 | T16 | AC39 | high | pass | 1 | broken-impl |
+| F4 | T16 | AC40 | high | pass | 1 | broken-impl |
+| F4 | T16 | AC41 | high | pass | 2 | broken-impl |
+| F4 | T16 | AC42 | high | pass | 2 | broken-impl |
+| F4 | T16 | AC43 | high | pass | 2 | broken-impl,n/a |
+| F4 | T16 | AC44 | high | pass | 1 | broken-impl |
+| F4 | T16 | AC45 | high | pass | 1 | broken-impl |
 | F5 | T17 | AC46 | high | pending | 0 |  |
 | F5 | T17 | AC47 | high | pending | 0 |  |
 | F5 | T17 | AC48 | mid | pending | 0 |  |
@@ -74,14 +74,6 @@ Fouten: 0 · gaten: 35
 - [test] AC4 heeft geen test
 - [proof] AC29 (high) zonder niet-zwak bewijs
 - [test] AC33 heeft geen test
-- [test] AC37 heeft geen test
-- [test] AC39 heeft geen test
-- [test] AC40 heeft geen test
-- [test] AC41 heeft geen test
-- [test] AC42 heeft geen test
-- [test] AC43 heeft geen test
-- [test] AC44 heeft geen test
-- [test] AC45 heeft geen test
 - [test] AC46 heeft geen test
 - [test] AC47 heeft geen test
 - [test] AC48 heeft geen test
@@ -105,4 +97,4 @@ Fouten: 0 · gaten: 35
 - [test] TEST72 (backend/src/test/kotlin/nl/voorraad/extraction/ImageNormaliz) zonder covers en zonder reden
 - [test] TEST73 (backend/src/test/kotlin/nl/voorraad/extraction/ImageNormaliz) zonder covers en zonder reden
 - [test] TEST74 (backend/src/test/kotlin/nl/voorraad/extraction/ImageNormaliz) zonder covers en zonder reden
-- [test] TEST138 (backend/src/test/kotlin/nl/voorraad/users/UserTransitionsTes) zonder covers en zonder reden
+- [test] TEST152 (backend/src/test/kotlin/nl/voorraad/users/UserTransitionsTes) zonder covers en zonder reden

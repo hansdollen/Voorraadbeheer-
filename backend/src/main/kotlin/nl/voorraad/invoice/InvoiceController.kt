@@ -1,4 +1,4 @@
-// implements: [A1, A2, A3, A4, T11, T12, T15] — factuur-endpoints (A5-A7 volgen in T16-T17)
+// implements: [A1, A2, A3, A4, A5, T11, T12, T15, T16] — factuur-endpoints (A6-A7 volgen in T17)
 package nl.voorraad.invoice
 
 import nl.voorraad.auth.currentSessionUser
@@ -20,7 +20,7 @@ import java.util.UUID
 
 @RestController
 @RequestMapping("/api/invoices")
-class InvoiceController(private val uploads: UploadService, private val query: InvoiceQueryService, private val review: ReviewService) {
+class InvoiceController(private val uploads: UploadService, private val query: InvoiceQueryService, private val review: ReviewService, private val booking: BookingService) {
     @GetMapping
     fun list(
         @RequestParam(defaultValue = "0") page: Int,
@@ -35,6 +35,10 @@ class InvoiceController(private val uploads: UploadService, private val query: I
 
     @PutMapping("/{id}/lines")
     fun updateLines(@PathVariable id: UUID, @RequestBody body: LinesUpdate): InvoiceDetail = review.updateLines(id, currentSessionUser().userId, body)
+
+    @PostMapping("/{id}/book")
+    fun book(@PathVariable id: UUID, @RequestBody(required = false) body: BookRequest?): InvoiceDetail =
+        booking.book(id, currentSessionUser().userId, body ?: BookRequest())
 
     @PostMapping(consumes = [MediaType.MULTIPART_FORM_DATA_VALUE])
     fun upload(@RequestParam("file") file: MultipartFile): ResponseEntity<UploadResult> =

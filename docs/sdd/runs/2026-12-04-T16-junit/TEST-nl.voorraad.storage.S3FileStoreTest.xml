@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="nl.voorraad.storage.S3FileStoreTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-04T12:50:15.030Z" hostname="vm" time="24.766">
+  <properties/>
+  <testcase name="AC26: signed URL is 5:00 min geldig; daarna 403 (klok van de ondertekening 5 min terug)" classname="nl.voorraad.storage.S3FileStoreTest" time="0.367"/>
+  <testcase name="AC26: put/get/delete via S3; signed URL geeft het bestand met geforceerd content-type en inline" classname="nl.voorraad.storage.S3FileStoreTest" time="0.075"/>
+  <system-out><![CDATA[{"@timestamp":"2026-12-04T12:50:15.112339462Z","log":{"level":"INFO","logger":"tc.chrislusf/seaweedfs:3.97"},"process":{"pid":27497,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Creating container for image: chrislusf/seaweedfs:3.97","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T12:50:15.112945969Z","log":{"level":"INFO","logger":"org.testcontainers.utility.RegistryAuthLocator"},"process":{"pid":27497,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: chrislusf/seaweedfs:3.97, configFile: /root/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /root/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T12:50:15.213024804Z","log":{"level":"INFO","logger":"tc.chrislusf/seaweedfs:3.97"},"process":{"pid":27497,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Container chrislusf/seaweedfs:3.97 is starting: 7db6f8a5014d265087dee3ef52de823d5fd63a5384fb5fde5f892ce2f40a584c","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T12:50:38.458750140Z","log":{"level":"INFO","logger":"tc.chrislusf/seaweedfs:3.97"},"process":{"pid":27497,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Container chrislusf/seaweedfs:3.97 started in PT23.34643971S","ecs":{"version":"8.11"}}
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

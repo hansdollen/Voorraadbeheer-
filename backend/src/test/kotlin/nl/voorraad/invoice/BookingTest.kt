@@ -309,4 +309,27 @@ class BookingTest : SpringIT() {
         assertEquals(0, count("SELECT count(*) FROM audit_event WHERE entity_id = ?", id))
         assertEquals(BigDecimal.ZERO.toInt(), row("SELECT version FROM invoice WHERE id = ?", id)["version"])
     }
+
+    @Test
+    @DisplayName("A5: twee gelijktijdige boekingen van dezelfde factuur (zonder nummer) -> één 200, één 422; voorraad maar één keer verhoogd")
+    fun concurrentBooking() {
+        val c = ctx()
+        val p = product(c, "P")
+        val id = invoice(c, null, null, 100)
+        line(c, id, 1, "P", "1", 100, product = p, match = "confirmed", upp = "1")
+        // vertraagt de eerste boeking zodat de tweede er gegarandeerd tussen valt
+        sql("CREATE OR REPLACE FUNCTION test_slow_receipt() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN PERFORM pg_sleep(0.5); RETURN NEW; END $$")
+        sql("CREATE TRIGGER test_slow_receipt BEFORE INSERT ON stock_movement FOR EACH ROW EXECUTE FUNCTION test_slow_receipt()")
+        val pool = java.util.concurrent.Executors.newFixedThreadPool(2)
+        try {
+            val start = java.util.concurrent.CountDownLatch(1)
+            val results = (1..2).map { pool.submit<Int> { start.await(); book(c, id).andReturn().response.status } }
+            start.countDown()
+            assertEquals(listOf(200, 422), results.map { it.get() }.sorted())
+        } finally {
+            pool.shutdown()
+            sql("DROP TRIGGER test_slow_receipt ON stock_movement")
+        }
+        assertEquals(1, movements(id).size)
+    }
 }

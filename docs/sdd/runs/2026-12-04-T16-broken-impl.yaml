@@ -1,0 +1,25 @@
+- {break: "geen statuscheck", red: 1, tests: ["AC37/W1: som 102,00 vs 101,00 -> 422 'Totaal wijkt 100 cent "]}
+- {break: "geen duplicaatcheck", red: 1, tests: ['AC39/DR5: 2026-118 van L al geboekt -> 409 met link; andere ']}
+- {break: "duplicaat ook andere leverancier", red: 1, tests: ['AC39/DR5: 2026-118 van L al geboekt -> 409 met link; andere ']}
+- {break: "onopgeloste regel toegestaan", red: 1, tests: ['AC40/X6: productregel zonder koppeling of met AI-suggestie <']}
+- {break: "ai 0,59 toegestaan", red: 1, tests: ['AC40/X6: productregel zonder koppeling of met AI-suggestie <']}
+- {break: "genegeerde regel geblokkeerd", red: 1, tests: ['AC40/X6: productregel zonder koppeling of met AI-suggestie <']}
+- {break: "verzendregel geboekt", red: 1, tests: ['AC40/X6: productregel zonder koppeling of met AI-suggestie <']}
+- {break: "upp niet uit E7", red: 1, tests: ['AC41/W10: nitril M; artikel P upp 1, artikel C upp 2 -> fact']}
+- {break: "upp ontbreekt -> 1", red: 1, tests: ["AC42: nieuw artikel zonder aantal per verpakking -> 422 'Reg"]}
+- {break: "mismatch zonder bevestiging", red: 1, tests: ["AC37/W1: som 102,00 vs 101,00 -> 422 'Totaal wijkt 100 cent "]}
+- {break: "mismatch-audit verkeerd", red: 1, tests: ['AC38: mismatch + confirmMismatch=true -> booked + audit invo']}
+- {break: "creditnota niet negatief", red: 1, tests: ['AC43/X5: creditnota C 1 doos (upp 2) -> receipt -2']}
+- {break: "order_qty in voorraadeenheden", red: 2, tests: ['AC43/X5: creditnota C 1 doos (upp 2) -> receipt -2', 'AC41/W10: nitril M; artikel P upp 1, artikel C upp 2 -> fact']}
+- {break: "geen E7 leren", red: 3, tests: ["AC42: nieuw artikel zonder aantal per verpakking -> 422 'Reg", 'AC41/W10: nitril M; artikel P upp 1, artikel C upp 2 -> fact', "AC44/W2: nieuw product 'Filtek Supreme XTE A2' (sku 6033A2) "]}
+- {break: "E7 telt niet op", red: 1, tests: ['AC41/W10: nitril M; artikel P upp 1, artikel C upp 2 -> fact']}
+- {break: "meldingen niet afgehandeld", red: 1, tests: ["AC37/W1: som 102,00 vs 101,00 -> 422 'Totaal wijkt 100 cent "]}
+- {break: "booked_by niet gezet", red: 8, tests: ['AC40/X6: productregel zonder koppeling of met AI-suggestie <', 'AC43/X5: creditnota C 1 doos (upp 2) -> receipt -2', 'AC38: mismatch + confirmMismatch=true -> booked + audit invo', "AC37/W1: som 102,00 vs 101,00 -> 422 'Totaal wijkt 100 cent ", 'AC39/DR5: 2026-118 van L al geboekt -> 409 met link; andere ', "AC42: nieuw artikel zonder aantal per verpakking -> 422 'Reg", 'AC41/W10: nitril M; artikel P upp 1, artikel C upp 2 -> fact', "AC44/W2: nieuw product 'Filtek Supreme XTE A2' (sku 6033A2) "]}
+- {break: "prijs niet per voorraadeenheid", red: 1, tests: ['AC41/W10: nitril M; artikel P upp 1, artikel C upp 2 -> fact']}
+- {break: "bewegingen buiten transactie", red: 9, tests: ['AC45: databasefout bij regel 3 -> niets geboekt (één transac', 'AC40/X6: productregel zonder koppeling of met AI-suggestie <', 'AC43/X5: creditnota C 1 doos (upp 2) -> receipt -2', 'AC38: mismatch + confirmMismatch=true -> booked + audit invo', "AC37/W1: som 102,00 vs 101,00 -> 422 'Totaal wijkt 100 cent ", 'AC39/DR5: 2026-118 van L al geboekt -> 409 met link; andere ', "AC42: nieuw artikel zonder aantal per verpakking -> 422 'Reg", 'AC41/W10: nitril M; artikel P upp 1, artikel C upp 2 -> fact', "AC44/W2: nieuw product 'Filtek Supreme XTE A2' (sku 6033A2) "]}
+- {break: "upp-grens 0 toegestaan", red: 1, tests: ["AC42/DR8: aantal per verpakking 0 of leeg -> 'vul aantal per"]}
+- {break: "upp-grens 10001", red: 1, tests: ["AC42/DR8: aantal per verpakking 0 of leeg -> 'vul aantal per"]}
+- {break: "afronding naar beneden", red: 1, tests: ['AC41/DR8: merk P 10 doos x 1 = +10; merk C 5 doos x 2 = +10;']}
+- {break: "prijs afronding naar beneden", red: 1, tests: ['DR8: prijs per voorraadeenheid = prijs per besteleenheid / u']}
+- {break: "A4 regel toevoegen nummer overlapt", red: 1, tests: ["AC37/W1: som 102,00 vs 101,00 -> 422 'Totaal wijkt 100 cent "]}
+- {break: "geen rij-lock", red: 1, tests: ['A5: twee gelijktijdige boekingen van dezelfde factuur (zonde'], note: "na aanscherping (DV24)"}

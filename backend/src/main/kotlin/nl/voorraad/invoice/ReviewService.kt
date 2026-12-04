@@ -7,6 +7,8 @@ import nl.voorraad.audit.AuditService
 import nl.voorraad.common.ApiException
 import nl.voorraad.common.NotFoundException
 import nl.voorraad.common.UuidV7
+import nl.voorraad.product.PackConversion
+import nl.voorraad.product.PackProblem
 import nl.voorraad.tenant.TenantContext
 import nl.voorraad.tenant.TenantTx
 import org.springframework.http.HttpStatus
@@ -21,7 +23,7 @@ import java.util.UUID
 data class NewProduct(val name: String?, val categoryId: UUID?, val stockUnit: String?)
 
 data class LineEdit(
-    val lineNo: Int?, val quantity: BigDecimal? = null, val unitPriceCents: Long? = null, val lineTotalCents: Long? = null, val lineType: String? = null,
+    val lineNo: Int? = null, val add: Boolean? = null, val description: String? = null, val quantity: BigDecimal? = null, val unitPriceCents: Long? = null, val lineTotalCents: Long? = null, val lineType: String? = null,
     val productId: UUID? = null, val unitsPerPack: BigDecimal? = null, val newProduct: NewProduct? = null, val ignore: Boolean? = null,
 )
 
@@ -75,29 +77,31 @@ class ReviewService(
         }, invoiceId).associateBy { it.lineNo }
 
         edits.forEachIndexed { i, e -> validate(i, e, lines) }
-        if (edits.map { it.lineNo }.toSet().size != edits.size) throw bad("Regel staat dubbel in het verzoek", "lines")
+        val existingEdits = edits.filter { it.add != true }
+        if (existingEdits.map { it.lineNo }.toSet().size != existingEdits.size) throw bad("Regel staat dubbel in het verzoek", "lines")
+        if (lines.size + edits.count { it.add == true } > 200) throw bad("Te veel regels", "lines")
 
         val practiceId = TenantContext.current()
         val changed = mutableListOf<Int>()
+        var nextNo = (lines.keys.maxOrNull() ?: 0) + 1
         for ((i, e) in edits.withIndex()) {
-            val old = lines.getValue(e.lineNo!!)
-            var productId = old.productId
-            var status = old.matchStatus
-            var units = e.unitsPerPack ?: old.unitsPerPack
-            when {
-                e.ignore == true -> { productId = null; status = "ignored" }
-                e.productId != null -> {
-                    val ok = jdbc.queryForObject(
-                        "SELECT count(*) FROM product WHERE id = ? AND practice_id = ? AND status = 'active'", Long::class.java, e.productId, practiceId,
-                    )!! > 0
-                    if (!ok) throw rule("Onbekend product", "lines[$i].productId")
-                    productId = e.productId; status = "confirmed"
-                }
-                e.newProduct != null -> {
-                    productId = createProduct(userId, practiceId, e.newProduct, i); status = "new_product"
-                    units = e.unitsPerPack ?: BigDecimal.ONE
-                }
+            if (e.add == true) {
+                val no = nextNo++
+                val (productId, status, units) = resolveChoice(e, null, null, null, userId, practiceId, i)
+                jdbc.update(
+                    """
+                    INSERT INTO invoice_line (id, practice_id, invoice_id, line_no, raw_description, quantity, unit_price_cents, line_total_cents,
+                        line_type, product_id, match_status, units_per_pack, edited_by_user)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, true)
+                    """.trimIndent(),
+                    UuidV7.next(clock.millis()), practiceId, invoiceId, no, e.description!!.trim(), e.quantity, e.unitPriceCents, e.lineTotalCents,
+                    e.lineType, productId, status, units,
+                )
+                changed += no
+                continue
             }
+            val old = lines.getValue(e.lineNo!!)
+            val (productId, status, units) = resolveChoice(e, old.productId, old.matchStatus, old.unitsPerPack, userId, practiceId, i)
             val q = e.quantity ?: old.quantity
             val price = e.unitPriceCents ?: old.unitPriceCents
             val total = e.lineTotalCents ?: old.lineTotalCents
@@ -133,15 +137,42 @@ class ReviewService(
         return query.detail(invoiceId)
     }
 
+    /** Productkeuze: negeren, bestaand (eigen praktijk, actief) of nieuw; anders blijft de huidige koppeling. */
+    private fun resolveChoice(
+        e: LineEdit, productId: UUID?, status: String?, units: BigDecimal?, userId: UUID, practiceId: UUID, i: Int,
+    ): Triple<UUID?, String?, BigDecimal?> = when {
+        e.ignore == true -> Triple(null, "ignored", e.unitsPerPack ?: units)
+        e.productId != null -> {
+            // FK naar product negeert RLS: praktijk hier expliciet controleren (DV23)
+            val ok = jdbc.queryForObject(
+                "SELECT count(*) FROM product WHERE id = ? AND practice_id = ? AND status = 'active'", Long::class.java, e.productId, practiceId,
+            )!! > 0
+            if (!ok) throw rule("Onbekend product", "lines[$i].productId")
+            Triple(e.productId, "confirmed", e.unitsPerPack ?: units)
+        }
+        e.newProduct != null -> Triple(createProduct(userId, practiceId, e.newProduct, i), "new_product", e.unitsPerPack ?: BigDecimal.ONE)
+        else -> Triple(productId, status, e.unitsPerPack ?: units)
+    }
+
     private fun validate(i: Int, e: LineEdit, lines: Map<Int, Line>) {
         val f = "lines[$i]"
-        val no = e.lineNo ?: throw bad("Verplicht veld ontbreekt", "$f.lineNo")
-        if (no !in lines) throw bad("Onbekend regelnummer", "$f.lineNo")
+        if (e.add == true) {
+            if (e.description.isNullOrBlank() || e.description.trim().length > 500) throw bad("Omschrijving is verplicht (max 500 tekens)", "$f.description")
+            if (e.quantity == null) throw bad("Verplicht veld ontbreekt", "$f.quantity")
+            if (e.lineType == null) throw bad("Verplicht veld ontbreekt", "$f.lineType")
+        } else {
+            val no = e.lineNo ?: throw bad("Verplicht veld ontbreekt", "$f.lineNo")
+            if (no !in lines) throw bad("Onbekend regelnummer", "$f.lineNo")
+        }
         e.quantity?.let { if (it.abs() > MAX_QTY || it.stripTrailingZeros().scale() > 3) throw bad("Aantal moet tussen -10.000 en 10.000 liggen (max 3 decimalen)", "$f.quantity") }
         e.unitPriceCents?.let { if (it !in 0..MAX_CENTS) throw bad("Prijs moet tussen 0 en 100.000 EUR liggen", "$f.unitPriceCents") }
         e.lineTotalCents?.let { if (it !in -MAX_CENTS..MAX_CENTS) throw bad("Regeltotaal buiten bereik", "$f.lineTotalCents") }
         e.lineType?.let { if (it !in LINE_TYPES) throw bad("Onbekend regeltype", "$f.lineType") }
-        e.unitsPerPack?.let { if (it.signum() <= 0 || it > MAX_QTY || it.stripTrailingZeros().scale() > 6) throw bad("Eenheden per verpakking moet groter dan 0 en hoogstens 10.000 zijn", "$f.unitsPerPack") }
+        when (PackConversion.problem(e.unitsPerPack ?: BigDecimal.ONE)) {
+            PackProblem.MISSING -> throw rule("Vul aantal per verpakking in", "$f.unitsPerPack") // DR8/AC42: 0 -> 422
+            PackProblem.OUT_OF_RANGE -> throw bad("Aantal per verpakking moet hoogstens 10.000 zijn (max 6 decimalen)", "$f.unitsPerPack")
+            null -> {}
+        }
         if (listOf(e.productId != null, e.newProduct != null, e.ignore == true).count { it } > 1) {
             throw bad("Kies één: bestaand product, nieuw product of negeren", f)
         }

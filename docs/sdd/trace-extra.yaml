@@ -1,5 +1,6 @@
 # implements: [T2] — handmatige feiten voor de trace (trace.md 'Manual facts'), toegepast door tools/trace_gen/post.py
 red_run:
+  backend/src/test/kotlin/nl/voorraad/invoice/ReversalTest.kt: {date: 2026-12-04, hash: a7f5f76f528d4aed, result: '3/3 rood: A6/A7 bestaan nog niet (404)', log: docs/sdd/runs/2026-12-04-red-T17}
   backend/src/test/kotlin/nl/voorraad/invoice/BookingTest.kt: {date: 2026-12-04, hash: fb186b8bd6224d0f, result: '13/13 rood: PackConversion TODO, A5 bestaat nog niet (404)', log: docs/sdd/runs/2026-12-04-red-T16}
   backend/src/test/kotlin/nl/voorraad/product/PackConversionTest.kt: {date: 2026-12-04, hash: c04ad89758fa5889, result: '13/13 rood: PackConversion TODO, A5 bestaat nog niet (404)', log: docs/sdd/runs/2026-12-04-red-T16}
   backend/src/test/kotlin/nl/voorraad/invoice/ReviewTest.kt: {date: 2026-12-04, hash: 30077da6a8902ffe, result: '10/10 rood: LineMatcher TODO, A4 bestaat nog niet (404)', log: docs/sdd/runs/2026-12-04-red-T15}

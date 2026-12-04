@@ -17,6 +17,7 @@ red_run:
   backend/src/test/kotlin/nl/voorraad/auth/HibpAdapterTest.kt: {date: 2026-12-04, hash: d33130a987b29000, result: 'rood: compileert niet (LoginRateLimiter, PasswordPolicy, HibpBreachedPasswords ontbreken)', log: docs/sdd/runs/2026-12-04-red-T6.log}
   backend/src/test/kotlin/nl/voorraad/auth/MfaTest.kt: {date: 2026-12-04, hash: 33a9ca9ba151d23d, result: 'rood: compileert niet (Totp, SecretCrypto ontbreken)', log: docs/sdd/runs/2026-12-04-red-T7.log}
   backend/src/test/kotlin/nl/voorraad/auth/InviteResetTest.kt: {date: 2026-12-04, hash: 50ca6d0e646a3f0d, result: 'rood: compileert niet (InviteService, StubMail ontbreken)', log: docs/sdd/runs/2026-12-04-red-T8.log}
+  backend/src/test/kotlin/nl/voorraad/traps/SelfInvocationTest.kt: {date: 2026-12-04, hash: 4c754a256aa692f6, result: 'rood met ingebrachte self-call TokenWriter.sendReset -> complete', log: docs/sdd/runs/2026-12-04-red-selfinvocation.log}
 deferred:
   F8: {batch: B2, reason: 'DV2 akkoord Hans 2026-12-04'}
 broken_impl:
@@ -25,5 +26,7 @@ broken_impl:
   - {date: 2026-12-04, break: "invoice_sha_uq niet uniek", red: ["AC2: zelfde sha256 twee keer -> unique violation"], log: docs/sdd/runs/2026-12-04-broken-impl-AC2.log}
   - {date: 2026-12-04, phase: P2, source: docs/sdd/runs/2026-12-04-T6-broken-impl.yaml, summary: "9 breuken T6 (limiet, blokkade, sessiegrenzen, CSRF, deactivatie, argon2, gelekt, lengte): elk rood"}
   - {date: 2026-12-04, phase: P2, source: docs/sdd/runs/2026-12-04-T7-broken-impl.yaml, summary: "5 breuken T7 (venster, MFA-poort, versleuteling, limiet, R1-plicht): elk rood"}
+  - {date: 2026-12-04, phase: P2, source: docs/sdd/runs/2026-12-04-T8-broken-impl.yaml, summary: "4 breuken T8; 'token herbruikbaar' gelijkwaardig: tweede laag (UPDATE ... used_at IS NULL) weigert hergebruik al"}
 accepted_changes:
   backend/src/test/kotlin/nl/voorraad/tenant/TenantArchitectureTest.kt: {hash: d219a94faeb5b704, deviation: DV7}
+  backend/src/test/kotlin/nl/voorraad/tenant/RlsTest.kt: {hash: a28ebfe1ecbb7f8e, deviation: DV12}

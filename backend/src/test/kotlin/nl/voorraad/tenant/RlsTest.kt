@@ -17,7 +17,7 @@ class RlsTest {
     /** Elke tabel met practice_id (tenant-tabellen). category apart: systeemlijst is gedeeld. */
     private val tenantTables = listOf(
         "app_user", "supplier", "invoice", "invoice_line", "product", "supplier_article",
-        "stock_movement", "stock_count", "consumption_estimate", "alert", "audit_event",
+        "stock_movement", "stock_count", "consumption_estimate", "alert", "audit_event", "auth_token",
     )
 
     private fun Connection.count(sql: String): Int = createStatement().executeQuery(sql).use { it.next(); it.getInt(1) }

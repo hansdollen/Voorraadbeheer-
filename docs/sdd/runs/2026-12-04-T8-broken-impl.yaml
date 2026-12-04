@@ -1,0 +1,4 @@
+- {break: "uitnodiging 73 uur", red: 1, tests: ['AC17: op 72:00 verlopen; tweede gebruik van een token ongeld']}
+- {break: "token herbruikbaar", red: 0, tests: []}
+- {break: "reset ook voor gedeactiveerd", red: 1, tests: ['AC18/TH13: gedeactiveerde gebruiker krijgt geen reset-mail (']}
+- {break: "reset 61 minuten", red: 1, tests: ['AC18: reset-token 59:59 geldig, 60:00 verlopen; na reset inl']}

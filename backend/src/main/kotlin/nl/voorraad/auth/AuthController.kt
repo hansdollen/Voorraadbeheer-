@@ -60,3 +60,28 @@ class AuthController(private val auth: AuthService) {
         contextRepository.saveContext(ctx, req, res)
     }
 }
+
+data class TokenPasswordRequest(@field:NotBlank @field:Size(max = 64) val token: String, @field:NotBlank @field:Size(max = 200) val password: String)
+data class ResetRequest(@field:NotBlank @field:Size(max = 254) val email: String)
+
+@RestController
+@RequestMapping("/api/auth")
+class InviteController(private val invites: nl.voorraad.auth.InviteService) {
+    @PostMapping("/accept-invite")
+    fun accept(@Valid @RequestBody body: TokenPasswordRequest): ResponseEntity<Void> {
+        invites.acceptInvite(body.token, body.password)
+        return ResponseEntity.noContent().build()
+    }
+
+    @PostMapping("/reset-request")
+    fun resetRequest(@Valid @RequestBody body: ResetRequest): ResponseEntity<Map<String, String>> {
+        invites.requestReset(body.email)
+        return ResponseEntity.accepted().body(mapOf("message" to "Als dit adres bij ons bekend is, ontvang je een mail"))
+    }
+
+    @PostMapping("/reset")
+    fun reset(@Valid @RequestBody body: TokenPasswordRequest): ResponseEntity<Void> {
+        invites.reset(body.token, body.password)
+        return ResponseEntity.noContent().build()
+    }
+}

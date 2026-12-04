@@ -1,6 +1,6 @@
 # Traceability (gegenereerd door tools/trace_check.py)
 
-Fouten: 0 · gaten: 50
+Fouten: 0 · gaten: 48
 
 | F | T | AC | risk | status | tests | proof |
 |---|---|---|---|---|---|---|
@@ -15,13 +15,13 @@ Fouten: 0 · gaten: 50
 | F7 | T5 | AC9 | high | pass | 1 | broken-impl |
 | F1 | T9 | AC10 | mid | pending | 0 |  |
 | F1 | T6 | AC11 | high | pass | 3 | broken-impl |
-| F1 | T6 | AC12 | high | pass | 4 | broken-impl,n/a |
+| F1 | T6 | AC12 | high | pass | 5 | broken-impl,n/a |
 | F1 | T6 | AC13 | high | pass | 1 | broken-impl |
 | F1 | T6 | AC14 | high | pass | 2 | broken-impl |
 | F1 | T7 | AC15 | high | pass | 3 | broken-impl,n/a |
 | F1 | T7 | AC16 | high | pass | 3 | broken-impl,n/a |
-| F1 | T8 | AC17 | high | pending | 0 |  |
-| F1 | T8 | AC18 | high | pending | 0 |  |
+| F1 | T8 | AC17 | high | pass | 4 | broken-impl,n/a |
+| F1 | T8 | AC18 | high | pass | 3 | broken-impl,n/a |
 | F1 | T9 | AC19 | high | pending | 0 |  |
 | F1 | T9 | AC20 | high | pass | 1 | broken-impl |
 | F2 | T11 | AC21 | high | pending | 0 |  |
@@ -75,8 +75,6 @@ Fouten: 0 · gaten: 50
 - [test] AC6 heeft geen test
 - [test] AC7 heeft geen test
 - [test] AC10 heeft geen test
-- [test] AC17 heeft geen test
-- [test] AC18 heeft geen test
 - [test] AC19 heeft geen test
 - [test] AC21 heeft geen test
 - [test] AC22 heeft geen test

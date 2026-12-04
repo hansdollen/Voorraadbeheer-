@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="nl.voorraad.extraction.ClaudeExtractorContractTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-04T11:52:31.969Z" hostname="vm" time="3.943">
+  <properties/>
+  <testcase name="AC27: stop_reason refusal en max_tokens -&gt; extraction_failed (niet opnieuw), nooit ruwe vendortekst" classname="nl.voorraad.extraction.ClaudeExtractorContractTest" time="1.863"/>
+  <testcase name="AC27: 400 -&gt; failed zonder retry, zonder vendortekst" classname="nl.voorraad.extraction.ClaudeExtractorContractTest" time="0.02"/>
+  <testcase name="AC27: 200 -&gt; ruwe JSON volgens schema; verzoek = claude-opus-5-5, adaptive thinking, effort medium, JSON-schema, fallbacks default, PDF als document-blok" classname="nl.voorraad.extraction.ClaudeExtractorContractTest" time="0.042"/>
+  <testcase name="AC27: afbeelding gaat als JPEG-beeldblok (genormaliseerd), niet als document" classname="nl.voorraad.extraction.ClaudeExtractorContractTest" time="0.605"/>
+  <testcase name="AC27: StubExtractor geeft hetzelfde contract (Ok met prompt-versie) zonder netwerk" classname="nl.voorraad.extraction.ClaudeExtractorContractTest" time="0.002"/>
+  <testcase name="AC27: 429 en 500 -&gt; opnieuw geprobeerd (SDK, max 2 retries); daarna retryable fout zonder vendortekst" classname="nl.voorraad.extraction.ClaudeExtractorContractTest" time="0.079"/>
+  <system-out><![CDATA[11:52:35.176 [Test worker] WARN nl.voorraad.extraction.ClaudeExtractor -- extractie mislukt: AI-dienst gaf status 400
+11:52:35.887 [Test worker] WARN nl.voorraad.extraction.ClaudeExtractor -- extractie mislukt: AI-dienst gaf status 500
+11:52:35.912 [Test worker] WARN nl.voorraad.extraction.ClaudeExtractor -- extractie mislukt: AI-dienst gaf status 429
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

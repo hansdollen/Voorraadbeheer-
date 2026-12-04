@@ -1,0 +1,179 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "supplier_name": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "supplier_vat": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "invoice_number": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "invoice_date": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "is_credit_note": {
+      "type": "boolean"
+    },
+    "currency": {
+      "type": "string"
+    },
+    "total_excl_cents": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "vat_cents": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "total_incl_cents": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "line_no": {
+            "type": "integer"
+          },
+          "description": {
+            "type": "string"
+          },
+          "supplier_sku": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "quantity": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "unit": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "unit_price_cents": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "discount_cents": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "line_total_cents": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "vat_rate": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "line_type": {
+            "type": "string",
+            "enum": [
+              "product",
+              "shipping",
+              "discount",
+              "deposit",
+              "other"
+            ]
+          },
+          "category_suggestion": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "product_match": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "product_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "confidence": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "product_id",
+              "confidence"
+            ]
+          }
+        },
+        "required": [
+          "line_no",
+          "description",
+          "supplier_sku",
+          "quantity",
+          "unit",
+          "unit_price_cents",
+          "discount_cents",
+          "line_total_cents",
+          "vat_rate",
+          "line_type",
+          "category_suggestion",
+          "product_match"
+        ]
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "supplier_name",
+    "supplier_vat",
+    "invoice_number",
+    "invoice_date",
+    "is_credit_note",
+    "currency",
+    "total_excl_cents",
+    "vat_cents",
+    "total_incl_cents",
+    "lines",
+    "warnings"
+  ]
+}

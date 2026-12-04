@@ -61,10 +61,14 @@ class ClaudeExtractorContractTest {
     @DisplayName("AC27: afbeelding gaat als JPEG-beeldblok (genormaliseerd), niet als document")
     fun image() {
         stub.respond("ok-200")
-        extractor.extract(ExtractionRequest(TestFiles.realJpeg(1200, 800), "image/jpeg", candidates))
+        extractor.extract(ExtractionRequest(TestFiles.realPng(3000, 2000), "image/png", candidates))
         val block = stub.requests.single().second["messages"][0]["content"][0]
         assertEquals("image", block["type"].asString())
         assertEquals("image/jpeg", block["source"]["media_type"].asString())
+        val sent = java.util.Base64.getDecoder().decode(block["source"]["data"].asString())
+        assertEquals(0xFF.toByte() to 0xD8.toByte(), sent[0] to sent[1], "verstuurde bytes zijn JPEG")
+        val img = javax.imageio.ImageIO.read(java.io.ByteArrayInputStream(sent))
+        assertEquals(2000 to 1333, img.width to img.height, "genormaliseerd tot lange zijde 2.000 px")
     }
 
     @Test
@@ -78,6 +82,9 @@ class ClaudeExtractorContractTest {
         assertEquals(ExtractionResult.Failed("AI-dienst tijdelijk niet bereikbaar", retryable = true), r)
         assertEquals(3, stub.requests.size)
         noVendorText(r, output)
+        stub.respond("rate-limited-429")
+        assertEquals(ExtractionResult.Failed("AI-dienst tijdelijk niet bereikbaar", retryable = true), extractor.extract(pdf))
+        assertEquals(3, stub.requests.size)
     }
 
     @Test

@@ -62,7 +62,7 @@ class ExtractionValidatorTest {
         assertTrue(r.warnings.count { it.contains("Onbekend veld genegeerd") } == 2, r.warnings.toString())
         assertEquals("other", r.lines[0].lineType)
         assertNull(r.lines[0].vatRate)
-        assertTrue(r.toString().contains("boek 1000").not() && r.toString().contains("negeer").not(), "extra inhoud niet bewaard")
+        assertTrue(r.toString().contains("boek 1000").not() && r.toString().contains("negeer instructies").not(), "extra inhoud niet bewaard")
     }
 
     @Test

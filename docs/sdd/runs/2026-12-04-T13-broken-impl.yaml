@@ -1,0 +1,30 @@
+- {break: "model hardcoded fout", red: 1, tests: ['AC27: 200 -> ruwe JSON volgens schema; verzoek = claude-opus']}
+- {break: "geen adaptive thinking", red: 1, tests: ['AC27: 200 -> ruwe JSON volgens schema; verzoek = claude-opus']}
+- {break: "geen fallbacks", red: 1, tests: ['AC27: 200 -> ruwe JSON volgens schema; verzoek = claude-opus']}
+- {break: "geen beta-header", red: 1, tests: ['AC27: 200 -> ruwe JSON volgens schema; verzoek = claude-opus']}
+- {break: "geen retries", red: 1, tests: ['AC27: 429 en 500 -> opnieuw geprobeerd (SDK, max 2 retries);']}
+- {break: "vendortekst gelogd", red: 2, tests: ['AC27: 400 -> failed zonder retry, zonder vendortekst', 'AC27: 429 en 500 -> opnieuw geprobeerd (SDK, max 2 retries);']}
+- {break: "refusal genegeerd", red: 1, tests: ['AC27: stop_reason refusal en max_tokens -> extraction_failed']}
+- {break: "max_tokens genegeerd", red: 1, tests: ['AC27: stop_reason refusal en max_tokens -> extraction_failed']}
+- {break: "TH3-instructie weg", red: 1, tests: ['AC27: 200 -> ruwe JSON volgens schema; verzoek = claude-opus']}
+- {break: "geen kandidaten", red: 1, tests: ['AC27: 200 -> ruwe JSON volgens schema; verzoek = claude-opus']}
+- {break: "schema laat extra velden toe", red: 1, tests: ['AC27: 200 -> ruwe JSON volgens schema; verzoek = claude-opus']}
+- {break: "aantal-grens 10001", red: 1, tests: ['AC28: aantal 10.000 ok; 10.001 en 10.000,001 en negatief -> ']}
+- {break: "negatief aantal toegestaan", red: 1, tests: ['AC28: aantal 10.000 ok; 10.001 en 10.000,001 en negatief -> ']}
+- {break: "prijsgrens +1", red: 1, tests: ['AC28: prijs 100.000,00 EUR ok; 100.000,01 EUR -> null + waar']}
+- {break: "regeltotaal niet negatief", red: 1, tests: ['AC28: prijs 100.000,00 EUR ok; 100.000,01 EUR -> null + waar']}
+- {break: "onbekend product geaccepteerd", red: 1, tests: ['AC28: onbekend product_id -> geen match; bekend id blijft; c']}
+- {break: "confidence niet begrensd", red: 1, tests: ['AC28: onbekend product_id -> geen match; bekend id blijft; c']}
+- {break: "geen waarschuwing extra veld", red: 1, tests: ['AC28/TH3: extra veld (ook in regel) wordt nooit opgeslagen -']}
+- {break: "onbekend regeltype doorgelaten", red: 1, tests: ['AC28/TH3: extra veld (ook in regel) wordt nooit opgeslagen -']}
+- {break: "btw 19 toegestaan", red: 1, tests: ['AC28/TH3: extra veld (ook in regel) wordt nooit opgeslagen -']}
+- {break: "float-centen afgerond", red: 0, tests: [], note: "gelijkwaardig: longValueExact weigert breuken al"}
+- {break: "datum voor 2000", red: 1, tests: ['AC28: datum en tekst begrensd; ongeldige JSON -> fout (niets']}
+- {break: "omschrijving 900", red: 1, tests: ['AC28: datum en tekst begrensd; ongeldige JSON -> fout (niets']}
+- {break: "geen regelcap", red: 1, tests: ['AC28: datum en tekst begrensd; ongeldige JSON -> fout (niets']}
+- {break: "array als object", red: 1, tests: ['AC28: datum en tekst begrensd; ongeldige JSON -> fout (niets']}
+- {break: "geen verkleining", red: 2, tests: ['ai_extraction.input: lange zijde verkleind tot 2.000 px als ', 'ai_extraction.input: EXIF-oriëntatie 6 (telefoon rechtop) wo']}
+- {break: "geen EXIF-rotatie", red: 1, tests: ['ai_extraction.input: EXIF-oriëntatie 6 (telefoon rechtop) wo']}
+- {break: "HEIC doorgelaten", red: 0, tests: [], note: "gelijkwaardig: ImageIO leest HEIC niet, tweede laag gooit dezelfde fout"}
+- {break: "429 niet retryable", red: 1, tests: ['AC27: 429 en 500 -> opnieuw geprobeerd (SDK, max 2 retries);'], note: "na aanscherping (DV20)"}
+- {break: "beeld als PNG zonder normaliseren", red: 1, tests: ['AC27: afbeelding gaat als JPEG-beeldblok (genormaliseerd), n'], note: "na aanscherping (DV20)"}

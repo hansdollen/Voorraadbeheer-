@@ -58,5 +58,7 @@ voorraad:
     secret-key: ${VOORRAAD_S3_SECRET_KEY:}
   extraction:
     model: claude-opus-5-5
+    adapter: ${VOORRAAD_EXTRACTION_ADAPTER:claude}
+    base-url: ${VOORRAAD_EXTRACTION_BASE_URL:}
   breached-passwords: ${VOORRAAD_BREACHED_PASSWORDS:hibp}
   totp-key: ${VOORRAAD_TOTP_KEY}

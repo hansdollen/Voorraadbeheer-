@@ -42,7 +42,10 @@ broken_impl:
   - {date: 2026-12-04, phase: P2, source: docs/sdd/runs/2026-12-04-T10-broken-impl.yaml, summary: "15 breuken T10 (rollen in tabel, regels in SecurityConfig, 403-melding, ontbrekende routes, auditbewaker, sortering/datum/paginagrootte A26): alle gevangen; 1 pas na aanscherping (DV15), 1 gelijkwaardig (compileert niet)"}
   - {date: 2026-12-04, phase: P2, source: docs/sdd/runs/2026-12-04-T11-broken-impl.yaml, summary: "16 breuken T11 (grenzen 20 MB/10 p/40 MP, type uit magic bytes, JS/HTML, duplicaat na reverse, uurlimiet, soft cap, tijdzone, signed URL): 14 gevangen (1 na aanscherping), 1 gelijkwaardig, 1 niet testbaar tegen SeaweedFS (DV17, staging-smoke T25)"}
   - {date: 2026-12-04, phase: P2, source: docs/sdd/runs/2026-12-04-T12-broken-impl.yaml, summary: "10 breuken T12 (paginagrootte, sortering, NULLS, filters, regelvolgorde, duplicaat-hints, URL-geldigheid): alle gevangen"}
+  - {date: 2026-12-04, phase: P2, source: docs/sdd/runs/2026-12-04-T13-broken-impl.yaml, summary: "30 breuken T13 (modelparameters, retries 429/5xx, vendortekst in log, refusal/max_tokens, TH3-prompt, schema, validatorgrenzen, beeldnormalisatie): 28 gevangen (2 na aanscherping, DV20), 2 gelijkwaardig"}
 accepted_changes:
+  backend/src/test/kotlin/nl/voorraad/extraction/ClaudeExtractorContractTest.kt: {hash: 56c7834c17e2b1f1, deviation: DV20}
+  backend/src/test/kotlin/nl/voorraad/extraction/ExtractionValidatorTest.kt: {hash: 44a5f266477a90ab, deviation: DV19}
   backend/src/test/kotlin/nl/voorraad/storage/S3FileStoreTest.kt: {hash: d3db99461e9f3cf1, deviation: DV17}
   backend/src/test/kotlin/nl/voorraad/invoice/UploadTest.kt: {hash: 42e3e8b720ab9d11, deviation: "DV16,DV17"}
   backend/src/test/kotlin/nl/voorraad/audit/AuditReadTest.kt: {hash: 9fe2593e1e2aebe4, deviation: DV15}

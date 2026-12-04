@@ -16,7 +16,7 @@ class CspFileOriginTest : SpringIT() {
     @Autowired lateinit var mvc: MockMvc
 
     @Test
-    @DisplayName("TH11: CSP heeft img-src en frame-src met alleen 'self' + bestands-origin; geen unsafe-inline; object-src none")
+    @DisplayName("AC55 TH11: CSP heeft img-src en frame-src met alleen 'self' + bestands-origin; geen unsafe-inline; object-src none")
     fun csp() {
         val csp = mvc.perform(get("/api/auth/csrf")).andReturn().response.getHeader("Content-Security-Policy")!!
         val parts = csp.split(";").map { it.trim() }

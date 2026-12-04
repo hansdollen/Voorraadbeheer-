@@ -98,7 +98,7 @@ describe('S2 facturen', () => {
     expect(([...el.querySelectorAll('button')].find((b) => b.textContent?.includes('Volgende')) as HTMLButtonElement).disabled).toBe(true);
   });
 
-  it('camera-invoer en bestandskeuze aanwezig en toegankelijk', async () => {
+  it('AC54: camera-invoer en bestandskeuze aanwezig en toegankelijk', async () => {
     const { el } = await open();
     const cam = el.querySelector('input#camera') as HTMLInputElement;
     expect(cam.getAttribute('accept')).toBe('image/*');
@@ -110,7 +110,7 @@ describe('S2 facturen', () => {
     expect(el.querySelector('label[for=bestand]')?.textContent).toContain('Bestand kiezen');
   });
 
-  it('slepen: twee bestanden na elkaar; resultaat per bestand; duplicaat met link; lijst + teller ververst', async () => {
+  it('AC54: slepen: twee bestanden na elkaar; resultaat per bestand; duplicaat met link; lijst + teller ververst', async () => {
     const { f, el } = await open();
     const zone = el.querySelector('.dropzone') as HTMLElement;
     const a = new File(['%PDF-1.7'], 'a.pdf', { type: 'application/pdf' });
@@ -147,7 +147,7 @@ describe('S2 facturen', () => {
     http.expectNone({ method: 'POST', url: '/api/invoices' });
   });
 
-  it('ververst automatisch zolang er een factuur gelezen wordt, stopt daarna', async () => {
+  it('AC54: ververst automatisch zolang er een factuur gelezen wordt, stopt daarna', async () => {
     const { f } = await open([row({ status: 'extracting' })]);
     expect(scheduled.length).toBe(1);
     scheduled[0]!();

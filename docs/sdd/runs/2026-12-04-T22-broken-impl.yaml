@@ -1,0 +1,63 @@
+# T22 opzettelijke breuken: decimaal rekenen, conceptmodel, concept-opslag, 401, combobox, S3-scherm, backend productinfo/CSP/OpenAPI
+- {break: "HALF_UP -> afkappen", red: 2, tests: ['multiplyDecimal (HALF_UP, scale 3 zoals PackConversion) > 1.0005 x 1 =', 'multiplyDecimal (HALF_UP, scale 3 zoals PackConversion) > -1.0005 x 1 ']}
+- {break: "HALF_UP negatief naar nul", red: 1, tests: ['multiplyDecimal (HALF_UP, scale 3 zoals PackConversion) > -1.0005 x 1 ']}
+- {break: "centen via float", red: 0, tests: [], note: "overleefde; test aangescherpt (DV29)"}
+- {break: "centen via float (opnieuw)", red: 0, tests: [], note: "gelijkwaardig binnen het bereik: met hooguit 2 decimalen en onder 2^53 centen geeft float hier geen waarneembaar verschil; test op de grens toegevoegd"}
+- {break: "euro 3 decimalen", red: 1, tests: ['eurosToCents > meer dan 2 decimalen -> fout; leeg -> null']}
+- {break: "badge AI zonder percentage", red: 1, tests: ['badge (DR6) > auto, AI met percentage, nieuw, bevestigd, genegeerd, ge']}
+- {break: "AI onder drempel telt als gekoppeld", red: 1, tests: ['blockers (AC40, AC42) > productregel zonder product; AI < 0,60 niet vo']}
+- {break: "geen upp-blokkade", red: 1, tests: ['blockers (AC40, AC42) > productregel zonder product; AI < 0,60 niet vo']}
+- {break: "geen aantal-blokkade", red: 1, tests: ['blockers (AC40, AC42) > productregel zonder product; AI < 0,60 niet vo']}
+- {break: "verzendregel moet product hebben", red: 1, tests: ['blockers (AC40, AC42) > productregel zonder product; AI < 0,60 niet vo']}
+- {break: "nieuw product zonder categorie ok", red: 1, tests: ['blockers (AC40, AC42) > genegeerde regel en nieuw product met naam/cat']}
+- {break: "alle regels meesturen", red: 1, tests: ['toUpdate (A4): alleen gewijzigde regels, met versie > ongewijzigd -> g']}
+- {break: "5.000 vs 5 als wijziging", red: 0, tests: [], note: "overleefde; test aangescherpt (DV29)"}
+- {break: "5.000 vs 5 als wijziging (opnieuw)", red: 1, tests: ['toUpdate (A4): alleen gewijzigde regels, met versie > "5.000" van de s']}
+- {break: "AI-bevestiging niet verstuurd", red: 0, tests: [], note: "overleefde; test aangescherpt (DV29)"}
+- {break: "AI-bevestiging niet verstuurd (opnieuw)", red: 1, tests: ['toUpdate (A4): alleen gewijzigde regels, met versie > AI-voorstel onde']}
+- {break: "tolerantie zonder max 5", red: 1, tests: ['sumState (DR4) > tolerantie maximaal 5 ct, ook bij 8 regels']}
+- {break: "som met ontbrekend regeltotaal als 0", red: 1, tests: ['sumState (DR4) > ok binnen tolerantie (1 ct per regel, max 5), mismatc']}
+- {break: "omrekening via float", red: 0, tests: [], note: "overleefde; test aangescherpt (DV29)"}
+- {break: "omrekening via float (opnieuw)", red: 1, tests: ['conversionText (DR8, live omrekening) > "5 doos × 100 = 500 stuk"; dec']}
+- {break: "concept van andere versie", red: 1, tests: ['draft-store > andere versie (iemand anders wijzigde) -> geen concept, ']}
+- {break: "concept-opslag gooit", red: 1, tests: ['draft-store > opslag niet beschikbaar of kapot -> geen crash']}
+- {break: "401 op auth ook redirect", red: 1, tests: ['unauthorizedInterceptor > 401 op /api/auth/* (login, sessie-check, MFA']}
+- {break: "401 zonder terug-url", red: 1, tests: ['unauthorizedInterceptor > 401 op een API-call -> sessie null, naar /in']}
+- {break: "401 sessie blijft", red: 1, tests: ['unauthorizedInterceptor > 401 op een API-call -> sessie null, naar /in']}
+- {break: "zoeken zonder debounce", red: 1, tests: ['ProductPicker > zoekt pas na de debounce en met minstens 2 tekens; too']}
+- {break: "geen aria-activedescendant", red: 1, tests: ['ProductPicker > pijltjes + Enter kiest; aria-activedescendant volgt; E']}
+- {break: "Esc sluit niet", red: 1, tests: ['ProductPicker > pijltjes + Enter kiest; aria-activedescendant volgt; E']}
+- {break: "nieuw product zonder suggestie", red: 1, tests: ['ProductPicker > "Nieuw product" geeft de getypte naam, of de omschrijv']}
+- {break: "boeken zonder eerst opslaan", red: 1, tests: ['(build faalt)'], note: "breuk zelf typte fout, telt niet"}
+- {break: "boeken zonder eerst opslaan (opnieuw)", red: 2, tests: ['S3 factuur controleren > aantal en per verpakking wijzigen: live omrek', 'S3 factuur controleren > 409 bij opslaan -> melding "Iemand anders..."']}
+- {break: "mismatch zonder dialoog", red: 1, tests: ['S3 factuur controleren > verschil in totaal -> bevestigingsdialoog met']}
+- {break: "confirmMismatch altijd false", red: 1, tests: ['S3 factuur controleren > verschil in totaal -> bevestigingsdialoog met']}
+- {break: "409 zonder herladen", red: 1, tests: ['S3 factuur controleren > 409 bij opslaan -> melding "Iemand anders..."']}
+- {break: "reden niet verplicht", red: 1, tests: ['S3 factuur controleren > afwijzen: reden verplicht; daarna POST reject']}
+- {break: "terugdraaien ook voor R2", red: 1, tests: ['S3 factuur controleren > geboekt: alleen lezen; terugdraaien alleen vo']}
+- {break: "geboekt toch bewerkbaar", red: 1, tests: ['S3 factuur controleren > geboekt: alleen lezen; terugdraaien alleen vo']}
+- {break: "veldfout blokkeert boeken niet", red: 1, tests: ['S3 factuur controleren > ongeldig aantal -> foutmelding bij het veld e']}
+- {break: "concept niet bewaard", red: 1, tests: ['S3 factuur controleren > aantal en per verpakking wijzigen: live omrek']}
+- {break: "concept niet hersteld", red: 1, tests: ['S3 factuur controleren > concept van vóór het verlopen van de sessie w']}
+- {break: "concept niet gewist na boeken", red: 0, tests: [], note: "gelijkwaardig: bij een gewijzigde factuur wist de opslagstap het concept al; zonder wijziging is het concept leeg"}
+- {break: "iframe zonder no-referrer", red: 1, tests: ['S3 factuur controleren > kop, regels, badge, somcontrole ok, PDF-viewe']}
+- {break: "bestands-URL javascript: toegestaan", red: 0, tests: [], note: "overleefde; test aangescherpt (DV29)"}
+- {break: "bestands-URL javascript: toegestaan (opnieuw)", red: 1, tests: ['S3 factuur controleren > bestands-URL die geen https is (bv. javascrip']}
+- {break: "productnaam lekt cross-praktijk", red: 0, tests: [], note: "gelijkwaardig: RLS op product verbergt het product al; de expliciete praktijkcontrole is de tweede laag"}
+- {break: "CSP met unsafe-inline", red: 1, tests: ["TH11: CSP heeft img-src en frame-src met alleen 'self' + bestands-orig"]}
+- {break: "CSP frame-src *", red: 1, tests: ["TH11: CSP heeft img-src en frame-src met alleen 'self' + bestands-orig"]}
+- {break: "BigDecimal weer number", red: 2, tests: ['AC53: OpenAPI uit de backend wijkt niet af van frontend/openapi.json (', 'AC53: BigDecimal-velden staan als string (decimal) in de OpenAPI, net ']}
+# na AC-labels (AC54-AC57) en XSS-test opnieuw gedraaid
+- {break: "geen polling", red: 2, tests: ['S2 facturen > AC54: ververst automatisch zolang er een factuur gelezen', 'S2 facturen > weg van de pagina -> geplande verversing geannuleerd']}
+- {break: "drop zonder preventDefault", red: 1, tests: ['S2 facturen > AC54: slepen: twee bestanden na elkaar; resultaat per be']}
+- {break: "geen verversing na upload", red: 1, tests: ['S2 facturen > AC54: slepen: twee bestanden na elkaar; resultaat per be']}
+- {break: "camera zonder capture", red: 1, tests: ['S2 facturen > AC54: camera-invoer en bestandskeuze aanwezig en toegank']}
+- {break: "AI onder drempel telt als gekoppeld", red: 1, tests: ['blockers (AC40, AC42) > AC56: productregel zonder product; AI < 0,60 n']}
+- {break: "geen upp-blokkade", red: 1, tests: ['blockers (AC40, AC42) > AC56: productregel zonder product; AI < 0,60 n']}
+- {break: "omrekening via float", red: 1, tests: ['conversionText (DR8, live omrekening) > AC56: "5 doos × 100 = 500 stuk']}
+- {break: "terugdraaien ook voor R2", red: 1, tests: ['S3 factuur controleren > AC57: geboekt: alleen lezen; terugdraaien all']}
+- {break: "geboekt toch bewerkbaar", red: 1, tests: ['S3 factuur controleren > AC57: geboekt: alleen lezen; terugdraaien all']}
+- {break: "concept niet bewaard", red: 1, tests: ['S3 factuur controleren > AC56: aantal en per verpakking wijzigen: live']}
+- {break: "bestands-URL javascript: toegestaan", red: 1, tests: ['S3 factuur controleren > AC55: bestands-URL die geen https is (bv. jav']}
+- {break: "CSP met unsafe-inline", red: 1, tests: ["AC55 TH11: CSP heeft img-src en frame-src met alleen 'self' + bestands"]}
+- {break: "omschrijving als HTML", red: 1, tests: ['S3 factuur controleren > AC55: omschrijving met HTML wordt letterlijk ']}

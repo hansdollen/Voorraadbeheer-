@@ -33,7 +33,7 @@ describe('blockers (AC40, AC42)', () => {
     expect(blockers(fromDetail(detail()))).toEqual([]);
   });
 
-  it('productregel zonder product; AI < 0,60 niet voorgeselecteerd; zonder per verpakking; aantal 0', () => {
+  it('AC56: productregel zonder product; AI < 0,60 niet voorgeselecteerd; zonder per verpakking; aantal 0', () => {
     const d = fromDetail(detail([
       line({ lineNo: 1, productId: null, matchStatus: null }),
       line({ lineNo: 2, matchStatus: 'ai_suggested', aiConfidence: '0.55', preselected: false }),
@@ -64,6 +64,21 @@ describe('toUpdate (A4): alleen gewijzigde regels, met versie', () => {
   it('ongewijzigd -> geen regels', () => {
     const det = detail();
     expect(toUpdate(fromDetail(det), det)).toEqual({ version: 3, lines: [] });
+  });
+
+  it('"5.000" van de server en "5" in het concept zijn gelijk -> geen wijziging', () => {
+    const det = detail([line({ quantity: '5.000', unitsPerPack: '100.000' })]);
+    const d = fromDetail(det);
+    d.lines[0]!.quantity = '5';
+    d.lines[0]!.unitsPerPack = '100';
+    expect(toUpdate(d, det).lines).toEqual([]);
+  });
+
+  it('AI-voorstel onder de drempel bevestigen (zelfde product) -> productId mee', () => {
+    const det = detail([line({ matchStatus: 'ai_suggested', aiConfidence: '0.4', preselected: false })]);
+    const d = fromDetail(det);
+    d.lines[0]!.matchStatus = 'confirmed';
+    expect(toUpdate(d, det).lines).toEqual([{ lineNo: 1, productId: 'p1' }]);
   });
 
   it('aantal, per verpakking, product kiezen, negeren, nieuw product, toegevoegde regel', () => {
@@ -116,12 +131,15 @@ describe('sumState (DR4)', () => {
 });
 
 describe('conversionText (DR8, live omrekening)', () => {
-  it('"5 doos × 100 = 500 stuk"; decimalen nl; zonder gegevens null', () => {
+  it('AC56: "5 doos × 100 = 500 stuk"; decimalen nl; zonder gegevens null', () => {
     const d = fromDetail(detail([line()]));
     expect(conversionText(d.lines[0]!)).toBe('5 doos × 100 = 500 stuk');
     d.lines[0]!.quantity = '2.5';
     d.lines[0]!.unitsPerPack = '12';
     expect(conversionText(d.lines[0]!)).toBe('2,5 doos × 12 = 30 stuk');
+    d.lines[0]!.quantity = '0.1';
+    d.lines[0]!.unitsPerPack = '3';
+    expect(conversionText(d.lines[0]!)).toBe('0,1 doos × 3 = 0,3 stuk');
     d.lines[0]!.unitsPerPack = null;
     expect(conversionText(d.lines[0]!)).toBeNull();
   });

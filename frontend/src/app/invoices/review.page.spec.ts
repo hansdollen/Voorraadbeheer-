@@ -73,6 +73,23 @@ describe('S3 factuur controleren', () => {
     expect(el.querySelector('.viewer')?.getAttribute('data-zoom')).toBe('1.25');
   });
 
+  it('AC55: bestands-URL die geen https is (bv. javascript:) wordt niet geladen', async () => {
+    const pdf = await open(detail({ file: { url: 'javascript:alert(1)', expiresAt: 'x', mime: 'application/pdf' } }));
+    expect(pdf.el.querySelector('iframe')?.getAttribute('src') ?? null).toBeNull();
+    pdf.f.destroy();
+    const img = await open(detail({ file: { url: 'javascript:alert(1)', expiresAt: 'x', mime: 'image/png' } }));
+    expect(img.el.querySelector('.viewer img')).toBeNull();
+  });
+
+  it('AC55: omschrijving met HTML wordt letterlijk getoond, geen element of script (Angular-escaping)', async () => {
+    const evil = '<img src=x onerror=alert(1)>';
+    const { el } = await open(detail({ lines: [line({ rawDescription: evil })], supplierName: '<b>x</b>' }));
+    const cell = el.querySelector('table.lines tbody tr td:nth-child(2)') as HTMLElement;
+    expect(cell.textContent).toContain(evil);
+    expect(el.querySelector('table.lines img')).toBeNull();
+    expect(el.querySelector('.head-data b')).toBeNull();
+  });
+
   it('somcontrole mismatch en onbekend; duplicaat-waarschuwing met link', async () => {
     const { el } = await open(detail({ totalExclCents: 4990, sumCheck: 'mismatch', duplicateHints: [{ id: 'old', invoiceNumber: 'F-1001', invoiceDate: '2026-11-01', status: 'booked' }] }));
     expect(el.querySelector('.sumbar')?.textContent?.replace(/\s/g, ' ')).toContain('Totaal wijkt € 0,10 af');
@@ -91,7 +108,7 @@ describe('S3 factuur controleren', () => {
     expect(btn(el, 'Boeken')!.disabled).toBe(false);
   });
 
-  it('aantal en per verpakking wijzigen: live omrekening, concept lokaal bewaard; boeken = eerst opslaan (versie), dan boeken', async () => {
+  it('AC56: aantal en per verpakking wijzigen: live omrekening, concept lokaal bewaard; boeken = eerst opslaan (versie), dan boeken', async () => {
     const { f, el } = await open();
     input(el, '#qty-1', '6');
     input(el, '#upp-1', '50');
@@ -167,7 +184,7 @@ describe('S3 factuur controleren', () => {
     expect(http.expectOne({ method: 'POST', url: '/api/invoices/i1/reject' }).request.body).toEqual({ reason: 'Geen factuur van ons' });
   });
 
-  it('geboekt: alleen lezen; terugdraaien alleen voor praktijkhouder, dialoog noemt het effect', async () => {
+  it('AC57: geboekt: alleen lezen; terugdraaien alleen voor praktijkhouder, dialoog noemt het effect', async () => {
     const r2 = await open(detail({ status: 'booked' }));
     expect(r2.el.querySelector('#qty-1')).toBeNull();
     expect(btn(r2.el, 'Boeken')).toBeUndefined();

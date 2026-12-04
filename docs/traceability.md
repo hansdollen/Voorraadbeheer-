@@ -1,6 +1,6 @@
 # Traceability (gegenereerd door tools/trace_check.py)
 
-Fouten: 0 · gaten: 19
+Fouten: 0 · gaten: 15
 
 | F | T | AC | risk | status | tests | proof |
 |---|---|---|---|---|---|---|
@@ -43,9 +43,9 @@ Fouten: 0 · gaten: 19
 | F4 | T16 | AC37 | high | pass | 1 | broken-impl |
 | F4 | T16 | AC38 | high | pass | 3 | broken-impl |
 | F4 | T16 | AC39 | high | pass | 1 | broken-impl |
-| F4 | T16 | AC40 | high | pass | 1 | broken-impl |
+| F4 | T16 | AC40 | high | pass | 4 | broken-impl,n/a |
 | F4 | T16 | AC41 | high | pass | 2 | broken-impl |
-| F4 | T16 | AC42 | high | pass | 2 | broken-impl |
+| F4 | T16 | AC42 | high | pass | 5 | broken-impl,n/a |
 | F4 | T16 | AC43 | high | pass | 2 | broken-impl,n/a |
 | F4 | T16 | AC44 | high | pass | 1 | broken-impl |
 | F4 | T16 | AC45 | high | pass | 1 | broken-impl |
@@ -58,11 +58,11 @@ Fouten: 0 · gaten: 19
 | F6 | T18 | AC52 | low | pass | 1 | broken-impl |
 | F6 | T23 | AC66 | high | pending | 0 |  |
 | F7 | T10 | AC67 | high | pass | 3 | broken-impl,n/a |
-| F1 | T20 | AC53 | low | pass | 2 | broken-impl,n/a |
-| F2 | T21 | AC54 | low | pending | 0 |  |
-| F4 | T22 | AC55 | high | pending | 0 |  |
-| F4 | T22 | AC56 | high | pending | 0 |  |
-| F4 | T22 | AC57 | mid | pending | 0 |  |
+| F1 | T20 | AC53 | low | pass | 3 | broken-impl,n/a |
+| F2 | T21 | AC54 | low | pass | 3 | broken-impl |
+| F4 | T22 | AC55 | high | pass | 3 | broken-impl |
+| F4 | T22 | AC56 | high | pass | 3 | broken-impl |
+| F4 | T22 | AC57 | mid | pass | 1 | broken-impl |
 | F4 | T24 | AC58 | mid | pending | 0 |  |
 | F7 | T25 | AC59 | mid | pending | 0 |  |
 | F7 | T1 | AC60 | high | pending | 0 |  |
@@ -75,18 +75,14 @@ Fouten: 0 · gaten: 19
 - [proof] AC29 (high) zonder niet-zwak bewijs
 - [test] AC33 heeft geen test
 - [test] AC66 heeft geen test
-- [test] AC54 heeft geen test
-- [test] AC55 heeft geen test
-- [test] AC56 heeft geen test
-- [test] AC57 heeft geen test
 - [test] AC58 heeft geen test
 - [test] AC59 heeft geen test
 - [test] AC60 heeft geen test
 - [test] AC61 heeft geen test
-- [test] TEST143 (backend/src/test/kotlin/nl/voorraad/extraction/ExtractionJob) zonder covers en zonder reden
-- [test] TEST149 (backend/src/test/kotlin/nl/voorraad/extraction/ExtractionJob) zonder covers en zonder reden
-- [test] TEST151 (backend/src/test/kotlin/nl/voorraad/extraction/ExtractionJob) zonder covers en zonder reden
-- [test] TEST158 (backend/src/test/kotlin/nl/voorraad/extraction/ImageNormaliz) zonder covers en zonder reden
-- [test] TEST159 (backend/src/test/kotlin/nl/voorraad/extraction/ImageNormaliz) zonder covers en zonder reden
-- [test] TEST160 (backend/src/test/kotlin/nl/voorraad/extraction/ImageNormaliz) zonder covers en zonder reden
-- [test] TEST247 (backend/src/test/kotlin/nl/voorraad/users/UserTransitionsTes) zonder covers en zonder reden
+- [test] TEST201 (backend/src/test/kotlin/nl/voorraad/extraction/ExtractionJob) zonder covers en zonder reden
+- [test] TEST207 (backend/src/test/kotlin/nl/voorraad/extraction/ExtractionJob) zonder covers en zonder reden
+- [test] TEST209 (backend/src/test/kotlin/nl/voorraad/extraction/ExtractionJob) zonder covers en zonder reden
+- [test] TEST216 (backend/src/test/kotlin/nl/voorraad/extraction/ImageNormaliz) zonder covers en zonder reden
+- [test] TEST217 (backend/src/test/kotlin/nl/voorraad/extraction/ImageNormaliz) zonder covers en zonder reden
+- [test] TEST218 (backend/src/test/kotlin/nl/voorraad/extraction/ImageNormaliz) zonder covers en zonder reden
+- [test] TEST307 (backend/src/test/kotlin/nl/voorraad/users/UserTransitionsTes) zonder covers en zonder reden

@@ -2,7 +2,8 @@
 import { ApplicationConfig, LOCALE_ID, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { registerLocaleData } from '@angular/common';
 import localeNl from '@angular/common/locales/nl';
-import { provideHttpClient, withFetch, withXsrfConfiguration } from '@angular/common/http';
+import { provideHttpClient, withFetch, withInterceptors, withXsrfConfiguration } from '@angular/common/http';
+import { unauthorizedInterceptor } from './auth/unauthorized.interceptor';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { routes } from './app.routes';
 
@@ -15,7 +16,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes, withComponentInputBinding()),
-    provideHttpClient(withFetch(), withXsrfConfiguration(XSRF)),
+    provideHttpClient(withFetch(), withXsrfConfiguration(XSRF), withInterceptors([unauthorizedInterceptor])),
     { provide: LOCALE_ID, useValue: 'nl-NL' },
   ],
 };

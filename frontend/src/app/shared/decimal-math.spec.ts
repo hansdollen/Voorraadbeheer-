@@ -34,6 +34,11 @@ describe('eurosToCents', () => {
     expect(eurosToCents('')).toEqual({ ok: true, value: null });
   });
 
+  it('grens veilig geheel getal: exact tot 2^53-1 centen, daarboven fout (geen float-afronding)', () => {
+    expect(eurosToCents('90071992547409,91')).toEqual({ ok: true, value: 9007199254740991 });
+    expect(eurosToCents('90071992547409,93')).toEqual({ ok: false, error: 'Bedrag te groot' });
+  });
+
   it('negatief alleen als toegestaan (kortingsregel)', () => {
     expect(eurosToCents('-1')).toEqual({ ok: false, error: 'Vul een getal van 0 of meer in' });
   });

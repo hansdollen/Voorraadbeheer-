@@ -1,6 +1,6 @@
 # Traceability (gegenereerd door tools/trace_check.py)
 
-Fouten: 0 · gaten: 8
+Fouten: 0 · gaten: 11
 
 | F | T | AC | risk | status | tests | proof |
 |---|---|---|---|---|---|---|
@@ -64,6 +64,10 @@ Fouten: 0 · gaten: 8
 | F9 | T26 | AC71 | high | pass | 1 | broken-impl |
 | F9 | T26 | AC72 | high | pass | 1 | broken-impl |
 | F9 | T26 | AC73 | mid | pass | 1 | broken-impl |
+| F9 | T27 | AC74 | high | pass | 1 | broken-impl |
+| F9 | T27 | AC75 | high | pass | 1 | broken-impl |
+| F9 | T27 | AC76 | high | pass | 1 | broken-impl |
+| F9 | T27 | AC77 | mid | pass | 1 | broken-impl |
 | F1 | T20 | AC53 | low | pass | 3 | broken-impl,n/a |
 | F2 | T21 | AC54 | low | pass | 3 | broken-impl |
 | F4 | T22 | AC55 | high | pass | 3 | broken-impl |
@@ -78,10 +82,13 @@ Fouten: 0 · gaten: 8
 
 ## Gaten
 - [proof] AC29 (high) zonder niet-zwak bewijs
+- [test] AC33 heeft geen test
+- [test] AC60 heeft geen test
+- [test] AC61 heeft geen test
 - [test] TEST255 (backend/src/test/kotlin/nl/voorraad/extraction/ExtractionJob) zonder covers en zonder reden
 - [test] TEST261 (backend/src/test/kotlin/nl/voorraad/extraction/ExtractionJob) zonder covers en zonder reden
 - [test] TEST263 (backend/src/test/kotlin/nl/voorraad/extraction/ExtractionJob) zonder covers en zonder reden
 - [test] TEST270 (backend/src/test/kotlin/nl/voorraad/extraction/ImageNormaliz) zonder covers en zonder reden
 - [test] TEST271 (backend/src/test/kotlin/nl/voorraad/extraction/ImageNormaliz) zonder covers en zonder reden
 - [test] TEST272 (backend/src/test/kotlin/nl/voorraad/extraction/ImageNormaliz) zonder covers en zonder reden
-- [test] TEST376 (backend/src/test/kotlin/nl/voorraad/users/UserTransitionsTes) zonder covers en zonder reden
+- [test] TEST380 (backend/src/test/kotlin/nl/voorraad/users/UserTransitionsTes) zonder covers en zonder reden

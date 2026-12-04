@@ -1,0 +1,17 @@
+# T27 opzettelijke breuken: DR3 status/bestelpunt en DR7 voorstel
+- {break: "reorder_now: < i.p.v. <=", red: 1, tests: ['AC74: punt 5,0 bij 0,5/dag, 3+7 dagen; 5,0 reorder_now, 5,01']}
+- {break: "reorder_soon: < i.p.v. <=", red: 1, tests: ['AC74: punt 5,0 bij 0,5/dag, 3+7 dagen; 5,0 reorder_now, 5,01']}
+- {break: "out: < 0 i.p.v. <= 0", red: 1, tests: ['AC74: punt 5,0 bij 0,5/dag, 3+7 dagen; 5,0 reorder_now, 5,01']}
+- {break: "soon-venster 6 dagen", red: 1, tests: ['AC74: punt 5,0 bij 0,5/dag, 3+7 dagen; 5,0 reorder_now, 5,01']}
+- {break: "bestelcyclus 13 dagen", red: 2, tests: ['AC77: alleen reorder_now en out krijgen een voorstel; per ar', 'AC76: DR7-voorbeelden 8 en 2; minimum 1']}
+- {break: "doorlooptijd leverancier boven product", red: 1, tests: ['AC75: doorlooptijd product > leverancier > praktijk; leegdat']}
+- {break: "leegdatum naar boven afronden", red: 1, tests: ['AC75: doorlooptijd product > leverancier > praktijk; leegdat']}
+- {break: "voorstel naar beneden afronden", red: 1, tests: ['AC76: DR7-voorbeelden 8 en 2; minimum 1']}
+- {break: "voorstel zonder minimum 1", red: 1, tests: ['AC76: DR7-voorbeelden 8 en 2; minimum 1']}
+- {break: "verpakkingen naar beneden afronden", red: 1, tests: ['AC77: alleen reorder_now en out krijgen een voorstel; per ar']}
+- {break: "verpakkingen zonder minimum 1", red: 1, tests: ['AC77: alleen reorder_now en out krijgen een voorstel; per ar']}
+- {break: "voorstel ook bij reorder_soon", red: 1, tests: ['AC77: alleen reorder_now en out krijgen een voorstel; per ar']}
+- {break: "deling door 0 bij verbruik 0", red: 1, tests: ['AC74: punt 5,0 bij 0,5/dag, 3+7 dagen; 5,0 reorder_now, 5,01']}
+- {break: "marge-dagen vergeten", red: 4, tests: ['AC77: alleen reorder_now en out krijgen een voorstel; per ar', 'AC76: DR7-voorbeelden 8 en 2; minimum 1', 'AC74: punt 5,0 bij 0,5/dag, 3+7 dagen; 5,0 reorder_now, 5,01', 'AC75: doorlooptijd product > leverancier > praktijk; leegdat']}
+- {break: "onbekend verbruik geeft ok", red: 1, tests: ['AC74: punt 5,0 bij 0,5/dag, 3+7 dagen; 5,0 reorder_now, 5,01']}
+- {break: "geen voorstel bij out", red: 1, tests: ['AC77: alleen reorder_now en out krijgen een voorstel; per ar']}

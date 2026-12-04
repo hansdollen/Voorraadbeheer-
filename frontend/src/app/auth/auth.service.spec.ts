@@ -63,6 +63,7 @@ describe('AuthService', () => {
   });
 
   it('logout: post, sessie leeg, CSRF opnieuw opgehaald', async () => {
+    auth.session.set(session);
     const p = auth.logout();
     http.expectOne({ method: 'POST', url: '/api/auth/logout' }).flush(null, { status: 204, statusText: 'No Content' });
     await Promise.resolve();

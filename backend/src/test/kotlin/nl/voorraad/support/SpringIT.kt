@@ -32,6 +32,7 @@ abstract class SpringIT {
             r.add("voorraad.files") { "memory" }
             r.add("voorraad.extraction.adapter") { "stub" }
             r.add("voorraad.jobs.enabled") { "false" }
+            r.add("springdoc.paths-to-match") { "/api/**" } // T20: OpenAPI-snapshot zonder test-endpoints
             r.add("voorraad.totp-key") { "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=" } // alleen test
         }
     }

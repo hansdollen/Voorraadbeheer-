@@ -20,6 +20,14 @@ def test_file(classname, root):
     return os.path.relpath(base, root)
 
 
+IMPL_RE = re.compile(r"implements:\s*\[([^\]]+)\]")
+def implements_reason(path, root):
+    """Frontend-specs zonder AC: reden uit de 'implements:'-kop van het testbestand (schermen S*, A*, TH*, ux.*)."""
+    full = os.path.join(root, path)
+    if not path.startswith("frontend/") or not os.path.exists(full):
+        return None
+    m = IMPL_RE.search(open(full, encoding="utf-8").readline())
+    return f"spec-element ({m.group(1).strip()})" if m else None
 def load_junit(junit_dir, root):
     tests = []
     for x in sorted(glob.glob(os.path.join(junit_dir, "*.xml"))):
@@ -67,7 +75,7 @@ def build(plan, extra, tests, date):
                 entry["red_run"].update({"hash": now, "changed_by": acc.get("deviation")})
         if not t["covers"]:
             m = ID_RE.match(t["name"])
-            entry["no_ac_reason"] = f"constraint/architectuur ({m.group(1)})" if m else None
+            entry["no_ac_reason"] = f"constraint/architectuur ({m.group(1)})" if m else implements_reason(t["file"], ".")
         out_tests[f"TEST{i}"] = entry
 
     acceptance = {}

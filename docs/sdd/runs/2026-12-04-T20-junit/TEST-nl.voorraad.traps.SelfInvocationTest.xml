@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="nl.voorraad.traps.SelfInvocationTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-04T13:37:50.307Z" hostname="vm" time="2.133">
+  <properties/>
+  <testcase name="trap: geen self-invocation van transactionele methoden (anders geen transactie en geen app.practice_id)" classname="nl.voorraad.traps.SelfInvocationTest" time="2.133"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,31 @@
+# T20 opzettelijke breuken: frontend (vitest), api:check, csp:check, backend OpenAPI-snapshot
+- {break: "punt eenmalig als duizendtal", red: 1, tests: ['parseDecimal (nl-NL invoer -> decimale string) > 1.5 -> 1.5']}
+- {break: "geen duizendtal-groepcheck", red: 1, tests: ['parseDecimal (nl-NL invoer -> decimale string) > 1..2 -> fout "Vul een']}
+- {break: "standaard 4 decimalen", red: 1, tests: ['parseDecimal (nl-NL invoer -> decimale string) > maximaal 3 decimalen ']}
+- {break: "negatief standaard toegestaan", red: 1, tests: ['parseDecimal (nl-NL invoer -> decimale string) > negatief alleen als t']}
+- {break: "via float (Number)", red: 1, tests: ['parseDecimal (nl-NL invoer -> decimale string) > geen float-afronding:']}
+- {break: "weergave zonder duizendtallen", red: 2, tests: ['formatDecimal (decimale string -> nl-NL weergave) > 1000.5 -> 1.000,5', 'formatDecimal (decimale string -> nl-NL weergave) > -1234567.125 -> -1']}
+- {break: "weergave houdt nullen", red: 1, tests: ['formatDecimal (decimale string -> nl-NL weergave) > 0.100 -> 0,1']}
+- {break: "429 zonder wachttijd", red: 1, tests: ['errorMessage > 429 noemt de wachttijd uit Retry-After']}
+- {break: "ruwe body tonen", red: 1, tests: ['errorMessage > toont nooit ruwe HTML of stacktraces']}
+- {break: "status 0 niet herkend", red: 1, tests: ['errorMessage > geen verbinding (status 0)']}
+- {break: "geen correlatie-id bij 5xx", red: 1, tests: ['errorMessage > 5xx zonder foutformaat -> algemene melding met correlat']}
+- {break: "geen CSRF-verversing na login", red: 5, tests: ['AuthService > login zonder MFA: haalt eerst CSRF-cookie, post, ververs', 'AuthService > login met MFA-instellen vereist -> stap "mfa-instellen";', 'AuthService > logout: post, sessie leeg, CSRF opnieuw opgehaald', 'AuthService > CSRF: muterende request krijgt header X-XSRF-TOKEN uit c', 'AuthService > wachtwoord-reset aanvragen: altijd dezelfde melding (gee']}
+- {break: "geen CSRF vóór login", red: 5, tests: ['AuthService > login zonder MFA: haalt eerst CSRF-cookie, post, ververs', 'AuthService > login met MFA-instellen vereist -> stap "mfa-instellen";', 'AuthService > logout: post, sessie leeg, CSRF opnieuw opgehaald', 'AuthService > CSRF: muterende request krijgt header X-XSRF-TOKEN uit c', 'AuthService > wachtwoord-reset aanvragen: altijd dezelfde melding (gee']}
+- {break: "verkeerde CSRF-header", red: 1, tests: ['AuthService > CSRF: muterende request krijgt header X-XSRF-TOKEN uit c']}
+- {break: "401 bij laden is fout", red: 1, tests: ['AuthService > load(): 200 -> sessie bekend; 401 -> anoniem (null), gee']}
+- {break: "MFA-instellen niet herkend", red: 1, tests: ['AuthService > login met MFA-instellen vereist -> stap "mfa-instellen";']}
+- {break: "logout wist sessie niet", red: 0, tests: [], note: "overleefde: sessie was in de test al leeg; test aangescherpt (DV27-7)"}
+- {break: "logout wist sessie niet (na aanscherping)", red: 1, tests: ['AuthService > logout: post, sessie leeg, CSRF opnieuw opgehaald']}
+- {break: "anoniem doorgelaten", red: 1, tests: ['authGuard > anoniem -> /inloggen met terug-url']}
+- {break: "MFA open genegeerd", red: 1, tests: ['authGuard > MFA nog niet afgerond -> /mfa']}
+- {break: "ownerGuard laat R2 door", red: 1, tests: ['authGuard > ownerGuard: R2 -> startpagina (knoppen/schermen voor P1 ni']}
+- {break: "open redirect //", red: 1, tests: ['S8 inloggen > open redirect geblokkeerd: externe terug-url -> /']}
+- {break: "wachtwoord min 8", red: 1, tests: ['S8 uitnodiging en wachtwoord herstellen > uitnodiging: token uit #frag']}
+- {break: "geen gelijkheidscheck", red: 1, tests: ['S8 uitnodiging en wachtwoord herstellen > uitnodiging: token uit #frag']}
+- {break: "MFA-code spaties niet gestript", red: 1, tests: ['S8 MFA > instellen: toont geheim als tekst (geen externe QR-dienst), c']}
+- {break: "token niet uit fragment", red: 2, tests: ['S8 uitnodiging en wachtwoord herstellen > uitnodiging: token uit #frag', 'S8 uitnodiging en wachtwoord herstellen > reset: verlopen link -> meld']}
+- {break: "loginfout niet getoond", red: 1, tests: ['S8 inloggen > velden hebben labels en autocomplete; fout van de backen']}
+- {break: "client met hand gewijzigd", red: 1, tests: ['npm run -s api:check exit 1: API-client wijkt af van openapi.json: draai npm run api:gen en commit src/app/ap']}
+- {break: "backend-DTO gewijzigd zonder snapshot", red: 1, tests: ['AC53: OpenAPI uit de backend wijkt niet af van frontend/openapi.json (']}
+- {break: "critical-CSS inline aan (inline <style> + onload)", red: 1, tests: ['sh -c npx ng build >/dev/null 2>&1 && npm run -s csp:check exit 1: CSP-schending in index.html: inline <script>, inline <style> (inlineCritical uit']}

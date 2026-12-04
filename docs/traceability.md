@@ -1,6 +1,6 @@
 # Traceability (gegenereerd door tools/trace_check.py)
 
-Fouten: 0 · gaten: 20
+Fouten: 0 · gaten: 19
 
 | F | T | AC | risk | status | tests | proof |
 |---|---|---|---|---|---|---|
@@ -58,7 +58,7 @@ Fouten: 0 · gaten: 20
 | F6 | T18 | AC52 | low | pass | 1 | broken-impl |
 | F6 | T23 | AC66 | high | pending | 0 |  |
 | F7 | T10 | AC67 | high | pass | 3 | broken-impl,n/a |
-| F1 | T20 | AC53 | low | pending | 0 |  |
+| F1 | T20 | AC53 | low | pass | 2 | broken-impl,n/a |
 | F2 | T21 | AC54 | low | pending | 0 |  |
 | F4 | T22 | AC55 | high | pending | 0 |  |
 | F4 | T22 | AC56 | high | pending | 0 |  |
@@ -75,7 +75,6 @@ Fouten: 0 · gaten: 20
 - [proof] AC29 (high) zonder niet-zwak bewijs
 - [test] AC33 heeft geen test
 - [test] AC66 heeft geen test
-- [test] AC53 heeft geen test
 - [test] AC54 heeft geen test
 - [test] AC55 heeft geen test
 - [test] AC56 heeft geen test
@@ -84,10 +83,10 @@ Fouten: 0 · gaten: 20
 - [test] AC59 heeft geen test
 - [test] AC60 heeft geen test
 - [test] AC61 heeft geen test
-- [test] TEST57 (backend/src/test/kotlin/nl/voorraad/extraction/ExtractionJob) zonder covers en zonder reden
-- [test] TEST63 (backend/src/test/kotlin/nl/voorraad/extraction/ExtractionJob) zonder covers en zonder reden
-- [test] TEST65 (backend/src/test/kotlin/nl/voorraad/extraction/ExtractionJob) zonder covers en zonder reden
-- [test] TEST72 (backend/src/test/kotlin/nl/voorraad/extraction/ImageNormaliz) zonder covers en zonder reden
-- [test] TEST73 (backend/src/test/kotlin/nl/voorraad/extraction/ImageNormaliz) zonder covers en zonder reden
-- [test] TEST74 (backend/src/test/kotlin/nl/voorraad/extraction/ImageNormaliz) zonder covers en zonder reden
-- [test] TEST161 (backend/src/test/kotlin/nl/voorraad/users/UserTransitionsTes) zonder covers en zonder reden
+- [test] TEST111 (backend/src/test/kotlin/nl/voorraad/extraction/ExtractionJob) zonder covers en zonder reden
+- [test] TEST117 (backend/src/test/kotlin/nl/voorraad/extraction/ExtractionJob) zonder covers en zonder reden
+- [test] TEST119 (backend/src/test/kotlin/nl/voorraad/extraction/ExtractionJob) zonder covers en zonder reden
+- [test] TEST126 (backend/src/test/kotlin/nl/voorraad/extraction/ImageNormaliz) zonder covers en zonder reden
+- [test] TEST127 (backend/src/test/kotlin/nl/voorraad/extraction/ImageNormaliz) zonder covers en zonder reden
+- [test] TEST128 (backend/src/test/kotlin/nl/voorraad/extraction/ImageNormaliz) zonder covers en zonder reden
+- [test] TEST215 (backend/src/test/kotlin/nl/voorraad/users/UserTransitionsTes) zonder covers en zonder reden

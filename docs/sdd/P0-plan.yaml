@@ -95,7 +95,7 @@ tasks:
   T17: {feature: F5, title: "Afwijzen A6 en terugdraaien A7 (P1, tegenboekingen, sha-blokkade vervalt)", status: done}
   T18: {feature: F6, title: "Producten A8/A9 (zoeken trigram, stock_unit vast na bewegingen), leveranciers A18, categorieën A19 (startlijst AS11), artikelen A25", status: done}
   T19: {feature: F3, title: "Golden-set-harnas: verwachte JSON per factuur, N7-meting, prompt-injectiefactuur; CI alleen bij prompt/schema-wijziging", status: todo, blocked_by: "10-20 echte facturen van Hans (vóór dag 3)"}
-  T20: {feature: F1, title: "Frontend-basis: Angular 22 zoneless, API-client uit OpenAPI (diff faalt CI), CSRF, nl-NL, schermen S8 (login, uitnodiging, reset, MFA)", status: todo}
+  T20: {feature: F1, title: "Frontend-basis: Angular 22 zoneless, API-client uit OpenAPI (diff faalt CI), CSRF, nl-NL, schermen S8 (login, uitnodiging, reset, MFA)", status: done}
   T21: {feature: F2, title: "Frontend S2: dropzone + camera, lijst met statuschips, teller te controleren", status: todo}
   T22: {feature: F4, title: "Frontend S3: viewer + regels, productkoppeling, per-verpakking-veld met live omrekening, somcontrole-balk, boeken/afwijzen/terugdraaien", status: todo}
   T23: {feature: F6, title: "Frontend S7 (gebruikers, instellingen, leveranciers, categorieën) en S4-basis (product, artikelen met units_per_pack)", status: todo}

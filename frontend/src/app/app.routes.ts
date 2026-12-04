@@ -1,3 +1,13 @@
+// implements: [S8, ux.error_ux.anon, T20] — S8 vrij toegankelijk, al het andere achter authGuard
 import { Routes } from '@angular/router';
+import { authGuard, mfaGuard } from './auth/auth.guard';
 
-export const routes: Routes = [];
+export const routes: Routes = [
+  { path: 'inloggen', title: 'Inloggen · Voorraad', loadComponent: () => import('./auth/pages/login.page').then((m) => m.LoginPage) },
+  { path: 'mfa', title: 'Tweestapsverificatie · Voorraad', canActivate: [mfaGuard], loadComponent: () => import('./auth/pages/mfa.page').then((m) => m.MfaPage) },
+  { path: 'uitnodiging', title: 'Uitnodiging · Voorraad', loadComponent: () => import('./auth/pages/password.page').then((m) => m.InvitePage) },
+  { path: 'reset', title: 'Nieuw wachtwoord · Voorraad', loadComponent: () => import('./auth/pages/password.page').then((m) => m.ResetPage) },
+  { path: 'wachtwoord-vergeten', title: 'Wachtwoord vergeten · Voorraad', loadComponent: () => import('./auth/pages/reset-request.page').then((m) => m.ResetRequestPage) },
+  { path: '', title: 'Voorraad', canActivate: [authGuard], loadComponent: () => import('./home.page').then((m) => m.HomePage) },
+  { path: '**', redirectTo: '' },
+];

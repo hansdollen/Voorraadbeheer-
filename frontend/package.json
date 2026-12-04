@@ -6,7 +6,11 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test --no-watch",
+    "api:gen": "openapi-typescript openapi.json -o src/app/api/schema.ts && prettier --write src/app/api/schema.ts",
+    "api:check": "node scripts/api-check.mjs",
+    "csp:check": "node scripts/csp-check.mjs dist",
+    "ci": "npm run api:check && npm test && ng build && npm run csp:check"
   },
   "private": true,
   "packageManager": "npm@10.9.9",

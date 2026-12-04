@@ -13,6 +13,8 @@ def sha16(path):
 
 
 def test_file(classname, root):
+    if classname.endswith(".spec.ts"):  # vitest-junit (frontend): classname is het pad binnen frontend/
+        return "frontend/" + classname
     parts = classname.split(".")
     base = os.path.join(root, "backend/src/test/kotlin", *parts[:-1], parts[-1].split("$")[0] + ".kt")
     return os.path.relpath(base, root)
@@ -53,7 +55,7 @@ def build(plan, extra, tests, date):
         entry = {
             "covers": t["covers"],
             "where": f"{t['file']}::{t['name']}",
-            "level": "integration",
+            "level": "unit" if t["file"].startswith("frontend/") else "integration",
             "last_run": {"result": t["result"], "date": date},
             "proof": proof,
         }

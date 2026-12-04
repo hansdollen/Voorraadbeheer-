@@ -1,5 +1,11 @@
 # implements: [T2] — handmatige feiten voor de trace (trace.md 'Manual facts'), toegepast door tools/trace_gen/post.py
 red_run:
+  frontend/src/app/auth/pages/s8.spec.ts: {date: 2026-12-04, hash: a79e98069e57607b, result: '10/10 rood: S8-schermen leeg (skelet)', log: docs/sdd/runs/2026-12-04-red-T20}
+  frontend/src/app/auth/auth.guard.spec.ts: {date: 2026-12-04, hash: 5c36e23a798a07ee, result: '2/4 rood (anon, MFA open); doorlaat-gevallen groen op skelet dat alles doorlaat', log: docs/sdd/runs/2026-12-04-red-T20}
+  frontend/src/app/auth/auth.service.spec.ts: {date: 2026-12-04, hash: 487756f967a831d7, result: '6/6 rood: AuthService skelet', log: docs/sdd/runs/2026-12-04-red-T20}
+  frontend/src/app/api/http-errors.spec.ts: {date: 2026-12-04, hash: 7e36930889720f24, result: '6/6 rood: errorMessage TODO', log: docs/sdd/runs/2026-12-04-red-T20}
+  frontend/src/app/shared/decimal-input.spec.ts: {date: 2026-12-04, hash: c92f6b1e7e08ec96, result: 'rood: parseDecimal/formatDecimal TODO', log: docs/sdd/runs/2026-12-04-red-T20}
+  backend/src/test/kotlin/nl/voorraad/api/OpenApiSnapshotTest.kt: {date: 2026-12-04, hash: fc7f302481b32518, result: '1/2 rood: frontend/openapi.json ontbreekt; dekkingstest (elke gebouwde route in OpenAPI) groen vanaf start, is bewaker', log: docs/sdd/runs/2026-12-04-red-T20}
   backend/src/test/kotlin/nl/voorraad/product/MasterDataTest.kt: {date: 2026-12-04, hash: 6e4232d9c691a0e8, result: '6/6 rood: A8/A9/A18/A19/A25 bestaan nog niet (404)', log: docs/sdd/runs/2026-12-04-red-T18}
   backend/src/test/kotlin/nl/voorraad/invoice/ReversalTest.kt: {date: 2026-12-04, hash: a7f5f76f528d4aed, result: '3/3 rood: A6/A7 bestaan nog niet (404)', log: docs/sdd/runs/2026-12-04-red-T17}
   backend/src/test/kotlin/nl/voorraad/invoice/BookingTest.kt: {date: 2026-12-04, hash: fb186b8bd6224d0f, result: '13/13 rood: PackConversion TODO, A5 bestaat nog niet (404)', log: docs/sdd/runs/2026-12-04-red-T16}

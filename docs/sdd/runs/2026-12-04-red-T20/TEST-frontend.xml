@@ -1,0 +1,605 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="52" failures="50" errors="0" time="0.232360789">
+    <testsuite name="src/app/api/http-errors.spec.ts" timestamp="2026-12-04T13:30:00.774Z" hostname="vm" tests="5" failures="5" errors="0" skipped="0" time="0.003080632">
+        <testcase classname="src/app/api/http-errors.spec.ts" name="errorMessage &gt; neemt de Nederlandse melding van de backend over" time="0.000875682">
+            <failure message="expected &apos;TODO&apos; to be &apos;Vul aantal per verpakking in&apos; // Object.is equality" type="AssertionError">
+AssertionError: expected &apos;TODO&apos; to be &apos;Vul aantal per verpakking in&apos; // Object.is equality
+
+Expected: &quot;Vul aantal per verpakking in&quot;
+Received: &quot;TODO&quot;
+
+ ❯ src/app/api/http-errors.spec.ts:10:117
+            </failure>
+        </testcase>
+        <testcase classname="src/app/api/http-errors.spec.ts" name="errorMessage &gt; geen verbinding (status 0)" time="0.000667066">
+            <failure message="expected &apos;TODO&apos; to be &apos;Geen verbinding met de server. Contro…&apos; // Object.is equality" type="AssertionError">
+AssertionError: expected &apos;TODO&apos; to be &apos;Geen verbinding met de server. Contro…&apos; // Object.is equality
+
+Expected: &quot;Geen verbinding met de server. Controleer je internet en probeer opnieuw.&quot;
+Received: &quot;TODO&quot;
+
+ ❯ src/app/api/http-errors.spec.ts:14:62
+            </failure>
+        </testcase>
+        <testcase classname="src/app/api/http-errors.spec.ts" name="errorMessage &gt; 5xx zonder foutformaat -&gt; algemene melding met correlatie-id als die er is" time="0.000410429">
+            <failure message="expected &apos;TODO&apos; to be &apos;Er ging iets mis aan onze kant. Probe…&apos; // Object.is equality" type="AssertionError">
+AssertionError: expected &apos;TODO&apos; to be &apos;Er ging iets mis aan onze kant. Probe…&apos; // Object.is equality
+
+Expected: &quot;Er ging iets mis aan onze kant. Probeer het later opnieuw.&quot;
+Received: &quot;TODO&quot;
+
+ ❯ src/app/api/http-errors.spec.ts:18:64
+            </failure>
+        </testcase>
+        <testcase classname="src/app/api/http-errors.spec.ts" name="errorMessage &gt; 429 noemt de wachttijd uit Retry-After" time="0.000524859">
+            <failure message="expected &apos;TODO&apos; to be &apos;Te veel pogingen. Probeer het over 2 …&apos; // Object.is equality" type="AssertionError">
+AssertionError: expected &apos;TODO&apos; to be &apos;Te veel pogingen. Probeer het over 2 …&apos; // Object.is equality
+
+Expected: &quot;Te veel pogingen. Probeer het over 2 minuten opnieuw.&quot;
+Received: &quot;TODO&quot;
+
+ ❯ src/app/api/http-errors.spec.ts:23:125
+            </failure>
+        </testcase>
+        <testcase classname="src/app/api/http-errors.spec.ts" name="errorMessage &gt; toont nooit ruwe HTML of stacktraces" time="0.000374123">
+            <failure message="expected &apos;TODO&apos; to be &apos;Het verzoek klopt niet. Controleer de…&apos; // Object.is equality" type="AssertionError">
+AssertionError: expected &apos;TODO&apos; to be &apos;Het verzoek klopt niet. Controleer de…&apos; // Object.is equality
+
+Expected: &quot;Het verzoek klopt niet. Controleer de invoer.&quot;
+Received: &quot;TODO&quot;
+
+ ❯ src/app/api/http-errors.spec.ts:28:65
+            </failure>
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/auth/auth.guard.spec.ts" timestamp="2026-12-04T13:30:00.779Z" hostname="vm" tests="4" failures="3" errors="0" skipped="0" time="0.043875235">
+        <testcase classname="src/app/auth/auth.guard.spec.ts" name="authGuard &gt; anoniem -&gt; /inloggen met terug-url" time="0.030101236">
+            <failure message="Cannot read properties of undefined (reading &apos;hasChildren&apos;)" type="TypeError">
+TypeError: Cannot read properties of undefined (reading &apos;hasChildren&apos;)
+ ❯ serializeSegment ../k8-fastbuild-ST-fdfa778d11ba/bin/packages/router/src/url_tree.ts:525:16
+ ❯ DefaultUrlSerializer.serialize ../k8-fastbuild-ST-fdfa778d11ba/bin/packages/router/src/url_tree.ts:481:23
+ ❯ Router.serializeUrl ../k8-fastbuild-ST-fdfa778d11ba/bin/packages/router/src/router.ts:596:31
+ ❯ src/app/auth/auth.guard.spec.ts:26:35
+            </failure>
+        </testcase>
+        <testcase classname="src/app/auth/auth.guard.spec.ts" name="authGuard &gt; MFA nog niet afgerond -&gt; /mfa" time="0.004971859">
+            <failure message="Cannot read properties of undefined (reading &apos;hasChildren&apos;)" type="TypeError">
+TypeError: Cannot read properties of undefined (reading &apos;hasChildren&apos;)
+ ❯ serializeSegment ../k8-fastbuild-ST-fdfa778d11ba/bin/packages/router/src/url_tree.ts:525:16
+ ❯ DefaultUrlSerializer.serialize ../k8-fastbuild-ST-fdfa778d11ba/bin/packages/router/src/url_tree.ts:481:23
+ ❯ Router.serializeUrl ../k8-fastbuild-ST-fdfa778d11ba/bin/packages/router/src/router.ts:596:31
+ ❯ src/app/auth/auth.guard.spec.ts:32:35
+            </failure>
+        </testcase>
+        <testcase classname="src/app/auth/auth.guard.spec.ts" name="authGuard &gt; ingelogd -&gt; doorlaten" time="0.003212523">
+        </testcase>
+        <testcase classname="src/app/auth/auth.guard.spec.ts" name="authGuard &gt; ownerGuard: R2 -&gt; startpagina (knoppen/schermen voor P1 niet zichtbaar), R1 -&gt; doorlaten" time="0.003474135">
+            <failure message="Cannot read properties of undefined (reading &apos;hasChildren&apos;)" type="TypeError">
+TypeError: Cannot read properties of undefined (reading &apos;hasChildren&apos;)
+ ❯ serializeSegment ../k8-fastbuild-ST-fdfa778d11ba/bin/packages/router/src/url_tree.ts:525:16
+ ❯ DefaultUrlSerializer.serialize ../k8-fastbuild-ST-fdfa778d11ba/bin/packages/router/src/url_tree.ts:481:23
+ ❯ Router.serializeUrl ../k8-fastbuild-ST-fdfa778d11ba/bin/packages/router/src/router.ts:596:31
+ ❯ src/app/auth/auth.guard.spec.ts:42:35
+            </failure>
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/auth/auth.service.spec.ts" timestamp="2026-12-04T13:30:00.783Z" hostname="vm" tests="6" failures="5" errors="0" skipped="0" time="0.042035476">
+        <testcase classname="src/app/auth/auth.service.spec.ts" name="AuthService &gt; load(): 200 -&gt; sessie bekend; 401 -&gt; anoniem (null), geen fout" time="0.018460182">
+            <failure message="Expected one matching request for criteria &quot;Match URL: /api/auth/session&quot;, found none." type="Error">
+Error: Expected one matching request for criteria &quot;Match URL: /api/auth/session&quot;, found none.
+ ❯ HttpClientTestingBackend.expectOne ../k8-fastbuild-ST-fdfa778d11ba/bin/packages/common/http/testing/src/backend.ts:112:13
+ ❯ src/app/auth/auth.service.spec.ts:26:10
+            </failure>
+        </testcase>
+        <testcase classname="src/app/auth/auth.service.spec.ts" name="AuthService &gt; login zonder MFA: haalt eerst CSRF-cookie, post, ververst CSRF (nieuwe sessie) en sessie -&gt; stap &quot;klaar&quot;" time="0.002921282">
+            <failure message="Expected one matching request for criteria &quot;Match method: GET, URL: /api/auth/csrf&quot;, found none." type="Error">
+Error: Expected one matching request for criteria &quot;Match method: GET, URL: /api/auth/csrf&quot;, found none.
+ ❯ HttpClientTestingBackend.expectOne ../k8-fastbuild-ST-fdfa778d11ba/bin/packages/common/http/testing/src/backend.ts:112:13
+ ❯ src/app/auth/auth.service.spec.ts:38:10
+            </failure>
+        </testcase>
+        <testcase classname="src/app/auth/auth.service.spec.ts" name="AuthService &gt; login met MFA-instellen vereist -&gt; stap &quot;mfa-instellen&quot;; met MFA -&gt; &quot;mfa&quot;" time="0.002254312">
+            <failure message="Expected one matching request for criteria &quot;Match URL: /api/auth/csrf&quot;, found none." type="Error">
+Error: Expected one matching request for criteria &quot;Match URL: /api/auth/csrf&quot;, found none.
+ ❯ HttpClientTestingBackend.expectOne ../k8-fastbuild-ST-fdfa778d11ba/bin/packages/common/http/testing/src/backend.ts:112:13
+ ❯ src/app/auth/auth.service.spec.ts:54:12
+            </failure>
+        </testcase>
+        <testcase classname="src/app/auth/auth.service.spec.ts" name="AuthService &gt; logout: post, sessie leeg, CSRF opnieuw opgehaald" time="0.002002937">
+            <failure message="Expected one matching request for criteria &quot;Match method: POST, URL: /api/auth/logout&quot;, found none." type="Error">
+Error: Expected one matching request for criteria &quot;Match method: POST, URL: /api/auth/logout&quot;, found none.
+ ❯ HttpClientTestingBackend.expectOne ../k8-fastbuild-ST-fdfa778d11ba/bin/packages/common/http/testing/src/backend.ts:112:13
+ ❯ src/app/auth/auth.service.spec.ts:67:10
+            </failure>
+        </testcase>
+        <testcase classname="src/app/auth/auth.service.spec.ts" name="AuthService &gt; CSRF: muterende request krijgt header X-XSRF-TOKEN uit cookie XSRF-TOKEN; GET niet" time="0.012611803">
+        </testcase>
+        <testcase classname="src/app/auth/auth.service.spec.ts" name="AuthService &gt; wachtwoord-reset aanvragen: altijd dezelfde melding (geen account-enumeratie)" time="0.001657254">
+            <failure message="Expected one matching request for criteria &quot;Match URL: /api/auth/csrf&quot;, found none." type="Error">
+Error: Expected one matching request for criteria &quot;Match URL: /api/auth/csrf&quot;, found none.
+ ❯ HttpClientTestingBackend.expectOne ../k8-fastbuild-ST-fdfa778d11ba/bin/packages/common/http/testing/src/backend.ts:112:13
+ ❯ src/app/auth/auth.service.spec.ts:86:10
+            </failure>
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/auth/pages/s8.spec.ts" timestamp="2026-12-04T13:30:00.786Z" hostname="vm" tests="10" failures="10" errors="0" skipped="0" time="0.123449849">
+        <testcase classname="src/app/auth/pages/s8.spec.ts" name="S8 inloggen &gt; velden hebben labels en autocomplete; fout van de backend komt in een role=alert" time="0.054308272">
+            <failure message="the given combination of arguments (undefined and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string" type="AssertionError">
+AssertionError: the given combination of arguments (undefined and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string
+ ❯ src/app/auth/pages/s8.spec.ts:39:63
+            </failure>
+        </testcase>
+        <testcase classname="src/app/auth/pages/s8.spec.ts" name="S8 inloggen &gt; lege velden -&gt; melding, geen request" time="0.011731314">
+            <failure message="Cannot read properties of null (reading &apos;dispatchEvent&apos;)" type="TypeError">
+TypeError: Cannot read properties of null (reading &apos;dispatchEvent&apos;)
+ ❯ src/app/auth/pages/s8.spec.ts:58:29
+            </failure>
+        </testcase>
+        <testcase classname="src/app/auth/pages/s8.spec.ts" name="S8 inloggen &gt; na geslaagde login naar terug-url (alleen interne paden), MFA -&gt; /mfa" time="0.008794979">
+            <failure message="Cannot set properties of null (setting &apos;value&apos;)" type="TypeError">
+TypeError: Cannot set properties of null (setting &apos;value&apos;)
+ ❯ type src/app/auth/pages/s8.spec.ts:29:9
+ ❯ src/app/auth/pages/s8.spec.ts:72:5
+            </failure>
+        </testcase>
+        <testcase classname="src/app/auth/pages/s8.spec.ts" name="S8 inloggen &gt; open redirect geblokkeerd: externe terug-url -&gt; /" time="0.007024694">
+            <failure message="Cannot set properties of null (setting &apos;value&apos;)" type="TypeError">
+TypeError: Cannot set properties of null (setting &apos;value&apos;)
+ ❯ type src/app/auth/pages/s8.spec.ts:29:9
+ ❯ src/app/auth/pages/s8.spec.ts:89:5
+            </failure>
+        </testcase>
+        <testcase classname="src/app/auth/pages/s8.spec.ts" name="S8 MFA &gt; instellen: toont geheim als tekst (geen externe QR-dienst), code invoeren -&gt; verify -&gt; sessie verversen" time="0.008102761">
+            <failure message="Expected one matching request for criteria &quot;Match URL: /api/auth/csrf&quot;, found none." type="Error">
+Error: Expected one matching request for criteria &quot;Match URL: /api/auth/csrf&quot;, found none.
+ ❯ HttpClientTestingBackend.expectOne ../k8-fastbuild-ST-fdfa778d11ba/bin/packages/common/http/testing/src/backend.ts:112:13
+ ❯ src/app/auth/pages/s8.spec.ts:106:10
+            </failure>
+        </testcase>
+        <testcase classname="src/app/auth/pages/s8.spec.ts" name="S8 MFA &gt; code onjuist -&gt; melding in role=alert, veld leeg" time="0.00625918">
+            <failure message="Cannot set properties of null (setting &apos;value&apos;)" type="TypeError">
+TypeError: Cannot set properties of null (setting &apos;value&apos;)
+ ❯ type src/app/auth/pages/s8.spec.ts:29:9
+ ❯ src/app/auth/pages/s8.spec.ts:136:5
+            </failure>
+        </testcase>
+        <testcase classname="src/app/auth/pages/s8.spec.ts" name="S8 uitnodiging en wachtwoord herstellen &gt; uitnodiging: token uit #fragment (gaat niet naar server-logs), wachtwoorden moeten gelijk en &gt;= 12 tekens" time="0.005023581">
+            <failure message="the given combination of arguments (undefined and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string" type="AssertionError">
+AssertionError: the given combination of arguments (undefined and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string
+ ❯ src/app/auth/pages/s8.spec.ts:155:49
+            </failure>
+        </testcase>
+        <testcase classname="src/app/auth/pages/s8.spec.ts" name="S8 uitnodiging en wachtwoord herstellen &gt; reset zonder token -&gt; melding &quot;Link ongeldig&quot;, geen formulier" time="0.005968845">
+            <failure message="the given combination of arguments (undefined and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string" type="AssertionError">
+AssertionError: the given combination of arguments (undefined and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string
+ ❯ src/app/auth/pages/s8.spec.ts:183:59
+            </failure>
+        </testcase>
+        <testcase classname="src/app/auth/pages/s8.spec.ts" name="S8 uitnodiging en wachtwoord herstellen &gt; reset: verlopen link -&gt; melding van backend + link naar opnieuw aanvragen" time="0.0080751">
+            <failure message="Cannot set properties of null (setting &apos;value&apos;)" type="TypeError">
+TypeError: Cannot set properties of null (setting &apos;value&apos;)
+ ❯ type src/app/auth/pages/s8.spec.ts:29:9
+ ❯ src/app/auth/pages/s8.spec.ts:192:5
+            </failure>
+        </testcase>
+        <testcase classname="src/app/auth/pages/s8.spec.ts" name="S8 uitnodiging en wachtwoord herstellen &gt; wachtwoord vergeten: na versturen altijd dezelfde bevestiging (role=status)" time="0.005674887">
+            <failure message="Cannot set properties of null (setting &apos;value&apos;)" type="TypeError">
+TypeError: Cannot set properties of null (setting &apos;value&apos;)
+ ❯ type src/app/auth/pages/s8.spec.ts:29:9
+ ❯ src/app/auth/pages/s8.spec.ts:209:5
+            </failure>
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/shared/decimal-input.spec.ts" timestamp="2026-12-04T13:30:00.793Z" hostname="vm" tests="27" failures="27" errors="0" skipped="0" time="0.019919597">
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; 1,5 -&gt; 1.5" time="0.006200535">
+            <failure message="expected { ok: false, error: &apos;TODO&apos; } to deeply equal { ok: true, value: &apos;1.5&apos; }" type="AssertionError">
+AssertionError: expected { ok: false, error: &apos;TODO&apos; } to deeply equal { ok: true, value: &apos;1.5&apos; }
+
+- Expected
++ Received
+
+  {
+-   &quot;ok&quot;: true,
+-   &quot;value&quot;: &quot;1.5&quot;,
++   &quot;error&quot;: &quot;TODO&quot;,
++   &quot;ok&quot;: false,
+  }
+
+ ❯ src/app/shared/decimal-input.spec.ts:17:33
+            </failure>
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; 1.5 -&gt; 1.5" time="0.001050911">
+            <failure message="expected { ok: false, error: &apos;TODO&apos; } to deeply equal { ok: true, value: &apos;1.5&apos; }" type="AssertionError">
+AssertionError: expected { ok: false, error: &apos;TODO&apos; } to deeply equal { ok: true, value: &apos;1.5&apos; }
+
+- Expected
++ Received
+
+  {
+-   &quot;ok&quot;: true,
+-   &quot;value&quot;: &quot;1.5&quot;,
++   &quot;error&quot;: &quot;TODO&quot;,
++   &quot;ok&quot;: false,
+  }
+
+ ❯ src/app/shared/decimal-input.spec.ts:17:33
+            </failure>
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt;  12  -&gt; 12" time="0.00107488">
+            <failure message="expected { ok: false, error: &apos;TODO&apos; } to deeply equal { ok: true, value: &apos;12&apos; }" type="AssertionError">
+AssertionError: expected { ok: false, error: &apos;TODO&apos; } to deeply equal { ok: true, value: &apos;12&apos; }
+
+- Expected
++ Received
+
+  {
+-   &quot;ok&quot;: true,
+-   &quot;value&quot;: &quot;12&quot;,
++   &quot;error&quot;: &quot;TODO&quot;,
++   &quot;ok&quot;: false,
+  }
+
+ ❯ src/app/shared/decimal-input.spec.ts:17:33
+            </failure>
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; 0,125 -&gt; 0.125" time="0.000736186">
+            <failure message="expected { ok: false, error: &apos;TODO&apos; } to deeply equal { ok: true, value: &apos;0.125&apos; }" type="AssertionError">
+AssertionError: expected { ok: false, error: &apos;TODO&apos; } to deeply equal { ok: true, value: &apos;0.125&apos; }
+
+- Expected
++ Received
+
+  {
+-   &quot;ok&quot;: true,
+-   &quot;value&quot;: &quot;0.125&quot;,
++   &quot;error&quot;: &quot;TODO&quot;,
++   &quot;ok&quot;: false,
+  }
+
+ ❯ src/app/shared/decimal-input.spec.ts:17:33
+            </failure>
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; 1.000,5 -&gt; 1000.5" time="0.000623325">
+            <failure message="expected { ok: false, error: &apos;TODO&apos; } to deeply equal { ok: true, value: &apos;1000.5&apos; }" type="AssertionError">
+AssertionError: expected { ok: false, error: &apos;TODO&apos; } to deeply equal { ok: true, value: &apos;1000.5&apos; }
+
+- Expected
++ Received
+
+  {
+-   &quot;ok&quot;: true,
+-   &quot;value&quot;: &quot;1000.5&quot;,
++   &quot;error&quot;: &quot;TODO&quot;,
++   &quot;ok&quot;: false,
+  }
+
+ ❯ src/app/shared/decimal-input.spec.ts:17:33
+            </failure>
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; 1,000.5 -&gt; 1000.5" time="0.000486264">
+            <failure message="expected { ok: false, error: &apos;TODO&apos; } to deeply equal { ok: true, value: &apos;1000.5&apos; }" type="AssertionError">
+AssertionError: expected { ok: false, error: &apos;TODO&apos; } to deeply equal { ok: true, value: &apos;1000.5&apos; }
+
+- Expected
++ Received
+
+  {
+-   &quot;ok&quot;: true,
+-   &quot;value&quot;: &quot;1000.5&quot;,
++   &quot;error&quot;: &quot;TODO&quot;,
++   &quot;ok&quot;: false,
+  }
+
+ ❯ src/app/shared/decimal-input.spec.ts:17:33
+            </failure>
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; 1.000.000 -&gt; 1000000" time="0.000370489">
+            <failure message="expected { ok: false, error: &apos;TODO&apos; } to deeply equal { ok: true, value: &apos;1000000&apos; }" type="AssertionError">
+AssertionError: expected { ok: false, error: &apos;TODO&apos; } to deeply equal { ok: true, value: &apos;1000000&apos; }
+
+- Expected
++ Received
+
+  {
+-   &quot;ok&quot;: true,
+-   &quot;value&quot;: &quot;1000000&quot;,
++   &quot;error&quot;: &quot;TODO&quot;,
++   &quot;ok&quot;: false,
+  }
+
+ ❯ src/app/shared/decimal-input.spec.ts:17:33
+            </failure>
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; 10, -&gt; 10" time="0.000451529">
+            <failure message="expected { ok: false, error: &apos;TODO&apos; } to deeply equal { ok: true, value: &apos;10&apos; }" type="AssertionError">
+AssertionError: expected { ok: false, error: &apos;TODO&apos; } to deeply equal { ok: true, value: &apos;10&apos; }
+
+- Expected
++ Received
+
+  {
+-   &quot;ok&quot;: true,
+-   &quot;value&quot;: &quot;10&quot;,
++   &quot;error&quot;: &quot;TODO&quot;,
++   &quot;ok&quot;: false,
+  }
+
+ ❯ src/app/shared/decimal-input.spec.ts:17:33
+            </failure>
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; ,5 -&gt; 0.5" time="0.000645836">
+            <failure message="expected { ok: false, error: &apos;TODO&apos; } to deeply equal { ok: true, value: &apos;0.5&apos; }" type="AssertionError">
+AssertionError: expected { ok: false, error: &apos;TODO&apos; } to deeply equal { ok: true, value: &apos;0.5&apos; }
+
+- Expected
++ Received
+
+  {
+-   &quot;ok&quot;: true,
+-   &quot;value&quot;: &quot;0.5&quot;,
++   &quot;error&quot;: &quot;TODO&quot;,
++   &quot;ok&quot;: false,
+  }
+
+ ❯ src/app/shared/decimal-input.spec.ts:17:33
+            </failure>
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; 007 -&gt; 7" time="0.000441257">
+            <failure message="expected { ok: false, error: &apos;TODO&apos; } to deeply equal { ok: true, value: &apos;7&apos; }" type="AssertionError">
+AssertionError: expected { ok: false, error: &apos;TODO&apos; } to deeply equal { ok: true, value: &apos;7&apos; }
+
+- Expected
++ Received
+
+  {
+-   &quot;ok&quot;: true,
+-   &quot;value&quot;: &quot;7&quot;,
++   &quot;error&quot;: &quot;TODO&quot;,
++   &quot;ok&quot;: false,
+  }
+
+ ❯ src/app/shared/decimal-input.spec.ts:17:33
+            </failure>
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; leeg -&gt; null zonder fout (veld optioneel)" time="0.000392551">
+            <failure message="expected { ok: false, error: &apos;TODO&apos; } to deeply equal { ok: true, value: null }" type="AssertionError">
+AssertionError: expected { ok: false, error: &apos;TODO&apos; } to deeply equal { ok: true, value: null }
+
+- Expected
++ Received
+
+  {
+-   &quot;ok&quot;: true,
+-   &quot;value&quot;: null,
++   &quot;error&quot;: &quot;TODO&quot;,
++   &quot;ok&quot;: false,
+  }
+
+ ❯ src/app/shared/decimal-input.spec.ts:21:32
+            </failure>
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; abc -&gt; fout &quot;Vul een getal in&quot;" time="0.000455769">
+            <failure message="expected { ok: false, error: &apos;TODO&apos; } to deeply equal { Object (ok, error) }" type="AssertionError">
+AssertionError: expected { ok: false, error: &apos;TODO&apos; } to deeply equal { Object (ok, error) }
+
+- Expected
++ Received
+
+  {
+-   &quot;error&quot;: &quot;Vul een getal in&quot;,
++   &quot;error&quot;: &quot;TODO&quot;,
+    &quot;ok&quot;: false,
+  }
+
+ ❯ src/app/shared/decimal-input.spec.ts:25:33
+            </failure>
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; 1,2,3x -&gt; fout &quot;Vul een getal in&quot;" time="0.000292085">
+            <failure message="expected { ok: false, error: &apos;TODO&apos; } to deeply equal { Object (ok, error) }" type="AssertionError">
+AssertionError: expected { ok: false, error: &apos;TODO&apos; } to deeply equal { Object (ok, error) }
+
+- Expected
++ Received
+
+  {
+-   &quot;error&quot;: &quot;Vul een getal in&quot;,
++   &quot;error&quot;: &quot;TODO&quot;,
+    &quot;ok&quot;: false,
+  }
+
+ ❯ src/app/shared/decimal-input.spec.ts:25:33
+            </failure>
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; 1e3 -&gt; fout &quot;Vul een getal in&quot;" time="0.000325775">
+            <failure message="expected { ok: false, error: &apos;TODO&apos; } to deeply equal { Object (ok, error) }" type="AssertionError">
+AssertionError: expected { ok: false, error: &apos;TODO&apos; } to deeply equal { Object (ok, error) }
+
+- Expected
++ Received
+
+  {
+-   &quot;error&quot;: &quot;Vul een getal in&quot;,
++   &quot;error&quot;: &quot;TODO&quot;,
+    &quot;ok&quot;: false,
+  }
+
+ ❯ src/app/shared/decimal-input.spec.ts:25:33
+            </failure>
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; --1 -&gt; fout &quot;Vul een getal in&quot;" time="0.000343353">
+            <failure message="expected { ok: false, error: &apos;TODO&apos; } to deeply equal { Object (ok, error) }" type="AssertionError">
+AssertionError: expected { ok: false, error: &apos;TODO&apos; } to deeply equal { Object (ok, error) }
+
+- Expected
++ Received
+
+  {
+-   &quot;error&quot;: &quot;Vul een getal in&quot;,
++   &quot;error&quot;: &quot;TODO&quot;,
+    &quot;ok&quot;: false,
+  }
+
+ ❯ src/app/shared/decimal-input.spec.ts:25:33
+            </failure>
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; 1..2 -&gt; fout &quot;Vul een getal in&quot;" time="0.000268346">
+            <failure message="expected { ok: false, error: &apos;TODO&apos; } to deeply equal { Object (ok, error) }" type="AssertionError">
+AssertionError: expected { ok: false, error: &apos;TODO&apos; } to deeply equal { Object (ok, error) }
+
+- Expected
++ Received
+
+  {
+-   &quot;error&quot;: &quot;Vul een getal in&quot;,
++   &quot;error&quot;: &quot;TODO&quot;,
+    &quot;ok&quot;: false,
+  }
+
+ ❯ src/app/shared/decimal-input.spec.ts:25:33
+            </failure>
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; NaN -&gt; fout &quot;Vul een getal in&quot;" time="0.000240784">
+            <failure message="expected { ok: false, error: &apos;TODO&apos; } to deeply equal { Object (ok, error) }" type="AssertionError">
+AssertionError: expected { ok: false, error: &apos;TODO&apos; } to deeply equal { Object (ok, error) }
+
+- Expected
++ Received
+
+  {
+-   &quot;error&quot;: &quot;Vul een getal in&quot;,
++   &quot;error&quot;: &quot;TODO&quot;,
+    &quot;ok&quot;: false,
+  }
+
+ ❯ src/app/shared/decimal-input.spec.ts:25:33
+            </failure>
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; Infinity -&gt; fout &quot;Vul een getal in&quot;" time="0.000233653">
+            <failure message="expected { ok: false, error: &apos;TODO&apos; } to deeply equal { Object (ok, error) }" type="AssertionError">
+AssertionError: expected { ok: false, error: &apos;TODO&apos; } to deeply equal { Object (ok, error) }
+
+- Expected
++ Received
+
+  {
+-   &quot;error&quot;: &quot;Vul een getal in&quot;,
++   &quot;error&quot;: &quot;TODO&quot;,
+    &quot;ok&quot;: false,
+  }
+
+ ❯ src/app/shared/decimal-input.spec.ts:25:33
+            </failure>
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; negatief alleen als toegestaan" time="0.000414241">
+            <failure message="expected { ok: false, error: &apos;TODO&apos; } to deeply equal { ok: false, …(1) }" type="AssertionError">
+AssertionError: expected { ok: false, error: &apos;TODO&apos; } to deeply equal { ok: false, …(1) }
+
+- Expected
++ Received
+
+  {
+-   &quot;error&quot;: &quot;Vul een getal van 0 of meer in&quot;,
++   &quot;error&quot;: &quot;TODO&quot;,
+    &quot;ok&quot;: false,
+  }
+
+ ❯ src/app/shared/decimal-input.spec.ts:29:34
+            </failure>
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; maximaal 3 decimalen (backend scale 3), standaard" time="0.000333895">
+            <failure message="expected { ok: false, error: &apos;TODO&apos; } to deeply equal { ok: false, …(1) }" type="AssertionError">
+AssertionError: expected { ok: false, error: &apos;TODO&apos; } to deeply equal { ok: false, …(1) }
+
+- Expected
++ Received
+
+  {
+-   &quot;error&quot;: &quot;Maximaal 3 cijfers achter de komma&quot;,
++   &quot;error&quot;: &quot;TODO&quot;,
+    &quot;ok&quot;: false,
+  }
+
+ ❯ src/app/shared/decimal-input.spec.ts:34:36
+            </failure>
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; geen float-afronding: grote waarde blijft exact" time="0.00029033">
+            <failure message="expected { ok: false, error: &apos;TODO&apos; } to deeply equal { ok: true, …(1) }" type="AssertionError">
+AssertionError: expected { ok: false, error: &apos;TODO&apos; } to deeply equal { ok: true, …(1) }
+
+- Expected
++ Received
+
+  {
+-   &quot;ok&quot;: true,
+-   &quot;value&quot;: &quot;9007199254740993.125&quot;,
++   &quot;error&quot;: &quot;TODO&quot;,
++   &quot;ok&quot;: false,
+  }
+
+ ❯ src/app/shared/decimal-input.spec.ts:39:50
+            </failure>
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="formatDecimal (decimale string -&gt; nl-NL weergave) &gt; 1.5 -&gt; 1,5" time="0.001279541">
+            <failure message="expected &apos;TODO&apos; to be &apos;1,5&apos; // Object.is equality" type="AssertionError">
+AssertionError: expected &apos;TODO&apos; to be &apos;1,5&apos; // Object.is equality
+
+Expected: &quot;1,5&quot;
+Received: &quot;TODO&quot;
+
+ ❯ src/app/shared/decimal-input.spec.ts:51:34
+            </failure>
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="formatDecimal (decimale string -&gt; nl-NL weergave) &gt; 1000.5 -&gt; 1.000,5" time="0.000361037">
+            <failure message="expected &apos;TODO&apos; to be &apos;1.000,5&apos; // Object.is equality" type="AssertionError">
+AssertionError: expected &apos;TODO&apos; to be &apos;1.000,5&apos; // Object.is equality
+
+Expected: &quot;1.000,5&quot;
+Received: &quot;TODO&quot;
+
+ ❯ src/app/shared/decimal-input.spec.ts:51:34
+            </failure>
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="formatDecimal (decimale string -&gt; nl-NL weergave) &gt; -1234567.125 -&gt; -1.234.567,125" time="0.000351639">
+            <failure message="expected &apos;TODO&apos; to be &apos;-1.234.567,125&apos; // Object.is equality" type="AssertionError">
+AssertionError: expected &apos;TODO&apos; to be &apos;-1.234.567,125&apos; // Object.is equality
+
+Expected: &quot;-1.234.567,125&quot;
+Received: &quot;TODO&quot;
+
+ ❯ src/app/shared/decimal-input.spec.ts:51:34
+            </failure>
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="formatDecimal (decimale string -&gt; nl-NL weergave) &gt; 12 -&gt; 12" time="0.000318725">
+            <failure message="expected &apos;TODO&apos; to be &apos;12&apos; // Object.is equality" type="AssertionError">
+AssertionError: expected &apos;TODO&apos; to be &apos;12&apos; // Object.is equality
+
+Expected: &quot;12&quot;
+Received: &quot;TODO&quot;
+
+ ❯ src/app/shared/decimal-input.spec.ts:51:34
+            </failure>
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="formatDecimal (decimale string -&gt; nl-NL weergave) &gt; 0.100 -&gt; 0,1" time="0.000228398">
+            <failure message="expected &apos;TODO&apos; to be &apos;0,1&apos; // Object.is equality" type="AssertionError">
+AssertionError: expected &apos;TODO&apos; to be &apos;0,1&apos; // Object.is equality
+
+Expected: &quot;0,1&quot;
+Received: &quot;TODO&quot;
+
+ ❯ src/app/shared/decimal-input.spec.ts:51:34
+            </failure>
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="formatDecimal (decimale string -&gt; nl-NL weergave) &gt; null -&gt; lege string" time="0.000279789">
+            <failure message="expected &apos;TODO&apos; to be &apos;&apos; // Object.is equality" type="AssertionError">
+AssertionError: expected &apos;TODO&apos; to be &apos;&apos; // Object.is equality
+
+- Expected
++ Received
+
++ TODO
+
+ ❯ src/app/shared/decimal-input.spec.ts:55:33
+            </failure>
+        </testcase>
+    </testsuite>
+</testsuites>

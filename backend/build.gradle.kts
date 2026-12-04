@@ -57,6 +57,7 @@ dependencies {
     testImplementation("org.testcontainers:testcontainers-junit-jupiter")
     testImplementation("org.jetbrains.kotlin:kotlin-test-junit5")
     testImplementation(libs.archunit)
+    testImplementation(libs.springdoc) // T20 AC53: OpenAPI alleen in tests, niet in de productie-image
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
@@ -65,6 +66,7 @@ tasks.test {
     // lokaal: Docker Hub 429 -> mirror (DV5); CI zet deze variabelen niet
     environment("TESTCONTAINERS_RYUK_DISABLED", System.getenv("TESTCONTAINERS_RYUK_DISABLED") ?: "false")
     reports.junitXml.required = true
+    systemProperty("voorraad.openapi.update", System.getProperty("voorraad.openapi.update") ?: "false")
     finalizedBy(tasks.jacocoTestReport)
 }
 

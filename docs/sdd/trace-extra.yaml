@@ -55,7 +55,9 @@ broken_impl:
   - {date: 2026-12-04, phase: P2, source: docs/sdd/runs/2026-12-04-T15-broken-impl.yaml, summary: "25 breuken T15 (rij-lock, versie, status, praktijkcontrole product/categorie, grenzen, keuzes, edited_by_user, sum_check, audit, DR6-drempel 0,60, E7 in J2): 24 gevangen (2 na aanscherping DV23), 1 niet getest (gearchiveerd product, T18/T26)"}
   - {date: 2026-12-04, phase: P2, source: docs/sdd/runs/2026-12-04-T16-broken-impl.yaml, summary: "25 breuken T16 (status, DR5-duplicaat, X6 onopgeloste regel, drempel 0,60, upp uit E7, DR4-bevestiging, creditnota, E7 leren, meldingen, prijs per eenheid, transactie, rij-lock, DR8-grenzen/afronding): alle gevangen (1 na aanscherping DV24)"}
   - {date: 2026-12-04, phase: P2, source: docs/sdd/runs/2026-12-04-T17-broken-impl.yaml, summary: "16 breuken T17 (alleen geboekt terug, tegenboeking teken/snapshot/gebruiker, status, reden verplicht/max, audit, afwijsbare statussen, meldingen, P2 geen terugdraaien, sha-blokkade vervalt): 15 gevangen (1 na aanscherping DV25), 1 gelijkwaardig"}
+  - {date: 2026-12-04, phase: P2, source: docs/sdd/runs/2026-12-04-T18-broken-impl.yaml, summary: "25 breuken T18 (AS29 eenheid vast, grenzen levertijd/veiligheid/verbruik, status, audit, categoriecontrole, zoeken ILIKE/alias/escape/status, voorraadsom, strikte body, A25 upp-grenzen/praktijk/audit/snapshot, aliassen, categorie-dubbel): 24 gevangen, 1 gelijkwaardig (RLS)"}
 accepted_changes:
+  backend/src/test/kotlin/nl/voorraad/product/MasterDataTest.kt: {hash: 36d15cb56d51c7d5, deviation: DV26}
   backend/src/test/kotlin/nl/voorraad/invoice/ReversalTest.kt: {hash: 8e625427042a7426, deviation: DV25}
   backend/src/test/kotlin/nl/voorraad/invoice/BookingTest.kt: {hash: 4fd27dd7241276e2, deviation: DV24}
   backend/src/test/kotlin/nl/voorraad/invoice/ReviewTest.kt: {hash: 8c8d45fcfb02983f, deviation: "DV23,DV24"}

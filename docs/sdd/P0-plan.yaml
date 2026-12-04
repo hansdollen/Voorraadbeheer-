@@ -93,7 +93,7 @@ tasks:
   T15: {feature: F4, title: "Review A4: regels bewerken, optimistic locking, new_product, units_per_pack; DR6 matching (auto_sku, ai_suggested, drempel 0,60)", status: done}
   T16: {feature: F4, title: "Boeken A5: DR4-bevestiging, DR5 leverancier+nummer, DR8 omrekening + snapshot, E9 receipts, E7 leren; X3-X6", status: done}
   T17: {feature: F5, title: "Afwijzen A6 en terugdraaien A7 (P1, tegenboekingen, sha-blokkade vervalt)", status: done}
-  T18: {feature: F6, title: "Producten A8/A9 (zoeken trigram, stock_unit vast na bewegingen), leveranciers A18, categorieën A19 (startlijst AS11), artikelen A25", status: todo}
+  T18: {feature: F6, title: "Producten A8/A9 (zoeken trigram, stock_unit vast na bewegingen), leveranciers A18, categorieën A19 (startlijst AS11), artikelen A25", status: done}
   T19: {feature: F3, title: "Golden-set-harnas: verwachte JSON per factuur, N7-meting, prompt-injectiefactuur; CI alleen bij prompt/schema-wijziging", status: todo, blocked_by: "10-20 echte facturen van Hans (vóór dag 3)"}
   T20: {feature: F1, title: "Frontend-basis: Angular 22 zoneless, API-client uit OpenAPI (diff faalt CI), CSRF, nl-NL, schermen S8 (login, uitnodiging, reset, MFA)", status: todo}
   T21: {feature: F2, title: "Frontend S2: dropzone + camera, lijst met statuschips, teller te controleren", status: todo}

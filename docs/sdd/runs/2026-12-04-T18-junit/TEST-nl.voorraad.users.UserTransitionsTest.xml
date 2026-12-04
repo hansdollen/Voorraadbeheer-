@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="nl.voorraad.users.UserTransitionsTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-04T13:11:31.280Z" hostname="vm" time="0.547">
+  <properties/>
+  <testcase name="T9: onbekende route -&gt; 404 JSON (niet 500)" classname="nl.voorraad.users.UserTransitionsTest" time="0.115"/>
+  <testcase name="A20: uitgenodigde gebruiker direct op active zetten -&gt; 422 (uitnodiging niet omzeilen); intrekken (deactivated) mag" classname="nl.voorraad.users.UserTransitionsTest" time="0.193"/>
+  <testcase name="AC20: gedeactiveerde gebruiker met wachtwoord heractiveren -&gt; 200; zonder wachtwoord -&gt; 422; status 'invited' zetten -&gt; 400" classname="nl.voorraad.users.UserTransitionsTest" time="0.221"/>
+  <system-out><![CDATA[{"@timestamp":"2026-12-04T13:11:31.282016054Z","log":{"level":"INFO","logger":"org.springframework.test.context.support.AnnotationConfigContextLoaderUtils"},"process":{"pid":10553,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Could not detect default configuration classes for test class [nl.voorraad.users.UserTransitionsTest]: UserTransitionsTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T13:11:31.282456073Z","log":{"level":"INFO","logger":"org.springframework.test.context.support.AnnotationConfigContextLoaderUtils"},"process":{"pid":10553,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Could not detect default configuration classes for test class [nl.voorraad.support.SpringIT]: SpringIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T13:11:31.293776953Z","log":{"level":"INFO","logger":"org.springframework.boot.test.context.SpringBootTestContextBootstrapper"},"process":{"pid":10553,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Found @SpringBootConfiguration nl.voorraad.VoorraadApplication for test class nl.voorraad.users.UserTransitionsTest","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

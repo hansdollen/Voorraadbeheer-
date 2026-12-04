@@ -1,0 +1,25 @@
+- {break: "eenheid altijd wijzigbaar", red: 1, tests: ['AC49/AS29: stock_unit wijzigen zonder bewegingen ok; met >= ']}
+- {break: "eenheid nooit wijzigbaar", red: 1, tests: ['AC49/AS29: stock_unit wijzigen zonder bewegingen ok; met >= ']}
+- {break: "levertijd 61", red: 1, tests: ['A9: grenzen (levertijd 0-60, veiligheid 0-90, verbruik >= 0)']}
+- {break: "veiligheid 91", red: 1, tests: ['A9: grenzen (levertijd 0-60, veiligheid 0-90, verbruik >= 0)']}
+- {break: "negatief verbruik", red: 1, tests: ['A9: grenzen (levertijd 0-60, veiligheid 0-90, verbruik >= 0)']}
+- {break: "status merged via PATCH", red: 1, tests: ['A9: grenzen (levertijd 0-60, veiligheid 0-90, verbruik >= 0)']}
+- {break: "geen usage-audit", red: 1, tests: ['A9: grenzen (levertijd 0-60, veiligheid 0-90, verbruik >= 0)']}
+- {break: "categorie niet gecontroleerd", red: 1, tests: ['A9: grenzen (levertijd 0-60, veiligheid 0-90, verbruik >= 0)']}
+- {break: "PATCH ander praktijk-product (RLS blijft)", red: 0, tests: [], note: "gelijkwaardig: RLS verbergt het product al (tweede laag)"}
+- {break: "zoeken hoofdlettergevoelig", red: 1, tests: ["AC50: q=nitril vindt 'Handschoenen nitril M' en 'NITRIL mask"]}
+- {break: "zoeken zonder alias", red: 1, tests: ["AC50: q=nitril vindt 'Handschoenen nitril M' en 'NITRIL mask"]}
+- {break: "LIKE niet ge-escaped", red: 1, tests: ["AC50: q=nitril vindt 'Handschoenen nitril M' en 'NITRIL mask"]}
+- {break: "statusfilter genegeerd", red: 1, tests: ["AC50: q=nitril vindt 'Handschoenen nitril M' en 'NITRIL mask"]}
+- {break: "voorraad niet opgeteld", red: 1, tests: ["AC50: q=nitril vindt 'Handschoenen nitril M' en 'NITRIL mask"]}
+- {break: "onbekend veld toegestaan", red: 1, tests: ['A9: grenzen (levertijd 0-60, veiligheid 0-90, verbruik >= 0)']}
+- {break: "lege tekst toegestaan", red: 2, tests: ['A9: grenzen (levertijd 0-60, veiligheid 0-90, verbruik >= 0)', 'AC52/AS11: lege praktijk ziet 12 systeemcategorieën; eigen c']}
+- {break: "upp 0 toegestaan (A25)", red: 1, tests: ['AC51/DR8: artikel C upp 2 met 1 ontvangst -> PATCH upp 3 -> ']}
+- {break: "A25 product andere praktijk", red: 1, tests: ['AC51/DR8: artikel C upp 2 met 1 ontvangst -> PATCH upp 3 -> ']}
+- {break: "A25 geen audit", red: 1, tests: ['AC51/DR8: artikel C upp 2 met 1 ontvangst -> PATCH upp 3 -> ']}
+- {break: "A25 werkt ontvangsten bij", red: 1, tests: ['AC51/DR8: artikel C upp 2 met 1 ontvangst -> PATCH upp 3 -> ']}
+- {break: "aliassen niet ontdubbeld", red: 1, tests: ['A18: leverancier aanmaken/wijzigen met aliassen (getrimd, on']}
+- {break: "alias-lengte 201", red: 1, tests: ['A18: leverancier aanmaken/wijzigen met aliassen (getrimd, on']}
+- {break: "leverancier PATCH levertijd 61", red: 1, tests: ['A18: leverancier aanmaken/wijzigen met aliassen (getrimd, on']}
+- {break: "categorie dubbel toegestaan", red: 1, tests: ['AC52/AS11: lege praktijk ziet 12 systeemcategorieën; eigen c']}
+- {break: "categorie hoofdlettergevoelig dubbel", red: 1, tests: ['AC52/AS11: lege praktijk ziet 12 systeemcategorieën; eigen c']}

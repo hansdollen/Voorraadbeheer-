@@ -197,7 +197,7 @@ tasks:
   T4:
     feature: F7
     title: Tenant-context + RLS (app.practice_id per transactie, ook in jobs) + architectuurtest tenant-predicaat
-    status: doing
+    status: done
   T5:
     feature: F7
     title: Stack-trap-tests + config (Jackson strikt, Clock, BigDecimal, foutmapper status_map nl, correlation-id, logs zonder pii)
@@ -374,7 +374,7 @@ acceptance:
     persona: P2
     risk: high
     technique: decision-table
-    status: pending
+    status: pass
   AC5:
     of: T4
     given: codebase
@@ -5261,6 +5261,19 @@ tests:
     no_ac_reason: constraint/architectuur (A8)
   TEST321:
     covers:
+    - AC4
+    where: 'backend/src/test/kotlin/nl/voorraad/security/CrossTenantIdTest.kt::AC4: elk endpoint met een id van een andere praktijk geeft 404 (nooit 403 of data), identiek aan een onbekend id'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: broken-impl
+    red_run:
+      date: '2026-12-04'
+      hash: ba71015d423ddb21
+      hash_now: ba71015d423ddb21
+  TEST322:
+    covers:
     - AC55
     where: 'backend/src/test/kotlin/nl/voorraad/security/CspFileOriginTest.kt::AC55 TH11: CSP heeft img-src en frame-src met alleen ''self'' + bestands-origin; geen unsafe-inline; object-src none'
     level: integration
@@ -5273,7 +5286,7 @@ tests:
       hash: f4776e4796b7bc9a
       hash_now: f4776e4796b7bc9a
       changed_by: DV29
-  TEST322:
+  TEST323:
     covers:
     - AC6
     where: 'backend/src/test/kotlin/nl/voorraad/security/RbacMatrixTest.kt::AC6: rol x endpoint — anon 401 (behalve A22-anon), R2 op A7/A10/A17-PUT/A20/A24/A26 -> 403 ''Alleen de praktijkhouder kan dit'',
@@ -5287,7 +5300,7 @@ tests:
       date: '2026-12-04'
       hash: 1e152cbdf436d972
       hash_now: 1e152cbdf436d972
-  TEST323:
+  TEST324:
     covers:
     - AC6
     where: 'backend/src/test/kotlin/nl/voorraad/security/RbacMatrixTest.kt::AC6: elke gebouwde /api-route staat in de permissietabel (nieuwe route zonder regel faalt hier)'
@@ -5300,7 +5313,7 @@ tests:
       date: '2026-12-04'
       hash: 1e152cbdf436d972
       hash_now: 1e152cbdf436d972
-  TEST324:
+  TEST325:
     covers:
     - AC6
     where: 'backend/src/test/kotlin/nl/voorraad/security/RbacMatrixTest.kt::AC6: elke API-id A1-A26 uit de spec staat in de permissietabel; P1_only uit de spec == OWNER-routes'
@@ -5313,7 +5326,7 @@ tests:
       date: '2026-12-04'
       hash: 1e152cbdf436d972
       hash_now: 1e152cbdf436d972
-  TEST325:
+  TEST326:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/security/SpaServingTest.kt::TH2: een POST naar een SPA-pad is niet toegestaan zonder login (401, ook met geldig CSRF-token)'
     level: integration
@@ -5327,7 +5340,7 @@ tests:
       hash_now: 34a26d63fc11767a
       changed_by: DV32
     no_ac_reason: constraint/architectuur (TH2)
-  TEST326:
+  TEST327:
     covers:
     - AC59
     where: 'backend/src/test/kotlin/nl/voorraad/security/SpaServingTest.kt::AC59: bestaand bestand wordt geserveerd; ontbrekend bestand (met extensie) is 404, geen index.html'
@@ -5341,7 +5354,7 @@ tests:
       hash: 34a26d63fc11767a
       hash_now: 34a26d63fc11767a
       changed_by: DV32
-  TEST327:
+  TEST328:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/security/SpaServingTest.kt::TH2: ook ingelogd valt een onbekende /api-route niet terug op index.html (404, geen HTML)'
     level: integration
@@ -5355,7 +5368,7 @@ tests:
       hash_now: 34a26d63fc11767a
       changed_by: DV32
     no_ac_reason: constraint/architectuur (TH2)
-  TEST328:
+  TEST329:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/security/SpaServingTest.kt::TH2: de API valt niet terug op index.html: onbekende /api-route zonder login 401, met POST ook (geen HTML)'
     level: integration
@@ -5369,7 +5382,7 @@ tests:
       hash_now: 34a26d63fc11767a
       changed_by: DV32
     no_ac_reason: constraint/architectuur (TH2)
-  TEST329:
+  TEST330:
     covers:
     - AC59
     where: 'backend/src/test/kotlin/nl/voorraad/security/SpaServingTest.kt::AC59: / en client-routes geven zonder login index.html, met CSP en geen cache voor index'
@@ -5383,7 +5396,7 @@ tests:
       hash: 34a26d63fc11767a
       hash_now: 34a26d63fc11767a
       changed_by: DV32
-  TEST330:
+  TEST331:
     covers:
     - AC26
     where: 'backend/src/test/kotlin/nl/voorraad/storage/S3FileStoreTest.kt::AC26: signed URL is 5:00 min geldig; daarna 403 (klok van de ondertekening 5 min terug)'
@@ -5397,7 +5410,7 @@ tests:
       hash: d3db99461e9f3cf1
       hash_now: d3db99461e9f3cf1
       changed_by: DV17
-  TEST331:
+  TEST332:
     covers:
     - AC26
     where: 'backend/src/test/kotlin/nl/voorraad/storage/S3FileStoreTest.kt::AC26: put/get/delete via S3; signed URL geeft het bestand met geforceerd content-type en inline'
@@ -5411,7 +5424,7 @@ tests:
       hash: d3db99461e9f3cf1
       hash_now: d3db99461e9f3cf1
       changed_by: DV17
-  TEST332:
+  TEST333:
     covers:
     - AC3
     where: 'backend/src/test/kotlin/nl/voorraad/tenant/RlsTest.kt::AC3: met app.practice_id = A ziet de app-rol alleen data van A'
@@ -5425,7 +5438,7 @@ tests:
       hash: a28ebfe1ecbb7f8e
       hash_now: a28ebfe1ecbb7f8e
       changed_by: DV12
-  TEST333:
+  TEST334:
     covers:
     - AC3
     where: 'backend/src/test/kotlin/nl/voorraad/tenant/RlsTest.kt::AC3/TH1: schrijven in een andere praktijk wordt door RLS (WITH CHECK) geweigerd'
@@ -5439,7 +5452,7 @@ tests:
       hash: a28ebfe1ecbb7f8e
       hash_now: a28ebfe1ecbb7f8e
       changed_by: DV12
-  TEST334:
+  TEST335:
     covers:
     - AC3
     where: 'backend/src/test/kotlin/nl/voorraad/tenant/RlsTest.kt::AC3/TH1: UPDATE op rijen van een andere praktijk raakt 0 rijen'
@@ -5453,7 +5466,7 @@ tests:
       hash: a28ebfe1ecbb7f8e
       hash_now: a28ebfe1ecbb7f8e
       changed_by: DV12
-  TEST335:
+  TEST336:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/tenant/RlsTest.kt::TH1: elke tabel met practice_id heeft RLS aan én FORCE en minstens één policy (coverage, geen exempties)'
     level: integration
@@ -5467,7 +5480,7 @@ tests:
       hash_now: a28ebfe1ecbb7f8e
       changed_by: DV12
     no_ac_reason: constraint/architectuur (TH1)
-  TEST336:
+  TEST337:
     covers:
     - AC3
     where: 'backend/src/test/kotlin/nl/voorraad/tenant/RlsTest.kt::AC3: zonder app.practice_id ziet de app-rol 0 rijen in elke tenant-tabel'
@@ -5481,7 +5494,7 @@ tests:
       hash: a28ebfe1ecbb7f8e
       hash_now: a28ebfe1ecbb7f8e
       changed_by: DV12
-  TEST337:
+  TEST338:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/tenant/RlsTest.kt::AS11/E8: systeemcategorieën zichtbaar voor elke praktijk, eigen categorie alleen voor eigen praktijk'
     level: integration
@@ -5495,7 +5508,7 @@ tests:
       hash_now: a28ebfe1ecbb7f8e
       changed_by: DV12
     no_ac_reason: constraint/architectuur (AS11)
-  TEST338:
+  TEST339:
     covers:
     - AC5
     where: 'backend/src/test/kotlin/nl/voorraad/tenant/TenantArchitectureTest.kt::AC5: geen @Transactional direct in productiecode; alleen @TenantTx of @SystemTx (tenant-guard + rollbackFor)'
@@ -5509,7 +5522,7 @@ tests:
       hash: d219a94faeb5b704
       hash_now: d219a94faeb5b704
       changed_by: DV7
-  TEST339:
+  TEST340:
     covers:
     - AC5
     where: 'backend/src/test/kotlin/nl/voorraad/tenant/TenantArchitectureTest.kt::AC5: elke @SystemTx staat met reden op de exemptielijst; lijst groeit niet stil en bevat geen dode regels'
@@ -5523,7 +5536,7 @@ tests:
       hash: d219a94faeb5b704
       hash_now: d219a94faeb5b704
       changed_by: DV7
-  TEST340:
+  TEST341:
     covers:
     - AC5
     where: 'backend/src/test/kotlin/nl/voorraad/tenant/TenantArchitectureTest.kt::AC5: controllers en web-laag praten niet direct met repositories'
@@ -5537,7 +5550,7 @@ tests:
       hash: d219a94faeb5b704
       hash_now: d219a94faeb5b704
       changed_by: DV7
-  TEST341:
+  TEST342:
     covers:
     - AC5
     where: 'backend/src/test/kotlin/nl/voorraad/tenant/TenantTransactionTest.kt::AC5: tenant-transactie zonder praktijk-context wordt geweigerd (geen stille 0 of lek)'
@@ -5550,7 +5563,7 @@ tests:
       date: '2026-12-04'
       hash: c8da68ef60045531
       hash_now: c8da68ef60045531
-  TEST342:
+  TEST343:
     covers:
     - AC5
     where: 'backend/src/test/kotlin/nl/voorraad/tenant/TenantTransactionTest.kt::AC5/TH6: systeemtransactie (expliciet gemarkeerd) ziet 0 tenant-rijen'
@@ -5563,7 +5576,7 @@ tests:
       date: '2026-12-04'
       hash: c8da68ef60045531
       hash_now: c8da68ef60045531
-  TEST343:
+  TEST344:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/tenant/TenantTransactionTest.kt::TH6: geneste runAs met een andere praktijk wordt geweigerd; context is na afloop leeg'
     level: integration
@@ -5576,7 +5589,7 @@ tests:
       hash: c8da68ef60045531
       hash_now: c8da68ef60045531
     no_ac_reason: constraint/architectuur (TH6)
-  TEST344:
+  TEST345:
     covers:
     - AC3
     where: 'backend/src/test/kotlin/nl/voorraad/tenant/TenantTransactionTest.kt::AC3: transactie onder praktijk A ziet alleen producten van A (RLS via SET LOCAL)'
@@ -5589,7 +5602,7 @@ tests:
       date: '2026-12-04'
       hash: c8da68ef60045531
       hash_now: c8da68ef60045531
-  TEST345:
+  TEST346:
     covers:
     - AC8
     where: 'backend/src/test/kotlin/nl/voorraad/traps/JsonStrictnessTest.kt::AC8: ontbrekend getal wordt geweigerd, nooit stil 0'
@@ -5602,7 +5615,7 @@ tests:
       date: '2026-12-04'
       hash: 21db919789dcda31
       hash_now: 21db919789dcda31
-  TEST346:
+  TEST347:
     covers:
     - AC8
     where: 'backend/src/test/kotlin/nl/voorraad/traps/JsonStrictnessTest.kt::AC8: onbekend veld wordt geweigerd'
@@ -5615,7 +5628,7 @@ tests:
       date: '2026-12-04'
       hash: 21db919789dcda31
       hash_now: 21db919789dcda31
-  TEST347:
+  TEST348:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/traps/JsonStrictnessTest.kt::trap: BigDecimal gaat als string over de lijn (JS verliest precisie), schaal blijft behouden'
     level: integration
@@ -5628,7 +5641,7 @@ tests:
       hash: 21db919789dcda31
       hash_now: 21db919789dcda31
     no_ac_reason: constraint/architectuur (trap)
-  TEST348:
+  TEST349:
     covers:
     - AC8
     where: 'backend/src/test/kotlin/nl/voorraad/traps/JsonStrictnessTest.kt::AC8: null voor een niet-nullable veld wordt geweigerd'
@@ -5641,7 +5654,7 @@ tests:
       date: '2026-12-04'
       hash: 21db919789dcda31
       hash_now: 21db919789dcda31
-  TEST349:
+  TEST350:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/traps/KotlinOpenTest.kt::trap: alle 13 @Entity-klassen zijn niet final en hebben een no-arg constructor; geen data class'
     level: integration
@@ -5654,7 +5667,7 @@ tests:
       hash: c262370534577231
       hash_now: c262370534577231
     no_ac_reason: constraint/architectuur (trap)
-  TEST350:
+  TEST351:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/traps/KotlinOpenTest.kt::trap: klassen met @TenantTx/@SystemTx-methoden zijn open (anders geen proxy, geen transactie)'
     level: integration
@@ -5667,7 +5680,7 @@ tests:
       hash: c262370534577231
       hash_now: c262370534577231
     no_ac_reason: constraint/architectuur (trap)
-  TEST351:
+  TEST352:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/traps/MoneyTrapTest.kt::DR4: "10" x "695" ct = "6950" ct (half-up)'
     level: integration
@@ -5680,7 +5693,7 @@ tests:
       hash: af62f153d910c1d4
       hash_now: af62f153d910c1d4
     no_ac_reason: constraint/architectuur (DR4)
-  TEST352:
+  TEST353:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/traps/MoneyTrapTest.kt::DR4: "2" x "1250" ct = "2500" ct (half-up)'
     level: integration
@@ -5693,7 +5706,7 @@ tests:
       hash: af62f153d910c1d4
       hash_now: af62f153d910c1d4
     no_ac_reason: constraint/architectuur (DR4)
-  TEST353:
+  TEST354:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/traps/MoneyTrapTest.kt::DR4: "0.5" x "1" ct = "1" ct (half-up)'
     level: integration
@@ -5706,7 +5719,7 @@ tests:
       hash: af62f153d910c1d4
       hash_now: af62f153d910c1d4
     no_ac_reason: constraint/architectuur (DR4)
-  TEST354:
+  TEST355:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/traps/MoneyTrapTest.kt::DR4: "2.5" x "1" ct = "3" ct (half-up)'
     level: integration
@@ -5719,7 +5732,7 @@ tests:
       hash: af62f153d910c1d4
       hash_now: af62f153d910c1d4
     no_ac_reason: constraint/architectuur (DR4)
-  TEST355:
+  TEST356:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/traps/MoneyTrapTest.kt::DR4: "-0.5" x "1" ct = "-1" ct (half-up)'
     level: integration
@@ -5732,7 +5745,7 @@ tests:
       hash: af62f153d910c1d4
       hash_now: af62f153d910c1d4
     no_ac_reason: constraint/architectuur (DR4)
-  TEST356:
+  TEST357:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/traps/MoneyTrapTest.kt::DR4: "0.333" x "300" ct = "100" ct (half-up)'
     level: integration
@@ -5745,7 +5758,7 @@ tests:
       hash: af62f153d910c1d4
       hash_now: af62f153d910c1d4
     no_ac_reason: constraint/architectuur (DR4)
-  TEST357:
+  TEST358:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/traps/MoneyTrapTest.kt::DR4: "1.005" x "100" ct = "101" ct (half-up)'
     level: integration
@@ -5758,7 +5771,7 @@ tests:
       hash: af62f153d910c1d4
       hash_now: af62f153d910c1d4
     no_ac_reason: constraint/architectuur (DR4)
-  TEST358:
+  TEST359:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/traps/MoneyTrapTest.kt::trap: BigDecimal vergelijken met compareTo (2.0 == 2.00), niet equals'
     level: integration
@@ -5771,7 +5784,7 @@ tests:
       hash: af62f153d910c1d4
       hash_now: af62f153d910c1d4
     no_ac_reason: constraint/architectuur (trap)
-  TEST359:
+  TEST360:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/traps/MoneyTrapTest.kt::trap: productiecode gebruikt nooit new BigDecimal(double) of double/float voor geld'
     level: integration
@@ -5784,7 +5797,7 @@ tests:
       hash: af62f153d910c1d4
       hash_now: af62f153d910c1d4
     no_ac_reason: constraint/architectuur (trap)
-  TEST360:
+  TEST361:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/traps/MoneyTrapTest.kt::AS7: overflow bij qty x prijs geeft fout i.p.v. stil omslaan'
     level: integration
@@ -5797,7 +5810,7 @@ tests:
       hash: af62f153d910c1d4
       hash_now: af62f153d910c1d4
     no_ac_reason: constraint/architectuur (AS7)
-  TEST361:
+  TEST362:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/traps/SelfInvocationTest.kt::trap: geen self-invocation van transactionele methoden (anders geen transactie en geen app.practice_id)'
     level: integration
@@ -5810,7 +5823,7 @@ tests:
       hash: 4c754a256aa692f6
       hash_now: 4c754a256aa692f6
     no_ac_reason: constraint/architectuur (trap)
-  TEST362:
+  TEST363:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/traps/TimeTrapTest.kt::AS13: 07:00 Amsterdam is 06:00 UTC in de winter en 05:00 UTC in de zomer'
     level: integration
@@ -5823,7 +5836,7 @@ tests:
       hash: 9f86517ea2392cce
       hash_now: 9f86517ea2392cce
     no_ac_reason: constraint/architectuur (AS13)
-  TEST363:
+  TEST364:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/traps/TimeTrapTest.kt::trap: Clock is een injecteerbare bean (tests zetten hem vast; nooit Instant.now() in domeincode)'
     level: integration
@@ -5836,7 +5849,7 @@ tests:
       hash: 9f86517ea2392cce
       hash_now: 9f86517ea2392cce
     no_ac_reason: constraint/architectuur (trap)
-  TEST364:
+  TEST365:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/traps/TimeTrapTest.kt::AS24: dagen tellen in kalenderdagen, ook over de DST-wissel (28 mrt -> 30 mrt = 2)'
     level: integration
@@ -5849,7 +5862,7 @@ tests:
       hash: 9f86517ea2392cce
       hash_now: 9f86517ea2392cce
     no_ac_reason: constraint/architectuur (AS24)
-  TEST365:
+  TEST366:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/traps/TimeTrapTest.kt::trap: ''vandaag'' van de praktijk: 23:30 UTC op 28 mrt = 29 mrt in Amsterdam (wintertijd)'
     level: integration
@@ -5862,7 +5875,7 @@ tests:
       hash: 9f86517ea2392cce
       hash_now: 9f86517ea2392cce
     no_ac_reason: constraint/architectuur (trap)
-  TEST366:
+  TEST367:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/traps/TimeTrapTest.kt::trap: zomertijd 25 okt: 22:30 UTC = 23:30 lokaal (zelfde dag), 23:00 UTC = 0:00 volgende dag'
     level: integration
@@ -5875,7 +5888,7 @@ tests:
       hash: 9f86517ea2392cce
       hash_now: 9f86517ea2392cce
     no_ac_reason: constraint/architectuur (trap)
-  TEST367:
+  TEST368:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/traps/TransactionTrapTest.kt::trap: @TenantTx rolt terug bij een checked exception (Spring-default doet dat niet)'
     level: integration
@@ -5888,7 +5901,7 @@ tests:
       hash: f9d79537ab9a54df
       hash_now: f9d79537ab9a54df
     no_ac_reason: constraint/architectuur (trap)
-  TEST368:
+  TEST369:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/users/MeReadTest.kt::A21: GET /api/me geeft de eigen naam, rol en notifyEmail; anoniem -> 401; wachtwoordhash en TOTP-geheim komen er nooit in'
     level: integration
@@ -5901,7 +5914,7 @@ tests:
       hash: f264b9f692092740
       hash_now: f264b9f692092740
     no_ac_reason: constraint/architectuur (A21)
-  TEST369:
+  TEST370:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/users/UserTransitionsTest.kt::T9: onbekende route -> 404 JSON (niet 500)'
     level: integration
@@ -5914,7 +5927,7 @@ tests:
       hash: a4962abfdfc485a5
       hash_now: a4962abfdfc485a5
     no_ac_reason: null
-  TEST370:
+  TEST371:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/users/UserTransitionsTest.kt::A20: uitgenodigde gebruiker direct op active zetten -> 422 (uitnodiging niet omzeilen); intrekken (deactivated) mag'
     level: integration
@@ -5927,7 +5940,7 @@ tests:
       hash: a4962abfdfc485a5
       hash_now: a4962abfdfc485a5
     no_ac_reason: constraint/architectuur (A20)
-  TEST371:
+  TEST372:
     covers:
     - AC20
     where: 'backend/src/test/kotlin/nl/voorraad/users/UserTransitionsTest.kt::AC20: gedeactiveerde gebruiker met wachtwoord heractiveren -> 200; zonder wachtwoord -> 422; status ''invited'' zetten -> 400'
@@ -5940,7 +5953,7 @@ tests:
       date: '2026-12-04'
       hash: a4962abfdfc485a5
       hash_now: a4962abfdfc485a5
-  TEST372:
+  TEST373:
     covers:
     - AC19
     where: 'backend/src/test/kotlin/nl/voorraad/users/UsersSettingsTest.kt::AC19: twee R1 degraderen elkaar tegelijk -> er blijft altijd minstens één actieve R1 (race)'
@@ -5954,7 +5967,7 @@ tests:
       hash: 4a5239d8d1af0f5c
       hash_now: 4a5239d8d1af0f5c
       changed_by: DV13,DV14
-  TEST373:
+  TEST374:
     covers:
     - AC10
     where: 'backend/src/test/kotlin/nl/voorraad/users/UsersSettingsTest.kt::AC10: instellingen zijn per praktijk; een andere praktijk ziet ze niet'
@@ -5968,7 +5981,7 @@ tests:
       hash: 4a5239d8d1af0f5c
       hash_now: 4a5239d8d1af0f5c
       changed_by: DV13,DV14
-  TEST374:
+  TEST375:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/users/UsersSettingsTest.kt::A20: R2 mag gebruikers niet zien of beheren (403); R1 kan geen gebruiker van een andere praktijk wijzigen (404)'
     level: integration
@@ -5982,7 +5995,7 @@ tests:
       hash_now: 4a5239d8d1af0f5c
       changed_by: DV13,DV14
     no_ac_reason: constraint/architectuur (A20)
-  TEST375:
+  TEST376:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/users/UsersSettingsTest.kt::A21: PATCH /api/me wijzigt eigen naam en notify_email (R1 en R2); rol/status via /me -> 400'
     level: integration
@@ -5996,7 +6009,7 @@ tests:
       hash_now: 4a5239d8d1af0f5c
       changed_by: DV13,DV14
     no_ac_reason: constraint/architectuur (A21)
-  TEST376:
+  TEST377:
     covers:
     - AC20
     where: 'backend/src/test/kotlin/nl/voorraad/users/UsersSettingsTest.kt::AC20: R1 deactiveert een gebruiker via A20 -> diens open sessie 401 bij volgend request; login geweigerd'
@@ -6010,7 +6023,7 @@ tests:
       hash: 4a5239d8d1af0f5c
       hash_now: 4a5239d8d1af0f5c
       changed_by: DV13,DV14
-  TEST377:
+  TEST378:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/users/UsersSettingsTest.kt::A20: R1 nodigt uit via POST /api/users -> 201, status invited, mail; lijst toont geen hashes'
     level: integration
@@ -6024,7 +6037,7 @@ tests:
       hash_now: 4a5239d8d1af0f5c
       changed_by: DV13,DV14
     no_ac_reason: constraint/architectuur (A20)
-  TEST378:
+  TEST379:
     covers:
     - AC19
     where: 'backend/src/test/kotlin/nl/voorraad/users/UsersSettingsTest.kt::AC19: wie zichzelf degradeert of wordt gedegradeerd, heeft bij het volgende request geen R1-sessie meer'
@@ -6038,7 +6051,7 @@ tests:
       hash: 4a5239d8d1af0f5c
       hash_now: 4a5239d8d1af0f5c
       changed_by: DV13,DV14
-  TEST379:
+  TEST380:
     covers:
     - AC10
     where: 'backend/src/test/kotlin/nl/voorraad/users/UsersSettingsTest.kt::AC10: P2 (R2) PUT /api/settings -> 403, GET -> 200; niets gewijzigd'
@@ -6052,7 +6065,7 @@ tests:
       hash: 4a5239d8d1af0f5c
       hash_now: 4a5239d8d1af0f5c
       changed_by: DV13,DV14
-  TEST380:
+  TEST381:
     covers:
     - AC19
     where: 'backend/src/test/kotlin/nl/voorraad/users/UsersSettingsTest.kt::AC19: enige actieve R1 deactiveert zichzelf of degradeert naar R2 -> 422, niets gewijzigd'
@@ -6066,7 +6079,7 @@ tests:
       hash: 4a5239d8d1af0f5c
       hash_now: 4a5239d8d1af0f5c
       changed_by: DV13,DV14
-  TEST381:
+  TEST382:
     covers:
     - AC19
     where: 'backend/src/test/kotlin/nl/voorraad/users/UsersSettingsTest.kt::AC19: met 2 actieve R1 is degraderen/deactiveren toegestaan + audit; daarna is de laatste weer beschermd'
@@ -6080,7 +6093,7 @@ tests:
       hash: 4a5239d8d1af0f5c
       hash_now: 4a5239d8d1af0f5c
       changed_by: DV13,DV14
-  TEST382:
+  TEST383:
     covers:
     - AC10
     where: 'backend/src/test/kotlin/nl/voorraad/users/UsersSettingsTest.kt::AC10: default_lead_time_days 0 en 60 ok, 61 en -1 -> 400 (grenswaarden)'
@@ -6094,7 +6107,7 @@ tests:
       hash: 4a5239d8d1af0f5c
       hash_now: 4a5239d8d1af0f5c
       changed_by: DV13,DV14
-  TEST383:
+  TEST384:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/web/ErrorHandlerTest.kt::status_map: unique-violation in de database -> 409, check-violation -> 422, niet 500'
     level: integration
@@ -6107,7 +6120,7 @@ tests:
       hash: 525eff4c4f528c0a
       hash_now: 525eff4c4f528c0a
     no_ac_reason: constraint/architectuur (status_map)
-  TEST384:
+  TEST385:
     covers:
     - AC8
     where: 'backend/src/test/kotlin/nl/voorraad/web/ErrorHandlerTest.kt::AC8: onbekend veld -> 400 met veld en Nederlandse reden'
@@ -6120,7 +6133,7 @@ tests:
       date: '2026-12-04'
       hash: 525eff4c4f528c0a
       hash_now: 525eff4c4f528c0a
-  TEST385:
+  TEST386:
     covers:
     - AC8
     where: 'backend/src/test/kotlin/nl/voorraad/web/ErrorHandlerTest.kt::AC8: ontbrekend verplicht getal -> 400 met veld, nooit stil 0'
@@ -6133,7 +6146,7 @@ tests:
       date: '2026-12-04'
       hash: 525eff4c4f528c0a
       hash_now: 525eff4c4f528c0a
-  TEST386:
+  TEST387:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/web/ErrorHandlerTest.kt::status_map: onverwachte fout -> 500 met correlation-id, geen stacktrace of interne tekst'
     level: integration
@@ -6146,7 +6159,7 @@ tests:
       hash: 525eff4c4f528c0a
       hash_now: 525eff4c4f528c0a
     no_ac_reason: constraint/architectuur (status_map)
-  TEST387:
+  TEST388:
     covers:
     - AC8
     where: 'backend/src/test/kotlin/nl/voorraad/web/ErrorHandlerTest.kt::AC8: bean-validatie -> 400 met veld en reden'
@@ -6159,7 +6172,7 @@ tests:
       date: '2026-12-04'
       hash: 525eff4c4f528c0a
       hash_now: 525eff4c4f528c0a
-  TEST388:
+  TEST389:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/web/ErrorHandlerTest.kt::status_map: niet gevonden -> 404'
     level: integration
@@ -6172,7 +6185,7 @@ tests:
       hash: 525eff4c4f528c0a
       hash_now: 525eff4c4f528c0a
     no_ac_reason: constraint/architectuur (status_map)
-  TEST389:
+  TEST390:
     covers:
     - AC9
     where: 'backend/src/test/kotlin/nl/voorraad/web/LogHygieneTest.kt::AC9: fout-log bevat correlation-id maar geen e-mail, naam, token, bestandsnaam of request-body (canary bewijst dat de log gezien wordt)'
@@ -6185,16 +6198,3 @@ tests:
       date: '2026-12-04'
       hash: d3c2eb45d71b017e
       hash_now: d3c2eb45d71b017e
-  TEST390:
-    covers:
-    - AC59
-    where: 'scripts/smoke.sh::AC59: smoke tegen draaiende omgeving: readiness, SPA, login, upload -> needs_review'
-    level: integration
-    last_run:
-      result: pass
-      date: '2026-12-04'
-    proof: n/a
-    red_run:
-      date: '2026-12-04'
-      hash: a9f2f4fd801ae887
-      hash_now: a9f2f4fd801ae887

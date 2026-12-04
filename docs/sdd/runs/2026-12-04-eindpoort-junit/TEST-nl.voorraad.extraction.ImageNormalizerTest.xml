@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="nl.voorraad.extraction.ImageNormalizerTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-04T18:17:58.950Z" hostname="vm" time="0.904">
+  <properties/>
+  <testcase name="ai_extraction.input: lange zijde verkleind tot 2.000 px als JPEG; kleiner beeld houdt zijn maat" classname="nl.voorraad.extraction.ImageNormalizerTest" time="0.474"/>
+  <testcase name="ai_extraction.input: HEIC kan de server niet decoderen -&gt; duidelijke fout (DV18)" classname="nl.voorraad.extraction.ImageNormalizerTest" time="0.002"/>
+  <testcase name="ai_extraction.input: EXIF-oriëntatie 6 (telefoon rechtop) wordt rechtgezet: 4000x3000 -&gt; 1500x2000" classname="nl.voorraad.extraction.ImageNormalizerTest" time="0.426"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

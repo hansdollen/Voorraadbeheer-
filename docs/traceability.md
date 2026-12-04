@@ -1,13 +1,13 @@
 # Traceability (gegenereerd door tools/trace_check.py)
 
-Fouten: 0 · gaten: 12
+Fouten: 0 · gaten: 11
 
 | F | T | AC | risk | status | tests | proof |
 |---|---|---|---|---|---|---|
 | F7 | T3 | AC1 | high | pass | 3 | broken-impl,n/a |
 | F7 | T3 | AC2 | high | pass | 2 | broken-impl,n/a |
 | F7 | T4 | AC3 | high | pass | 5 | broken-impl,n/a |
-| F7 | T4 | AC4 | high | pending | 0 |  |
+| F7 | T4 | AC4 | high | pass | 1 | broken-impl |
 | F7 | T4 | AC5 | high | pass | 5 | broken-impl,n/a |
 | F7 | T10 | AC6 | high | pass | 3 | broken-impl |
 | F7 | T10 | AC7 | high | pass | 3 | broken-impl,n/a |
@@ -64,14 +64,13 @@ Fouten: 0 · gaten: 12
 | F4 | T22 | AC56 | high | pass | 3 | broken-impl |
 | F4 | T22 | AC57 | mid | pass | 1 | broken-impl |
 | F4 | T24 | AC58 | mid | pass | 11 | n/a |
-| F7 | T25 | AC59 | mid | pass | 3 | broken-impl,n/a |
+| F7 | T25 | AC59 | mid | pass | 2 | broken-impl,n/a |
 | F7 | T1 | AC60 | high | pending | 0 |  |
 | F7 | T2 | AC61 | mid | pending | 0 |  |
 
 ## Fouten
 
 ## Gaten
-- [test] AC4 heeft geen test
 - [proof] AC29 (high) zonder niet-zwak bewijs
 - [test] AC33 heeft geen test
 - [test] AC60 heeft geen test
@@ -82,4 +81,4 @@ Fouten: 0 · gaten: 12
 - [test] TEST270 (backend/src/test/kotlin/nl/voorraad/extraction/ImageNormaliz) zonder covers en zonder reden
 - [test] TEST271 (backend/src/test/kotlin/nl/voorraad/extraction/ImageNormaliz) zonder covers en zonder reden
 - [test] TEST272 (backend/src/test/kotlin/nl/voorraad/extraction/ImageNormaliz) zonder covers en zonder reden
-- [test] TEST369 (backend/src/test/kotlin/nl/voorraad/users/UserTransitionsTes) zonder covers en zonder reden
+- [test] TEST370 (backend/src/test/kotlin/nl/voorraad/users/UserTransitionsTes) zonder covers en zonder reden

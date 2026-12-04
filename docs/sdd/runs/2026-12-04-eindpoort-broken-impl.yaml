@@ -1,0 +1,2 @@
+# Eindpoort: AC4 opzettelijke breuk
+- {break: "NotFoundException geeft 403 i.p.v. 404", red: 1, tests: ['AC4: elk endpoint met een id van een andere praktijk geeft 404 (nooit 403 of data), identiek aan een ']}

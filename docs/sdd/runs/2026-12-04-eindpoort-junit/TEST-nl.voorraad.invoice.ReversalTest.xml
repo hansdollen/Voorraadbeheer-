@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="nl.voorraad.invoice.ReversalTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-04T18:18:04.135Z" hostname="vm" time="0.943">
+  <properties/>
+  <testcase name="AC48: needs_review afwijzen met reden -&gt; rejected + audit + meldingen afgehandeld; reden leeg -&gt; 400; geboekt -&gt; 422; geen voorraadbeweging" classname="nl.voorraad.invoice.ReversalTest" time="0.274"/>
+  <testcase name="AC47: needs_review terugdraaien -&gt; 422 'Alleen geboekte facturen kunnen terug'; P2 -&gt; 403; reden leeg -&gt; 400" classname="nl.voorraad.invoice.ReversalTest" time="0.205"/>
+  <testcase name="AC46/W7: geboekte factuur (+10, +2 = 1 doos x 2) terugdraaien met reden -&gt; reversal -10 en -2, status reversed, origineel blijft; zelfde bestand daarna opnieuw te uploaden" classname="nl.voorraad.invoice.ReversalTest" time="0.449"/>
+  <system-out><![CDATA[{"@timestamp":"2026-12-04T18:18:04.136624708Z","log":{"level":"INFO","logger":"org.springframework.test.context.support.AnnotationConfigContextLoaderUtils"},"process":{"pid":2342,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Could not detect default configuration classes for test class [nl.voorraad.invoice.ReversalTest]: ReversalTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T18:18:04.137389397Z","log":{"level":"INFO","logger":"org.springframework.test.context.support.AnnotationConfigContextLoaderUtils"},"process":{"pid":2342,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Could not detect default configuration classes for test class [nl.voorraad.support.SpringIT]: SpringIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T18:18:04.145549858Z","log":{"level":"INFO","logger":"org.springframework.boot.test.context.SpringBootTestContextBootstrapper"},"process":{"pid":2342,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Found @SpringBootConfiguration nl.voorraad.VoorraadApplication for test class nl.voorraad.invoice.ReversalTest","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

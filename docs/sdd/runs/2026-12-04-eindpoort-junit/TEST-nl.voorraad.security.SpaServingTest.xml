@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="nl.voorraad.security.SpaServingTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-04T18:18:12.738Z" hostname="vm" time="0.179">
+  <properties/>
+  <testcase name="TH2: een POST naar een SPA-pad is niet toegestaan zonder login (401, ook met geldig CSRF-token)" classname="nl.voorraad.security.SpaServingTest" time="0.009"/>
+  <testcase name="AC59: bestaand bestand wordt geserveerd; ontbrekend bestand (met extensie) is 404, geen index.html" classname="nl.voorraad.security.SpaServingTest" time="0.025"/>
+  <testcase name="TH2: ook ingelogd valt een onbekende /api-route niet terug op index.html (404, geen HTML)" classname="nl.voorraad.security.SpaServingTest" time="0.091"/>
+  <testcase name="TH2: de API valt niet terug op index.html: onbekende /api-route zonder login 401, met POST ook (geen HTML)" classname="nl.voorraad.security.SpaServingTest" time="0.012"/>
+  <testcase name="AC59: / en client-routes geven zonder login index.html, met CSP en geen cache voor index" classname="nl.voorraad.security.SpaServingTest" time="0.022"/>
+  <system-out><![CDATA[{"@timestamp":"2026-12-04T18:18:12.740669360Z","log":{"level":"INFO","logger":"org.springframework.test.context.support.AnnotationConfigContextLoaderUtils"},"process":{"pid":2342,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Could not detect default configuration classes for test class [nl.voorraad.security.SpaServingTest]: SpaServingTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T18:18:12.741609607Z","log":{"level":"INFO","logger":"org.springframework.test.context.support.AnnotationConfigContextLoaderUtils"},"process":{"pid":2342,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Could not detect default configuration classes for test class [nl.voorraad.support.SpringIT]: SpringIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T18:18:12.750761285Z","log":{"level":"INFO","logger":"org.springframework.boot.test.context.SpringBootTestContextBootstrapper"},"process":{"pid":2342,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Found @SpringBootConfiguration nl.voorraad.VoorraadApplication for test class nl.voorraad.security.SpaServingTest","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

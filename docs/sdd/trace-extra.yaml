@@ -1,5 +1,6 @@
 # implements: [T2] — handmatige feiten voor de trace (trace.md 'Manual facts'), toegepast door tools/trace_gen/post.py
 red_run:
+  backend/src/test/kotlin/nl/voorraad/users/UsersSettingsTest.kt: {date: 2026-12-04, hash: 35715dc9e9c4063f, result: '11/11 rood: endpoints ontbreken (500), UserAdmin TODO', log: docs/sdd/runs/2026-12-04-red-T9.xml}
   backend/src/test/kotlin/nl/voorraad/db/MigrationTest.kt: {date: 2026-12-04, hash: 8fdae66c3f505552, result: '21/21 rood: relation does not exist (geen migraties)', log: docs/sdd/runs/2026-12-04-red-T3T4.log}
   backend/src/test/kotlin/nl/voorraad/tenant/RlsTest.kt: {date: 2026-12-04, hash: cefffdf5eda02495, result: '21/21 rood: relation does not exist (geen migraties)', log: docs/sdd/runs/2026-12-04-red-T3T4.log}
   backend/src/test/kotlin/nl/voorraad/db/SchemaValidationTest.kt: {date: 2026-12-04, hash: d0aeff87b998696c, result: 'rood: compileert niet, productiecode ontbreekt (64 fouten)', log: docs/sdd/runs/2026-12-04-red-T4T5.log}

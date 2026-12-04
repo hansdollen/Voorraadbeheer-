@@ -31,6 +31,7 @@ abstract class SpringIT {
             r.add("voorraad.audit.strict") { "true" }
             r.add("voorraad.files") { "memory" }
             r.add("voorraad.extraction.adapter") { "stub" }
+            r.add("voorraad.jobs.enabled") { "false" }
             r.add("voorraad.totp-key") { "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=" } // alleen test
         }
     }

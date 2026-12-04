@@ -1,0 +1,24 @@
+- {break: "backoff 2 min i.p.v. 1", red: 1, tests: ['AC30: AI onbereikbaar -> pogingen direct en na 1, 5 en 15 mi']}
+- {break: "1 poging te weinig", red: 1, tests: ['AC30: AI onbereikbaar -> pogingen direct en na 1, 5 en 15 mi']}
+- {break: "niet-herhaalbaar toch opnieuw", red: 1, tests: ['AC30: niet-herhaalbare fout (bv. weigering) -> meteen extrac']}
+- {break: "geen melding extraction_failed", red: 2, tests: ['AC30: AI onbereikbaar -> pogingen direct en na 1, 5 en 15 mi', 'AC30: niet-herhaalbare fout (bv. weigering) -> meteen extrac']}
+- {break: "ongeldige uitvoer niet herhaalbaar", red: 1, tests: ['AC30: ongeldige modeluitvoer telt als mislukte poging (opnie']}
+- {break: "kandidaten 301", red: 1, tests: ['AC32/TH6: kandidatenlijst praktijk A = max 300 meest recente']}
+- {break: "kandidaten oudste eerst", red: 1, tests: ['AC32/TH6: kandidatenlijst praktijk A = max 300 meest recente']}
+- {break: "leverancier niet genormaliseerd", red: 1, tests: ["AC31: 'Henry Schein Dental' als alias -> supplier_id gezet, "]}
+- {break: "aliassen genegeerd", red: 1, tests: ["AC31: 'Henry Schein Dental' als alias -> supplier_id gezet, "]}
+- {break: "geen match_status", red: 1, tests: ["AC31: 'Henry Schein Dental' als alias -> supplier_id gezet, "]}
+- {break: "geen sum_mismatch-melding", red: 1, tests: ['AC31/DR4: totaal wijkt af -> sum_check mismatch + melding su']}
+- {break: "status blijft extracting", red: 2, tests: ['J2: twee gelijktijdige runs pakken dezelfde factuur maar één', "AC31: 'Henry Schein Dental' als alias -> supplier_id gezet, "]}
+- {break: "prompt-versie niet opgeslagen", red: 1, tests: ["AC31: 'Henry Schein Dental' als alias -> supplier_id gezet, "]}
+- {break: "tolerantie altijd 5", red: 1, tests: ['AC38/DR4: 10 regels verschil 5 ct ok, 6 ct mismatch; 3 regel']}
+- {break: "tolerantie zonder max", red: 1, tests: ['AC38/DR4: 10 regels verschil 5 ct ok, 6 ct mismatch; 3 regel']}
+- {break: "strikt kleiner", red: 1, tests: ['AC38/DR4: 10 regels verschil 5 ct ok, 6 ct mismatch; 3 regel']}
+- {break: "ontbrekend regeltotaal als 0", red: 1, tests: ['AC38/DR4: totaal niet gelezen of een regeltotaal ontbreekt o']}
+- {break: "alleen productregels", red: 1, tests: ['AC38/DR4: 10 regels verschil 5 ct ok, 6 ct mismatch; 3 regel']}
+- {break: "bestand verwijderd na mislukken (X7)", red: 1, tests: ['AC30: AI onbereikbaar -> pogingen direct en na 1, 5 en 15 mi'], note: "na herformulering (eerste versie compileerde niet)"}
+- {break: "validator kent alle producten", red: 0, tests: [], note: "gelijkwaardig: tweede laag, RLS geeft buiten de praktijk-context 0 producten"}
+- {break: "geen SKIP LOCKED", red: 0, tests: [], note: "gelijkwaardig: de lease voorkomt dubbel oppakken al; SKIP LOCKED scheelt alleen wachten"}
+- {break: "geen lease (dubbel oppakken)", red: 1, tests: ['J2: geclaimde factuur (run loopt of is gecrasht) wordt 10 mi'], note: "na aanscherping (DV21)"}
+- {break: "geen stillOurs-check", red: 1, tests: ['J2: een verouderde run (claim verlopen, factuur intussen kla'], note: "na aanscherping (DV21)"}
+- {break: "kandidaten zonder praktijkfilter (RLS blijft)", red: 0, tests: [], note: "gelijkwaardig: tweede laag, RLS filtert al (TH6 defense in depth)"}

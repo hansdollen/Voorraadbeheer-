@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="nl.voorraad.auth.LoginTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-04T12:13:17.118Z" hostname="vm" time="2.46">
+  <properties/>
+  <testcase name="AC14: login zelf vereist ook een CSRF-token" classname="nl.voorraad.auth.LoginTest" time="0.07"/>
+  <testcase name="AC20: gedeactiveerde gebruiker kan niet inloggen; open sessie wordt bij volgend request 401" classname="nl.voorraad.auth.LoginTest" time="0.254"/>
+  <testcase name="AC14: muterend verzoek zonder CSRF-header -&gt; 403; met header -&gt; ok; na logout -&gt; 401" classname="nl.voorraad.auth.LoginTest" time="0.133"/>
+  <testcase name="A22: niet ingelogd -&gt; 401 JSON op beschermde routes (geen redirect)" classname="nl.voorraad.auth.LoginTest" time="0.007"/>
+  <testcase name="AC13: sessie-idle 2 uur; absolute grens 12 uur: 11:59 ok, 12:00 -&gt; 401" classname="nl.voorraad.auth.LoginTest" time="0.149"/>
+  <testcase name="AC11: 5 foute pogingen binnen 1 min, 6e met juist wachtwoord -&gt; 429 + Retry-After; na 15 min weer ok; audit auth.login_failed" classname="nl.voorraad.auth.LoginTest" time="0.412"/>
+  <testcase name="A22: R2 logt in met juist wachtwoord; sessie geeft rol en praktijk; geen MFA nodig" classname="nl.voorraad.auth.LoginTest" time="0.107"/>
+  <testcase name="AC11: pogingen ouder dan 1 minuut tellen niet mee" classname="nl.voorraad.auth.LoginTest" time="0.364"/>
+  <testcase name="A22/TH8: onbekend e-mailadres en fout wachtwoord geven exact hetzelfde antwoord (geen enumeratie)" classname="nl.voorraad.auth.LoginTest" time="0.18"/>
+  <testcase name="AC11: 4 foute pogingen blokkeren niet; ander IP telt apart (account+IP)" classname="nl.voorraad.auth.LoginTest" time="0.757"/>
+  <system-out><![CDATA[{"@timestamp":"2026-12-04T12:13:17.120543039Z","log":{"level":"INFO","logger":"org.springframework.test.context.support.AnnotationConfigContextLoaderUtils"},"process":{"pid":27380,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Could not detect default configuration classes for test class [nl.voorraad.auth.LoginTest]: LoginTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T12:13:17.121267842Z","log":{"level":"INFO","logger":"org.springframework.test.context.support.AnnotationConfigContextLoaderUtils"},"process":{"pid":27380,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Could not detect default configuration classes for test class [nl.voorraad.support.SpringIT]: SpringIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T12:13:17.128061282Z","log":{"level":"INFO","logger":"org.springframework.boot.test.context.SpringBootTestContextBootstrapper"},"process":{"pid":27380,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Found @SpringBootConfiguration nl.voorraad.VoorraadApplication for test class nl.voorraad.auth.LoginTest","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

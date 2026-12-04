@@ -89,7 +89,7 @@ tasks:
   T11: {feature: F2, title: "Upload A1: magic bytes, 20 MB, 10 pagina's, 40 MP, sha256-duplicaat (DR5), FileStore-port + S3-adapter, rate limit 60/u + soft cap 500/maand", status: done}
   T12: {feature: F2, title: "Factuurlijst A2 (filters, paginering 25) en detail A3 (regels, signed URL 5 min, duplicaat-hints, sum_check)", status: done}
   T13: {feature: F3, title: "InvoiceExtractor-port, ClaudeExtractor (Anthropic Java SDK, structured output), StubExtractor, prompt+schema v1 in repo, uitvoervalidatie (TH3-grenzen), contracttest per adapter", status: done}
-  T14: {feature: F3, title: "J2: oppakken uploaded -> extracting -> needs_review|extraction_failed; pogingen 1/5/15 min; leverancier herkennen (aliases); DR4; alerts extraction_failed/sum_mismatch", status: todo}
+  T14: {feature: F3, title: "J2: oppakken uploaded -> extracting -> needs_review|extraction_failed; pogingen 1/5/15 min; leverancier herkennen (aliases); DR4; alerts extraction_failed/sum_mismatch", status: done}
   T15: {feature: F4, title: "Review A4: regels bewerken, optimistic locking, new_product, units_per_pack; DR6 matching (auto_sku, ai_suggested, drempel 0,60)", status: todo}
   T16: {feature: F4, title: "Boeken A5: DR4-bevestiging, DR5 leverancier+nummer, DR8 omrekening + snapshot, E9 receipts, E7 leren; X3-X6", status: todo}
   T17: {feature: F5, title: "Afwijzen A6 en terugdraaien A7 (P1, tegenboekingen, sha-blokkade vervalt)", status: todo}

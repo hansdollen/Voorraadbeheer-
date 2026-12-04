@@ -28,6 +28,7 @@ class ExtractionJobTest : SpringIT() {
     @Autowired lateinit var stub: StubExtractor
     @Autowired lateinit var files: FileStore
     @Autowired lateinit var clock: MutableClock
+    @Autowired lateinit var steps: ExtractionSteps
 
     private val glove = "0193a000-0000-7000-8000-000000000001"
 
@@ -217,5 +218,35 @@ class ExtractionJobTest : SpringIT() {
         assertEquals(1, stub.calls.size)
         assertEquals(2, count("SELECT count(*) FROM invoice_line WHERE invoice_id = ?", id))
         assertNotNull(row("SELECT 1 x FROM invoice WHERE id = ? AND status = 'needs_review'", id))
+    }
+
+    @Test
+    @DisplayName("J2: geclaimde factuur (run loopt of is gecrasht) wordt 10 min niet opnieuw gepakt; daarna wel, als nieuwe poging")
+    fun leaseAfterCrash() {
+        val (practice, user) = Pg.newPractice()
+        val id = invoice(practice, user)
+        stub.next = ExtractionResult.Ok(doc("X", 7700), "claude-opus-5-5", PROMPT_VERSION)
+        assertNotNull(nl.voorraad.tenant.TenantContext.runAs(practice) { steps.claim(id) }) // 'crash' direct na claimen
+        job.tick()
+        assertEquals(0, stub.calls.size, "lopende claim niet dubbel oppakken")
+        clock.advance(Duration.ofMinutes(10)); job.tick()
+        assertEquals(1, stub.calls.size)
+        val r = row("SELECT status, extraction_attempts FROM invoice WHERE id = ?", id)
+        assertEquals("needs_review", r["status"]); assertEquals(2, r["extraction_attempts"])
+    }
+
+    @Test
+    @DisplayName("J2: een verouderde run (claim verlopen, factuur intussen klaar) mag het resultaat niet overschrijven")
+    fun staleClaimIgnored() {
+        val (practice, user) = Pg.newPractice()
+        val id = invoice(practice, user)
+        val stale = nl.voorraad.tenant.TenantContext.runAs(practice) { steps.claim(id) }!!
+        clock.advance(Duration.ofMinutes(10))
+        stub.next = ExtractionResult.Ok(doc("X", 7700), "claude-opus-5-5", PROMPT_VERSION)
+        job.tick()
+        nl.voorraad.tenant.TenantContext.runAs(practice) { steps.fail(stale, "AI-dienst tijdelijk niet bereikbaar", false) }
+        val r = row("SELECT status, extraction_error FROM invoice WHERE id = ?", id)
+        assertEquals("needs_review", r["status"]); assertNull(r["extraction_error"])
+        assertEquals(0, count("SELECT count(*) FROM alert WHERE invoice_id = ?", id))
     }
 }

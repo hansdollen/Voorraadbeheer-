@@ -103,7 +103,7 @@ tasks:
   T25: {feature: F7, title: "P5 B1: Dockerfile (multi-stage, non-root, digest), compose-profielen, CI volledig, smoke-script live tegen compose", status: done}
 
   # ---- B2 (AC volgen bij start B2, zelfde P0-plan uitgebreid) ----
-  T26: {feature: F9,  title: "DR1 verwachte voorraad + DR2 dagverbruik (puur, golden cases)", status: todo, batch: B2}
+  T26: {feature: F9,  title: "DR1 verwachte voorraad + DR2 dagverbruik (puur, golden cases)", status: done, batch: B2}
   T27: {feature: F9,  title: "DR3 status/bestelpunt + DR7 voorstel incl. per artikel", status: todo, batch: B2}
   T28: {feature: F9,  title: "E11 herberekening synchroon na boeken/telling (N5) + A11 dashboard (N1)", status: todo, batch: B2}
   T29: {feature: F10, title: "A12 tellingen (alles-of-niets), A13 correcties, A14 historie", status: todo, batch: B2}
@@ -180,6 +180,12 @@ acceptance:
   # F1-F6 frontend en e2e
   AC66: {of: T23, given: "P1 en P2 op S7", when: "pagina openen", then: "P2 ziet geen gebruikersbeheer en geen opslaan bij instellingen; directe API-aanroep P2 -> 403 'Alleen de praktijkhouder kan dit' (error_ux.P2)", persona: P2, risk: high, technique: decision-table}
   AC67: {of: T10, given: "P1, P2 en 60 audit-events", when: "GET /api/audit?page=0 en page=1", then: "P1: 50 + 10, at desc, filter actie werkt; P2 -> 403; andere praktijk 0 items (PA3)", persona: P1, risk: high, technique: decision-table}
+  AC68: {of: T26, given: "telling 8 op 10 mrt en factuur +5 met occurred_on 10 mrt (DR1/AS26)", when: "verwacht op 10 mrt; daarna factuur van 11 mrt", then: "8 op 10 mrt (ontvangst zit in de telling); 13 op 11 mrt", persona: P_sys, risk: high, technique: boundary}
+  AC69: {of: T26, given: "geen telling, ontvangsten, verbruik per dag", when: "DR1 berekend (AS9)", then: "anker 0 op de dag vóór de eerste ontvangst; geen bewegingen -> 0; verbruik x dagen wordt afgetrokken; nooit onder 0", persona: P_sys, risk: high, technique: boundary}
+  AC70: {of: T26, given: "product met override, tellingen en ontvangsten", when: "DR2 berekend", then: "volgorde override > tellingen > ontvangsten > insufficient_data; elke methode noemt datapunten en venster", persona: P_sys, risk: high, technique: decision-table}
+  AC71: {of: T26, given: "ontvangsten rond de grenzen van DR2", when: "DR2 berekend", then: "1 ontvangst of 2 op dezelfde dag -> insufficient_data (geen deling door 0); ontvangst van precies 365 dagen terug telt mee, 366 niet", persona: P_sys, risk: high, technique: boundary}
+  AC72: {of: T26, given: "twee fysieke tellingen met ontvangsten ertussen", when: "DR2 telling-methode", then: "(oud + ontvangsten - nieuw)/dagen; negatief -> val terug op ontvangsten + markering telling onlogisch; een merge-telling telt niet mee als telling", persona: P_sys, risk: high, technique: decision-table}
+  AC73: {of: T26, given: "DR8-voorbeeld: P 10 doos (1 jan), C 5 doos x2 (1 feb), P 10 (3 mrt); en samengevoegd product x factor", when: "DR2 ontvangsten-methode", then: "(10+10)/61 = 0,3279 per dag ongeacht merk; ontvangsten van een samengevoegd product tellen x merge_factor; teruggedraaide ontvangsten en creditnota tellen niet mee", persona: P_sys, risk: mid, technique: equivalence}
   AC53: {of: T20, given: "OpenAPI uit backend", when: "client gegenereerd in CI", then: "diff met gecommitte client -> CI rood", persona: P_sys, risk: low, technique: scenario}
   AC54: {of: T21, given: "P2 op mobiel", when: "foto maken en uploaden", then: "factuur verschijnt met chip 'wordt gelezen'; teller 'te controleren' +1 na J2", persona: P2, risk: low, technique: scenario}
   AC55: {of: T22, given: "regel met raw_description '<img src=x onerror=alert(1)>'", when: "S3 toont regel", then: "tekst letterlijk zichtbaar, geen script; CSP zonder unsafe-inline (TH11)", persona: P2, risk: high, technique: decision-table}

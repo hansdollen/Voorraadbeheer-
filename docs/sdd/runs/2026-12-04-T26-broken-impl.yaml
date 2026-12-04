@@ -1,0 +1,16 @@
+# T26 opzettelijke breuken: DR1 verwachte voorraad en DR2 dagverbruik
+- {break: "na-telling-op-telldag meetellen (isAfter -> !isBefore)", red: 1, tests: ['AC68: ontvangst op de telldag zit in de telling (8 op 10 mrt); factuur van 11 mrt komt erbij (13)']}
+- {break: "ondergrens 0 weg", red: 1, tests: ['AC69: zonder telling is het anker 0 op de dag vóór de eerste ontvangst; verbruik wordt afgetrokken, nooit onder 0']}
+- {break: "anker op eerste ontvangstdag i.p.v. dag ervoor", red: 1, tests: ['AC69: zonder telling is het anker 0 op de dag vóór de eerste ontvangst; verbruik wordt afgetrokken, nooit onder 0']}
+- {break: "venster 364 i.p.v. 365", red: 1, tests: ['AC71: 1 ontvangst of 2 op dezelfde dag -> insufficient_data; precies 365 dagen terug telt mee, 366 niet']}
+- {break: "deling door 0 toelaten (days >= 0)", red: 1, tests: ['AC71: 1 ontvangst of 2 op dezelfde dag -> insufficient_data; precies 365 dagen terug telt mee, 366 niet']}
+- {break: "negatieve telling-methode niet terugvallen", red: 1, tests: ['AC72: telling-methode (oud + ontvangsten - nieuw)/dagen; negatief valt terug op ontvangsten met markering; merge-telling telt niet']}
+- {break: "merge-telling telt als fysieke telling", red: 1, tests: ['AC72: telling-methode (oud + ontvangsten - nieuw)/dagen; negatief valt terug op ontvangsten met markering; merge-telling telt niet'], note: "overleefde eerst (merge-waarde gaf toch negatief); test aangescherpt, DV35"}
+- {break: "merge_factor negeren", red: 1, tests: ['AC73: DR8-voorbeeld (20/61 = 0,3279); merge_factor telt mee; teruggedraaide ontvangst en creditnota niet']}
+- {break: "teruggedraaide ontvangst niet uitsluiten", red: 1, tests: ['AC73: DR8-voorbeeld (20/61 = 0,3279); merge_factor telt mee; teruggedraaide ontvangst en creditnota niet']}
+- {break: "creditnota telt als aankoop", red: 1, tests: ['AC73: DR8-voorbeeld (20/61 = 0,3279); merge_factor telt mee; teruggedraaide ontvangst en creditnota niet']}
+- {break: "laatste ontvangst niet uitsluiten", red: 1, tests: ['AC73: DR8-voorbeeld (20/61 = 0,3279); merge_factor telt mee; teruggedraaide ontvangst en creditnota niet']}
+- {break: "count_correction telt mee in DR1", red: 1, tests: ['AC69: zonder telling is het anker 0 op de dag vóór de eerste ontvangst; verbruik wordt afgetrokken, nooit onder 0']}
+- {break: "toekomstige bewegingen tellen mee in DR1", red: 1, tests: ['AC69: zonder telling is het anker 0 op de dag vóór de eerste ontvangst; verbruik wordt afgetrokken, nooit onder 0']}
+- {break: "override gaat na tellingen", red: 1, tests: ['AC70: volgorde override > tellingen > ontvangsten > insufficient_data, met datapunten en venster']}
+- {break: "zelfde-dag-tellingen: older mag zelfde datum hebben", red: 1, tests: ['AC71: 1 ontvangst of 2 op dezelfde dag -> insufficient_data; precies 365 dagen terug telt mee, 366 niet']}

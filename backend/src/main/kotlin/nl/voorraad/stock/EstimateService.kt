@@ -1,0 +1,102 @@
+// implements: [T28, E11, DR1, DR2, DR3, N5, AC78, AC79, AC80, AC83] — E11 herberekenen per product, synchroon in de transactie van de aanroeper
+package nl.voorraad.stock
+
+import nl.voorraad.common.PracticeTime
+import nl.voorraad.tenant.TenantContext
+import org.springframework.jdbc.core.JdbcTemplate
+import org.springframework.stereotype.Service
+import java.math.BigDecimal
+import java.sql.Date
+import java.sql.Timestamp
+import java.time.Clock
+import java.time.ZoneId
+import java.util.UUID
+
+@Service
+class EstimateService(private val jdbc: JdbcTemplate, private val clock: Clock) {
+    private data class Settings(val zone: ZoneId, val leadDays: Int, val safetyDays: Int)
+
+    private fun settings(practiceId: UUID): Settings = jdbc.queryForObject(
+        "SELECT timezone, default_lead_time_days, default_safety_days FROM practice WHERE id = ?",
+        { rs, _ -> Settings(ZoneId.of(rs.getString(1)), rs.getInt(2), rs.getInt(3)) }, practiceId,
+    )
+
+    /** Moet binnen een tenant-transactie draaien (RLS). Producten die niet (meer) gevolgd worden, krijgen geen E11-rij. */
+    fun recompute(productIds: Collection<UUID>) {
+        if (productIds.isEmpty()) return
+        val practiceId = TenantContext.current()
+        val s = settings(practiceId)
+        productIds.distinct().forEach { recomputeOne(practiceId, it, s) }
+    }
+
+    /** J1/T31: alle gevolgde producten van de praktijk. */
+    fun recomputeAll() {
+        val practiceId = TenantContext.current()
+        val s = settings(practiceId)
+        jdbc.queryForList("SELECT id FROM product WHERE practice_id = ? AND status = 'active' AND tracking", UUID::class.java, practiceId)
+            .filterNotNull().forEach { recomputeOne(practiceId, it, s) }
+    }
+
+    private fun recomputeOne(practiceId: UUID, productId: UUID, s: Settings) {
+        data class P(val lead: Int?, val safety: Int?, val override: BigDecimal?, val tracking: Boolean, val status: String)
+        val p = jdbc.query(
+            "SELECT lead_time_days, safety_days, usage_override_per_day, tracking, status FROM product WHERE id = ? AND practice_id = ?",
+            { rs, _ ->
+                P(rs.getInt(1).takeUnless { rs.wasNull() }, rs.getInt(2).takeUnless { rs.wasNull() }, rs.getBigDecimal(3), rs.getBoolean(4), rs.getString(5))
+            },
+            productId, practiceId,
+        ).firstOrNull()
+        if (p == null || p.status == "merged" || !p.tracking) {
+            jdbc.update("DELETE FROM consumption_estimate WHERE product_id = ? AND practice_id = ?", productId, practiceId)
+            return
+        }
+        val today = PracticeTime.today(clock, s.zone)
+        val counts = jdbc.query(
+            "SELECT kind, counted_qty, counted_on FROM stock_count WHERE product_id = ? AND practice_id = ? ORDER BY counted_on, created_at",
+            { rs, i -> Count(if (rs.getString(1) == "merge") CountKind.MERGE else CountKind.PHYSICAL, rs.getBigDecimal(2), rs.getDate(3).toLocalDate(), i.toLong()) },
+            productId, practiceId,
+        )
+        val own = movements(practiceId, productId, BigDecimal.ONE)
+        // DR2: ontvangsten van samengevoegde producten tellen x merge_factor mee (DR9); de voorraadsom van dit product (DR1) start uit de merge-telling
+        val merged = jdbc.query(
+            "SELECT id, merge_factor FROM product WHERE merged_into = ? AND practice_id = ? AND status = 'merged'", { rs, _ -> rs.getObject(1, UUID::class.java) to rs.getBigDecimal(2) },
+            productId, practiceId,
+        ).flatMap { (id, factor) -> movements(practiceId, id, factor) }
+        val usage = ConsumptionEstimator.usage(today, p.override, counts, own + merged)
+        val expected = Expected.qty(today, counts, own, usage.perDay)
+        val lead = Reorder.leadTimeDays(p.lead, lastSupplierLead(practiceId, productId), s.leadDays)
+        val safety = p.safety ?: s.safetyDays
+        val a = Reorder.assess(today, expected, usage.perDay, lead, safety)
+        jdbc.update(
+            """INSERT INTO consumption_estimate (product_id, practice_id, daily_usage, method, data_points, window_days, expected_qty, reorder_point_qty, predicted_stockout_on,
+                                                 stock_status, computed_at, count_inconsistent)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+               ON CONFLICT (product_id) DO UPDATE SET daily_usage = EXCLUDED.daily_usage, method = EXCLUDED.method, data_points = EXCLUDED.data_points,
+                   window_days = EXCLUDED.window_days, expected_qty = EXCLUDED.expected_qty, reorder_point_qty = EXCLUDED.reorder_point_qty,
+                   predicted_stockout_on = EXCLUDED.predicted_stockout_on, stock_status = EXCLUDED.stock_status, computed_at = EXCLUDED.computed_at,
+                   count_inconsistent = EXCLUDED.count_inconsistent""",
+            productId, practiceId, usage.perDay, usage.method.name.lowercase(), usage.dataPoints, usage.windowDays, expected,
+            a.reorderPoint?.setScale(3, java.math.RoundingMode.HALF_UP), a.predictedStockoutOn?.let(Date::valueOf), a.status.name.lowercase(),
+            Timestamp.from(clock.instant()), usage.countInconsistent,
+        )
+    }
+
+    private fun movements(practiceId: UUID, productId: UUID, factor: BigDecimal): List<Movement> = jdbc.query(
+        "SELECT type, qty_delta, occurred_on, invoice_line_id FROM stock_movement WHERE product_id = ? AND practice_id = ?",
+        { rs, _ ->
+            Movement(
+                MovementType.valueOf(rs.getString(1).uppercase()), rs.getBigDecimal(2), rs.getDate(3).toLocalDate(),
+                rs.getObject(4, UUID::class.java), factor,
+            )
+        },
+        productId, practiceId,
+    )
+
+    /** Doorlooptijd van de leverancier van de laatste ontvangst; null als die geen eigen waarde heeft. */
+    private fun lastSupplierLead(practiceId: UUID, productId: UUID): Int? = jdbc.query(
+        """SELECT s.lead_time_days FROM stock_movement m JOIN invoice_line l ON l.id = m.invoice_line_id JOIN invoice i ON i.id = l.invoice_id
+           JOIN supplier s ON s.id = i.supplier_id AND s.practice_id = m.practice_id
+           WHERE m.product_id = ? AND m.practice_id = ? AND m.type = 'receipt' ORDER BY m.occurred_on DESC, m.created_at DESC LIMIT 1""",
+        { rs, _ -> rs.getInt(1).takeUnless { rs.wasNull() } }, productId, practiceId,
+    ).firstOrNull()
+}

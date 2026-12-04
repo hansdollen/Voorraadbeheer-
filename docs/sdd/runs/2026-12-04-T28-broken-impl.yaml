@@ -1,0 +1,15 @@
+# T28 opzettelijke breuken: E11-herberekening, A11 dashboard
+- {break: "boeken herberekent E11 niet", red: 2, tests: ['AC79: terugdraaien herberekent E11: verwacht terug, en de te', 'AC78: boeken zet synchroon per geraakt product een E11-rij; ']}
+- {break: "terugdraaien herberekent E11 niet", red: 1, tests: ['AC79: terugdraaien herberekent E11: verwacht terug, en de te']}
+- {break: "doorlooptijd: leverancier boven product", red: 1, tests: ['AC80: doorlooptijd product > leverancier (laatste ontvangst)']}
+- {break: "marge: praktijk boven product", red: 1, tests: ['AC80: doorlooptijd product > leverancier (laatste ontvangst)']}
+- {break: "merge_factor genegeerd", red: 1, tests: ['AC83: ontvangsten van een samengevoegd product tellen x merg']}
+- {break: "DR1 telt samengevoegde bewegingen mee", red: 1, tests: ['AC83: ontvangsten van een samengevoegd product tellen x merg']}
+- {break: "niet-gevolgd product houdt E11-rij", red: 1, tests: ['AC80: doorlooptijd product > leverancier (laatste ontvangst)']}
+- {break: "samengevoegd product houdt E11-rij", red: 1, tests: ['AC83: ontvangsten van een samengevoegd product tellen x merg']}
+- {break: "dashboard toont niet-gevolgd", red: 1, tests: ['AC81: A11 per product met alle velden, tellers, sortering, f']}
+- {break: "dashboard: onbekende status geaccepteerd", red: 1, tests: ['AC81: A11 per product met alle velden, tellers, sortering, f']}
+- {break: "dashboard: sortering omgekeerd", red: 1, tests: ['AC81: A11 per product met alle velden, tellers, sortering, f']}
+- {break: "dashboard: counted altijd false", red: 1, tests: ['AC81: A11 per product met alle velden, tellers, sortering, f']}
+- {break: "dashboard: interval ook bij 1 ontvangst", red: 1, tests: ['AC81: A11 per product met alle velden, tellers, sortering, f'], note: "overleefde eerst; test aangescherpt (DV37)"}
+- {break: "dashboard: unknown telt als ok", red: 1, tests: ['AC81: A11 per product met alle velden, tellers, sortering, f'], note: "overleefde eerst; test aangescherpt (DV37)"}

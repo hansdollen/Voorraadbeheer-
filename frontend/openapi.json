@@ -684,6 +684,112 @@
         "required" : [ "defaultLeadTimeDays", "defaultSafetyDays", "notifyTime" ],
         "type" : "object"
       },
+      "StockCounters" : {
+        "properties" : {
+          "ok" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "out" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "reorderNow" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "reorderSoon" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "unknown" : {
+            "format" : "int32",
+            "type" : "integer"
+          }
+        },
+        "required" : [ "ok", "out", "reorderNow", "reorderSoon", "unknown" ],
+        "type" : "object"
+      },
+      "StockDashboard" : {
+        "properties" : {
+          "counters" : {
+            "$ref" : "#/components/schemas/StockCounters"
+          },
+          "items" : {
+            "items" : {
+              "$ref" : "#/components/schemas/StockItem"
+            },
+            "type" : "array"
+          }
+        },
+        "required" : [ "counters", "items" ],
+        "type" : "object"
+      },
+      "StockItem" : {
+        "properties" : {
+          "avgOrderIntervalDays" : {
+            "type" : [ "string", "null" ],
+            "format" : "decimal"
+          },
+          "categoryId" : {
+            "format" : "uuid",
+            "type" : "string"
+          },
+          "categoryName" : {
+            "type" : "string"
+          },
+          "countInconsistent" : {
+            "type" : "boolean"
+          },
+          "counted" : {
+            "type" : "boolean"
+          },
+          "dailyUsage" : {
+            "type" : [ "string", "null" ],
+            "format" : "decimal"
+          },
+          "expectedQty" : {
+            "type" : "string",
+            "format" : "decimal"
+          },
+          "lastPriceCents" : {
+            "format" : "int64",
+            "type" : [ "integer", "null" ]
+          },
+          "lastReceiptOn" : {
+            "type" : [ "string", "null" ]
+          },
+          "method" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "ordersLast365" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "predictedStockoutOn" : {
+            "type" : [ "string", "null" ]
+          },
+          "productId" : {
+            "format" : "uuid",
+            "type" : "string"
+          },
+          "reorderPoint" : {
+            "type" : [ "string", "null" ],
+            "format" : "decimal"
+          },
+          "status" : {
+            "type" : "string"
+          },
+          "unit" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "categoryId", "categoryName", "countInconsistent", "counted", "expectedQty", "method", "name", "ordersLast365", "productId", "status", "unit" ],
+        "type" : "object"
+      },
       "SupplierArticleView" : {
         "properties" : {
           "confirmedCount" : {
@@ -1131,6 +1237,40 @@
           }
         },
         "tags" : [ "category-controller" ]
+      }
+    },
+    "/api/dashboard/stock" : {
+      "get" : {
+        "operationId" : "stock",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "category",
+          "required" : false,
+          "schema" : {
+            "format" : "uuid",
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "status",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/StockDashboard"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "dashboard-controller" ]
       }
     },
     "/api/invoices" : {

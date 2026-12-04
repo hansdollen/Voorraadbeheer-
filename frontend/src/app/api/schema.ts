@@ -180,6 +180,22 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/dashboard/stock': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['stock'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/invoices': {
     parameters: {
       query?: never;
@@ -695,6 +711,49 @@ export interface components {
       defaultSafetyDays: number;
       notifyTime: string;
     };
+    StockCounters: {
+      /** Format: int32 */
+      ok: number;
+      /** Format: int32 */
+      out: number;
+      /** Format: int32 */
+      reorderNow: number;
+      /** Format: int32 */
+      reorderSoon: number;
+      /** Format: int32 */
+      unknown: number;
+    };
+    StockDashboard: {
+      counters: components['schemas']['StockCounters'];
+      items: components['schemas']['StockItem'][];
+    };
+    StockItem: {
+      /** Format: decimal */
+      avgOrderIntervalDays?: string | null;
+      /** Format: uuid */
+      categoryId: string;
+      categoryName: string;
+      countInconsistent: boolean;
+      counted: boolean;
+      /** Format: decimal */
+      dailyUsage?: string | null;
+      /** Format: decimal */
+      expectedQty: string;
+      /** Format: int64 */
+      lastPriceCents?: number | null;
+      lastReceiptOn?: string | null;
+      method: string;
+      name: string;
+      /** Format: int32 */
+      ordersLast365: number;
+      predictedStockoutOn?: string | null;
+      /** Format: uuid */
+      productId: string;
+      /** Format: decimal */
+      reorderPoint?: string | null;
+      status: string;
+      unit: string;
+    };
     SupplierArticleView: {
       /** Format: int32 */
       confirmedCount: number;
@@ -1020,6 +1079,29 @@ export interface operations {
         };
         content: {
           '*/*': components['schemas']['CategoryView'];
+        };
+      };
+    };
+  };
+  stock: {
+    parameters: {
+      query?: {
+        category?: string;
+        status?: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['StockDashboard'];
         };
       };
     };

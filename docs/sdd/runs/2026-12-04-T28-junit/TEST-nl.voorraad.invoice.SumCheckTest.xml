@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="nl.voorraad.invoice.SumCheckTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-04T19:57:05.375Z" hostname="vm" time="0.001">
+  <properties/>
+  <testcase name="AC38/DR4: 10 regels verschil 5 ct ok, 6 ct mismatch; 3 regels 3 ct ok, 4 ct mismatch" classname="nl.voorraad.invoice.SumCheckTest" time="0.0"/>
+  <testcase name="AC38/DR4: totaal niet gelezen of een regeltotaal ontbreekt of geen regels -&gt; unknown" classname="nl.voorraad.invoice.SumCheckTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

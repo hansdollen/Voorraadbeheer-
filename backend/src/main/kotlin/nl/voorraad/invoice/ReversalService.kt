@@ -7,6 +7,7 @@ import nl.voorraad.common.ApiException
 import nl.voorraad.common.NotFoundException
 import nl.voorraad.common.PracticeTime
 import nl.voorraad.common.UuidV7
+import nl.voorraad.stock.EstimateService
 import nl.voorraad.tenant.TenantContext
 import nl.voorraad.tenant.TenantTx
 import org.springframework.http.HttpStatus
@@ -33,6 +34,7 @@ class ReversalService(
     private val audit: AuditService,
     private val query: InvoiceQueryService,
     private val clock: Clock,
+    private val estimate: EstimateService,
 ) {
     private val json = JsonMapper.builder().build()
 
@@ -69,6 +71,13 @@ class ReversalService(
                FROM stock_movement m JOIN invoice_line l ON l.id = m.invoice_line_id
                WHERE l.invoice_id = ? AND m.type = 'receipt' AND m.practice_id = ?""",
             today, userId, reason, Timestamp.from(now), invoiceId, practiceId,
+        )
+        // E11 van de geraakte producten opnieuw, synchroon in dezelfde transactie (N5, AC79)
+        estimate.recompute(
+            jdbc.queryForList(
+                "SELECT DISTINCT m.product_id FROM stock_movement m JOIN invoice_line l ON l.id = m.invoice_line_id WHERE l.invoice_id = ? AND m.practice_id = ?",
+                UUID::class.java, invoiceId, practiceId,
+            ).filterNotNull(),
         )
         jdbc.update(
             "UPDATE invoice SET status = 'reversed', status_reason = ?, updated_at = ?, version = version + 1 WHERE id = ?",

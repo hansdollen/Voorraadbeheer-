@@ -11,6 +11,7 @@ import nl.voorraad.common.UuidV7
 import nl.voorraad.extraction.normName
 import nl.voorraad.product.LineMatcher
 import nl.voorraad.product.PackConversion
+import nl.voorraad.stock.EstimateService
 import nl.voorraad.tenant.TenantContext
 import nl.voorraad.tenant.TenantTx
 import org.springframework.http.HttpStatus
@@ -45,6 +46,7 @@ class BookingService(
     private val audit: AuditService,
     private val query: InvoiceQueryService,
     private val clock: Clock,
+    private val estimate: EstimateService,
 ) {
     private val json = JsonMapper.builder().build()
 
@@ -123,6 +125,7 @@ class BookingService(
             if (head.supplierId != null) learn(practiceId, head.supplierId, l, upp, now)
         }
 
+        estimate.recompute(receipts.mapNotNull { it.first.productId }) // E11 synchroon (N5), binnen dezelfde transactie
         jdbc.update(
             "UPDATE alert SET status = 'resolved', resolved_at = ? WHERE invoice_id = ? AND status IN ('open', 'acknowledged', 'snoozed')",
             Timestamp.from(now), invoiceId,

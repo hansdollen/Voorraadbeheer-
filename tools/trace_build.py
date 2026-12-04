@@ -36,7 +36,7 @@ def implements_reason(path, root):
 def load_junit(junit_dir, root):
     tests = []
     for x in sorted(glob.glob(os.path.join(junit_dir, "*.xml"))):
-        for tc in ET.parse(x).getroot().iter("testcase"):
+        for tc in ET.parse(x).getroot().iter("testcase"):  # nosemgrep: python.lang.security.use-defused-xml-parse.use-defused-xml-parse -- invoer is JUnit-XML uit onze eigen testruns, geen onbetrouwbare bron (DV34)
             name = tc.get("name") or ""
             failed = tc.find("failure") is not None or tc.find("error") is not None
             skipped = tc.find("skipped") is not None

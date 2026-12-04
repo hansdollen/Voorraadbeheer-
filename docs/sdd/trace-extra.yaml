@@ -16,6 +16,7 @@ red_run:
   backend/src/test/kotlin/nl/voorraad/auth/PasswordPolicyTest.kt: {date: 2026-12-04, hash: 7ea33123206b6c3d, result: 'rood: compileert niet (LoginRateLimiter, PasswordPolicy, HibpBreachedPasswords ontbreken)', log: docs/sdd/runs/2026-12-04-red-T6.log}
   backend/src/test/kotlin/nl/voorraad/auth/HibpAdapterTest.kt: {date: 2026-12-04, hash: d33130a987b29000, result: 'rood: compileert niet (LoginRateLimiter, PasswordPolicy, HibpBreachedPasswords ontbreken)', log: docs/sdd/runs/2026-12-04-red-T6.log}
   backend/src/test/kotlin/nl/voorraad/auth/MfaTest.kt: {date: 2026-12-04, hash: 33a9ca9ba151d23d, result: 'rood: compileert niet (Totp, SecretCrypto ontbreken)', log: docs/sdd/runs/2026-12-04-red-T7.log}
+  backend/src/test/kotlin/nl/voorraad/auth/InviteResetTest.kt: {date: 2026-12-04, hash: 50ca6d0e646a3f0d, result: 'rood: compileert niet (InviteService, StubMail ontbreken)', log: docs/sdd/runs/2026-12-04-red-T8.log}
 deferred:
   F8: {batch: B2, reason: 'DV2 akkoord Hans 2026-12-04'}
 broken_impl:

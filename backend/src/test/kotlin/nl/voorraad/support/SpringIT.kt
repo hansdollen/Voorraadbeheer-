@@ -19,6 +19,7 @@ abstract class SpringIT {
             r.add("spring.flyway.password") { Pg.container.password }
             r.add("spring.flyway.placeholders.app_role") { Pg.APP_ROLE }
             r.add("voorraad.breached-passwords") { "stub" }
+            r.add("voorraad.mail") { "stub" }
             r.add("voorraad.totp-key") { "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=" } // alleen test
         }
     }

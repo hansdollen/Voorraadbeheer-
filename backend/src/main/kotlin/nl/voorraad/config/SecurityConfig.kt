@@ -1,6 +1,9 @@
-// implements: [A22, TH12, AC14, R1, R2, T6] — sessie-auth, CSRF (cookie XSRF-TOKEN + header X-XSRF-TOKEN), 401/403 als JSON
+// implements: [A22, TH12, AC14, AC6, AC7, R1, R2, T6, T10] — sessie-auth, CSRF (cookie XSRF-TOKEN + header X-XSRF-TOKEN), 401/403 als JSON
 package nl.voorraad.config
 
+import nl.voorraad.audit.AuditGuardFilter
+import nl.voorraad.auth.Access
+import nl.voorraad.auth.Permissions
 import nl.voorraad.auth.SessionGuardFilter
 import nl.voorraad.auth.UserStatus
 import nl.voorraad.web.ApiError
@@ -17,10 +20,7 @@ import java.time.Clock
 
 @Configuration(proxyBeanMethods = false)
 class SecurityConfig {
-    private val anonymous = arrayOf(
-        "/api/auth/login", "/api/auth/csrf", "/api/auth/accept-invite", "/api/auth/reset-request", "/api/auth/reset",
-        "/actuator/health", "/actuator/health/**",
-    )
+    private val health = arrayOf("/actuator/health", "/actuator/health/**")
 
     @Bean
     fun api(http: HttpSecurity, clock: Clock, users: UserStatus, json: JsonMapper): SecurityFilterChain {
@@ -34,14 +34,28 @@ class SecurityConfig {
             .csrf { it.spa() }
             .sessionManagement { it.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED) }
             .authorizeHttpRequests {
-                it.requestMatchers(*anonymous).permitAll()
-                it.requestMatchers("/api/users", "/api/users/**").hasRole("R1")
-                it.requestMatchers(org.springframework.http.HttpMethod.PUT, "/api/settings").hasRole("R1")
+                it.requestMatchers(*health).permitAll()
+                // AC6: autorisatie komt uit één tabel (Permissions); RbacMatrixTest bewijst hem per rol.
+                Permissions.routes.forEach { r ->
+                    val m = it.requestMatchers(r.method, r.pattern)
+                    when (r.access) {
+                        Access.ANON -> m.permitAll()
+                        Access.SESSION -> m.authenticated()
+                        Access.BOTH -> m.hasAnyRole("R1", "R2")
+                        Access.OWNER -> m.hasRole("R1")
+                    }
+                }
                 it.anyRequest().authenticated()
             }
             .exceptionHandling {
                 it.authenticationEntryPoint { _, res, _ -> write(res, 401, "niet_ingelogd", "Niet ingelogd") }
-                it.accessDeniedHandler { _, res, _ -> write(res, 403, "geen_toegang", "Geen toegang") }
+                it.accessDeniedHandler { _, res, e ->
+                    if (e is org.springframework.security.web.csrf.CsrfException) {
+                        write(res, 403, "csrf", "Sessie verlopen, vernieuw de pagina")
+                    } else {
+                        write(res, 403, "geen_toegang", "Alleen de praktijkhouder kan dit")
+                    }
+                }
             }
             .formLogin { it.disable() }
             .httpBasic { it.disable() }
@@ -53,4 +67,9 @@ class SecurityConfig {
             .addFilterAfter(SessionGuardFilter(clock, users, json), SecurityContextHolderFilter::class.java)
             .build()
     }
+
+    /** AC7: audit-bewaker om elke request heen; strikt (overtreding verzamelen) alleen in tests. */
+    @Bean
+    fun auditGuard(@org.springframework.beans.factory.annotation.Value("\${voorraad.audit.strict:false}") strict: Boolean) =
+        org.springframework.boot.web.servlet.FilterRegistrationBean(AuditGuardFilter(strict)).apply { order = org.springframework.core.Ordered.HIGHEST_PRECEDENCE + 10 }
 }

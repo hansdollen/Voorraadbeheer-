@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="nl.voorraad.db.MigrationTest" tests="15" skipped="0" failures="0" errors="0" timestamp="2026-12-04T11:08:36.324Z" hostname="vm" time="0.561">
+  <properties/>
+  <testcase name="E6/A9/A17: levertijd 0..60 en marge 0..90 (product en praktijk)" classname="nl.voorraad.db.MigrationTest" time="0.059"/>
+  <testcase name="AC1: migraties maken alle 14 tabellen (E1-E13 + job_lock) op echte PostgreSQL 17" classname="nl.voorraad.db.MigrationTest" time="0.021"/>
+  <testcase name="AC1: UPDATE en DELETE op audit_event worden geweigerd" classname="nl.voorraad.db.MigrationTest" time="0.037"/>
+  <testcase name="E7: artikel uniek per (leverancier, sku) en zonder sku per (leverancier, omschrijving)" classname="nl.voorraad.db.MigrationTest" time="0.037"/>
+  <testcase name="DR5: leverancier + factuurnummer uniek alleen onder booked" classname="nl.voorraad.db.MigrationTest" time="0.028"/>
+  <testcase name="AC2: zelfde sha256 twee keer -&gt; unique violation; na reversed mag het weer (DR5, W7)" classname="nl.voorraad.db.MigrationTest" time="0.03"/>
+  <testcase name="E4: bedragen zijn bigint (eurocent), aantallen numeric(12,3)/(10,3), factoren numeric(12,6)" classname="nl.voorraad.db.MigrationTest" time="0.035"/>
+  <testcase name="E9: manual_adjustment zonder reden of met reden &lt; 3 tekens geweigerd" classname="nl.voorraad.db.MigrationTest" time="0.03"/>
+  <testcase name="E12: max 1 open melding per (product, soort); na resolved mag een nieuwe" classname="nl.voorraad.db.MigrationTest" time="0.036"/>
+  <testcase name="E7/DR8: units_per_pack grenzen in de database: 0 en 10000,000001 geweigerd, 0,5 en 10000 ok" classname="nl.voorraad.db.MigrationTest" time="0.039"/>
+  <testcase name="AC2: andere praktijk mag hetzelfde bestand uploaden" classname="nl.voorraad.db.MigrationTest" time="0.048"/>
+  <testcase name="E6/DR9: merged vereist merged_into + factor &gt; 0 + datum, nooit naar zichzelf" classname="nl.voorraad.db.MigrationTest" time="0.047"/>
+  <testcase name="AC1: UPDATE en DELETE op stock_movement worden geweigerd (trigger én rechten)" classname="nl.voorraad.db.MigrationTest" time="0.061"/>
+  <testcase name="E10: telling &lt; 0 geweigerd, 0 toegestaan" classname="nl.voorraad.db.MigrationTest" time="0.029"/>
+  <testcase name="AS11: 12 systeemcategorieën na migratie" classname="nl.voorraad.db.MigrationTest" time="0.01"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

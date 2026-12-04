@@ -6,6 +6,7 @@ import jakarta.validation.constraints.Email
 import jakarta.validation.constraints.NotBlank
 import jakarta.validation.constraints.Pattern
 import jakarta.validation.constraints.Size
+import nl.voorraad.audit.AuditAction
 import nl.voorraad.audit.AuditService
 import nl.voorraad.auth.InviteService
 import nl.voorraad.auth.currentSessionUser
@@ -78,7 +79,7 @@ class UserAdmin(
         val user = users.findById(id).orElseThrow { NotFoundException() }
         val newRole = patch.role ?: user.role
         val newStatus = patch.status ?: user.status
-        if (newRole == user.role && newStatus == user.status) return user.view()
+        if (newRole == user.role && newStatus == user.status) return user.view().also { nl.voorraad.audit.AuditGuard.unchanged() }
         if (newStatus == "active" && user.status != "active") {
             if (user.status == "invited") throw unprocessable("Uitnodiging is nog niet geaccepteerd", "status")
             if (user.passwordHash == null) throw unprocessable("Gebruiker heeft geen wachtwoord, nodig opnieuw uit", "status")
@@ -88,11 +89,18 @@ class UserAdmin(
             val owners = jdbc.queryForObject("SELECT count(*) FROM app_user WHERE role = 'R1' AND status = 'active'", Long::class.java)!!
             if (owners <= 1) throw unprocessable(LAST_OWNER, if (patch.status != null) "status" else "role")
         }
-        val before = """{"role":"${user.role}","status":"${user.status}"}"""
+        val (oldRole, oldStatus) = user.role to user.status
+        val before = """{"role":"$oldRole","status":"$oldStatus"}"""
+        val after = """{"role":"$newRole","status":"$newStatus"}"""
         user.role = newRole
         user.status = newStatus
         users.flush()
-        audit.record(byUser, "user.update", "app_user", user.id, before, """{"role":"$newRole","status":"$newStatus"}""")
+        // Eén audit-regel per soort wijziging (spec: user.role_change, user.deactivate; DV14: user.reactivate).
+        if (newRole != oldRole) audit.record(byUser, AuditAction.USER_ROLE_CHANGE, "app_user", user.id, before, after)
+        if (newStatus != oldStatus) {
+            val action = if (newStatus == "deactivated") AuditAction.USER_DEACTIVATE else AuditAction.USER_REACTIVATE
+            audit.record(byUser, action, "app_user", user.id, before, after)
+        }
         return user.view()
     }
 

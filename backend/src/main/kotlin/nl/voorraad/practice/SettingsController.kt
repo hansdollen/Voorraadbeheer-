@@ -6,6 +6,7 @@ import jakarta.validation.constraints.Max
 import jakarta.validation.constraints.Min
 import jakarta.validation.constraints.NotNull
 import jakarta.validation.constraints.Pattern
+import nl.voorraad.audit.AuditAction
 import nl.voorraad.audit.AuditService
 import nl.voorraad.auth.currentSessionUser
 import nl.voorraad.common.NotFoundException
@@ -49,7 +50,7 @@ class SettingsService(private val practices: PracticeRepository, private val aud
         p.defaultSafetyDays = req.defaultSafetyDays
         practices.flush()
         val after = p.settings()
-        audit.record(byUser, "settings.update", "practice", p.id, json(before), json(after))
+        audit.record(byUser, AuditAction.SETTINGS_UPDATE, "practice", p.id, json(before), json(after))
         return after
     }
 

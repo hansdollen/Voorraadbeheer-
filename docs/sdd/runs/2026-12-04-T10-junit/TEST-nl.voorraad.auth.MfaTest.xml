@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="nl.voorraad.auth.MfaTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-04T11:08:34.178Z" hostname="vm" time="0.938">
+  <properties/>
+  <testcase name="TH8: 5 foute MFA-codes -&gt; 429 (zelfde limiet als wachtwoord)" classname="nl.voorraad.auth.MfaTest" time="0.243"/>
+  <testcase name="AC15: R1 met TOTP: setup opnieuw geweigerd (422), verify met fout code 401, met juiste code ok" classname="nl.voorraad.auth.MfaTest" time="0.2"/>
+  <testcase name="AC15: R1 zonder TOTP: na wachtwoord alleen mfa/setup + verify; andere routes 401 tot verify slaagt" classname="nl.voorraad.auth.MfaTest" time="0.187"/>
+  <testcase name="AC16: secret staat als AES-GCM-ciphertext in de database en is terug te ontsleutelen" classname="nl.voorraad.auth.MfaTest" time="0.126"/>
+  <testcase name="AC16: code van vorige, huidige en volgende 30s-stap geaccepteerd; 2 stappen terug of vooruit geweigerd" classname="nl.voorraad.auth.MfaTest" time="0.005"/>
+  <testcase name="AC15: R2 zonder TOTP heeft na wachtwoord volledige toegang" classname="nl.voorraad.auth.MfaTest" time="0.15"/>
+  <testcase name="AC16: RFC 6238-testvector (SHA-1, T=59 s -&gt; 287082)" classname="nl.voorraad.auth.MfaTest" time="0.004"/>
+  <system-out><![CDATA[{"@timestamp":"2026-12-04T11:08:34.179881571Z","log":{"level":"INFO","logger":"org.springframework.test.context.support.AnnotationConfigContextLoaderUtils"},"process":{"pid":32594,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Could not detect default configuration classes for test class [nl.voorraad.auth.MfaTest]: MfaTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T11:08:34.180557833Z","log":{"level":"INFO","logger":"org.springframework.test.context.support.AnnotationConfigContextLoaderUtils"},"process":{"pid":32594,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Could not detect default configuration classes for test class [nl.voorraad.support.SpringIT]: SpringIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T11:08:34.189183169Z","log":{"level":"INFO","logger":"org.springframework.boot.test.context.SpringBootTestContextBootstrapper"},"process":{"pid":32594,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Found @SpringBootConfiguration nl.voorraad.VoorraadApplication for test class nl.voorraad.auth.MfaTest","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

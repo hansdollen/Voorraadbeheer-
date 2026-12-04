@@ -1,0 +1,15 @@
+- {break: "A26 voor beide rollen", red: 1, tests: ['AC6: elke API-id A1-A26 uit de spec staat in de permissietab']}
+- {break: "A7 reverse voor beide rollen", red: 1, tests: ['AC6: elke API-id A1-A26 uit de spec staat in de permissietab']}
+- {break: "OWNER-regel niet toegepast", red: 1, tests: ['AC6: rol x endpoint — anon 401 (behalve A22-anon), R2 op A7/']}
+- {break: "BOTH-route anoniem open", red: 1, tests: ['AC6: rol x endpoint — anon 401 (behalve A22-anon), R2 op A7/']}
+- {break: "403-melding generiek", red: 1, tests: ['AC6: rol x endpoint — anon 401 (behalve A22-anon), R2 op A7/']}
+- {break: "route A23 uit tabel", red: 1, tests: ['AC6: elke API-id A1-A26 uit de spec staat in de permissietab']}
+- {break: "users-route uit tabel", red: 1, tests: ['AC6: elke gebouwde /api-route staat in de permissietabel (ni']}
+- {break: "audit settings.update weg", red: 2, tests: ['AC10: instellingen zijn per praktijk; een andere praktijk zi', 'AC10: default_lead_time_days 0 en 60 ok, 61 en -1 -> 400 (gr']}
+- {break: "bewaker meldt niets", red: 1, tests: ['AC7: audit-bewaker — geslaagde mutatie zonder (juiste) audit']}
+- {break: "bewaker accepteert elke actie", red: 1, tests: ['AC7: audit-bewaker — geslaagde mutatie zonder (juiste) audit']}
+- {break: "spec-actie ontbreekt in enum", red: 0, tests: [], note: "gelijkwaardig: compileert niet, Permissions verwijst naar de actie"}
+- {break: "audit at oplopend", red: 1, tests: ['AC67: P1 ziet 60 events als 50 + 10, at aflopend, met before']}
+- {break: "audit tot-datum exclusief", red: 1, tests: ['AC67: filter op actie en datum (praktijkdag Europe/Amsterdam']}
+- {break: "paginagrootte 25", red: 1, tests: ['AC67: P1 ziet 60 events als 50 + 10, at aflopend, met before']}
+- {break: "audit datum in UTC", red: 1, tests: ['AC67: filter op actie en datum (praktijkdag Europe/Amsterdam'], note: "na aanscherping (DV15); eerste run bleef groen"}

@@ -1,6 +1,7 @@
 // implements: [A20, A22, W6, AC17, AC18, TH13, T8] — uitnodigen, accepteren, reset aanvragen en uitvoeren
 package nl.voorraad.auth
 
+import nl.voorraad.audit.AuditAction
 import nl.voorraad.audit.AuditService
 import nl.voorraad.common.ApiException
 import nl.voorraad.common.UuidV7
@@ -101,7 +102,7 @@ class TokenWriter(
         val user = users.save(AppUser(practiceId = TenantContext.current(), email = email.trim(), name = name.trim(), role = role, status = "invited"))
         users.flush()
         val token = storeToken(user.id, "invite", Duration.ofHours(72))
-        audit.record(byUser, "user.invite", "app_user", user.id, after = """{"role":"$role"}""")
+        audit.record(byUser, AuditAction.USER_INVITE, "app_user", user.id, after = """{"role":"$role"}""")
         mail.send(Mail(user.email, "Uitnodiging voorraadbeheer", "Je bent uitgenodigd. Kies binnen 72 uur je wachtwoord: $baseUrl/uitnodiging#token=$token"))
         return user
     }
@@ -122,6 +123,6 @@ class TokenWriter(
         if (user.status != expected) throw invalidLink()
         user.passwordHash = encoder.encode(password)
         if (row.kind == "invite") user.status = "active"
-        audit.record(user.id, if (row.kind == "invite") "user.invite_accepted" else "auth.password_reset", "app_user", user.id)
+        audit.record(user.id, if (row.kind == "invite") AuditAction.USER_INVITE_ACCEPTED else AuditAction.AUTH_PASSWORD_RESET, "app_user", user.id)
     }
 }

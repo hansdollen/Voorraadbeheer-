@@ -1,6 +1,6 @@
 # Traceability (gegenereerd door tools/trace_check.py)
 
-Fouten: 0 · gaten: 47
+Fouten: 0 · gaten: 44
 
 | F | T | AC | risk | status | tests | proof |
 |---|---|---|---|---|---|---|
@@ -9,11 +9,11 @@ Fouten: 0 · gaten: 47
 | F7 | T4 | AC3 | high | pass | 5 | broken-impl,n/a |
 | F7 | T4 | AC4 | high | pending | 0 |  |
 | F7 | T4 | AC5 | high | pass | 5 | broken-impl,n/a |
-| F7 | T10 | AC6 | high | pending | 0 |  |
-| F7 | T10 | AC7 | high | pending | 0 |  |
+| F7 | T10 | AC6 | high | pass | 3 | broken-impl |
+| F7 | T10 | AC7 | high | pass | 3 | broken-impl,n/a |
 | F7 | T5 | AC8 | mid | pass | 6 | broken-impl,n/a |
 | F7 | T5 | AC9 | high | pass | 1 | broken-impl |
-| F1 | T9 | AC10 | mid | pass | 3 | broken-impl,n/a |
+| F1 | T9 | AC10 | mid | pass | 3 | broken-impl |
 | F1 | T6 | AC11 | high | pass | 3 | broken-impl |
 | F1 | T6 | AC12 | high | pass | 5 | broken-impl,n/a |
 | F1 | T6 | AC13 | high | pass | 1 | broken-impl |
@@ -57,7 +57,7 @@ Fouten: 0 · gaten: 47
 | F6 | T18 | AC51 | high | pending | 0 |  |
 | F6 | T18 | AC52 | low | pending | 0 |  |
 | F6 | T23 | AC66 | high | pending | 0 |  |
-| F7 | T10 | AC67 | high | pending | 0 |  |
+| F7 | T10 | AC67 | high | pass | 3 | broken-impl,n/a |
 | F1 | T20 | AC53 | low | pending | 0 |  |
 | F2 | T21 | AC54 | low | pending | 0 |  |
 | F4 | T22 | AC55 | high | pending | 0 |  |
@@ -72,8 +72,6 @@ Fouten: 0 · gaten: 47
 
 ## Gaten
 - [test] AC4 heeft geen test
-- [test] AC6 heeft geen test
-- [test] AC7 heeft geen test
 - [test] AC21 heeft geen test
 - [test] AC22 heeft geen test
 - [test] AC23 heeft geen test
@@ -107,7 +105,6 @@ Fouten: 0 · gaten: 47
 - [test] AC51 heeft geen test
 - [test] AC52 heeft geen test
 - [test] AC66 heeft geen test
-- [test] AC67 heeft geen test
 - [test] AC53 heeft geen test
 - [test] AC54 heeft geen test
 - [test] AC55 heeft geen test
@@ -117,4 +114,4 @@ Fouten: 0 · gaten: 47
 - [test] AC59 heeft geen test
 - [test] AC60 heeft geen test
 - [test] AC61 heeft geen test
-- [test] TEST81 (backend/src/test/kotlin/nl/voorraad/users/UserTransitionsTes) zonder covers en zonder reden
+- [test] TEST90 (backend/src/test/kotlin/nl/voorraad/users/UserTransitionsTes) zonder covers en zonder reden

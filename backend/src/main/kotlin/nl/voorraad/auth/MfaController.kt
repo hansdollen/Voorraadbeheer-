@@ -5,6 +5,7 @@ import jakarta.servlet.http.HttpServletRequest
 import jakarta.servlet.http.HttpServletResponse
 import jakarta.validation.Valid
 import jakarta.validation.constraints.NotBlank
+import nl.voorraad.audit.AuditAction
 import nl.voorraad.audit.AuditService
 import nl.voorraad.common.ApiException
 import nl.voorraad.common.RateLimitedException
@@ -50,7 +51,7 @@ class MfaService(
         val ok = Totp.verify(String(crypto.decrypt(enc)), code.trim(), clock.instant())
         if (ok && !u.totpEnabled) {
             u.totpEnabled = true
-            audit.record(userId, "auth.mfa_enabled", "app_user", userId)
+            audit.record(userId, AuditAction.AUTH_MFA_ENABLED, "app_user", userId)
         }
         return ok
     }

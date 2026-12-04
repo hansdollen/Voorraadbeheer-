@@ -33,7 +33,9 @@ broken_impl:
   - {date: 2026-12-04, phase: P2, source: docs/sdd/runs/2026-12-04-T7-broken-impl.yaml, summary: "5 breuken T7 (venster, MFA-poort, versleuteling, limiet, R1-plicht): elk rood"}
   - {date: 2026-12-04, phase: P2, source: docs/sdd/runs/2026-12-04-T8-broken-impl.yaml, summary: "4 breuken T8; 'token herbruikbaar' gelijkwaardig: tweede laag (UPDATE ... used_at IS NULL) weigert hergebruik al"}
   - {date: 2026-12-04, phase: P2, source: docs/sdd/runs/2026-12-04-T9-broken-impl.yaml, summary: "8 breuken T9 (praktijklock weg, laatste-R1-grens, rolcheck guard, lead time 61, RBAC settings/users weg, audit weg, uitnodiging omzeilen): elk minstens 1 test rood"}
+  - {date: 2026-12-04, phase: P2, source: docs/sdd/runs/2026-12-04-T10-broken-impl.yaml, summary: "15 breuken T10 (rollen in tabel, regels in SecurityConfig, 403-melding, ontbrekende routes, auditbewaker, sortering/datum/paginagrootte A26): alle gevangen; 1 pas na aanscherping (DV15), 1 gelijkwaardig (compileert niet)"}
 accepted_changes:
-  backend/src/test/kotlin/nl/voorraad/users/UsersSettingsTest.kt: {hash: 0bc482054d9d36ab, deviation: DV13}
+  backend/src/test/kotlin/nl/voorraad/audit/AuditReadTest.kt: {hash: 9fe2593e1e2aebe4, deviation: DV15}
+  backend/src/test/kotlin/nl/voorraad/users/UsersSettingsTest.kt: {hash: 4a5239d8d1af0f5c, deviation: "DV13,DV14"}
   backend/src/test/kotlin/nl/voorraad/tenant/TenantArchitectureTest.kt: {hash: d219a94faeb5b704, deviation: DV7}
   backend/src/test/kotlin/nl/voorraad/tenant/RlsTest.kt: {hash: a28ebfe1ecbb7f8e, deviation: DV12}

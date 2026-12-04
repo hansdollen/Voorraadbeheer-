@@ -1,6 +1,7 @@
 // implements: [A22, TH8, AC11, AC20, T6] — wachtwoordlogin; zelfde antwoord voor onbekend e-mailadres en fout wachtwoord
 package nl.voorraad.auth
 
+import nl.voorraad.audit.AuditAction
 import nl.voorraad.audit.AuditService
 import nl.voorraad.common.RateLimitedException
 import nl.voorraad.common.UnauthorizedException
@@ -40,7 +41,7 @@ class AuthService(
         if (rows.isEmpty()) encoder.matches(password, dummyHash)
         if (match == null || match.status != "active") {
             limiter.failed(key)
-            rows.forEach { r -> TenantContext.runAs(r.practiceId) { audit.record(r.id, "auth.login_failed", "app_user", r.id) } }
+            rows.forEach { r -> TenantContext.runAs(r.practiceId) { audit.record(r.id, AuditAction.AUTH_LOGIN_FAILED, "app_user", r.id) } }
             throw UnauthorizedException("inloggen_mislukt", "E-mailadres of wachtwoord onjuist")
         }
         limiter.succeeded(key)

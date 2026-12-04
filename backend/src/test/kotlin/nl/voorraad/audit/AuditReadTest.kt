@@ -69,6 +69,7 @@ class AuditReadTest : SpringIT() {
             .andExpect(jsonPath("$.total").value(20)).andExpect(jsonPath("$.items[0].action").value("stock.adjust"))
         // 2026-03-02 Amsterdam = 2026-03-01T23:00Z .. 2026-03-02T23:00Z -> i = 13..36 = 24 events
         Sessions.send(mvc, GET, "/api/audit?from=2026-03-02&to=2026-03-02", s).andExpect(status().isOk).andExpect(jsonPath("$.total").value(24))
+            .andExpect(jsonPath("$.items[0].at").value("2026-03-02T22:00:00Z")).andExpect(jsonPath("$.items[23].at").value("2026-03-01T23:00:00Z"))
         Sessions.send(mvc, GET, "/api/audit?from=2026-03-03&to=2026-03-02", s).andExpect(status().isBadRequest)
         Sessions.send(mvc, GET, "/api/audit?page=-1", s).andExpect(status().isBadRequest)
     }

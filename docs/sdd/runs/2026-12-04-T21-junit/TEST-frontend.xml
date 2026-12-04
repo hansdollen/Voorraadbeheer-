@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="84" failures="0" errors="0" time="0.597891443">
+    <testsuite name="src/app/api/http-errors.spec.ts" timestamp="2026-12-04T13:49:51.647Z" hostname="vm" tests="5" failures="0" errors="0" skipped="0" time="0.002175313">
+        <testcase classname="src/app/api/http-errors.spec.ts" name="errorMessage &gt; neemt de Nederlandse melding van de backend over" time="0.000323083">
+        </testcase>
+        <testcase classname="src/app/api/http-errors.spec.ts" name="errorMessage &gt; geen verbinding (status 0)" time="0.00065489">
+        </testcase>
+        <testcase classname="src/app/api/http-errors.spec.ts" name="errorMessage &gt; 5xx zonder foutformaat -&gt; algemene melding met correlatie-id als die er is" time="0.000402876">
+        </testcase>
+        <testcase classname="src/app/api/http-errors.spec.ts" name="errorMessage &gt; 429 noemt de wachttijd uit Retry-After" time="0.000307676">
+        </testcase>
+        <testcase classname="src/app/api/http-errors.spec.ts" name="errorMessage &gt; toont nooit ruwe HTML of stacktraces" time="0.000214383">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/auth/auth.guard.spec.ts" timestamp="2026-12-04T13:49:51.649Z" hostname="vm" tests="4" failures="0" errors="0" skipped="0" time="0.014884133">
+        <testcase classname="src/app/auth/auth.guard.spec.ts" name="authGuard &gt; anoniem -&gt; /inloggen met terug-url" time="0.007363042">
+        </testcase>
+        <testcase classname="src/app/auth/auth.guard.spec.ts" name="authGuard &gt; MFA nog niet afgerond -&gt; /mfa" time="0.002589587">
+        </testcase>
+        <testcase classname="src/app/auth/auth.guard.spec.ts" name="authGuard &gt; ingelogd -&gt; doorlaten" time="0.001582557">
+        </testcase>
+        <testcase classname="src/app/auth/auth.guard.spec.ts" name="authGuard &gt; ownerGuard: R2 -&gt; startpagina (knoppen/schermen voor P1 niet zichtbaar), R1 -&gt; doorlaten" time="0.003164221">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/auth/auth.service.spec.ts" timestamp="2026-12-04T13:49:51.650Z" hostname="vm" tests="6" failures="0" errors="0" skipped="0" time="0.058388072">
+        <testcase classname="src/app/auth/auth.service.spec.ts" name="AuthService &gt; load(): 200 -&gt; sessie bekend; 401 -&gt; anoniem (null), geen fout" time="0.021757304">
+        </testcase>
+        <testcase classname="src/app/auth/auth.service.spec.ts" name="AuthService &gt; login zonder MFA: haalt eerst CSRF-cookie, post, ververst CSRF (nieuwe sessie) en sessie -&gt; stap &quot;klaar&quot;" time="0.010424594">
+        </testcase>
+        <testcase classname="src/app/auth/auth.service.spec.ts" name="AuthService &gt; login met MFA-instellen vereist -&gt; stap &quot;mfa-instellen&quot;; met MFA -&gt; &quot;mfa&quot;" time="0.0041648">
+        </testcase>
+        <testcase classname="src/app/auth/auth.service.spec.ts" name="AuthService &gt; logout: post, sessie leeg, CSRF opnieuw opgehaald" time="0.002834846">
+        </testcase>
+        <testcase classname="src/app/auth/auth.service.spec.ts" name="AuthService &gt; CSRF: muterende request krijgt header X-XSRF-TOKEN uit cookie XSRF-TOKEN; GET niet" time="0.005063677">
+        </testcase>
+        <testcase classname="src/app/auth/auth.service.spec.ts" name="AuthService &gt; wachtwoord-reset aanvragen: altijd dezelfde melding (geen account-enumeratie)" time="0.002577315">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/auth/pages/s8.spec.ts" timestamp="2026-12-04T13:49:51.652Z" hostname="vm" tests="10" failures="0" errors="0" skipped="0" time="0.181702585">
+        <testcase classname="src/app/auth/pages/s8.spec.ts" name="S8 inloggen &gt; velden hebben labels en autocomplete; fout van de backend komt in een role=alert" time="0.067866047">
+        </testcase>
+        <testcase classname="src/app/auth/pages/s8.spec.ts" name="S8 inloggen &gt; lege velden -&gt; melding, geen request" time="0.01276959">
+        </testcase>
+        <testcase classname="src/app/auth/pages/s8.spec.ts" name="S8 inloggen &gt; na geslaagde login naar terug-url (alleen interne paden), MFA -&gt; /mfa" time="0.011138385">
+        </testcase>
+        <testcase classname="src/app/auth/pages/s8.spec.ts" name="S8 inloggen &gt; open redirect geblokkeerd: externe terug-url -&gt; /" time="0.013810045">
+        </testcase>
+        <testcase classname="src/app/auth/pages/s8.spec.ts" name="S8 MFA &gt; instellen: toont geheim als tekst (geen externe QR-dienst), code invoeren -&gt; verify -&gt; sessie verversen" time="0.017170844">
+        </testcase>
+        <testcase classname="src/app/auth/pages/s8.spec.ts" name="S8 MFA &gt; code onjuist -&gt; melding in role=alert, veld leeg" time="0.010398666">
+        </testcase>
+        <testcase classname="src/app/auth/pages/s8.spec.ts" name="S8 uitnodiging en wachtwoord herstellen &gt; uitnodiging: token uit #fragment (gaat niet naar server-logs), wachtwoorden moeten gelijk en &gt;= 12 tekens" time="0.014363667">
+        </testcase>
+        <testcase classname="src/app/auth/pages/s8.spec.ts" name="S8 uitnodiging en wachtwoord herstellen &gt; reset zonder token -&gt; melding &quot;Link ongeldig&quot;, geen formulier" time="0.00701483">
+        </testcase>
+        <testcase classname="src/app/auth/pages/s8.spec.ts" name="S8 uitnodiging en wachtwoord herstellen &gt; reset: verlopen link -&gt; melding van backend + link naar opnieuw aanvragen" time="0.016005993">
+        </testcase>
+        <testcase classname="src/app/auth/pages/s8.spec.ts" name="S8 uitnodiging en wachtwoord herstellen &gt; wachtwoord vergeten: na versturen altijd dezelfde bevestiging (role=status)" time="0.009069662">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/invoices/invoice-status.spec.ts" timestamp="2026-12-04T13:49:51.654Z" hostname="vm" tests="4" failures="0" errors="0" skipped="0" time="0.001219109">
+        <testcase classname="src/app/invoices/invoice-status.spec.ts" name="invoice status &gt; elke backend-status heeft tekst en icoon" time="0.000598065">
+        </testcase>
+        <testcase classname="src/app/invoices/invoice-status.spec.ts" name="invoice status &gt; labels zoals de spec (S2)" time="0.000227447">
+        </testcase>
+        <testcase classname="src/app/invoices/invoice-status.spec.ts" name="invoice status &gt; onbekende status -&gt; &quot;Onbekend&quot;, geen crash" time="0.000149551">
+        </testcase>
+        <testcase classname="src/app/invoices/invoice-status.spec.ts" name="invoice status &gt; filters: één per status die de gebruiker kiest, &quot;wordt gelezen&quot; filtert op extracting" time="0.000137474">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/invoices/invoice.service.spec.ts" timestamp="2026-12-04T13:49:51.654Z" hostname="vm" tests="5" failures="0" errors="0" skipped="0" time="0.013650416">
+        <testcase classname="src/app/invoices/invoice.service.spec.ts" name="InvoiceService &gt; lijst: page en status als query; zonder status geen status-param" time="0.002314664">
+        </testcase>
+        <testcase classname="src/app/invoices/invoice.service.spec.ts" name="InvoiceService &gt; teller te controleren = total van status=needs_review; zet signal" time="0.001847601">
+        </testcase>
+        <testcase classname="src/app/invoices/invoice.service.spec.ts" name="InvoiceService &gt; upload: multipart veld &quot;file&quot;, voortgang en resultaat" time="0.004404772">
+        </testcase>
+        <testcase classname="src/app/invoices/invoice.service.spec.ts" name="InvoiceService &gt; upload 409 duplicaat -&gt; melding + link naar eerdere factuur" time="0.002458912">
+        </testcase>
+        <testcase classname="src/app/invoices/invoice.service.spec.ts" name="InvoiceService &gt; upload 429 -&gt; melding met wachttijd; 415 -&gt; reden van de backend" time="0.002415739">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/invoices/invoices.page.spec.ts" timestamp="2026-12-04T13:49:51.655Z" hostname="vm" tests="11" failures="0" errors="0" skipped="0" time="0.315540987">
+        <testcase classname="src/app/invoices/invoices.page.spec.ts" name="S2 facturen &gt; tabel: datum nl (3-11-2026), leverancier, nummer, bedrag in euro, chip met icoon + tekst, link naar controleren" time="0.084284838">
+        </testcase>
+        <testcase classname="src/app/invoices/invoices.page.spec.ts" name="S2 facturen &gt; creditnota: bedrag negatief en label; onbekende velden -&gt; streepje" time="0.018456042">
+        </testcase>
+        <testcase classname="src/app/invoices/invoices.page.spec.ts" name="S2 facturen &gt; lege lijst -&gt; uitleg" time="0.017982946">
+        </testcase>
+        <testcase classname="src/app/invoices/invoices.page.spec.ts" name="S2 facturen &gt; statusfilter: knop met aria-pressed, request met status, pagina terug naar 0" time="0.038081759">
+        </testcase>
+        <testcase classname="src/app/invoices/invoices.page.spec.ts" name="S2 facturen &gt; paginering: volgende alleen als er meer zijn" time="0.03025699">
+        </testcase>
+        <testcase classname="src/app/invoices/invoices.page.spec.ts" name="S2 facturen &gt; paginering: precies 25 -&gt; 1 pagina, volgende uit" time="0.038427492">
+        </testcase>
+        <testcase classname="src/app/invoices/invoices.page.spec.ts" name="S2 facturen &gt; camera-invoer en bestandskeuze aanwezig en toegankelijk" time="0.012371618">
+        </testcase>
+        <testcase classname="src/app/invoices/invoices.page.spec.ts" name="S2 facturen &gt; slepen: twee bestanden na elkaar; resultaat per bestand; duplicaat met link; lijst + teller ververst" time="0.036017481">
+        </testcase>
+        <testcase classname="src/app/invoices/invoices.page.spec.ts" name="S2 facturen &gt; niet-toegestaan bestand -&gt; melding, geen request" time="0.015894387">
+        </testcase>
+        <testcase classname="src/app/invoices/invoices.page.spec.ts" name="S2 facturen &gt; ververst automatisch zolang er een factuur gelezen wordt, stopt daarna" time="0.012214197">
+        </testcase>
+        <testcase classname="src/app/invoices/invoices.page.spec.ts" name="S2 facturen &gt; weg van de pagina -&gt; geplande verversing geannuleerd" time="0.009107589">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/shared/decimal-input.spec.ts" timestamp="2026-12-04T13:49:51.657Z" hostname="vm" tests="27" failures="0" errors="0" skipped="0" time="0.004072749">
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; 1,5 -&gt; 1.5" time="0.000587095">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; 1.5 -&gt; 1.5" time="0.000256827">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt;  12  -&gt; 12" time="0.000198621">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; 0,125 -&gt; 0.125" time="0.000115759">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; 1.000,5 -&gt; 1000.5" time="0.000177785">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; 1,000.5 -&gt; 1000.5" time="0.000108797">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; 1.000.000 -&gt; 1000000" time="0.00008119">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; 10, -&gt; 10" time="0.000169836">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; ,5 -&gt; 0.5" time="0.000160462">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; 007 -&gt; 7" time="0.000127381">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; leeg -&gt; null zonder fout (veld optioneel)" time="0.000110456">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; abc -&gt; fout &quot;Vul een getal in&quot;" time="0.0001017">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; 1,2,3x -&gt; fout &quot;Vul een getal in&quot;" time="0.000069714">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; 1e3 -&gt; fout &quot;Vul een getal in&quot;" time="0.000062166">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; --1 -&gt; fout &quot;Vul een getal in&quot;" time="0.000063889">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; 1..2 -&gt; fout &quot;Vul een getal in&quot;" time="0.000066402">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; NaN -&gt; fout &quot;Vul een getal in&quot;" time="0.000070772">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; Infinity -&gt; fout &quot;Vul een getal in&quot;" time="0.000069314">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; negatief alleen als toegestaan" time="0.000143417">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; maximaal 3 decimalen (backend scale 3), standaard" time="0.000177512">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; geen float-afronding: grote waarde blijft exact" time="0.000106815">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="formatDecimal (decimale string -&gt; nl-NL weergave) &gt; 1.5 -&gt; 1,5" time="0.000194824">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="formatDecimal (decimale string -&gt; nl-NL weergave) &gt; 1000.5 -&gt; 1.000,5" time="0.000102536">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="formatDecimal (decimale string -&gt; nl-NL weergave) &gt; -1234567.125 -&gt; -1.234.567,125" time="0.000083006">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="formatDecimal (decimale string -&gt; nl-NL weergave) &gt; 12 -&gt; 12" time="0.000063078">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="formatDecimal (decimale string -&gt; nl-NL weergave) &gt; 0.100 -&gt; 0,1" time="0.000058429">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="formatDecimal (decimale string -&gt; nl-NL weergave) &gt; null -&gt; lege string" time="0.000072223">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/shared/upload-prep.spec.ts" timestamp="2026-12-04T13:49:51.662Z" hostname="vm" tests="12" failures="0" errors="0" skipped="0" time="0.006258079">
+        <testcase classname="src/app/shared/upload-prep.spec.ts" name="prepareFile &gt; 20 MB exact mag; 20 MB + 1 byte -&gt; melding (backend blijft de echte grens)" time="0.001517974">
+        </testcase>
+        <testcase classname="src/app/shared/upload-prep.spec.ts" name="prepareFile &gt; leeg bestand -&gt; melding" time="0.00045978">
+        </testcase>
+        <testcase classname="src/app/shared/upload-prep.spec.ts" name="prepareFile &gt; f.pdf (application/pdf) gaat ongewijzigd door" time="0.000327184">
+        </testcase>
+        <testcase classname="src/app/shared/upload-prep.spec.ts" name="prepareFile &gt; f.jpg (image/jpeg) gaat ongewijzigd door" time="0.000201841">
+        </testcase>
+        <testcase classname="src/app/shared/upload-prep.spec.ts" name="prepareFile &gt; f.JPEG () gaat ongewijzigd door" time="0.0001215">
+        </testcase>
+        <testcase classname="src/app/shared/upload-prep.spec.ts" name="prepareFile &gt; f.png (image/png) gaat ongewijzigd door" time="0.000120301">
+        </testcase>
+        <testcase classname="src/app/shared/upload-prep.spec.ts" name="prepareFile &gt; f.docx -&gt; niet toegestaan" time="0.000149116">
+        </testcase>
+        <testcase classname="src/app/shared/upload-prep.spec.ts" name="prepareFile &gt; f.gif -&gt; niet toegestaan" time="0.000188145">
+        </testcase>
+        <testcase classname="src/app/shared/upload-prep.spec.ts" name="prepareFile &gt; f -&gt; niet toegestaan" time="0.000150759">
+        </testcase>
+        <testcase classname="src/app/shared/upload-prep.spec.ts" name="prepareFile &gt; HEIC/HEIF -&gt; omgezet naar JPEG met .jpg-naam" time="0.001697182">
+        </testcase>
+        <testcase classname="src/app/shared/upload-prep.spec.ts" name="prepareFile &gt; HEIC die de browser niet kan lezen -&gt; uitleg wat de gebruiker kan doen" time="0.000347774">
+        </testcase>
+        <testcase classname="src/app/shared/upload-prep.spec.ts" name="prepareFile &gt; omgezette JPEG boven 20 MB -&gt; melding" time="0.000257809">
+        </testcase>
+    </testsuite>
+</testsuites>

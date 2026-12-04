@@ -1262,6 +1262,277 @@ tests:
     no_ac_reason: spec-element (S8, A22, TH13, T20)
   TEST26:
     covers: []
+    where: frontend/src/app/invoices/invoice-status.spec.ts::invoice status > elke backend-status heeft tekst en icoon
+    level: unit
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: broken-impl
+    red_run:
+      date: '2026-12-04'
+      hash: 7ab4fcf6b39aaa8c
+      hash_now: 7ab4fcf6b39aaa8c
+    no_ac_reason: spec-element (S2, ux.a11y, T21)
+  TEST27:
+    covers: []
+    where: frontend/src/app/invoices/invoice-status.spec.ts::invoice status > labels zoals de spec (S2)
+    level: unit
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: broken-impl
+    red_run:
+      date: '2026-12-04'
+      hash: 7ab4fcf6b39aaa8c
+      hash_now: 7ab4fcf6b39aaa8c
+    no_ac_reason: spec-element (S2, ux.a11y, T21)
+  TEST28:
+    covers: []
+    where: frontend/src/app/invoices/invoice-status.spec.ts::invoice status > onbekende status -> "Onbekend", geen crash
+    level: unit
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: n/a
+    red_run:
+      date: '2026-12-04'
+      hash: 7ab4fcf6b39aaa8c
+      hash_now: 7ab4fcf6b39aaa8c
+    no_ac_reason: spec-element (S2, ux.a11y, T21)
+  TEST29:
+    covers: []
+    where: 'frontend/src/app/invoices/invoice-status.spec.ts::invoice status > filters: één per status die de gebruiker kiest, "wordt gelezen" filtert op extracting'
+    level: unit
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: n/a
+    red_run:
+      date: '2026-12-04'
+      hash: 7ab4fcf6b39aaa8c
+      hash_now: 7ab4fcf6b39aaa8c
+    no_ac_reason: spec-element (S2, ux.a11y, T21)
+  TEST30:
+    covers: []
+    where: 'frontend/src/app/invoices/invoice.service.spec.ts::InvoiceService > lijst: page en status als query; zonder status geen status-param'
+    level: unit
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: broken-impl
+    red_run:
+      date: '2026-12-04'
+      hash: 026e9eeaa30333c3
+      hash_now: 026e9eeaa30333c3
+    no_ac_reason: spec-element (A1, A2, AC23, AC24, AC25, T21)
+  TEST31:
+    covers: []
+    where: frontend/src/app/invoices/invoice.service.spec.ts::InvoiceService > teller te controleren = total van status=needs_review; zet signal
+    level: unit
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: broken-impl
+    red_run:
+      date: '2026-12-04'
+      hash: 026e9eeaa30333c3
+      hash_now: 026e9eeaa30333c3
+    no_ac_reason: spec-element (A1, A2, AC23, AC24, AC25, T21)
+  TEST32:
+    covers: []
+    where: 'frontend/src/app/invoices/invoice.service.spec.ts::InvoiceService > upload: multipart veld "file", voortgang en resultaat'
+    level: unit
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: broken-impl
+    red_run:
+      date: '2026-12-04'
+      hash: 026e9eeaa30333c3
+      hash_now: 026e9eeaa30333c3
+    no_ac_reason: spec-element (A1, A2, AC23, AC24, AC25, T21)
+  TEST33:
+    covers: []
+    where: frontend/src/app/invoices/invoice.service.spec.ts::InvoiceService > upload 409 duplicaat -> melding + link naar eerdere factuur
+    level: unit
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: broken-impl
+    red_run:
+      date: '2026-12-04'
+      hash: 026e9eeaa30333c3
+      hash_now: 026e9eeaa30333c3
+    no_ac_reason: spec-element (A1, A2, AC23, AC24, AC25, T21)
+  TEST34:
+    covers: []
+    where: frontend/src/app/invoices/invoice.service.spec.ts::InvoiceService > upload 429 -> melding met wachttijd; 415 -> reden van de backend
+    level: unit
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: broken-impl
+    red_run:
+      date: '2026-12-04'
+      hash: 026e9eeaa30333c3
+      hash_now: 026e9eeaa30333c3
+    no_ac_reason: spec-element (A1, A2, AC23, AC24, AC25, T21)
+  TEST35:
+    covers: []
+    where: 'frontend/src/app/invoices/invoices.page.spec.ts::S2 facturen > tabel: datum nl (3-11-2026), leverancier, nummer, bedrag in euro, chip met icoon + tekst, link naar controleren'
+    level: unit
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: broken-impl
+    red_run:
+      date: '2026-12-04'
+      hash: b0b2ea54efead9a0
+      hash_now: b0b2ea54efead9a0
+      changed_by: DV28
+    no_ac_reason: spec-element (S2, A1, A2, AC25, ux.a11y, T21)
+  TEST36:
+    covers: []
+    where: 'frontend/src/app/invoices/invoices.page.spec.ts::S2 facturen > creditnota: bedrag negatief en label; onbekende velden -> streepje'
+    level: unit
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: broken-impl
+    red_run:
+      date: '2026-12-04'
+      hash: b0b2ea54efead9a0
+      hash_now: b0b2ea54efead9a0
+      changed_by: DV28
+    no_ac_reason: spec-element (S2, A1, A2, AC25, ux.a11y, T21)
+  TEST37:
+    covers: []
+    where: frontend/src/app/invoices/invoices.page.spec.ts::S2 facturen > lege lijst -> uitleg
+    level: unit
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: n/a
+    red_run:
+      date: '2026-12-04'
+      hash: b0b2ea54efead9a0
+      hash_now: b0b2ea54efead9a0
+      changed_by: DV28
+    no_ac_reason: spec-element (S2, A1, A2, AC25, ux.a11y, T21)
+  TEST38:
+    covers: []
+    where: 'frontend/src/app/invoices/invoices.page.spec.ts::S2 facturen > statusfilter: knop met aria-pressed, request met status, pagina terug naar 0'
+    level: unit
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: broken-impl
+    red_run:
+      date: '2026-12-04'
+      hash: b0b2ea54efead9a0
+      hash_now: b0b2ea54efead9a0
+      changed_by: DV28
+    no_ac_reason: spec-element (S2, A1, A2, AC25, ux.a11y, T21)
+  TEST39:
+    covers: []
+    where: 'frontend/src/app/invoices/invoices.page.spec.ts::S2 facturen > paginering: volgende alleen als er meer zijn'
+    level: unit
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: n/a
+    red_run:
+      date: '2026-12-04'
+      hash: b0b2ea54efead9a0
+      hash_now: b0b2ea54efead9a0
+      changed_by: DV28
+    no_ac_reason: spec-element (S2, A1, A2, AC25, ux.a11y, T21)
+  TEST40:
+    covers: []
+    where: 'frontend/src/app/invoices/invoices.page.spec.ts::S2 facturen > paginering: precies 25 -> 1 pagina, volgende uit'
+    level: unit
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: broken-impl
+    red_run:
+      date: '2026-12-04'
+      hash: b0b2ea54efead9a0
+      hash_now: b0b2ea54efead9a0
+      changed_by: DV28
+    no_ac_reason: spec-element (S2, A1, A2, AC25, ux.a11y, T21)
+  TEST41:
+    covers: []
+    where: frontend/src/app/invoices/invoices.page.spec.ts::S2 facturen > camera-invoer en bestandskeuze aanwezig en toegankelijk
+    level: unit
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: broken-impl
+    red_run:
+      date: '2026-12-04'
+      hash: b0b2ea54efead9a0
+      hash_now: b0b2ea54efead9a0
+      changed_by: DV28
+    no_ac_reason: spec-element (S2, A1, A2, AC25, ux.a11y, T21)
+  TEST42:
+    covers: []
+    where: 'frontend/src/app/invoices/invoices.page.spec.ts::S2 facturen > slepen: twee bestanden na elkaar; resultaat per bestand; duplicaat met link; lijst + teller ververst'
+    level: unit
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: broken-impl
+    red_run:
+      date: '2026-12-04'
+      hash: b0b2ea54efead9a0
+      hash_now: b0b2ea54efead9a0
+      changed_by: DV28
+    no_ac_reason: spec-element (S2, A1, A2, AC25, ux.a11y, T21)
+  TEST43:
+    covers: []
+    where: frontend/src/app/invoices/invoices.page.spec.ts::S2 facturen > niet-toegestaan bestand -> melding, geen request
+    level: unit
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: broken-impl
+    red_run:
+      date: '2026-12-04'
+      hash: b0b2ea54efead9a0
+      hash_now: b0b2ea54efead9a0
+      changed_by: DV28
+    no_ac_reason: spec-element (S2, A1, A2, AC25, ux.a11y, T21)
+  TEST44:
+    covers: []
+    where: frontend/src/app/invoices/invoices.page.spec.ts::S2 facturen > ververst automatisch zolang er een factuur gelezen wordt, stopt daarna
+    level: unit
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: broken-impl
+    red_run:
+      date: '2026-12-04'
+      hash: b0b2ea54efead9a0
+      hash_now: b0b2ea54efead9a0
+      changed_by: DV28
+    no_ac_reason: spec-element (S2, A1, A2, AC25, ux.a11y, T21)
+  TEST45:
+    covers: []
+    where: frontend/src/app/invoices/invoices.page.spec.ts::S2 facturen > weg van de pagina -> geplande verversing geannuleerd
+    level: unit
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: broken-impl
+    red_run:
+      date: '2026-12-04'
+      hash: b0b2ea54efead9a0
+      hash_now: b0b2ea54efead9a0
+      changed_by: DV28
+    no_ac_reason: spec-element (S2, A1, A2, AC25, ux.a11y, T21)
+  TEST46:
+    covers: []
     where: frontend/src/app/shared/decimal-input.spec.ts::parseDecimal (nl-NL invoer -> decimale string) > 1,5 -> 1.5
     level: unit
     last_run:
@@ -1273,7 +1544,7 @@ tests:
       hash: c92f6b1e7e08ec96
       hash_now: c92f6b1e7e08ec96
     no_ac_reason: spec-element (ux.a11y, T20)
-  TEST27:
+  TEST47:
     covers: []
     where: frontend/src/app/shared/decimal-input.spec.ts::parseDecimal (nl-NL invoer -> decimale string) > 1.5 -> 1.5
     level: unit
@@ -1286,7 +1557,7 @@ tests:
       hash: c92f6b1e7e08ec96
       hash_now: c92f6b1e7e08ec96
     no_ac_reason: spec-element (ux.a11y, T20)
-  TEST28:
+  TEST48:
     covers: []
     where: frontend/src/app/shared/decimal-input.spec.ts::parseDecimal (nl-NL invoer -> decimale string) >  12  -> 12
     level: unit
@@ -1299,7 +1570,7 @@ tests:
       hash: c92f6b1e7e08ec96
       hash_now: c92f6b1e7e08ec96
     no_ac_reason: spec-element (ux.a11y, T20)
-  TEST29:
+  TEST49:
     covers: []
     where: frontend/src/app/shared/decimal-input.spec.ts::parseDecimal (nl-NL invoer -> decimale string) > 0,125 -> 0.125
     level: unit
@@ -1312,7 +1583,7 @@ tests:
       hash: c92f6b1e7e08ec96
       hash_now: c92f6b1e7e08ec96
     no_ac_reason: spec-element (ux.a11y, T20)
-  TEST30:
+  TEST50:
     covers: []
     where: frontend/src/app/shared/decimal-input.spec.ts::parseDecimal (nl-NL invoer -> decimale string) > 1.000,5 -> 1000.5
     level: unit
@@ -1325,7 +1596,7 @@ tests:
       hash: c92f6b1e7e08ec96
       hash_now: c92f6b1e7e08ec96
     no_ac_reason: spec-element (ux.a11y, T20)
-  TEST31:
+  TEST51:
     covers: []
     where: frontend/src/app/shared/decimal-input.spec.ts::parseDecimal (nl-NL invoer -> decimale string) > 1,000.5 -> 1000.5
     level: unit
@@ -1338,7 +1609,7 @@ tests:
       hash: c92f6b1e7e08ec96
       hash_now: c92f6b1e7e08ec96
     no_ac_reason: spec-element (ux.a11y, T20)
-  TEST32:
+  TEST52:
     covers: []
     where: frontend/src/app/shared/decimal-input.spec.ts::parseDecimal (nl-NL invoer -> decimale string) > 1.000.000 -> 1000000
     level: unit
@@ -1351,7 +1622,7 @@ tests:
       hash: c92f6b1e7e08ec96
       hash_now: c92f6b1e7e08ec96
     no_ac_reason: spec-element (ux.a11y, T20)
-  TEST33:
+  TEST53:
     covers: []
     where: frontend/src/app/shared/decimal-input.spec.ts::parseDecimal (nl-NL invoer -> decimale string) > 10, -> 10
     level: unit
@@ -1364,7 +1635,7 @@ tests:
       hash: c92f6b1e7e08ec96
       hash_now: c92f6b1e7e08ec96
     no_ac_reason: spec-element (ux.a11y, T20)
-  TEST34:
+  TEST54:
     covers: []
     where: frontend/src/app/shared/decimal-input.spec.ts::parseDecimal (nl-NL invoer -> decimale string) > ,5 -> 0.5
     level: unit
@@ -1377,7 +1648,7 @@ tests:
       hash: c92f6b1e7e08ec96
       hash_now: c92f6b1e7e08ec96
     no_ac_reason: spec-element (ux.a11y, T20)
-  TEST35:
+  TEST55:
     covers: []
     where: frontend/src/app/shared/decimal-input.spec.ts::parseDecimal (nl-NL invoer -> decimale string) > 007 -> 7
     level: unit
@@ -1390,7 +1661,7 @@ tests:
       hash: c92f6b1e7e08ec96
       hash_now: c92f6b1e7e08ec96
     no_ac_reason: spec-element (ux.a11y, T20)
-  TEST36:
+  TEST56:
     covers: []
     where: frontend/src/app/shared/decimal-input.spec.ts::parseDecimal (nl-NL invoer -> decimale string) > leeg -> null zonder fout (veld optioneel)
     level: unit
@@ -1403,7 +1674,7 @@ tests:
       hash: c92f6b1e7e08ec96
       hash_now: c92f6b1e7e08ec96
     no_ac_reason: spec-element (ux.a11y, T20)
-  TEST37:
+  TEST57:
     covers: []
     where: frontend/src/app/shared/decimal-input.spec.ts::parseDecimal (nl-NL invoer -> decimale string) > abc -> fout "Vul een getal in"
     level: unit
@@ -1416,7 +1687,7 @@ tests:
       hash: c92f6b1e7e08ec96
       hash_now: c92f6b1e7e08ec96
     no_ac_reason: spec-element (ux.a11y, T20)
-  TEST38:
+  TEST58:
     covers: []
     where: frontend/src/app/shared/decimal-input.spec.ts::parseDecimal (nl-NL invoer -> decimale string) > 1,2,3x -> fout "Vul een getal in"
     level: unit
@@ -1429,7 +1700,7 @@ tests:
       hash: c92f6b1e7e08ec96
       hash_now: c92f6b1e7e08ec96
     no_ac_reason: spec-element (ux.a11y, T20)
-  TEST39:
+  TEST59:
     covers: []
     where: frontend/src/app/shared/decimal-input.spec.ts::parseDecimal (nl-NL invoer -> decimale string) > 1e3 -> fout "Vul een getal in"
     level: unit
@@ -1442,7 +1713,7 @@ tests:
       hash: c92f6b1e7e08ec96
       hash_now: c92f6b1e7e08ec96
     no_ac_reason: spec-element (ux.a11y, T20)
-  TEST40:
+  TEST60:
     covers: []
     where: frontend/src/app/shared/decimal-input.spec.ts::parseDecimal (nl-NL invoer -> decimale string) > --1 -> fout "Vul een getal in"
     level: unit
@@ -1455,7 +1726,7 @@ tests:
       hash: c92f6b1e7e08ec96
       hash_now: c92f6b1e7e08ec96
     no_ac_reason: spec-element (ux.a11y, T20)
-  TEST41:
+  TEST61:
     covers: []
     where: frontend/src/app/shared/decimal-input.spec.ts::parseDecimal (nl-NL invoer -> decimale string) > 1..2 -> fout "Vul een getal in"
     level: unit
@@ -1468,7 +1739,7 @@ tests:
       hash: c92f6b1e7e08ec96
       hash_now: c92f6b1e7e08ec96
     no_ac_reason: spec-element (ux.a11y, T20)
-  TEST42:
+  TEST62:
     covers: []
     where: frontend/src/app/shared/decimal-input.spec.ts::parseDecimal (nl-NL invoer -> decimale string) > NaN -> fout "Vul een getal in"
     level: unit
@@ -1481,7 +1752,7 @@ tests:
       hash: c92f6b1e7e08ec96
       hash_now: c92f6b1e7e08ec96
     no_ac_reason: spec-element (ux.a11y, T20)
-  TEST43:
+  TEST63:
     covers: []
     where: frontend/src/app/shared/decimal-input.spec.ts::parseDecimal (nl-NL invoer -> decimale string) > Infinity -> fout "Vul een getal in"
     level: unit
@@ -1494,7 +1765,7 @@ tests:
       hash: c92f6b1e7e08ec96
       hash_now: c92f6b1e7e08ec96
     no_ac_reason: spec-element (ux.a11y, T20)
-  TEST44:
+  TEST64:
     covers: []
     where: frontend/src/app/shared/decimal-input.spec.ts::parseDecimal (nl-NL invoer -> decimale string) > negatief alleen als toegestaan
     level: unit
@@ -1507,7 +1778,7 @@ tests:
       hash: c92f6b1e7e08ec96
       hash_now: c92f6b1e7e08ec96
     no_ac_reason: spec-element (ux.a11y, T20)
-  TEST45:
+  TEST65:
     covers: []
     where: frontend/src/app/shared/decimal-input.spec.ts::parseDecimal (nl-NL invoer -> decimale string) > maximaal 3 decimalen (backend scale 3), standaard
     level: unit
@@ -1520,7 +1791,7 @@ tests:
       hash: c92f6b1e7e08ec96
       hash_now: c92f6b1e7e08ec96
     no_ac_reason: spec-element (ux.a11y, T20)
-  TEST46:
+  TEST66:
     covers: []
     where: 'frontend/src/app/shared/decimal-input.spec.ts::parseDecimal (nl-NL invoer -> decimale string) > geen float-afronding: grote waarde blijft exact'
     level: unit
@@ -1533,7 +1804,7 @@ tests:
       hash: c92f6b1e7e08ec96
       hash_now: c92f6b1e7e08ec96
     no_ac_reason: spec-element (ux.a11y, T20)
-  TEST47:
+  TEST67:
     covers: []
     where: frontend/src/app/shared/decimal-input.spec.ts::formatDecimal (decimale string -> nl-NL weergave) > 1.5 -> 1,5
     level: unit
@@ -1546,7 +1817,7 @@ tests:
       hash: c92f6b1e7e08ec96
       hash_now: c92f6b1e7e08ec96
     no_ac_reason: spec-element (ux.a11y, T20)
-  TEST48:
+  TEST68:
     covers: []
     where: frontend/src/app/shared/decimal-input.spec.ts::formatDecimal (decimale string -> nl-NL weergave) > 1000.5 -> 1.000,5
     level: unit
@@ -1559,7 +1830,7 @@ tests:
       hash: c92f6b1e7e08ec96
       hash_now: c92f6b1e7e08ec96
     no_ac_reason: spec-element (ux.a11y, T20)
-  TEST49:
+  TEST69:
     covers: []
     where: frontend/src/app/shared/decimal-input.spec.ts::formatDecimal (decimale string -> nl-NL weergave) > -1234567.125 -> -1.234.567,125
     level: unit
@@ -1572,7 +1843,7 @@ tests:
       hash: c92f6b1e7e08ec96
       hash_now: c92f6b1e7e08ec96
     no_ac_reason: spec-element (ux.a11y, T20)
-  TEST50:
+  TEST70:
     covers: []
     where: frontend/src/app/shared/decimal-input.spec.ts::formatDecimal (decimale string -> nl-NL weergave) > 12 -> 12
     level: unit
@@ -1585,7 +1856,7 @@ tests:
       hash: c92f6b1e7e08ec96
       hash_now: c92f6b1e7e08ec96
     no_ac_reason: spec-element (ux.a11y, T20)
-  TEST51:
+  TEST71:
     covers: []
     where: frontend/src/app/shared/decimal-input.spec.ts::formatDecimal (decimale string -> nl-NL weergave) > 0.100 -> 0,1
     level: unit
@@ -1598,7 +1869,7 @@ tests:
       hash: c92f6b1e7e08ec96
       hash_now: c92f6b1e7e08ec96
     no_ac_reason: spec-element (ux.a11y, T20)
-  TEST52:
+  TEST72:
     covers: []
     where: frontend/src/app/shared/decimal-input.spec.ts::formatDecimal (decimale string -> nl-NL weergave) > null -> lege string
     level: unit
@@ -1611,7 +1882,163 @@ tests:
       hash: c92f6b1e7e08ec96
       hash_now: c92f6b1e7e08ec96
     no_ac_reason: spec-element (ux.a11y, T20)
-  TEST53:
+  TEST73:
+    covers: []
+    where: frontend/src/app/shared/upload-prep.spec.ts::prepareFile > 20 MB exact mag; 20 MB + 1 byte -> melding (backend blijft de echte grens)
+    level: unit
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: broken-impl
+    red_run:
+      date: '2026-12-04'
+      hash: 0d4f0d14c6c43adf
+      hash_now: 0d4f0d14c6c43adf
+    no_ac_reason: spec-element (A1, AC21, DV18, T21)
+  TEST74:
+    covers: []
+    where: frontend/src/app/shared/upload-prep.spec.ts::prepareFile > leeg bestand -> melding
+    level: unit
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: broken-impl
+    red_run:
+      date: '2026-12-04'
+      hash: 0d4f0d14c6c43adf
+      hash_now: 0d4f0d14c6c43adf
+    no_ac_reason: spec-element (A1, AC21, DV18, T21)
+  TEST75:
+    covers: []
+    where: frontend/src/app/shared/upload-prep.spec.ts::prepareFile > f.pdf (application/pdf) gaat ongewijzigd door
+    level: unit
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: n/a
+    red_run:
+      date: '2026-12-04'
+      hash: 0d4f0d14c6c43adf
+      hash_now: 0d4f0d14c6c43adf
+    no_ac_reason: spec-element (A1, AC21, DV18, T21)
+  TEST76:
+    covers: []
+    where: frontend/src/app/shared/upload-prep.spec.ts::prepareFile > f.jpg (image/jpeg) gaat ongewijzigd door
+    level: unit
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: n/a
+    red_run:
+      date: '2026-12-04'
+      hash: 0d4f0d14c6c43adf
+      hash_now: 0d4f0d14c6c43adf
+    no_ac_reason: spec-element (A1, AC21, DV18, T21)
+  TEST77:
+    covers: []
+    where: frontend/src/app/shared/upload-prep.spec.ts::prepareFile > f.JPEG () gaat ongewijzigd door
+    level: unit
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: n/a
+    red_run:
+      date: '2026-12-04'
+      hash: 0d4f0d14c6c43adf
+      hash_now: 0d4f0d14c6c43adf
+    no_ac_reason: spec-element (A1, AC21, DV18, T21)
+  TEST78:
+    covers: []
+    where: frontend/src/app/shared/upload-prep.spec.ts::prepareFile > f.png (image/png) gaat ongewijzigd door
+    level: unit
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: n/a
+    red_run:
+      date: '2026-12-04'
+      hash: 0d4f0d14c6c43adf
+      hash_now: 0d4f0d14c6c43adf
+    no_ac_reason: spec-element (A1, AC21, DV18, T21)
+  TEST79:
+    covers: []
+    where: frontend/src/app/shared/upload-prep.spec.ts::prepareFile > f.docx -> niet toegestaan
+    level: unit
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: n/a
+    red_run:
+      date: '2026-12-04'
+      hash: 0d4f0d14c6c43adf
+      hash_now: 0d4f0d14c6c43adf
+    no_ac_reason: spec-element (A1, AC21, DV18, T21)
+  TEST80:
+    covers: []
+    where: frontend/src/app/shared/upload-prep.spec.ts::prepareFile > f.gif -> niet toegestaan
+    level: unit
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: broken-impl
+    red_run:
+      date: '2026-12-04'
+      hash: 0d4f0d14c6c43adf
+      hash_now: 0d4f0d14c6c43adf
+    no_ac_reason: spec-element (A1, AC21, DV18, T21)
+  TEST81:
+    covers: []
+    where: frontend/src/app/shared/upload-prep.spec.ts::prepareFile > f -> niet toegestaan
+    level: unit
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: n/a
+    red_run:
+      date: '2026-12-04'
+      hash: 0d4f0d14c6c43adf
+      hash_now: 0d4f0d14c6c43adf
+    no_ac_reason: spec-element (A1, AC21, DV18, T21)
+  TEST82:
+    covers: []
+    where: frontend/src/app/shared/upload-prep.spec.ts::prepareFile > HEIC/HEIF -> omgezet naar JPEG met .jpg-naam
+    level: unit
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: broken-impl
+    red_run:
+      date: '2026-12-04'
+      hash: 0d4f0d14c6c43adf
+      hash_now: 0d4f0d14c6c43adf
+    no_ac_reason: spec-element (A1, AC21, DV18, T21)
+  TEST83:
+    covers: []
+    where: frontend/src/app/shared/upload-prep.spec.ts::prepareFile > HEIC die de browser niet kan lezen -> uitleg wat de gebruiker kan doen
+    level: unit
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: broken-impl
+    red_run:
+      date: '2026-12-04'
+      hash: 0d4f0d14c6c43adf
+      hash_now: 0d4f0d14c6c43adf
+    no_ac_reason: spec-element (A1, AC21, DV18, T21)
+  TEST84:
+    covers: []
+    where: frontend/src/app/shared/upload-prep.spec.ts::prepareFile > omgezette JPEG boven 20 MB -> melding
+    level: unit
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: broken-impl
+    red_run:
+      date: '2026-12-04'
+      hash: 0d4f0d14c6c43adf
+      hash_now: 0d4f0d14c6c43adf
+    no_ac_reason: spec-element (A1, AC21, DV18, T21)
+  TEST85:
     covers:
     - AC53
     where: 'backend/src/test/kotlin/nl/voorraad/api/OpenApiSnapshotTest.kt::AC53: OpenAPI uit de backend wijkt niet af van frontend/openapi.json (anders client opnieuw genereren)'
@@ -1624,7 +2051,7 @@ tests:
       date: '2026-12-04'
       hash: fc7f302481b32518
       hash_now: fc7f302481b32518
-  TEST54:
+  TEST86:
     covers:
     - AC53
     where: 'backend/src/test/kotlin/nl/voorraad/api/OpenApiSnapshotTest.kt::AC53: snapshot bevat elke gebouwde /api-route (client mist geen endpoint)'
@@ -1637,7 +2064,7 @@ tests:
       date: '2026-12-04'
       hash: fc7f302481b32518
       hash_now: fc7f302481b32518
-  TEST55:
+  TEST87:
     covers:
     - AC7
     where: 'backend/src/test/kotlin/nl/voorraad/audit/AuditCoverageTest.kt::AC7: audit-bewaker — geslaagde mutatie zonder (juiste) audit is een overtreding; met audit, mislukt of vrijgesteld niet'
@@ -1650,7 +2077,7 @@ tests:
       date: '2026-12-04'
       hash: 9c909afe7a56e152
       hash_now: 9c909afe7a56e152
-  TEST56:
+  TEST88:
     covers:
     - AC7
     where: 'backend/src/test/kotlin/nl/voorraad/audit/AuditCoverageTest.kt::AC7: elke actie uit security.audit.actions bestaat als AuditAction; extra acties zijn expliciet gemarkeerd'
@@ -1663,7 +2090,7 @@ tests:
       date: '2026-12-04'
       hash: 9c909afe7a56e152
       hash_now: 9c909afe7a56e152
-  TEST57:
+  TEST89:
     covers:
     - AC7
     where: 'backend/src/test/kotlin/nl/voorraad/audit/AuditCoverageTest.kt::AC7: elke muterende route heeft audit-acties of een vrijstelling met reden; spec-acties zijn aan een route of job gekoppeld'
@@ -1676,7 +2103,7 @@ tests:
       date: '2026-12-04'
       hash: 9c909afe7a56e152
       hash_now: 9c909afe7a56e152
-  TEST58:
+  TEST90:
     covers:
     - AC67
     where: 'backend/src/test/kotlin/nl/voorraad/audit/AuditReadTest.kt::AC67: P2 -> 403; R1 van een andere praktijk ziet 0 items'
@@ -1690,7 +2117,7 @@ tests:
       hash: 9fe2593e1e2aebe4
       hash_now: 9fe2593e1e2aebe4
       changed_by: DV15
-  TEST59:
+  TEST91:
     covers:
     - AC67
     where: 'backend/src/test/kotlin/nl/voorraad/audit/AuditReadTest.kt::AC67: filter op actie en datum (praktijkdag Europe/Amsterdam, tot en met)'
@@ -1704,7 +2131,7 @@ tests:
       hash: 9fe2593e1e2aebe4
       hash_now: 9fe2593e1e2aebe4
       changed_by: DV15
-  TEST60:
+  TEST92:
     covers:
     - AC67
     where: 'backend/src/test/kotlin/nl/voorraad/audit/AuditReadTest.kt::AC67: P1 ziet 60 events als 50 + 10, at aflopend, met before/after als JSON en naam van de gebruiker'
@@ -1718,7 +2145,7 @@ tests:
       hash: 9fe2593e1e2aebe4
       hash_now: 9fe2593e1e2aebe4
       changed_by: DV15
-  TEST61:
+  TEST93:
     covers:
     - AC12
     where: 'backend/src/test/kotlin/nl/voorraad/auth/HibpAdapterTest.kt::AC12: adapter vraagt range op met 5-teken prefix en matcht de suffix uit het antwoord'
@@ -1731,7 +2158,7 @@ tests:
       date: '2026-12-04'
       hash: d33130a987b29000
       hash_now: d33130a987b29000
-  TEST62:
+  TEST94:
     covers:
     - AC17
     where: 'backend/src/test/kotlin/nl/voorraad/auth/InviteResetTest.kt::AC17: token staat alleen gehasht in de database'
@@ -1744,7 +2171,7 @@ tests:
       date: '2026-12-04'
       hash: 50ca6d0e646a3f0d
       hash_now: 50ca6d0e646a3f0d
-  TEST63:
+  TEST95:
     covers:
     - AC18
     where: 'backend/src/test/kotlin/nl/voorraad/auth/InviteResetTest.kt::AC18/TH13: gedeactiveerde gebruiker krijgt geen reset-mail (zelfde antwoord)'
@@ -1757,7 +2184,7 @@ tests:
       date: '2026-12-04'
       hash: 50ca6d0e646a3f0d
       hash_now: 50ca6d0e646a3f0d
-  TEST64:
+  TEST96:
     covers:
     - AC17
     where: 'backend/src/test/kotlin/nl/voorraad/auth/InviteResetTest.kt::AC17: op 72:00 verlopen; tweede gebruik van een token ongeldig'
@@ -1770,7 +2197,7 @@ tests:
       date: '2026-12-04'
       hash: 50ca6d0e646a3f0d
       hash_now: 50ca6d0e646a3f0d
-  TEST65:
+  TEST97:
     covers:
     - AC18
     where: 'backend/src/test/kotlin/nl/voorraad/auth/InviteResetTest.kt::AC18: reset-token 59:59 geldig, 60:00 verlopen; na reset inloggen met nieuw wachtwoord'
@@ -1783,7 +2210,7 @@ tests:
       date: '2026-12-04'
       hash: 50ca6d0e646a3f0d
       hash_now: 50ca6d0e646a3f0d
-  TEST66:
+  TEST98:
     covers:
     - AC12
     - AC17
@@ -1797,7 +2224,7 @@ tests:
       date: '2026-12-04'
       hash: 50ca6d0e646a3f0d
       hash_now: 50ca6d0e646a3f0d
-  TEST67:
+  TEST99:
     covers:
     - AC18
     where: 'backend/src/test/kotlin/nl/voorraad/auth/InviteResetTest.kt::AC18: reset-request: bestaand en onbekend adres -> zelfde status en body; alleen bestaand krijgt mail'
@@ -1810,7 +2237,7 @@ tests:
       date: '2026-12-04'
       hash: 50ca6d0e646a3f0d
       hash_now: 50ca6d0e646a3f0d
-  TEST68:
+  TEST100:
     covers:
     - AC17
     where: 'backend/src/test/kotlin/nl/voorraad/auth/InviteResetTest.kt::AC17: uitnodiging accepteren op 71:59 ok, daarna inloggen als R2 (W6)'
@@ -1823,7 +2250,7 @@ tests:
       date: '2026-12-04'
       hash: 50ca6d0e646a3f0d
       hash_now: 50ca6d0e646a3f0d
-  TEST69:
+  TEST101:
     covers:
     - AC14
     where: 'backend/src/test/kotlin/nl/voorraad/auth/LoginTest.kt::AC14: login zelf vereist ook een CSRF-token'
@@ -1836,7 +2263,7 @@ tests:
       date: '2026-12-04'
       hash: 418dd00dc4385991
       hash_now: 418dd00dc4385991
-  TEST70:
+  TEST102:
     covers:
     - AC20
     where: 'backend/src/test/kotlin/nl/voorraad/auth/LoginTest.kt::AC20: gedeactiveerde gebruiker kan niet inloggen; open sessie wordt bij volgend request 401'
@@ -1849,7 +2276,7 @@ tests:
       date: '2026-12-04'
       hash: 418dd00dc4385991
       hash_now: 418dd00dc4385991
-  TEST71:
+  TEST103:
     covers:
     - AC14
     where: 'backend/src/test/kotlin/nl/voorraad/auth/LoginTest.kt::AC14: muterend verzoek zonder CSRF-header -> 403; met header -> ok; na logout -> 401'
@@ -1862,7 +2289,7 @@ tests:
       date: '2026-12-04'
       hash: 418dd00dc4385991
       hash_now: 418dd00dc4385991
-  TEST72:
+  TEST104:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/auth/LoginTest.kt::A22: niet ingelogd -> 401 JSON op beschermde routes (geen redirect)'
     level: integration
@@ -1875,7 +2302,7 @@ tests:
       hash: 418dd00dc4385991
       hash_now: 418dd00dc4385991
     no_ac_reason: constraint/architectuur (A22)
-  TEST73:
+  TEST105:
     covers:
     - AC13
     where: 'backend/src/test/kotlin/nl/voorraad/auth/LoginTest.kt::AC13: sessie-idle 2 uur; absolute grens 12 uur: 11:59 ok, 12:00 -> 401'
@@ -1888,7 +2315,7 @@ tests:
       date: '2026-12-04'
       hash: 418dd00dc4385991
       hash_now: 418dd00dc4385991
-  TEST74:
+  TEST106:
     covers:
     - AC11
     where: 'backend/src/test/kotlin/nl/voorraad/auth/LoginTest.kt::AC11: 5 foute pogingen binnen 1 min, 6e met juist wachtwoord -> 429 + Retry-After; na 15 min weer ok; audit auth.login_failed'
@@ -1901,7 +2328,7 @@ tests:
       date: '2026-12-04'
       hash: 418dd00dc4385991
       hash_now: 418dd00dc4385991
-  TEST75:
+  TEST107:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/auth/LoginTest.kt::A22: R2 logt in met juist wachtwoord; sessie geeft rol en praktijk; geen MFA nodig'
     level: integration
@@ -1914,7 +2341,7 @@ tests:
       hash: 418dd00dc4385991
       hash_now: 418dd00dc4385991
     no_ac_reason: constraint/architectuur (A22)
-  TEST76:
+  TEST108:
     covers:
     - AC11
     where: 'backend/src/test/kotlin/nl/voorraad/auth/LoginTest.kt::AC11: pogingen ouder dan 1 minuut tellen niet mee'
@@ -1927,7 +2354,7 @@ tests:
       date: '2026-12-04'
       hash: 418dd00dc4385991
       hash_now: 418dd00dc4385991
-  TEST77:
+  TEST109:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/auth/LoginTest.kt::A22/TH8: onbekend e-mailadres en fout wachtwoord geven exact hetzelfde antwoord (geen enumeratie)'
     level: integration
@@ -1940,7 +2367,7 @@ tests:
       hash: 418dd00dc4385991
       hash_now: 418dd00dc4385991
     no_ac_reason: constraint/architectuur (A22)
-  TEST78:
+  TEST110:
     covers:
     - AC11
     where: 'backend/src/test/kotlin/nl/voorraad/auth/LoginTest.kt::AC11: 4 foute pogingen blokkeren niet; ander IP telt apart (account+IP)'
@@ -1953,7 +2380,7 @@ tests:
       date: '2026-12-04'
       hash: 418dd00dc4385991
       hash_now: 418dd00dc4385991
-  TEST79:
+  TEST111:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/auth/MfaTest.kt::TH8: 5 foute MFA-codes -> 429 (zelfde limiet als wachtwoord)'
     level: integration
@@ -1966,7 +2393,7 @@ tests:
       hash: 33a9ca9ba151d23d
       hash_now: 33a9ca9ba151d23d
     no_ac_reason: constraint/architectuur (TH8)
-  TEST80:
+  TEST112:
     covers:
     - AC15
     where: 'backend/src/test/kotlin/nl/voorraad/auth/MfaTest.kt::AC15: R1 met TOTP: setup opnieuw geweigerd (422), verify met fout code 401, met juiste code ok'
@@ -1979,7 +2406,7 @@ tests:
       date: '2026-12-04'
       hash: 33a9ca9ba151d23d
       hash_now: 33a9ca9ba151d23d
-  TEST81:
+  TEST113:
     covers:
     - AC15
     where: 'backend/src/test/kotlin/nl/voorraad/auth/MfaTest.kt::AC15: R1 zonder TOTP: na wachtwoord alleen mfa/setup + verify; andere routes 401 tot verify slaagt'
@@ -1992,7 +2419,7 @@ tests:
       date: '2026-12-04'
       hash: 33a9ca9ba151d23d
       hash_now: 33a9ca9ba151d23d
-  TEST82:
+  TEST114:
     covers:
     - AC16
     where: 'backend/src/test/kotlin/nl/voorraad/auth/MfaTest.kt::AC16: secret staat als AES-GCM-ciphertext in de database en is terug te ontsleutelen'
@@ -2005,7 +2432,7 @@ tests:
       date: '2026-12-04'
       hash: 33a9ca9ba151d23d
       hash_now: 33a9ca9ba151d23d
-  TEST83:
+  TEST115:
     covers:
     - AC16
     where: 'backend/src/test/kotlin/nl/voorraad/auth/MfaTest.kt::AC16: code van vorige, huidige en volgende 30s-stap geaccepteerd; 2 stappen terug of vooruit geweigerd'
@@ -2018,7 +2445,7 @@ tests:
       date: '2026-12-04'
       hash: 33a9ca9ba151d23d
       hash_now: 33a9ca9ba151d23d
-  TEST84:
+  TEST116:
     covers:
     - AC15
     where: 'backend/src/test/kotlin/nl/voorraad/auth/MfaTest.kt::AC15: R2 zonder TOTP heeft na wachtwoord volledige toegang'
@@ -2031,7 +2458,7 @@ tests:
       date: '2026-12-04'
       hash: 33a9ca9ba151d23d
       hash_now: 33a9ca9ba151d23d
-  TEST85:
+  TEST117:
     covers:
     - AC16
     where: 'backend/src/test/kotlin/nl/voorraad/auth/MfaTest.kt::AC16: RFC 6238-testvector (SHA-1, T=59 s -> 287082)'
@@ -2044,7 +2471,7 @@ tests:
       date: '2026-12-04'
       hash: 33a9ca9ba151d23d
       hash_now: 33a9ca9ba151d23d
-  TEST86:
+  TEST118:
     covers:
     - AC12
     where: 'backend/src/test/kotlin/nl/voorraad/auth/PasswordPolicyTest.kt::AC12: 11 tekens -> 400; 12 tekens niet gelekt -> ok'
@@ -2057,7 +2484,7 @@ tests:
       date: '2026-12-04'
       hash: 7ea33123206b6c3d
       hash_now: 7ea33123206b6c3d
-  TEST87:
+  TEST119:
     covers:
     - AC12
     where: 'backend/src/test/kotlin/nl/voorraad/auth/PasswordPolicyTest.kt::AC12: 12 tekens maar in de gelekte lijst (stub) -> 400'
@@ -2070,7 +2497,7 @@ tests:
       date: '2026-12-04'
       hash: 7ea33123206b6c3d
       hash_now: 7ea33123206b6c3d
-  TEST88:
+  TEST120:
     covers:
     - AC12
     where: 'backend/src/test/kotlin/nl/voorraad/auth/PasswordPolicyTest.kt::AC12: opgeslagen als argon2id met m=19456 KiB, t=2, p=1'
@@ -2083,7 +2510,7 @@ tests:
       date: '2026-12-04'
       hash: 7ea33123206b6c3d
       hash_now: 7ea33123206b6c3d
-  TEST89:
+  TEST121:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/db/MigrationTest.kt::E6/A9/A17: levertijd 0..60 en marge 0..90 (product en praktijk)'
     level: integration
@@ -2096,7 +2523,7 @@ tests:
       hash: 8fdae66c3f505552
       hash_now: 8fdae66c3f505552
     no_ac_reason: constraint/architectuur (E6)
-  TEST90:
+  TEST122:
     covers:
     - AC1
     where: 'backend/src/test/kotlin/nl/voorraad/db/MigrationTest.kt::AC1: migraties maken alle 14 tabellen (E1-E13 + job_lock) op echte PostgreSQL 17'
@@ -2109,7 +2536,7 @@ tests:
       date: '2026-12-04'
       hash: 8fdae66c3f505552
       hash_now: 8fdae66c3f505552
-  TEST91:
+  TEST123:
     covers:
     - AC1
     where: 'backend/src/test/kotlin/nl/voorraad/db/MigrationTest.kt::AC1: UPDATE en DELETE op audit_event worden geweigerd'
@@ -2122,7 +2549,7 @@ tests:
       date: '2026-12-04'
       hash: 8fdae66c3f505552
       hash_now: 8fdae66c3f505552
-  TEST92:
+  TEST124:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/db/MigrationTest.kt::E7: artikel uniek per (leverancier, sku) en zonder sku per (leverancier, omschrijving)'
     level: integration
@@ -2135,7 +2562,7 @@ tests:
       hash: 8fdae66c3f505552
       hash_now: 8fdae66c3f505552
     no_ac_reason: constraint/architectuur (E7)
-  TEST93:
+  TEST125:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/db/MigrationTest.kt::DR5: leverancier + factuurnummer uniek alleen onder booked'
     level: integration
@@ -2148,7 +2575,7 @@ tests:
       hash: 8fdae66c3f505552
       hash_now: 8fdae66c3f505552
     no_ac_reason: constraint/architectuur (DR5)
-  TEST94:
+  TEST126:
     covers:
     - AC2
     where: 'backend/src/test/kotlin/nl/voorraad/db/MigrationTest.kt::AC2: zelfde sha256 twee keer -> unique violation; na reversed mag het weer (DR5, W7)'
@@ -2161,7 +2588,7 @@ tests:
       date: '2026-12-04'
       hash: 8fdae66c3f505552
       hash_now: 8fdae66c3f505552
-  TEST95:
+  TEST127:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/db/MigrationTest.kt::E4: bedragen zijn bigint (eurocent), aantallen numeric(12,3)/(10,3), factoren numeric(12,6)'
     level: integration
@@ -2174,7 +2601,7 @@ tests:
       hash: 8fdae66c3f505552
       hash_now: 8fdae66c3f505552
     no_ac_reason: constraint/architectuur (E4)
-  TEST96:
+  TEST128:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/db/MigrationTest.kt::E9: manual_adjustment zonder reden of met reden < 3 tekens geweigerd'
     level: integration
@@ -2187,7 +2614,7 @@ tests:
       hash: 8fdae66c3f505552
       hash_now: 8fdae66c3f505552
     no_ac_reason: constraint/architectuur (E9)
-  TEST97:
+  TEST129:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/db/MigrationTest.kt::E12: max 1 open melding per (product, soort); na resolved mag een nieuwe'
     level: integration
@@ -2200,7 +2627,7 @@ tests:
       hash: 8fdae66c3f505552
       hash_now: 8fdae66c3f505552
     no_ac_reason: constraint/architectuur (E12)
-  TEST98:
+  TEST130:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/db/MigrationTest.kt::E7/DR8: units_per_pack grenzen in de database: 0 en 10000,000001 geweigerd, 0,5 en 10000 ok'
     level: integration
@@ -2213,7 +2640,7 @@ tests:
       hash: 8fdae66c3f505552
       hash_now: 8fdae66c3f505552
     no_ac_reason: constraint/architectuur (E7)
-  TEST99:
+  TEST131:
     covers:
     - AC2
     where: 'backend/src/test/kotlin/nl/voorraad/db/MigrationTest.kt::AC2: andere praktijk mag hetzelfde bestand uploaden'
@@ -2226,7 +2653,7 @@ tests:
       date: '2026-12-04'
       hash: 8fdae66c3f505552
       hash_now: 8fdae66c3f505552
-  TEST100:
+  TEST132:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/db/MigrationTest.kt::E6/DR9: merged vereist merged_into + factor > 0 + datum, nooit naar zichzelf'
     level: integration
@@ -2239,7 +2666,7 @@ tests:
       hash: 8fdae66c3f505552
       hash_now: 8fdae66c3f505552
     no_ac_reason: constraint/architectuur (E6)
-  TEST101:
+  TEST133:
     covers:
     - AC1
     where: 'backend/src/test/kotlin/nl/voorraad/db/MigrationTest.kt::AC1: UPDATE en DELETE op stock_movement worden geweigerd (trigger én rechten)'
@@ -2252,7 +2679,7 @@ tests:
       date: '2026-12-04'
       hash: 8fdae66c3f505552
       hash_now: 8fdae66c3f505552
-  TEST102:
+  TEST134:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/db/MigrationTest.kt::E10: telling < 0 geweigerd, 0 toegestaan'
     level: integration
@@ -2265,7 +2692,7 @@ tests:
       hash: 8fdae66c3f505552
       hash_now: 8fdae66c3f505552
     no_ac_reason: constraint/architectuur (E10)
-  TEST103:
+  TEST135:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/db/MigrationTest.kt::AS11: 12 systeemcategorieën na migratie'
     level: integration
@@ -2278,7 +2705,7 @@ tests:
       hash: 8fdae66c3f505552
       hash_now: 8fdae66c3f505552
     no_ac_reason: constraint/architectuur (AS11)
-  TEST104:
+  TEST136:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/db/SchemaValidationTest.kt::E1-E13: Hibernate valideert alle entities tegen de Flyway-migraties (ddl-auto=validate)'
     level: integration
@@ -2291,7 +2718,7 @@ tests:
       hash: d0aeff87b998696c
       hash_now: d0aeff87b998696c
     no_ac_reason: constraint/architectuur (E1)
-  TEST105:
+  TEST137:
     covers:
     - AC27
     where: 'backend/src/test/kotlin/nl/voorraad/extraction/ClaudeExtractorContractTest.kt::AC27: stop_reason refusal en max_tokens -> extraction_failed (niet opnieuw), nooit ruwe vendortekst'
@@ -2305,7 +2732,7 @@ tests:
       hash: 56c7834c17e2b1f1
       hash_now: 56c7834c17e2b1f1
       changed_by: DV20
-  TEST106:
+  TEST138:
     covers:
     - AC27
     where: 'backend/src/test/kotlin/nl/voorraad/extraction/ClaudeExtractorContractTest.kt::AC27: 400 -> failed zonder retry, zonder vendortekst'
@@ -2319,7 +2746,7 @@ tests:
       hash: 56c7834c17e2b1f1
       hash_now: 56c7834c17e2b1f1
       changed_by: DV20
-  TEST107:
+  TEST139:
     covers:
     - AC27
     where: 'backend/src/test/kotlin/nl/voorraad/extraction/ClaudeExtractorContractTest.kt::AC27: 200 -> ruwe JSON volgens schema; verzoek = claude-opus-5-5, adaptive thinking, effort medium, JSON-schema,
@@ -2334,7 +2761,7 @@ tests:
       hash: 56c7834c17e2b1f1
       hash_now: 56c7834c17e2b1f1
       changed_by: DV20
-  TEST108:
+  TEST140:
     covers:
     - AC27
     where: 'backend/src/test/kotlin/nl/voorraad/extraction/ClaudeExtractorContractTest.kt::AC27: afbeelding gaat als JPEG-beeldblok (genormaliseerd), niet als document'
@@ -2348,7 +2775,7 @@ tests:
       hash: 56c7834c17e2b1f1
       hash_now: 56c7834c17e2b1f1
       changed_by: DV20
-  TEST109:
+  TEST141:
     covers:
     - AC27
     where: 'backend/src/test/kotlin/nl/voorraad/extraction/ClaudeExtractorContractTest.kt::AC27: StubExtractor geeft hetzelfde contract (Ok met prompt-versie) zonder netwerk'
@@ -2362,7 +2789,7 @@ tests:
       hash: 56c7834c17e2b1f1
       hash_now: 56c7834c17e2b1f1
       changed_by: DV20
-  TEST110:
+  TEST142:
     covers:
     - AC27
     where: 'backend/src/test/kotlin/nl/voorraad/extraction/ClaudeExtractorContractTest.kt::AC27: 429 en 500 -> opnieuw geprobeerd (SDK, max 2 retries); daarna retryable fout zonder vendortekst'
@@ -2376,7 +2803,7 @@ tests:
       hash: 56c7834c17e2b1f1
       hash_now: 56c7834c17e2b1f1
       changed_by: DV20
-  TEST111:
+  TEST143:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/extraction/ExtractionJobTest.kt::J2: twee gelijktijdige runs pakken dezelfde factuur maar één keer op'
     level: integration
@@ -2390,7 +2817,7 @@ tests:
       hash_now: 1869b9a0702b2d16
       changed_by: DV21
     no_ac_reason: null
-  TEST112:
+  TEST144:
     covers:
     - AC30
     where: 'backend/src/test/kotlin/nl/voorraad/extraction/ExtractionJobTest.kt::AC30: AI onbereikbaar -> pogingen direct en na 1, 5 en 15 min; daarna extraction_failed + melding; bestand blijft (X7)'
@@ -2404,7 +2831,7 @@ tests:
       hash: 1869b9a0702b2d16
       hash_now: 1869b9a0702b2d16
       changed_by: DV21
-  TEST113:
+  TEST145:
     covers:
     - AC32
     where: 'backend/src/test/kotlin/nl/voorraad/extraction/ExtractionJobTest.kt::AC32/TH6: kandidatenlijst praktijk A = max 300 meest recente eigen producten, 0 van praktijk B; product_id van B -> geen
@@ -2419,7 +2846,7 @@ tests:
       hash: 1869b9a0702b2d16
       hash_now: 1869b9a0702b2d16
       changed_by: DV21
-  TEST114:
+  TEST146:
     covers:
     - AC30
     where: 'backend/src/test/kotlin/nl/voorraad/extraction/ExtractionJobTest.kt::AC30: ongeldige modeluitvoer telt als mislukte poging (opnieuw na 1 min), niets opgeslagen'
@@ -2433,7 +2860,7 @@ tests:
       hash: 1869b9a0702b2d16
       hash_now: 1869b9a0702b2d16
       changed_by: DV21
-  TEST115:
+  TEST147:
     covers:
     - AC30
     where: 'backend/src/test/kotlin/nl/voorraad/extraction/ExtractionJobTest.kt::AC30: niet-herhaalbare fout (bv. weigering) -> meteen extraction_failed + melding, geen tweede poging'
@@ -2447,7 +2874,7 @@ tests:
       hash: 1869b9a0702b2d16
       hash_now: 1869b9a0702b2d16
       changed_by: DV21
-  TEST116:
+  TEST148:
     covers:
     - AC31
     where: 'backend/src/test/kotlin/nl/voorraad/extraction/ExtractionJobTest.kt::AC31: ''Henry Schein Dental'' als alias -> supplier_id gezet, needs_review, regels opgeslagen, sum_check ok; onbekende naam
@@ -2462,7 +2889,7 @@ tests:
       hash: 1869b9a0702b2d16
       hash_now: 1869b9a0702b2d16
       changed_by: DV21
-  TEST117:
+  TEST149:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/extraction/ExtractionJobTest.kt::J2: een verouderde run (claim verlopen, factuur intussen klaar) mag het resultaat niet overschrijven'
     level: integration
@@ -2476,7 +2903,7 @@ tests:
       hash_now: 1869b9a0702b2d16
       changed_by: DV21
     no_ac_reason: null
-  TEST118:
+  TEST150:
     covers:
     - AC31
     where: 'backend/src/test/kotlin/nl/voorraad/extraction/ExtractionJobTest.kt::AC31/DR4: totaal wijkt af -> sum_check mismatch + melding sum_mismatch; totaal niet gelezen -> unknown zonder melding'
@@ -2490,7 +2917,7 @@ tests:
       hash: 1869b9a0702b2d16
       hash_now: 1869b9a0702b2d16
       changed_by: DV21
-  TEST119:
+  TEST151:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/extraction/ExtractionJobTest.kt::J2: geclaimde factuur (run loopt of is gecrasht) wordt 10 min niet opnieuw gepakt; daarna wel, als nieuwe poging'
     level: integration
@@ -2504,7 +2931,7 @@ tests:
       hash_now: 1869b9a0702b2d16
       changed_by: DV21
     no_ac_reason: null
-  TEST120:
+  TEST152:
     covers:
     - AC28
     where: 'backend/src/test/kotlin/nl/voorraad/extraction/ExtractionValidatorTest.kt::AC28: aantal 10.000 ok; 10.001 en 10.000,001 en negatief -> null + waarschuwing'
@@ -2518,7 +2945,7 @@ tests:
       hash: 44a5f266477a90ab
       hash_now: 44a5f266477a90ab
       changed_by: DV19
-  TEST121:
+  TEST153:
     covers:
     - AC28
     where: 'backend/src/test/kotlin/nl/voorraad/extraction/ExtractionValidatorTest.kt::AC28: datum en tekst begrensd; ongeldige JSON -> fout (niets opgeslagen); > 200 regels -> afgekapt + waarschuwing'
@@ -2532,7 +2959,7 @@ tests:
       hash: 44a5f266477a90ab
       hash_now: 44a5f266477a90ab
       changed_by: DV19
-  TEST122:
+  TEST154:
     covers:
     - AC29
     where: 'backend/src/test/kotlin/nl/voorraad/extraction/ExtractionValidatorTest.kt::AC29: ''1.234,56'' op de factuur -> stub geeft 123456 -> opgeslagen 123456 cent (long); float of string -> null + waarschuwing'
@@ -2546,7 +2973,7 @@ tests:
       hash: 44a5f266477a90ab
       hash_now: 44a5f266477a90ab
       changed_by: DV19
-  TEST123:
+  TEST155:
     covers:
     - AC28
     where: 'backend/src/test/kotlin/nl/voorraad/extraction/ExtractionValidatorTest.kt::AC28: prijs 100.000,00 EUR ok; 100.000,01 EUR -> null + waarschuwing; kortingsregel mag negatief totaal hebben'
@@ -2560,7 +2987,7 @@ tests:
       hash: 44a5f266477a90ab
       hash_now: 44a5f266477a90ab
       changed_by: DV19
-  TEST124:
+  TEST156:
     covers:
     - AC28
     where: 'backend/src/test/kotlin/nl/voorraad/extraction/ExtractionValidatorTest.kt::AC28/TH3: extra veld (ook in regel) wordt nooit opgeslagen -> genegeerd + waarschuwing; onbekend regeltype -> other;
@@ -2575,7 +3002,7 @@ tests:
       hash: 44a5f266477a90ab
       hash_now: 44a5f266477a90ab
       changed_by: DV19
-  TEST125:
+  TEST157:
     covers:
     - AC28
     where: 'backend/src/test/kotlin/nl/voorraad/extraction/ExtractionValidatorTest.kt::AC28: onbekend product_id -> geen match; bekend id blijft; confidence buiten 0-1 -> geen match'
@@ -2589,7 +3016,7 @@ tests:
       hash: 44a5f266477a90ab
       hash_now: 44a5f266477a90ab
       changed_by: DV19
-  TEST126:
+  TEST158:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/extraction/ImageNormalizerTest.kt::ai_extraction.input: lange zijde verkleind tot 2.000 px als JPEG; kleiner beeld houdt zijn maat'
     level: integration
@@ -2602,7 +3029,7 @@ tests:
       hash: 2f4fefba0d70aa60
       hash_now: 2f4fefba0d70aa60
     no_ac_reason: null
-  TEST127:
+  TEST159:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/extraction/ImageNormalizerTest.kt::ai_extraction.input: HEIC kan de server niet decoderen -> duidelijke fout (DV18)'
     level: integration
@@ -2615,7 +3042,7 @@ tests:
       hash: 2f4fefba0d70aa60
       hash_now: 2f4fefba0d70aa60
     no_ac_reason: null
-  TEST128:
+  TEST160:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/extraction/ImageNormalizerTest.kt::ai_extraction.input: EXIF-oriëntatie 6 (telefoon rechtop) wordt rechtgezet: 4000x3000 -> 1500x2000'
     level: integration
@@ -2628,7 +3055,7 @@ tests:
       hash: 2f4fefba0d70aa60
       hash_now: 2f4fefba0d70aa60
     no_ac_reason: null
-  TEST129:
+  TEST161:
     covers:
     - AC45
     where: 'backend/src/test/kotlin/nl/voorraad/invoice/BookingTest.kt::AC45: databasefout bij regel 3 -> niets geboekt (één transactie), factuur blijft needs_review'
@@ -2642,7 +3069,7 @@ tests:
       hash: 4fd27dd7241276e2
       hash_now: 4fd27dd7241276e2
       changed_by: DV24
-  TEST130:
+  TEST162:
     covers:
     - AC40
     where: 'backend/src/test/kotlin/nl/voorraad/invoice/BookingTest.kt::AC40/X6: productregel zonder koppeling of met AI-suggestie < 0,60 -> 422 ''Regel 2 heeft nog geen product''; niets geboekt; genegeerde
@@ -2657,7 +3084,7 @@ tests:
       hash: 4fd27dd7241276e2
       hash_now: 4fd27dd7241276e2
       changed_by: DV24
-  TEST131:
+  TEST163:
     covers:
     - AC43
     where: 'backend/src/test/kotlin/nl/voorraad/invoice/BookingTest.kt::AC43/X5: creditnota C 1 doos (upp 2) -> receipt -2'
@@ -2671,7 +3098,7 @@ tests:
       hash: 4fd27dd7241276e2
       hash_now: 4fd27dd7241276e2
       changed_by: DV24
-  TEST132:
+  TEST164:
     covers:
     - AC38
     where: 'backend/src/test/kotlin/nl/voorraad/invoice/BookingTest.kt::AC38: mismatch + confirmMismatch=true -> booked + audit invoice.book_with_mismatch; totaal niet gelezen -> unknown, boeken toegestaan'
@@ -2685,7 +3112,7 @@ tests:
       hash: 4fd27dd7241276e2
       hash_now: 4fd27dd7241276e2
       changed_by: DV24
-  TEST133:
+  TEST165:
     covers:
     - AC37
     where: 'backend/src/test/kotlin/nl/voorraad/invoice/BookingTest.kt::AC37/W1: som 102,00 vs 101,00 -> 422 ''Totaal wijkt 100 cent af — bevestig''; kortingsregel -1,00 toevoegen -> ok -> booked; +10 doos,
@@ -2700,7 +3127,7 @@ tests:
       hash: 4fd27dd7241276e2
       hash_now: 4fd27dd7241276e2
       changed_by: DV24
-  TEST134:
+  TEST166:
     covers:
     - AC39
     where: 'backend/src/test/kotlin/nl/voorraad/invoice/BookingTest.kt::AC39/DR5: 2026-118 van L al geboekt -> 409 met link; andere leverancier met hetzelfde nummer -> ok'
@@ -2714,7 +3141,7 @@ tests:
       hash: 4fd27dd7241276e2
       hash_now: 4fd27dd7241276e2
       changed_by: DV24
-  TEST135:
+  TEST167:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/invoice/BookingTest.kt::A5: twee gelijktijdige boekingen van dezelfde factuur (zonder nummer) -> één 200, één 422; voorraad maar één keer verhoogd'
     level: integration
@@ -2728,7 +3155,7 @@ tests:
       hash_now: 4fd27dd7241276e2
       changed_by: DV24
     no_ac_reason: constraint/architectuur (A5)
-  TEST136:
+  TEST168:
     covers:
     - AC42
     where: 'backend/src/test/kotlin/nl/voorraad/invoice/BookingTest.kt::AC42: nieuw artikel zonder aantal per verpakking -> 422 ''Regel 1: vul aantal per verpakking in''; A4 met 0 -> 422, 10001 -> 400;
@@ -2743,7 +3170,7 @@ tests:
       hash: 4fd27dd7241276e2
       hash_now: 4fd27dd7241276e2
       changed_by: DV24
-  TEST137:
+  TEST169:
     covers:
     - AC41
     where: 'backend/src/test/kotlin/nl/voorraad/invoice/BookingTest.kt::AC41/W10: nitril M; artikel P upp 1, artikel C upp 2 -> factuur P 10 doos en C 5 doos: +10 en +10, order_qty 10/5, upp-snapshot 1/2'
@@ -2757,7 +3184,7 @@ tests:
       hash: 4fd27dd7241276e2
       hash_now: 4fd27dd7241276e2
       changed_by: DV24
-  TEST138:
+  TEST170:
     covers:
     - AC44
     where: 'backend/src/test/kotlin/nl/voorraad/invoice/BookingTest.kt::AC44/W2: nieuw product ''Filtek Supreme XTE A2'' (sku 6033A2) boeken -> E6 + E7 (upp 1); volgende factuur met 6033A2 -> auto_sku'
@@ -2771,7 +3198,7 @@ tests:
       hash: 4fd27dd7241276e2
       hash_now: 4fd27dd7241276e2
       changed_by: DV24
-  TEST139:
+  TEST171:
     covers:
     - AC26
     where: 'backend/src/test/kotlin/nl/voorraad/invoice/InvoiceQueryTest.kt::AC26: detail toont regels op volgorde, sum_check, duplicaat-hints en een signed URL die 5 min geldig is; bestandssleutel niet
@@ -2785,7 +3212,7 @@ tests:
       date: '2026-12-04'
       hash: b0be1e4381263838
       hash_now: b0be1e4381263838
-  TEST140:
+  TEST172:
     covers:
     - AC25
     where: 'backend/src/test/kotlin/nl/voorraad/invoice/InvoiceQueryTest.kt::AC25: 30 facturen, 3 needs_review -> filter geeft 3; zonder filter 25 per pagina, invoice_date aflopend (zonder datum bovenaan)'
@@ -2798,7 +3225,7 @@ tests:
       date: '2026-12-04'
       hash: b0be1e4381263838
       hash_now: b0be1e4381263838
-  TEST141:
+  TEST173:
     covers:
     - AC26
     where: 'backend/src/test/kotlin/nl/voorraad/invoice/InvoiceQueryTest.kt::AC26: factuur van een andere praktijk of onbekend id -> 404; ongeldig id -> 400'
@@ -2811,7 +3238,7 @@ tests:
       date: '2026-12-04'
       hash: b0be1e4381263838
       hash_now: b0be1e4381263838
-  TEST142:
+  TEST174:
     covers:
     - AC48
     where: 'backend/src/test/kotlin/nl/voorraad/invoice/ReversalTest.kt::AC48: needs_review afwijzen met reden -> rejected + audit + meldingen afgehandeld; reden leeg -> 400; geboekt -> 422; geen voorraadbeweging'
@@ -2825,7 +3252,7 @@ tests:
       hash: 8e625427042a7426
       hash_now: 8e625427042a7426
       changed_by: DV25
-  TEST143:
+  TEST175:
     covers:
     - AC47
     where: 'backend/src/test/kotlin/nl/voorraad/invoice/ReversalTest.kt::AC47: needs_review terugdraaien -> 422 ''Alleen geboekte facturen kunnen terug''; P2 -> 403; reden leeg -> 400'
@@ -2839,7 +3266,7 @@ tests:
       hash: 8e625427042a7426
       hash_now: 8e625427042a7426
       changed_by: DV25
-  TEST144:
+  TEST176:
     covers:
     - AC46
     where: 'backend/src/test/kotlin/nl/voorraad/invoice/ReversalTest.kt::AC46/W7: geboekte factuur (+10, +2 = 1 doos x 2) terugdraaien met reden -> reversal -10 en -2, status reversed, origineel blijft;
@@ -2854,7 +3281,7 @@ tests:
       hash: 8e625427042a7426
       hash_now: 8e625427042a7426
       changed_by: DV25
-  TEST145:
+  TEST177:
     covers:
     - AC34
     where: 'backend/src/test/kotlin/nl/voorraad/invoice/ReviewTest.kt::AC34: gelijktijdig met dezelfde version -> precies één 200 en één 409'
@@ -2868,7 +3295,7 @@ tests:
       hash: 8c8d45fcfb02983f
       hash_now: 8c8d45fcfb02983f
       changed_by: DV23,DV24
-  TEST146:
+  TEST178:
     covers:
     - AC36
     where: 'backend/src/test/kotlin/nl/voorraad/invoice/ReviewTest.kt::AC36: J2 met bekende (leverancier, sku) in E7 -> regel auto_sku met units_per_pack; A3 toont voorselectie (0,60 ja, 0,59 nee)'
@@ -2882,7 +3309,7 @@ tests:
       hash: 8c8d45fcfb02983f
       hash_now: 8c8d45fcfb02983f
       changed_by: DV23,DV24
-  TEST147:
+  TEST179:
     covers:
     - AC34
     where: 'backend/src/test/kotlin/nl/voorraad/invoice/ReviewTest.kt::AC34: twee gebruikers met version 3 -> eerste 200 (version 4), tweede 409 ''Iemand anders heeft deze factuur gewijzigd — herladen'''
@@ -2896,7 +3323,7 @@ tests:
       hash: 8c8d45fcfb02983f
       hash_now: 8c8d45fcfb02983f
       changed_by: DV23,DV24
-  TEST148:
+  TEST180:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/invoice/ReviewTest.kt::A4/TH6: product of categorie van een andere praktijk -> 422; onbekend regelnummer, aantal 10.001 of twee keuzes tegelijk -> 400'
     level: integration
@@ -2910,7 +3337,7 @@ tests:
       hash_now: 8c8d45fcfb02983f
       changed_by: DV23,DV24
     no_ac_reason: constraint/architectuur (A4)
-  TEST149:
+  TEST181:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/invoice/ReviewTest.kt::A4: aantal/prijs/type/totaal bewerken -> opgeslagen, alleen gewijzigde regel edited_by_user, sum_check opnieuw berekend'
     level: integration
@@ -2924,7 +3351,7 @@ tests:
       hash_now: 8c8d45fcfb02983f
       changed_by: DV23,DV24
     no_ac_reason: constraint/architectuur (A4)
-  TEST150:
+  TEST182:
     covers:
     - AC35
     where: 'backend/src/test/kotlin/nl/voorraad/invoice/ReviewTest.kt::AC35: factuur geboekt -> 422 ''Factuur is niet meer te bewerken (status geboekt)''; ook bij afgewezen en tijdens lezen'
@@ -2938,7 +3365,7 @@ tests:
       hash: 8c8d45fcfb02983f
       hash_now: 8c8d45fcfb02983f
       changed_by: DV23,DV24
-  TEST151:
+  TEST183:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/invoice/ReviewTest.kt::A4/DR6: eigen product kiezen -> confirmed; nieuw product -> aangemaakt, new_product, units_per_pack 1; negeren -> ignored'
     level: integration
@@ -2952,7 +3379,7 @@ tests:
       hash_now: 8c8d45fcfb02983f
       changed_by: DV23,DV24
     no_ac_reason: constraint/architectuur (A4)
-  TEST152:
+  TEST184:
     covers:
     - AC38
     where: 'backend/src/test/kotlin/nl/voorraad/invoice/SumCheckTest.kt::AC38/DR4: 10 regels verschil 5 ct ok, 6 ct mismatch; 3 regels 3 ct ok, 4 ct mismatch'
@@ -2965,7 +3392,7 @@ tests:
       date: '2026-12-04'
       hash: 666cd1dd5fa00774
       hash_now: 666cd1dd5fa00774
-  TEST153:
+  TEST185:
     covers:
     - AC38
     where: 'backend/src/test/kotlin/nl/voorraad/invoice/SumCheckTest.kt::AC38/DR4: totaal niet gelezen of een regeltotaal ontbreekt of geen regels -> unknown'
@@ -2978,7 +3405,7 @@ tests:
       date: '2026-12-04'
       hash: 666cd1dd5fa00774
       hash_now: 666cd1dd5fa00774
-  TEST154:
+  TEST186:
     covers:
     - AC24
     where: 'backend/src/test/kotlin/nl/voorraad/invoice/UploadTest.kt::AC24: 60 uploads in het laatste uur -> 61e 429 met Retry-After; uploads van >1 uur geleden tellen niet'
@@ -2992,7 +3419,7 @@ tests:
       hash: 42e3e8b720ab9d11
       hash_now: 42e3e8b720ab9d11
       changed_by: DV16,DV17
-  TEST155:
+  TEST187:
     covers:
     - AC22
     where: 'backend/src/test/kotlin/nl/voorraad/invoice/UploadTest.kt::AC22: PDF met JavaScript en polyglot PDF/HTML -> 415; .pdf-naam met PNG-bytes -> opgeslagen als image/png onder willekeurige sleutel'
@@ -3006,7 +3433,7 @@ tests:
       hash: 42e3e8b720ab9d11
       hash_now: 42e3e8b720ab9d11
       changed_by: DV16,DV17
-  TEST156:
+  TEST188:
     covers:
     - AC21
     where: 'backend/src/test/kotlin/nl/voorraad/invoice/UploadTest.kt::AC21: exact 20 MB -> 202 {id, status uploaded}; 20 MB + 1 byte -> 413'
@@ -3020,7 +3447,7 @@ tests:
       hash: 42e3e8b720ab9d11
       hash_now: 42e3e8b720ab9d11
       changed_by: DV16,DV17
-  TEST157:
+  TEST189:
     covers:
     - AC21
     where: 'backend/src/test/kotlin/nl/voorraad/invoice/UploadTest.kt::AC21: .docx -> 415; PDF 10 pagina''s -> 202, 11 -> 415 met reden'
@@ -3034,7 +3461,7 @@ tests:
       hash: 42e3e8b720ab9d11
       hash_now: 42e3e8b720ab9d11
       changed_by: DV16,DV17
-  TEST158:
+  TEST190:
     covers:
     - AC21
     where: 'backend/src/test/kotlin/nl/voorraad/invoice/UploadTest.kt::AC21: foto 40 MP -> 202; boven 40 MP (JPEG 40.000.005 px, PNG 40.000.001 px) -> 415 met reden; HEIC leest afmetingen'
@@ -3048,7 +3475,7 @@ tests:
       hash: 42e3e8b720ab9d11
       hash_now: 42e3e8b720ab9d11
       changed_by: DV16,DV17
-  TEST159:
+  TEST191:
     covers:
     - AC24
     where: 'backend/src/test/kotlin/nl/voorraad/invoice/UploadTest.kt::AC24: 500e upload van de maand -> 202 + melding aan de praktijkhouder (soft cap); 499e en 501e geen melding'
@@ -3062,7 +3489,7 @@ tests:
       hash: 42e3e8b720ab9d11
       hash_now: 42e3e8b720ab9d11
       changed_by: DV16,DV17
-  TEST160:
+  TEST192:
     covers:
     - AC23
     where: 'backend/src/test/kotlin/nl/voorraad/invoice/UploadTest.kt::AC23: zelfde bestand opnieuw -> 409 ''Deze factuur is al geüpload op 3-11-2026'' met verwijzing; na terugdraaien weer toegestaan (W7)'
@@ -3076,7 +3503,7 @@ tests:
       hash: 42e3e8b720ab9d11
       hash_now: 42e3e8b720ab9d11
       changed_by: DV16,DV17
-  TEST161:
+  TEST193:
     covers:
     - AC36
     where: 'backend/src/test/kotlin/nl/voorraad/product/LineMatcherTest.kt::AC36/DR6: AI-suggestie 0,60 voorgeselecteerd; 0,59 alleen als optie (product blijft zichtbaar, niet voorgeselecteerd)'
@@ -3089,7 +3516,7 @@ tests:
       date: '2026-12-04'
       hash: dc9e8a4077215e5f
       hash_now: dc9e8a4077215e5f
-  TEST162:
+  TEST194:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/product/LineMatcherTest.kt::DR6: voorselectie per status: auto_sku/confirmed/new_product ja, ai_suggested vanaf 0,60, ignored/leeg nee'
     level: integration
@@ -3102,7 +3529,7 @@ tests:
       hash: dc9e8a4077215e5f
       hash_now: dc9e8a4077215e5f
     no_ac_reason: constraint/architectuur (DR6)
-  TEST163:
+  TEST195:
     covers:
     - AC36
     where: 'backend/src/test/kotlin/nl/voorraad/product/LineMatcherTest.kt::AC36/DR6: (leverancier, sku) bekend in E7 -> auto_sku met units_per_pack uit E7, ook als de AI iets anders voorstelt'
@@ -3115,7 +3542,7 @@ tests:
       date: '2026-12-04'
       hash: dc9e8a4077215e5f
       hash_now: dc9e8a4077215e5f
-  TEST164:
+  TEST196:
     covers:
     - AC50
     where: 'backend/src/test/kotlin/nl/voorraad/product/MasterDataTest.kt::AC50: q=nitril vindt ''Handschoenen nitril M'' en ''NITRIL masker'' (bevat, hoofdletterongevoelig) en via leveranciersomschrijving;
@@ -3130,7 +3557,7 @@ tests:
       hash: 36d15cb56d51c7d5
       hash_now: 36d15cb56d51c7d5
       changed_by: DV26
-  TEST165:
+  TEST197:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/product/MasterDataTest.kt::A9: grenzen (levertijd 0-60, veiligheid 0-90, verbruik >= 0), categorie en status; verbruik handmatig -> audit product.usage_override;
       archiveren/heractiveren'
@@ -3145,7 +3572,7 @@ tests:
       hash_now: 36d15cb56d51c7d5
       changed_by: DV26
     no_ac_reason: constraint/architectuur (A9)
-  TEST166:
+  TEST198:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/product/MasterDataTest.kt::A18: leverancier aanmaken/wijzigen met aliassen (getrimd, ontdubbeld) en levertijd 0-60; andere praktijk -> 404'
     level: integration
@@ -3159,7 +3586,7 @@ tests:
       hash_now: 36d15cb56d51c7d5
       changed_by: DV26
     no_ac_reason: constraint/architectuur (A18)
-  TEST167:
+  TEST199:
     covers:
     - AC51
     where: 'backend/src/test/kotlin/nl/voorraad/product/MasterDataTest.kt::AC51/DR8: artikel C upp 2 met 1 ontvangst -> PATCH upp 3 -> oude snapshot blijft 2; nieuwe factuur 5 doos -> +15; grenzen 0/10001
@@ -3174,7 +3601,7 @@ tests:
       hash: 36d15cb56d51c7d5
       hash_now: 36d15cb56d51c7d5
       changed_by: DV26
-  TEST168:
+  TEST200:
     covers:
     - AC49
     where: 'backend/src/test/kotlin/nl/voorraad/product/MasterDataTest.kt::AC49/AS29: stock_unit wijzigen zonder bewegingen ok; met >= 1 beweging -> 422; andere velden blijven wijzigbaar'
@@ -3188,7 +3615,7 @@ tests:
       hash: 36d15cb56d51c7d5
       hash_now: 36d15cb56d51c7d5
       changed_by: DV26
-  TEST169:
+  TEST201:
     covers:
     - AC52
     where: 'backend/src/test/kotlin/nl/voorraad/product/MasterDataTest.kt::AC52/AS11: lege praktijk ziet 12 systeemcategorieën; eigen categorie alleen voor eigen praktijk; dubbele naam (ook systeem) ->
@@ -3203,7 +3630,7 @@ tests:
       hash: 36d15cb56d51c7d5
       hash_now: 36d15cb56d51c7d5
       changed_by: DV26
-  TEST170:
+  TEST202:
     covers:
     - AC42
     where: 'backend/src/test/kotlin/nl/voorraad/product/PackConversionTest.kt::AC42/DR8: aantal per verpakking 0 of leeg -> ''vul aantal per verpakking in''; 0,5 en 10000 ok; 10001 ongeldig'
@@ -3216,7 +3643,7 @@ tests:
       date: '2026-12-04'
       hash: c04ad89758fa5889
       hash_now: c04ad89758fa5889
-  TEST171:
+  TEST203:
     covers:
     - AC43
     where: 'backend/src/test/kotlin/nl/voorraad/product/PackConversionTest.kt::AC43/DR8: creditnota C 1 doos (upp 2) -> -2, ook als het aantal al negatief op de regel staat'
@@ -3229,7 +3656,7 @@ tests:
       date: '2026-12-04'
       hash: c04ad89758fa5889
       hash_now: c04ad89758fa5889
-  TEST172:
+  TEST204:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/product/PackConversionTest.kt::DR8: prijs per voorraadeenheid = prijs per besteleenheid / upp, half-up op hele centen'
     level: integration
@@ -3242,7 +3669,7 @@ tests:
       hash: c04ad89758fa5889
       hash_now: c04ad89758fa5889
     no_ac_reason: constraint/architectuur (DR8)
-  TEST173:
+  TEST205:
     covers:
     - AC41
     where: 'backend/src/test/kotlin/nl/voorraad/product/PackConversionTest.kt::AC41/DR8: merk P 10 doos x 1 = +10; merk C 5 doos x 2 = +10; 0,5 per verpakking: 3 -> 1,5; afronding op 3 decimalen half-up'
@@ -3255,7 +3682,7 @@ tests:
       date: '2026-12-04'
       hash: c04ad89758fa5889
       hash_now: c04ad89758fa5889
-  TEST174:
+  TEST206:
     covers:
     - AC6
     where: 'backend/src/test/kotlin/nl/voorraad/security/RbacMatrixTest.kt::AC6: rol x endpoint — anon 401 (behalve A22-anon), R2 op A7/A10/A17-PUT/A20/A24/A26 -> 403 ''Alleen de praktijkhouder kan dit'',
@@ -3269,7 +3696,7 @@ tests:
       date: '2026-12-04'
       hash: 1e152cbdf436d972
       hash_now: 1e152cbdf436d972
-  TEST175:
+  TEST207:
     covers:
     - AC6
     where: 'backend/src/test/kotlin/nl/voorraad/security/RbacMatrixTest.kt::AC6: elke gebouwde /api-route staat in de permissietabel (nieuwe route zonder regel faalt hier)'
@@ -3282,7 +3709,7 @@ tests:
       date: '2026-12-04'
       hash: 1e152cbdf436d972
       hash_now: 1e152cbdf436d972
-  TEST176:
+  TEST208:
     covers:
     - AC6
     where: 'backend/src/test/kotlin/nl/voorraad/security/RbacMatrixTest.kt::AC6: elke API-id A1-A26 uit de spec staat in de permissietabel; P1_only uit de spec == OWNER-routes'
@@ -3295,7 +3722,7 @@ tests:
       date: '2026-12-04'
       hash: 1e152cbdf436d972
       hash_now: 1e152cbdf436d972
-  TEST177:
+  TEST209:
     covers:
     - AC26
     where: 'backend/src/test/kotlin/nl/voorraad/storage/S3FileStoreTest.kt::AC26: signed URL is 5:00 min geldig; daarna 403 (klok van de ondertekening 5 min terug)'
@@ -3309,7 +3736,7 @@ tests:
       hash: d3db99461e9f3cf1
       hash_now: d3db99461e9f3cf1
       changed_by: DV17
-  TEST178:
+  TEST210:
     covers:
     - AC26
     where: 'backend/src/test/kotlin/nl/voorraad/storage/S3FileStoreTest.kt::AC26: put/get/delete via S3; signed URL geeft het bestand met geforceerd content-type en inline'
@@ -3323,7 +3750,7 @@ tests:
       hash: d3db99461e9f3cf1
       hash_now: d3db99461e9f3cf1
       changed_by: DV17
-  TEST179:
+  TEST211:
     covers:
     - AC3
     where: 'backend/src/test/kotlin/nl/voorraad/tenant/RlsTest.kt::AC3: met app.practice_id = A ziet de app-rol alleen data van A'
@@ -3337,7 +3764,7 @@ tests:
       hash: a28ebfe1ecbb7f8e
       hash_now: a28ebfe1ecbb7f8e
       changed_by: DV12
-  TEST180:
+  TEST212:
     covers:
     - AC3
     where: 'backend/src/test/kotlin/nl/voorraad/tenant/RlsTest.kt::AC3/TH1: schrijven in een andere praktijk wordt door RLS (WITH CHECK) geweigerd'
@@ -3351,7 +3778,7 @@ tests:
       hash: a28ebfe1ecbb7f8e
       hash_now: a28ebfe1ecbb7f8e
       changed_by: DV12
-  TEST181:
+  TEST213:
     covers:
     - AC3
     where: 'backend/src/test/kotlin/nl/voorraad/tenant/RlsTest.kt::AC3/TH1: UPDATE op rijen van een andere praktijk raakt 0 rijen'
@@ -3365,7 +3792,7 @@ tests:
       hash: a28ebfe1ecbb7f8e
       hash_now: a28ebfe1ecbb7f8e
       changed_by: DV12
-  TEST182:
+  TEST214:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/tenant/RlsTest.kt::TH1: elke tabel met practice_id heeft RLS aan én FORCE en minstens één policy (coverage, geen exempties)'
     level: integration
@@ -3379,7 +3806,7 @@ tests:
       hash_now: a28ebfe1ecbb7f8e
       changed_by: DV12
     no_ac_reason: constraint/architectuur (TH1)
-  TEST183:
+  TEST215:
     covers:
     - AC3
     where: 'backend/src/test/kotlin/nl/voorraad/tenant/RlsTest.kt::AC3: zonder app.practice_id ziet de app-rol 0 rijen in elke tenant-tabel'
@@ -3393,7 +3820,7 @@ tests:
       hash: a28ebfe1ecbb7f8e
       hash_now: a28ebfe1ecbb7f8e
       changed_by: DV12
-  TEST184:
+  TEST216:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/tenant/RlsTest.kt::AS11/E8: systeemcategorieën zichtbaar voor elke praktijk, eigen categorie alleen voor eigen praktijk'
     level: integration
@@ -3407,7 +3834,7 @@ tests:
       hash_now: a28ebfe1ecbb7f8e
       changed_by: DV12
     no_ac_reason: constraint/architectuur (AS11)
-  TEST185:
+  TEST217:
     covers:
     - AC5
     where: 'backend/src/test/kotlin/nl/voorraad/tenant/TenantArchitectureTest.kt::AC5: geen @Transactional direct in productiecode; alleen @TenantTx of @SystemTx (tenant-guard + rollbackFor)'
@@ -3421,7 +3848,7 @@ tests:
       hash: d219a94faeb5b704
       hash_now: d219a94faeb5b704
       changed_by: DV7
-  TEST186:
+  TEST218:
     covers:
     - AC5
     where: 'backend/src/test/kotlin/nl/voorraad/tenant/TenantArchitectureTest.kt::AC5: elke @SystemTx staat met reden op de exemptielijst; lijst groeit niet stil en bevat geen dode regels'
@@ -3435,7 +3862,7 @@ tests:
       hash: d219a94faeb5b704
       hash_now: d219a94faeb5b704
       changed_by: DV7
-  TEST187:
+  TEST219:
     covers:
     - AC5
     where: 'backend/src/test/kotlin/nl/voorraad/tenant/TenantArchitectureTest.kt::AC5: controllers en web-laag praten niet direct met repositories'
@@ -3449,7 +3876,7 @@ tests:
       hash: d219a94faeb5b704
       hash_now: d219a94faeb5b704
       changed_by: DV7
-  TEST188:
+  TEST220:
     covers:
     - AC5
     where: 'backend/src/test/kotlin/nl/voorraad/tenant/TenantTransactionTest.kt::AC5: tenant-transactie zonder praktijk-context wordt geweigerd (geen stille 0 of lek)'
@@ -3462,7 +3889,7 @@ tests:
       date: '2026-12-04'
       hash: c8da68ef60045531
       hash_now: c8da68ef60045531
-  TEST189:
+  TEST221:
     covers:
     - AC5
     where: 'backend/src/test/kotlin/nl/voorraad/tenant/TenantTransactionTest.kt::AC5/TH6: systeemtransactie (expliciet gemarkeerd) ziet 0 tenant-rijen'
@@ -3475,7 +3902,7 @@ tests:
       date: '2026-12-04'
       hash: c8da68ef60045531
       hash_now: c8da68ef60045531
-  TEST190:
+  TEST222:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/tenant/TenantTransactionTest.kt::TH6: geneste runAs met een andere praktijk wordt geweigerd; context is na afloop leeg'
     level: integration
@@ -3488,7 +3915,7 @@ tests:
       hash: c8da68ef60045531
       hash_now: c8da68ef60045531
     no_ac_reason: constraint/architectuur (TH6)
-  TEST191:
+  TEST223:
     covers:
     - AC3
     where: 'backend/src/test/kotlin/nl/voorraad/tenant/TenantTransactionTest.kt::AC3: transactie onder praktijk A ziet alleen producten van A (RLS via SET LOCAL)'
@@ -3501,7 +3928,7 @@ tests:
       date: '2026-12-04'
       hash: c8da68ef60045531
       hash_now: c8da68ef60045531
-  TEST192:
+  TEST224:
     covers:
     - AC8
     where: 'backend/src/test/kotlin/nl/voorraad/traps/JsonStrictnessTest.kt::AC8: ontbrekend getal wordt geweigerd, nooit stil 0'
@@ -3514,7 +3941,7 @@ tests:
       date: '2026-12-04'
       hash: 21db919789dcda31
       hash_now: 21db919789dcda31
-  TEST193:
+  TEST225:
     covers:
     - AC8
     where: 'backend/src/test/kotlin/nl/voorraad/traps/JsonStrictnessTest.kt::AC8: onbekend veld wordt geweigerd'
@@ -3527,7 +3954,7 @@ tests:
       date: '2026-12-04'
       hash: 21db919789dcda31
       hash_now: 21db919789dcda31
-  TEST194:
+  TEST226:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/traps/JsonStrictnessTest.kt::trap: BigDecimal gaat als string over de lijn (JS verliest precisie), schaal blijft behouden'
     level: integration
@@ -3540,7 +3967,7 @@ tests:
       hash: 21db919789dcda31
       hash_now: 21db919789dcda31
     no_ac_reason: constraint/architectuur (trap)
-  TEST195:
+  TEST227:
     covers:
     - AC8
     where: 'backend/src/test/kotlin/nl/voorraad/traps/JsonStrictnessTest.kt::AC8: null voor een niet-nullable veld wordt geweigerd'
@@ -3553,7 +3980,7 @@ tests:
       date: '2026-12-04'
       hash: 21db919789dcda31
       hash_now: 21db919789dcda31
-  TEST196:
+  TEST228:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/traps/KotlinOpenTest.kt::trap: alle 13 @Entity-klassen zijn niet final en hebben een no-arg constructor; geen data class'
     level: integration
@@ -3566,7 +3993,7 @@ tests:
       hash: c262370534577231
       hash_now: c262370534577231
     no_ac_reason: constraint/architectuur (trap)
-  TEST197:
+  TEST229:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/traps/KotlinOpenTest.kt::trap: klassen met @TenantTx/@SystemTx-methoden zijn open (anders geen proxy, geen transactie)'
     level: integration
@@ -3579,7 +4006,7 @@ tests:
       hash: c262370534577231
       hash_now: c262370534577231
     no_ac_reason: constraint/architectuur (trap)
-  TEST198:
+  TEST230:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/traps/MoneyTrapTest.kt::DR4: "10" x "695" ct = "6950" ct (half-up)'
     level: integration
@@ -3592,7 +4019,7 @@ tests:
       hash: af62f153d910c1d4
       hash_now: af62f153d910c1d4
     no_ac_reason: constraint/architectuur (DR4)
-  TEST199:
+  TEST231:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/traps/MoneyTrapTest.kt::DR4: "2" x "1250" ct = "2500" ct (half-up)'
     level: integration
@@ -3605,7 +4032,7 @@ tests:
       hash: af62f153d910c1d4
       hash_now: af62f153d910c1d4
     no_ac_reason: constraint/architectuur (DR4)
-  TEST200:
+  TEST232:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/traps/MoneyTrapTest.kt::DR4: "0.5" x "1" ct = "1" ct (half-up)'
     level: integration
@@ -3618,7 +4045,7 @@ tests:
       hash: af62f153d910c1d4
       hash_now: af62f153d910c1d4
     no_ac_reason: constraint/architectuur (DR4)
-  TEST201:
+  TEST233:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/traps/MoneyTrapTest.kt::DR4: "2.5" x "1" ct = "3" ct (half-up)'
     level: integration
@@ -3631,7 +4058,7 @@ tests:
       hash: af62f153d910c1d4
       hash_now: af62f153d910c1d4
     no_ac_reason: constraint/architectuur (DR4)
-  TEST202:
+  TEST234:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/traps/MoneyTrapTest.kt::DR4: "-0.5" x "1" ct = "-1" ct (half-up)'
     level: integration
@@ -3644,7 +4071,7 @@ tests:
       hash: af62f153d910c1d4
       hash_now: af62f153d910c1d4
     no_ac_reason: constraint/architectuur (DR4)
-  TEST203:
+  TEST235:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/traps/MoneyTrapTest.kt::DR4: "0.333" x "300" ct = "100" ct (half-up)'
     level: integration
@@ -3657,7 +4084,7 @@ tests:
       hash: af62f153d910c1d4
       hash_now: af62f153d910c1d4
     no_ac_reason: constraint/architectuur (DR4)
-  TEST204:
+  TEST236:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/traps/MoneyTrapTest.kt::DR4: "1.005" x "100" ct = "101" ct (half-up)'
     level: integration
@@ -3670,7 +4097,7 @@ tests:
       hash: af62f153d910c1d4
       hash_now: af62f153d910c1d4
     no_ac_reason: constraint/architectuur (DR4)
-  TEST205:
+  TEST237:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/traps/MoneyTrapTest.kt::trap: BigDecimal vergelijken met compareTo (2.0 == 2.00), niet equals'
     level: integration
@@ -3683,7 +4110,7 @@ tests:
       hash: af62f153d910c1d4
       hash_now: af62f153d910c1d4
     no_ac_reason: constraint/architectuur (trap)
-  TEST206:
+  TEST238:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/traps/MoneyTrapTest.kt::trap: productiecode gebruikt nooit new BigDecimal(double) of double/float voor geld'
     level: integration
@@ -3696,7 +4123,7 @@ tests:
       hash: af62f153d910c1d4
       hash_now: af62f153d910c1d4
     no_ac_reason: constraint/architectuur (trap)
-  TEST207:
+  TEST239:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/traps/MoneyTrapTest.kt::AS7: overflow bij qty x prijs geeft fout i.p.v. stil omslaan'
     level: integration
@@ -3709,7 +4136,7 @@ tests:
       hash: af62f153d910c1d4
       hash_now: af62f153d910c1d4
     no_ac_reason: constraint/architectuur (AS7)
-  TEST208:
+  TEST240:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/traps/SelfInvocationTest.kt::trap: geen self-invocation van transactionele methoden (anders geen transactie en geen app.practice_id)'
     level: integration
@@ -3722,7 +4149,7 @@ tests:
       hash: 4c754a256aa692f6
       hash_now: 4c754a256aa692f6
     no_ac_reason: constraint/architectuur (trap)
-  TEST209:
+  TEST241:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/traps/TimeTrapTest.kt::AS13: 07:00 Amsterdam is 06:00 UTC in de winter en 05:00 UTC in de zomer'
     level: integration
@@ -3735,7 +4162,7 @@ tests:
       hash: 9f86517ea2392cce
       hash_now: 9f86517ea2392cce
     no_ac_reason: constraint/architectuur (AS13)
-  TEST210:
+  TEST242:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/traps/TimeTrapTest.kt::trap: Clock is een injecteerbare bean (tests zetten hem vast; nooit Instant.now() in domeincode)'
     level: integration
@@ -3748,7 +4175,7 @@ tests:
       hash: 9f86517ea2392cce
       hash_now: 9f86517ea2392cce
     no_ac_reason: constraint/architectuur (trap)
-  TEST211:
+  TEST243:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/traps/TimeTrapTest.kt::AS24: dagen tellen in kalenderdagen, ook over de DST-wissel (28 mrt -> 30 mrt = 2)'
     level: integration
@@ -3761,7 +4188,7 @@ tests:
       hash: 9f86517ea2392cce
       hash_now: 9f86517ea2392cce
     no_ac_reason: constraint/architectuur (AS24)
-  TEST212:
+  TEST244:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/traps/TimeTrapTest.kt::trap: ''vandaag'' van de praktijk: 23:30 UTC op 28 mrt = 29 mrt in Amsterdam (wintertijd)'
     level: integration
@@ -3774,7 +4201,7 @@ tests:
       hash: 9f86517ea2392cce
       hash_now: 9f86517ea2392cce
     no_ac_reason: constraint/architectuur (trap)
-  TEST213:
+  TEST245:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/traps/TimeTrapTest.kt::trap: zomertijd 25 okt: 22:30 UTC = 23:30 lokaal (zelfde dag), 23:00 UTC = 0:00 volgende dag'
     level: integration
@@ -3787,7 +4214,7 @@ tests:
       hash: 9f86517ea2392cce
       hash_now: 9f86517ea2392cce
     no_ac_reason: constraint/architectuur (trap)
-  TEST214:
+  TEST246:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/traps/TransactionTrapTest.kt::trap: @TenantTx rolt terug bij een checked exception (Spring-default doet dat niet)'
     level: integration
@@ -3800,7 +4227,7 @@ tests:
       hash: f9d79537ab9a54df
       hash_now: f9d79537ab9a54df
     no_ac_reason: constraint/architectuur (trap)
-  TEST215:
+  TEST247:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/users/UserTransitionsTest.kt::T9: onbekende route -> 404 JSON (niet 500)'
     level: integration
@@ -3813,7 +4240,7 @@ tests:
       hash: a4962abfdfc485a5
       hash_now: a4962abfdfc485a5
     no_ac_reason: null
-  TEST216:
+  TEST248:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/users/UserTransitionsTest.kt::A20: uitgenodigde gebruiker direct op active zetten -> 422 (uitnodiging niet omzeilen); intrekken (deactivated) mag'
     level: integration
@@ -3826,7 +4253,7 @@ tests:
       hash: a4962abfdfc485a5
       hash_now: a4962abfdfc485a5
     no_ac_reason: constraint/architectuur (A20)
-  TEST217:
+  TEST249:
     covers:
     - AC20
     where: 'backend/src/test/kotlin/nl/voorraad/users/UserTransitionsTest.kt::AC20: gedeactiveerde gebruiker met wachtwoord heractiveren -> 200; zonder wachtwoord -> 422; status ''invited'' zetten -> 400'
@@ -3839,7 +4266,7 @@ tests:
       date: '2026-12-04'
       hash: a4962abfdfc485a5
       hash_now: a4962abfdfc485a5
-  TEST218:
+  TEST250:
     covers:
     - AC19
     where: 'backend/src/test/kotlin/nl/voorraad/users/UsersSettingsTest.kt::AC19: twee R1 degraderen elkaar tegelijk -> er blijft altijd minstens één actieve R1 (race)'
@@ -3853,7 +4280,7 @@ tests:
       hash: 4a5239d8d1af0f5c
       hash_now: 4a5239d8d1af0f5c
       changed_by: DV13,DV14
-  TEST219:
+  TEST251:
     covers:
     - AC10
     where: 'backend/src/test/kotlin/nl/voorraad/users/UsersSettingsTest.kt::AC10: instellingen zijn per praktijk; een andere praktijk ziet ze niet'
@@ -3867,7 +4294,7 @@ tests:
       hash: 4a5239d8d1af0f5c
       hash_now: 4a5239d8d1af0f5c
       changed_by: DV13,DV14
-  TEST220:
+  TEST252:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/users/UsersSettingsTest.kt::A20: R2 mag gebruikers niet zien of beheren (403); R1 kan geen gebruiker van een andere praktijk wijzigen (404)'
     level: integration
@@ -3881,7 +4308,7 @@ tests:
       hash_now: 4a5239d8d1af0f5c
       changed_by: DV13,DV14
     no_ac_reason: constraint/architectuur (A20)
-  TEST221:
+  TEST253:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/users/UsersSettingsTest.kt::A21: PATCH /api/me wijzigt eigen naam en notify_email (R1 en R2); rol/status via /me -> 400'
     level: integration
@@ -3895,7 +4322,7 @@ tests:
       hash_now: 4a5239d8d1af0f5c
       changed_by: DV13,DV14
     no_ac_reason: constraint/architectuur (A21)
-  TEST222:
+  TEST254:
     covers:
     - AC20
     where: 'backend/src/test/kotlin/nl/voorraad/users/UsersSettingsTest.kt::AC20: R1 deactiveert een gebruiker via A20 -> diens open sessie 401 bij volgend request; login geweigerd'
@@ -3909,7 +4336,7 @@ tests:
       hash: 4a5239d8d1af0f5c
       hash_now: 4a5239d8d1af0f5c
       changed_by: DV13,DV14
-  TEST223:
+  TEST255:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/users/UsersSettingsTest.kt::A20: R1 nodigt uit via POST /api/users -> 201, status invited, mail; lijst toont geen hashes'
     level: integration
@@ -3923,7 +4350,7 @@ tests:
       hash_now: 4a5239d8d1af0f5c
       changed_by: DV13,DV14
     no_ac_reason: constraint/architectuur (A20)
-  TEST224:
+  TEST256:
     covers:
     - AC19
     where: 'backend/src/test/kotlin/nl/voorraad/users/UsersSettingsTest.kt::AC19: wie zichzelf degradeert of wordt gedegradeerd, heeft bij het volgende request geen R1-sessie meer'
@@ -3937,7 +4364,7 @@ tests:
       hash: 4a5239d8d1af0f5c
       hash_now: 4a5239d8d1af0f5c
       changed_by: DV13,DV14
-  TEST225:
+  TEST257:
     covers:
     - AC10
     where: 'backend/src/test/kotlin/nl/voorraad/users/UsersSettingsTest.kt::AC10: P2 (R2) PUT /api/settings -> 403, GET -> 200; niets gewijzigd'
@@ -3951,7 +4378,7 @@ tests:
       hash: 4a5239d8d1af0f5c
       hash_now: 4a5239d8d1af0f5c
       changed_by: DV13,DV14
-  TEST226:
+  TEST258:
     covers:
     - AC19
     where: 'backend/src/test/kotlin/nl/voorraad/users/UsersSettingsTest.kt::AC19: enige actieve R1 deactiveert zichzelf of degradeert naar R2 -> 422, niets gewijzigd'
@@ -3965,7 +4392,7 @@ tests:
       hash: 4a5239d8d1af0f5c
       hash_now: 4a5239d8d1af0f5c
       changed_by: DV13,DV14
-  TEST227:
+  TEST259:
     covers:
     - AC19
     where: 'backend/src/test/kotlin/nl/voorraad/users/UsersSettingsTest.kt::AC19: met 2 actieve R1 is degraderen/deactiveren toegestaan + audit; daarna is de laatste weer beschermd'
@@ -3979,7 +4406,7 @@ tests:
       hash: 4a5239d8d1af0f5c
       hash_now: 4a5239d8d1af0f5c
       changed_by: DV13,DV14
-  TEST228:
+  TEST260:
     covers:
     - AC10
     where: 'backend/src/test/kotlin/nl/voorraad/users/UsersSettingsTest.kt::AC10: default_lead_time_days 0 en 60 ok, 61 en -1 -> 400 (grenswaarden)'
@@ -3993,7 +4420,7 @@ tests:
       hash: 4a5239d8d1af0f5c
       hash_now: 4a5239d8d1af0f5c
       changed_by: DV13,DV14
-  TEST229:
+  TEST261:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/web/ErrorHandlerTest.kt::status_map: unique-violation in de database -> 409, check-violation -> 422, niet 500'
     level: integration
@@ -4006,7 +4433,7 @@ tests:
       hash: 525eff4c4f528c0a
       hash_now: 525eff4c4f528c0a
     no_ac_reason: constraint/architectuur (status_map)
-  TEST230:
+  TEST262:
     covers:
     - AC8
     where: 'backend/src/test/kotlin/nl/voorraad/web/ErrorHandlerTest.kt::AC8: onbekend veld -> 400 met veld en Nederlandse reden'
@@ -4019,7 +4446,7 @@ tests:
       date: '2026-12-04'
       hash: 525eff4c4f528c0a
       hash_now: 525eff4c4f528c0a
-  TEST231:
+  TEST263:
     covers:
     - AC8
     where: 'backend/src/test/kotlin/nl/voorraad/web/ErrorHandlerTest.kt::AC8: ontbrekend verplicht getal -> 400 met veld, nooit stil 0'
@@ -4032,7 +4459,7 @@ tests:
       date: '2026-12-04'
       hash: 525eff4c4f528c0a
       hash_now: 525eff4c4f528c0a
-  TEST232:
+  TEST264:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/web/ErrorHandlerTest.kt::status_map: onverwachte fout -> 500 met correlation-id, geen stacktrace of interne tekst'
     level: integration
@@ -4045,7 +4472,7 @@ tests:
       hash: 525eff4c4f528c0a
       hash_now: 525eff4c4f528c0a
     no_ac_reason: constraint/architectuur (status_map)
-  TEST233:
+  TEST265:
     covers:
     - AC8
     where: 'backend/src/test/kotlin/nl/voorraad/web/ErrorHandlerTest.kt::AC8: bean-validatie -> 400 met veld en reden'
@@ -4058,7 +4485,7 @@ tests:
       date: '2026-12-04'
       hash: 525eff4c4f528c0a
       hash_now: 525eff4c4f528c0a
-  TEST234:
+  TEST266:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/web/ErrorHandlerTest.kt::status_map: niet gevonden -> 404'
     level: integration
@@ -4071,7 +4498,7 @@ tests:
       hash: 525eff4c4f528c0a
       hash_now: 525eff4c4f528c0a
     no_ac_reason: constraint/architectuur (status_map)
-  TEST235:
+  TEST267:
     covers:
     - AC9
     where: 'backend/src/test/kotlin/nl/voorraad/web/LogHygieneTest.kt::AC9: fout-log bevat correlation-id maar geen e-mail, naam, token, bestandsnaam of request-body (canary bewijst dat de log gezien wordt)'

@@ -8,6 +8,8 @@ export const routes: Routes = [
   { path: 'uitnodiging', title: 'Uitnodiging · Voorraad', loadComponent: () => import('./auth/pages/password.page').then((m) => m.InvitePage) },
   { path: 'reset', title: 'Nieuw wachtwoord · Voorraad', loadComponent: () => import('./auth/pages/password.page').then((m) => m.ResetPage) },
   { path: 'wachtwoord-vergeten', title: 'Wachtwoord vergeten · Voorraad', loadComponent: () => import('./auth/pages/reset-request.page').then((m) => m.ResetRequestPage) },
-  { path: '', title: 'Voorraad', canActivate: [authGuard], loadComponent: () => import('./home.page').then((m) => m.HomePage) },
+  { path: 'facturen', title: 'Facturen · Voorraad', canActivate: [authGuard], loadComponent: () => import('./invoices/invoices.page').then((m) => m.InvoicesPage) },
+  // S1-dashboard komt in B2; tot dan is Facturen de startpagina
+  { path: '', pathMatch: 'full', redirectTo: 'facturen' },
   { path: '**', redirectTo: '' },
 ];

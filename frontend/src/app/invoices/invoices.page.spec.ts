@@ -67,7 +67,11 @@ describe('S2 facturen', () => {
   });
 
   it('statusfilter: knop met aria-pressed, request met status, pagina terug naar 0', async () => {
-    const { f, el } = await open();
+    const { f, el } = await open(Array.from({ length: 25 }, (_, i) => row({ id: 'i' + i })), 30);
+    ([...el.querySelectorAll('button')].find((b) => b.textContent?.includes('Volgende')) as HTMLButtonElement).click();
+    http.expectOne((q) => q.url === '/api/invoices' && q.params.get('page') === '1').flush({ items: [row()], page: 1, size: 25, total: 30 });
+    await flushAll();
+    await f.whenStable();
     const btn = [...el.querySelectorAll('.filters button')].find((b) => b.textContent?.includes('Mislukt')) as HTMLButtonElement;
     btn.click();
     http.expectOne((q) => q.url === '/api/invoices' && q.params.get('status') === 'extraction_failed' && q.params.get('page') === '0').flush({ items: [], page: 0, size: 25, total: 0 });
@@ -86,6 +90,12 @@ describe('S2 facturen', () => {
     await f.whenStable();
     expect(next.disabled).toBe(true);
     expect(el.textContent).toContain('Pagina 2 van 2');
+  });
+
+  it('paginering: precies 25 -> 1 pagina, volgende uit', async () => {
+    const { el } = await open(Array.from({ length: 25 }, (_, i) => row({ id: 'i' + i })), 25);
+    expect(el.textContent).toContain('Pagina 1 van 1');
+    expect(([...el.querySelectorAll('button')].find((b) => b.textContent?.includes('Volgende')) as HTMLButtonElement).disabled).toBe(true);
   });
 
   it('camera-invoer en bestandskeuze aanwezig en toegankelijk', async () => {

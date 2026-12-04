@@ -1,0 +1,29 @@
+# T21 opzettelijke breuken: upload-voorbereiding, status, service, S2
+- {break: "grens 20 MB +1 toegestaan", red: 1, tests: ['prepareFile > 20 MB exact mag; 20 MB + 1 byte -> melding (backend blij']}
+- {break: "leeg bestand toegestaan", red: 1, tests: ['prepareFile > leeg bestand -> melding']}
+- {break: "gif toegestaan", red: 1, tests: ['prepareFile > f.gif -> niet toegestaan']}
+- {break: "HEIC niet omgezet", red: 3, tests: ['prepareFile > HEIC/HEIF -> omgezet naar JPEG met .jpg-naam', 'prepareFile > HEIC die de browser niet kan lezen -> uitleg wat de gebr', 'prepareFile > omgezette JPEG boven 20 MB -> melding']}
+- {break: "heif-extensie niet herkend", red: 1, tests: ['prepareFile > HEIC/HEIF -> omgezet naar JPEG met .jpg-naam']}
+- {break: "naam blijft .heic", red: 2, tests: ['prepareFile > HEIC/HEIF -> omgezet naar JPEG met .jpg-naam', 'prepareFile > omgezette JPEG boven 20 MB -> melding']}
+- {break: "omgezette grootte niet gecontroleerd", red: 1, tests: ['prepareFile > omgezette JPEG boven 20 MB -> melding']}
+- {break: "status uploaded zonder label", red: 1, tests: ['invoice status > labels zoals de spec (S2)']}
+- {break: "icoon leeg (alleen kleur)", red: 1, tests: ['invoice status > elke backend-status heeft tekst en icoon']}
+- {break: "teller uit verkeerde status", red: 4, tests: ['InvoiceService > teller te controleren = total van status=needs_review', 'InvoiceService > upload: multipart veld "file", voortgang en resultaat', 'InvoiceService > upload 409 duplicaat -> melding + link naar eerdere f', 'InvoiceService > upload 429 -> melding met wachttijd; 415 -> reden van']}
+- {break: "geen voortgang", red: 1, tests: ['InvoiceService > upload: multipart veld "file", voortgang en resultaat']}
+- {break: "duplicaat zonder link", red: 1, tests: ['InvoiceService > upload 409 duplicaat -> melding + link naar eerdere f']}
+- {break: "status-param altijd mee", red: 1, tests: ['InvoiceService > lijst: page en status als query; zonder status geen s']}
+- {break: "bedrag als float", red: 1, tests: ['S2 facturen > creditnota: bedrag negatief en label; onbekende velden -']}
+- {break: "datum ISO getoond", red: 1, tests: ['S2 facturen > tabel: datum nl (3-11-2026), leverancier, nummer, bedrag']}
+- {break: "geen polling", red: 2, tests: ['S2 facturen > ververst automatisch zolang er een factuur gelezen wordt', 'S2 facturen > weg van de pagina -> geplande verversing geannuleerd']}
+- {break: "altijd polling", red: 1, tests: ['S2 facturen > ververst automatisch zolang er een factuur gelezen wordt']}
+- {break: "niet annuleren bij weggaan", red: 1, tests: ['S2 facturen > weg van de pagina -> geplande verversing geannuleerd']}
+- {break: "filter reset pagina niet", red: 0, tests: [], note: "overleefde; test aangescherpt (DV28)"}
+- {break: "filter reset pagina niet (na aanscherping)", red: 1, tests: ['S2 facturen > statusfilter: knop met aria-pressed, request met status,']}
+- {break: "drop zonder preventDefault", red: 1, tests: ['S2 facturen > slepen: twee bestanden na elkaar; resultaat per bestand;']}
+- {break: "upload zonder voorbereiding", red: 1, tests: ['(build faalt)'], note: "breuk zelf typte fout, telt niet"}
+- {break: "upload zonder voorbereiding (typecorrect)", red: 1, tests: ['S2 facturen > niet-toegestaan bestand -> melding, geen request']}
+- {break: "geen verversing na upload", red: 1, tests: ['S2 facturen > slepen: twee bestanden na elkaar; resultaat per bestand;']}
+- {break: "camera zonder capture", red: 1, tests: ['S2 facturen > camera-invoer en bestandskeuze aanwezig en toegankelijk']}
+- {break: "chip zonder icoon", red: 1, tests: ['S2 facturen > tabel: datum nl (3-11-2026), leverancier, nummer, bedrag']}
+- {break: "paginering telt verkeerd", red: 0, tests: [], note: "overleefde; test aangescherpt (DV28)"}
+- {break: "paginering telt verkeerd (na aanscherping)", red: 1, tests: ['S2 facturen > paginering: precies 25 -> 1 pagina, volgende uit']}

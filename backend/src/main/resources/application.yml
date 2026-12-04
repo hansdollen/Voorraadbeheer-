@@ -2,6 +2,10 @@
 spring:
   application:
     name: voorraad
+  servlet:
+    multipart:
+      max-file-size: 21MB      # eigen grens (20 MB, exact) in FileValidation geeft de Nederlandse 413
+      max-request-size: 22MB
   threads:
     virtual:
       enabled: true
@@ -45,5 +49,14 @@ management:
         enabled: true
 
 voorraad:
+  files: ${VOORRAAD_FILES:s3}
+  s3:
+    endpoint: ${VOORRAAD_S3_ENDPOINT:}
+    region: ${VOORRAAD_S3_REGION:nl-ams}
+    bucket: ${VOORRAAD_S3_BUCKET:}
+    access-key: ${VOORRAAD_S3_ACCESS_KEY:}
+    secret-key: ${VOORRAAD_S3_SECRET_KEY:}
+  extraction:
+    model: claude-opus-5-5
   breached-passwords: ${VOORRAAD_BREACHED_PASSWORDS:hibp}
   totp-key: ${VOORRAAD_TOTP_KEY}

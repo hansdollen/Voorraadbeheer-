@@ -170,8 +170,11 @@ class UploadTest : SpringIT() {
     @DisplayName("AC24: 500e upload van de maand -> 202 + melding aan de praktijkhouder (soft cap); 499e en 501e geen melding")
     fun monthlySoftCap() {
         val (u, s) = assistant()
-        val monthStart = Instant.parse("2026-11-30T23:00:00Z") // 1 december 00:00 Amsterdam
-        seed(u.practiceId, u.id, 498, monthStart.plus(Duration.ofHours(2)))
+        val zone = java.time.ZoneId.of("Europe/Amsterdam")
+        // gedeelde testklok kan door andere tests al in een volgende maand staan: maandbegin afleiden, niet vastzetten
+        val monthStart = java.time.LocalDate.ofInstant(clock.instant(), zone).withDayOfMonth(1).atStartOfDay(zone).toInstant()
+        if (Duration.between(monthStart, clock.instant()) < Duration.ofHours(2)) clock.advance(Duration.ofHours(2))
+        seed(u.practiceId, u.id, 498, monthStart.plus(Duration.ofMinutes(30))) // telt in Amsterdam, nog niet in UTC
         seed(u.practiceId, u.id, 30, monthStart.minus(Duration.ofHours(2))) // november telt niet
         upload(s, TestFiles.pdf(1, salt = "499")).andExpect(status().isAccepted)
         assertTrue(mail.sent.isEmpty())

@@ -14,3 +14,6 @@ class RateLimitedException(val retryAfterSeconds: Long) :
 
 class UnauthorizedException(code: String = "niet_ingelogd", message: String = "Niet ingelogd") :
     ApiException(HttpStatus.UNAUTHORIZED, code, message)
+
+/** 409 met verwijzing naar het bestaande object (X1, X3). */
+class ConflictException(message: String, val ref: String) : ApiException(HttpStatus.CONFLICT, "duplicaat", message)

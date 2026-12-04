@@ -29,6 +29,7 @@ abstract class SpringIT {
             r.add("voorraad.breached-passwords") { "stub" }
             r.add("voorraad.mail") { "stub" }
             r.add("voorraad.audit.strict") { "true" }
+            r.add("voorraad.files") { "memory" }
             r.add("voorraad.totp-key") { "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=" } // alleen test
         }
     }

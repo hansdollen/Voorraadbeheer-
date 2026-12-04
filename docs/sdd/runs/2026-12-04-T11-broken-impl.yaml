@@ -1,0 +1,16 @@
+- {break: "20 MB + 1 toegestaan", red: 1, tests: ['AC21: exact 20 MB -> 202 {id, status uploaded}; 20 MB + 1 by']}
+- {break: "11 pagina's toegestaan", red: 1, tests: ["AC21: .docx -> 415; PDF 10 pagina's -> 202, 11 -> 415 met re"]}
+- {break: "megapixel >= i.p.v. >", red: 1, tests: ['AC21: foto 40 MP -> 202; boven 40 MP (JPEG 40.000.005 px, PN']}
+- {break: "type uit bestandsnaam vertrouwd (geen sniff png)", red: 3, tests: ['AC22: PDF met JavaScript en polyglot PDF/HTML -> 415; .pdf-n', 'AC21: exact 20 MB -> 202 {id, status uploaded}; 20 MB + 1 by', 'AC21: foto 40 MP -> 202; boven 40 MP (JPEG 40.000.005 px, PN']}
+- {break: "geen JS-check via xref", red: 1, tests: ['AC22: PDF met JavaScript en polyglot PDF/HTML -> 415; .pdf-n']}
+- {break: "geen HTML-scan", red: 1, tests: ['AC22: PDF met JavaScript en polyglot PDF/HTML -> 415; .pdf-n']}
+- {break: "duplicaat ook na terugdraaien", red: 1, tests: ["AC23: zelfde bestand opnieuw -> 409 'Deze factuur is al geüp"]}
+- {break: "uurlimiet 61", red: 1, tests: ['AC24: 60 uploads in het laatste uur -> 61e 429 met Retry-Aft']}
+- {break: "uurvenster 2 uur", red: 1, tests: ['AC24: 60 uploads in het laatste uur -> 61e 429 met Retry-Aft']}
+- {break: "soft cap >= i.p.v. ==", red: 1, tests: ['AC24: 500e upload van de maand -> 202 + melding aan de prakt']}
+- {break: "datum in UTC in melding", red: 1, tests: ["AC23: zelfde bestand opnieuw -> 409 'Deze factuur is al geüp"]}
+- {break: "signed URL 10 min", red: 2, tests: ['AC26: signed URL is 5:00 min geldig; daarna 403 (klok van de', 'AC26: put/get/delete via S3; signed URL geeft het bestand me']}
+- {break: "sleutel = bestandsnaam-achtig", red: 3, tests: ['AC22: PDF met JavaScript en polyglot PDF/HTML -> 415; .pdf-n', 'AC21: exact 20 MB -> 202 {id, status uploaded}; 20 MB + 1 by', 'AC21: foto 40 MP -> 202; boven 40 MP (JPEG 40.000.005 px, PN']}
+- {break: "geen ruwe JS-scan", red: 0, tests: [], note: "gelijkwaardig: xref-controle vangt dezelfde PDF (tweede laag), DV17"}
+- {break: "maand in UTC", red: 1, tests: ['AC24: 500e upload van de maand -> 202 + melding aan de prakt'], note: "na aanscherping (DV17); eerste run bleef groen"}
+- {break: "geen geforceerd content-type", red: 0, tests: [], note: "niet testbaar: SeaweedFS negeert response-content-type; type bij opslaan is getest; staging-smoke T25 (DV17)"}

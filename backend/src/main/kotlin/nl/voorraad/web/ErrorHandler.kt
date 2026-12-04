@@ -24,6 +24,7 @@ data class ApiError(
     val message: String,
     val field: String? = null,
     val correlationId: String? = null,
+    @field:com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL) val ref: String? = null,
 )
 
 @RestControllerAdvice
@@ -35,7 +36,7 @@ class ErrorHandler {
 
     @ExceptionHandler(ApiException::class)
     fun api(e: ApiException): ResponseEntity<ApiError> {
-        val res = body(e.status, e.code, e.message, e.field)
+        val res = ResponseEntity.status(e.status).body(ApiError(e.status.value(), e.code, e.message, e.field, MDC.get(CORRELATION_MDC), (e as? nl.voorraad.common.ConflictException)?.ref))
         return if (e is RateLimitedException) {
             ResponseEntity.status(res.statusCode).header("Retry-After", e.retryAfterSeconds.toString()).body(res.body)
         } else {
@@ -67,6 +68,14 @@ class ErrorHandler {
         }
         return body(HttpStatus.BAD_REQUEST, "validatie", message, fe?.field)
     }
+
+    /** Upload boven de multipart-limiet van de servlet (eigen grens van 20 MB zit in FileValidation). */
+    @ExceptionHandler(org.springframework.web.multipart.MaxUploadSizeExceededException::class)
+    fun tooLarge(@Suppress("UNUSED_PARAMETER") e: org.springframework.web.multipart.MaxUploadSizeExceededException) =
+        body(HttpStatus.CONTENT_TOO_LARGE, "te_groot", "Bestand is groter dan 20 MB", "file")
+
+    @ExceptionHandler(org.springframework.web.multipart.support.MissingServletRequestPartException::class, org.springframework.web.multipart.MultipartException::class)
+    fun badMultipart(@Suppress("UNUSED_PARAMETER") e: Exception) = body(HttpStatus.BAD_REQUEST, "validatie", "Kies een bestand", "file")
 
     /** Onbekende route: 404, niet de generieke 500. */
     @ExceptionHandler(org.springframework.web.servlet.resource.NoResourceFoundException::class)

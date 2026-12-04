@@ -1,0 +1,10 @@
+- {break: "paginagrootte 20", red: 1, tests: ['AC25: 30 facturen, 3 needs_review -> filter geeft 3; zonder ']}
+- {break: "sortering oplopend", red: 1, tests: ['AC25: 30 facturen, 3 needs_review -> filter geeft 3; zonder ']}
+- {break: "zonder datum onderaan", red: 1, tests: ['AC25: 30 facturen, 3 needs_review -> filter geeft 3; zonder ']}
+- {break: "statusfilter genegeerd", red: 1, tests: ['AC25: 30 facturen, 3 needs_review -> filter geeft 3; zonder ']}
+- {break: "tot-datum exclusief", red: 1, tests: ['AC25: 30 facturen, 3 needs_review -> filter geeft 3; zonder ']}
+- {break: "regels niet gesorteerd", red: 1, tests: ['AC26: detail toont regels op volgorde, sum_check, duplicaat-']}
+- {break: "hints tonen ook afgewezen", red: 1, tests: ['AC26: detail toont regels op volgorde, sum_check, duplicaat-']}
+- {break: "hint toont zichzelf", red: 1, tests: ['AC26: detail toont regels op volgorde, sum_check, duplicaat-']}
+- {break: "verloopt na 10 min", red: 1, tests: ['AC26: detail toont regels op volgorde, sum_check, duplicaat-']}
+- {break: "onbekende status toegestaan", red: 1, tests: ['AC25: 30 facturen, 3 needs_review -> filter geeft 3; zonder ']}

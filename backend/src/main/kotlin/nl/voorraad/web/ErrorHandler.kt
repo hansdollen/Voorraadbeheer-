@@ -77,6 +77,14 @@ class ErrorHandler {
     @ExceptionHandler(org.springframework.web.multipart.support.MissingServletRequestPartException::class, org.springframework.web.multipart.MultipartException::class)
     fun badMultipart(@Suppress("UNUSED_PARAMETER") e: Exception) = body(HttpStatus.BAD_REQUEST, "validatie", "Kies een bestand", "file")
 
+    @ExceptionHandler(org.springframework.web.method.annotation.MethodArgumentTypeMismatchException::class)
+    fun typeMismatch(e: org.springframework.web.method.annotation.MethodArgumentTypeMismatchException) =
+        body(HttpStatus.BAD_REQUEST, "validatie", "Ongeldige waarde", e.name)
+
+    @ExceptionHandler(org.springframework.web.HttpRequestMethodNotSupportedException::class)
+    fun method(@Suppress("UNUSED_PARAMETER") e: org.springframework.web.HttpRequestMethodNotSupportedException) =
+        body(HttpStatus.METHOD_NOT_ALLOWED, "methode", "Methode niet toegestaan")
+
     /** Onbekende route: 404, niet de generieke 500. */
     @ExceptionHandler(org.springframework.web.servlet.resource.NoResourceFoundException::class)
     fun noRoute(@Suppress("UNUSED_PARAMETER") e: org.springframework.web.servlet.resource.NoResourceFoundException) =

@@ -2,6 +2,16 @@
 red_run:
   backend/src/test/kotlin/nl/voorraad/db/MigrationTest.kt: {date: 2026-12-04, hash: 8fdae66c3f505552, result: '21/21 rood: relation does not exist (geen migraties)', log: docs/sdd/runs/2026-12-04-red-T3T4.log}
   backend/src/test/kotlin/nl/voorraad/tenant/RlsTest.kt: {date: 2026-12-04, hash: cefffdf5eda02495, result: '21/21 rood: relation does not exist (geen migraties)', log: docs/sdd/runs/2026-12-04-red-T3T4.log}
+  backend/src/test/kotlin/nl/voorraad/db/SchemaValidationTest.kt: {date: 2026-12-04, hash: d0aeff87b998696c, result: 'rood: compileert niet, productiecode ontbreekt (64 fouten)', log: docs/sdd/runs/2026-12-04-red-T4T5.log}
+  backend/src/test/kotlin/nl/voorraad/tenant/TenantTransactionTest.kt: {date: 2026-12-04, hash: c8da68ef60045531, result: 'rood: compileert niet, productiecode ontbreekt (64 fouten)', log: docs/sdd/runs/2026-12-04-red-T4T5.log}
+  backend/src/test/kotlin/nl/voorraad/tenant/TenantArchitectureTest.kt: {date: 2026-12-04, hash: bc73698da0928efc, result: 'rood: compileert niet, productiecode ontbreekt (64 fouten)', log: docs/sdd/runs/2026-12-04-red-T4T5.log}
+  backend/src/test/kotlin/nl/voorraad/traps/MoneyTrapTest.kt: {date: 2026-12-04, hash: af62f153d910c1d4, result: 'rood: compileert niet, productiecode ontbreekt (64 fouten)', log: docs/sdd/runs/2026-12-04-red-T4T5.log}
+  backend/src/test/kotlin/nl/voorraad/traps/TimeTrapTest.kt: {date: 2026-12-04, hash: 9f86517ea2392cce, result: 'rood: compileert niet, productiecode ontbreekt (64 fouten)', log: docs/sdd/runs/2026-12-04-red-T4T5.log}
+  backend/src/test/kotlin/nl/voorraad/traps/JsonStrictnessTest.kt: {date: 2026-12-04, hash: 21db919789dcda31, result: 'rood: compileert niet, productiecode ontbreekt (64 fouten)', log: docs/sdd/runs/2026-12-04-red-T4T5.log}
+  backend/src/test/kotlin/nl/voorraad/traps/KotlinOpenTest.kt: {date: 2026-12-04, hash: c262370534577231, result: 'rood: compileert niet, productiecode ontbreekt (64 fouten)', log: docs/sdd/runs/2026-12-04-red-T4T5.log}
+  backend/src/test/kotlin/nl/voorraad/traps/TransactionTrapTest.kt: {date: 2026-12-04, hash: f9d79537ab9a54df, result: 'rood: compileert niet, productiecode ontbreekt (64 fouten)', log: docs/sdd/runs/2026-12-04-red-T4T5.log}
+  backend/src/test/kotlin/nl/voorraad/web/ErrorHandlerTest.kt: {date: 2026-12-04, hash: 525eff4c4f528c0a, result: 'rood: compileert niet, productiecode ontbreekt (64 fouten)', log: docs/sdd/runs/2026-12-04-red-T4T5.log}
+  backend/src/test/kotlin/nl/voorraad/web/LogHygieneTest.kt: {date: 2026-12-04, hash: d3c2eb45d71b017e, result: 'rood: compileert niet, productiecode ontbreekt (64 fouten)', log: docs/sdd/runs/2026-12-04-red-T4T5.log}
 deferred:
   F8: {batch: B2, reason: 'DV2 akkoord Hans 2026-12-04'}
 broken_impl:

@@ -1,0 +1,2 @@
+# implements: [AC5] — methoden die zonder praktijk-context een transactie mogen openen. Elke regel: klasse#methode  # reden
+# Leeg in P1. Nieuwe regels alleen met spec-verwijzing (bv. login-lookup A22, J2-wachtrij scan).

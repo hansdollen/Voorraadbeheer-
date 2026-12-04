@@ -2,6 +2,7 @@
 package nl.voorraad.web
 
 import nl.voorraad.common.ApiException
+import nl.voorraad.common.RateLimitedException
 import org.slf4j.LoggerFactory
 import org.slf4j.MDC
 import org.springframework.dao.DataIntegrityViolationException
@@ -33,7 +34,14 @@ class ErrorHandler {
         ResponseEntity.status(status).body(ApiError(status.value(), code, message, field, MDC.get(CORRELATION_MDC)))
 
     @ExceptionHandler(ApiException::class)
-    fun api(e: ApiException) = body(e.status, e.code, e.message, e.field)
+    fun api(e: ApiException): ResponseEntity<ApiError> {
+        val res = body(e.status, e.code, e.message, e.field)
+        return if (e is RateLimitedException) {
+            ResponseEntity.status(res.statusCode).header("Retry-After", e.retryAfterSeconds.toString()).body(res.body)
+        } else {
+            res
+        }
+    }
 
     @ExceptionHandler(HttpMessageNotReadableException::class)
     fun unreadable(e: HttpMessageNotReadableException): ResponseEntity<ApiError> {

@@ -1,0 +1,9 @@
+- {break: "6 pogingen i.p.v. 5", red: 1, tests: ['AC11: 5 foute pogingen binnen 1 min, 6e met juist wachtwoord']}
+- {break: "blokkade 14 min", red: 1, tests: ['AC11: 5 foute pogingen binnen 1 min, 6e met juist wachtwoord']}
+- {break: "geen absolute sessiegrens", red: 1, tests: ['AC13: sessie-idle 2 uur; absolute grens 12 uur: 11:59 ok, 12']}
+- {break: "CSRF uit", red: 9, tests: ['AC14: login zelf vereist ook een CSRF-token', 'AC20: gedeactiveerde gebruiker kan niet inloggen; open sessi', 'AC14: muterend verzoek zonder CSRF-header -> 403; met header', 'AC13: sessie-idle 2 uur; absolute grens 12 uur: 11:59 ok, 12', 'AC11: 5 foute pogingen binnen 1 min, 6e met juist wachtwoord', 'A22: R2 logt in met juist wachtwoord; sessie geeft rol en pr', 'AC11: pogingen ouder dan 1 minuut tellen niet mee', 'A22/TH8: onbekend e-mailadres en fout wachtwoord geven exact', 'AC11: 4 foute pogingen blokkeren niet; ander IP telt apart (']}
+- {break: "gedeactiveerd blijft ingelogd", red: 1, tests: ['AC20: gedeactiveerde gebruiker kan niet inloggen; open sessi']}
+- {break: "argon2 t=1", red: 1, tests: ['AC12: opgeslagen als argon2id met m=19456 KiB, t=2, p=1']}
+- {break: "gelekt-check uit", red: 1, tests: ['AC12: 12 tekens maar in de gelekte lijst (stub) -> 400']}
+- {break: "11 tekens toegestaan", red: 1, tests: ['AC12: 11 tekens -> 400; 12 tekens niet gelekt -> ok']}
+- {break: "idle 3 uur", red: 1, tests: ['AC13: sessie-idle 2 uur; absolute grens 12 uur: 11:59 ok, 12']}

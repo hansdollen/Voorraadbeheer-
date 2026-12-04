@@ -8,3 +8,9 @@ open class ApiException(val status: HttpStatus, val code: String, override val m
     RuntimeException(message)
 
 class NotFoundException : ApiException(HttpStatus.NOT_FOUND, "niet_gevonden", "Niet gevonden")
+
+class RateLimitedException(val retryAfterSeconds: Long) :
+    ApiException(HttpStatus.TOO_MANY_REQUESTS, "te_veel_verzoeken", "Te veel pogingen, probeer het over ${(retryAfterSeconds + 59) / 60} min opnieuw")
+
+class UnauthorizedException(code: String = "niet_ingelogd", message: String = "Niet ingelogd") :
+    ApiException(HttpStatus.UNAUTHORIZED, code, message)

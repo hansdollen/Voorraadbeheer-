@@ -18,6 +18,7 @@ abstract class SpringIT {
             r.add("spring.flyway.user") { Pg.container.username }
             r.add("spring.flyway.password") { Pg.container.password }
             r.add("spring.flyway.placeholders.app_role") { Pg.APP_ROLE }
+            r.add("voorraad.breached-passwords") { "stub" }
         }
     }
 }

@@ -1,0 +1,1688 @@
+# GEGENEREERD door tools/trace_build.py — niet met de hand bewerken (Claude Code weigert Edit)
+generated:
+  by: tools/trace_build.py
+  date: '2026-12-04'
+  note: niet met de hand bewerken
+features:
+  F1:
+    title: Inloggen, MFA, uitnodigen, gebruikers
+    refs:
+    - A20
+    - A21
+    - A22
+    - E2
+    - W6
+    - S8
+    - TH8
+    - TH12
+    - TH13
+    must: true
+    batch: B1
+  F2:
+    title: Factuur uploaden en bekijken
+    refs:
+    - A1
+    - A2
+    - A3
+    - E4
+    - DR5
+    - X1
+    - S2
+    - TH4
+    - TH7
+    - TH15
+    - N2
+    must: true
+    batch: B1
+  F3:
+    title: AI-extractie
+    refs:
+    - J2
+    - E5
+    - X2
+    - X7
+    - TH3
+    - TH5
+    - N3
+    - N7
+    - ai_extraction
+    must: true
+    batch: B1
+  F4:
+    title: Controleren en boeken
+    refs:
+    - A4
+    - A5
+    - A6
+    - DR4
+    - DR6
+    - DR8
+    - E7
+    - E9
+    - W1
+    - W2
+    - W10
+    - X3
+    - X4
+    - X5
+    - X6
+    - S3
+    - N8
+    must: true
+    batch: B1
+  F5:
+    title: Factuur terugdraaien
+    refs:
+    - A7
+    - W7
+    must: true
+    batch: B1
+  F6:
+    title: Producten, leveranciers, categorieën, artikelen
+    refs:
+    - A8
+    - A9
+    - A18
+    - A19
+    - A25
+    - E3
+    - E6
+    - E8
+    - S4
+    must: true
+    batch: B1
+  F7:
+    title: 'Platform: tenant-isolatie, RBAC, audit, instellingen'
+    refs:
+    - E1
+    - E13
+    - A17
+    - TH1
+    - TH2
+    - TH6
+    - TH9
+    - TH10
+    - TH14
+    - S7
+    - P1
+    - P2
+    - P_sys
+    must: true
+    batch: B1
+  F8:
+    title: Producten samenvoegen
+    refs:
+    - A10
+    - A24
+    - DR9
+    - W9
+    must: true
+    batch: B2
+    note: 'VOORSTEL verplaatst uit sprint 1: DR9 stap 3 heeft verwachte voorraad (DR1/DR2) nodig, die pas in B2 komt -> DV2'
+    deferred:
+      batch: B2
+      reason: DV2 akkoord Hans 2026-12-04
+  F9:
+    title: Verwachte voorraad en dashboard
+    refs:
+    - DR1
+    - DR2
+    - DR3
+    - E11
+    - A11
+    - S1
+    - N1
+    - N5
+    must: true
+    batch: B2
+  F10:
+    title: Tellen en bijstellen
+    refs:
+    - A12
+    - A13
+    - A14
+    - E10
+    - W3
+    - W8
+    - S5
+    must: true
+    batch: B2
+  F11:
+    title: Meldingen, dagjob en digest
+    refs:
+    - J1
+    - E12
+    - A15
+    - A16
+    - W4
+    - W5
+    - S6
+    - N4
+    - TH13
+    must: true
+    batch: B2
+  F12:
+    title: Bestellijst
+    refs:
+    - DR7
+    - A23
+    - S9
+    must: true
+    batch: B2
+  F13:
+    title: Kwaliteit en release
+    refs:
+    - N6
+    - N1
+    - N4
+    - N5
+    - testing.perf
+    - testing.smoke
+    - G4
+    must: true
+    batch: B2
+tasks:
+  T1:
+    feature: F7
+    title: 'Repo-skelet: Gradle multi-project, Angular-workspace, compose (postgres, minio, mailpit, claude-stub), CI-skelet met gitleaks/Trivy/Semgrep/trace-gate, Renovate'
+    status: todo
+  T2:
+    feature: F7
+    title: SDD-tools porten (trace.py, trace_check.py, trace_build.py, trace_gen/post.py, proof_by_ac.py) met self-tests op bekende defecten (DV1)
+    status: todo
+  T3:
+    feature: F7
+    title: 'Migraties V1-V6: E1-E13 + job_lock, constraints, partial uniques, append-only trigger + DB-rol app (INSERT/SELECT op ledger/audit)'
+    status: done
+  T4:
+    feature: F7
+    title: Tenant-context + RLS (app.practice_id per transactie, ook in jobs) + architectuurtest tenant-predicaat
+    status: doing
+  T5:
+    feature: F7
+    title: Stack-trap-tests + config (Jackson strikt, Clock, BigDecimal, foutmapper status_map nl, correlation-id, logs zonder pii)
+    status: done
+  T6:
+    feature: F1
+    title: 'Login/logout: argon2id (m=19MiB,t=2,p=1), gelekte-wachtwoordcheck (port + k-anon adapter + stub), sessie 12u/2u, CSRF, rate limit 5/min + 15 min blokkade'
+    status: todo
+  T7:
+    feature: F1
+    title: 'TOTP: setup/verify, verplicht R1, secret AES-GCM'
+    status: todo
+  T8:
+    feature: F1
+    title: 'Uitnodigen/accepteren/reset: tokens 32 bytes gehasht, 72u/1u, Mail-port + SMTP-adapter + stub, geen enumeratie'
+    status: todo
+  T9:
+    feature: F1
+    title: Gebruikers A20, /me A21, instellingen A17; laatste actieve R1 beschermd
+    status: todo
+  T10:
+    feature: F7
+    title: RBAC per endpoint + rol x endpoint matrixtest + auditservice + audit-coveragetest (exemptielijst) + A26 audit lezen (PA3)
+    status: todo
+  T11:
+    feature: F2
+    title: 'Upload A1: magic bytes, 20 MB, 10 pagina''s, 40 MP, sha256-duplicaat (DR5), FileStore-port + S3-adapter, rate limit 60/u + soft cap 500/maand'
+    status: todo
+  T12:
+    feature: F2
+    title: Factuurlijst A2 (filters, paginering 25) en detail A3 (regels, signed URL 5 min, duplicaat-hints, sum_check)
+    status: todo
+  T13:
+    feature: F3
+    title: InvoiceExtractor-port, ClaudeExtractor (Anthropic Java SDK, structured output), StubExtractor, prompt+schema v1 in repo, uitvoervalidatie (TH3-grenzen), contracttest per adapter
+    status: todo
+  T14:
+    feature: F3
+    title: 'J2: oppakken uploaded -> extracting -> needs_review|extraction_failed; pogingen 1/5/15 min; leverancier herkennen (aliases); DR4; alerts extraction_failed/sum_mismatch'
+    status: todo
+  T15:
+    feature: F4
+    title: 'Review A4: regels bewerken, optimistic locking, new_product, units_per_pack; DR6 matching (auto_sku, ai_suggested, drempel 0,60)'
+    status: todo
+  T16:
+    feature: F4
+    title: 'Boeken A5: DR4-bevestiging, DR5 leverancier+nummer, DR8 omrekening + snapshot, E9 receipts, E7 leren; X3-X6'
+    status: todo
+  T17:
+    feature: F5
+    title: Afwijzen A6 en terugdraaien A7 (P1, tegenboekingen, sha-blokkade vervalt)
+    status: todo
+  T18:
+    feature: F6
+    title: Producten A8/A9 (zoeken trigram, stock_unit vast na bewegingen), leveranciers A18, categorieën A19 (startlijst AS11), artikelen A25
+    status: todo
+  T19:
+    feature: F3
+    title: 'Golden-set-harnas: verwachte JSON per factuur, N7-meting, prompt-injectiefactuur; CI alleen bij prompt/schema-wijziging'
+    status: todo
+    blocked_by: 10-20 echte facturen van Hans (vóór dag 3)
+  T20:
+    feature: F1
+    title: 'Frontend-basis: Angular 22 zoneless, API-client uit OpenAPI (diff faalt CI), CSRF, nl-NL, schermen S8 (login, uitnodiging, reset, MFA)'
+    status: todo
+  T21:
+    feature: F2
+    title: 'Frontend S2: dropzone + camera, lijst met statuschips, teller te controleren'
+    status: todo
+  T22:
+    feature: F4
+    title: 'Frontend S3: viewer + regels, productkoppeling, per-verpakking-veld met live omrekening, somcontrole-balk, boeken/afwijzen/terugdraaien'
+    status: todo
+  T23:
+    feature: F6
+    title: Frontend S7 (gebruikers, instellingen, leveranciers, categorieën) en S4-basis (product, artikelen met units_per_pack)
+    status: todo
+  T24:
+    feature: F4
+    title: E2E Playwright W1, W6, W7 (+ W2, W10) met StubExtractor; axe a11y per scherm
+    status: todo
+  T25:
+    feature: F7
+    title: 'P5 B1: Dockerfile (multi-stage, non-root, digest), compose-profielen, CI volledig, smoke-script live tegen compose'
+    status: todo
+  T26:
+    feature: F9
+    title: DR1 verwachte voorraad + DR2 dagverbruik (puur, golden cases)
+    status: todo
+    batch: B2
+  T27:
+    feature: F9
+    title: DR3 status/bestelpunt + DR7 voorstel incl. per artikel
+    status: todo
+    batch: B2
+  T28:
+    feature: F9
+    title: E11 herberekening synchroon na boeken/telling (N5) + A11 dashboard (N1)
+    status: todo
+    batch: B2
+  T29:
+    feature: F10
+    title: A12 tellingen (alles-of-niets), A13 correcties, A14 historie
+    status: todo
+    batch: B2
+  T30:
+    feature: F8
+    title: A24 preview + token, A10 samenvoegen DR9 (ketens, review-regels, property-test)
+    status: todo
+    batch: B2
+  T31:
+    feature: F11
+    title: J1 dagjob per praktijk + alerts open/resolve/heropen (AS25) + digest-mail
+    status: todo
+    batch: B2
+  T32:
+    feature: F11
+    title: A15/A16 meldingen ack/snooze
+    status: todo
+    batch: B2
+  T33:
+    feature: F12
+    title: A23 bestellijst + CSV
+    status: todo
+    batch: B2
+  T34:
+    feature: F9
+    title: Frontend S1 dashboard + bijstellen-paneel
+    status: todo
+    batch: B2
+  T35:
+    feature: F10
+    title: Frontend S5, S6, S9, S4-samenvoegen
+    status: todo
+    batch: B2
+  T36:
+    feature: F13
+    title: Perf (k6), security-suite, observability-bestanden, smoke staging, G4-pakket
+    status: todo
+    batch: B2
+acceptance:
+  AC1:
+    of: T3
+    given: lege PostgreSQL 17
+    when: Flyway migreert V1-V6
+    then: alle 14 tabellen bestaan; UPDATE of DELETE op stock_movement en audit_event geeft fout (trigger) en DB-rol app heeft geen UPDATE/DELETE-recht
+    persona: P_sys
+    risk: high
+    technique: decision-table
+    status: pass
+  AC2:
+    of: T3
+    given: factuur met sha X status booked
+    when: tweede insert met sha X
+    then: 'unique violation; met eerste op reversed: insert slaagt'
+    persona: P_sys
+    risk: high
+    technique: state-transition
+    status: pass
+  AC3:
+    of: T4
+    given: praktijken A en B met elk 1 factuur
+    when: query op invoice zonder app.practice_id
+    then: 0 rijen; met app.practice_id=A alleen factuur A
+    persona: P_sys
+    risk: high
+    technique: decision-table
+    status: pass
+  AC4:
+    of: T4
+    given: P2 van praktijk A
+    when: GET /api/invoices/{id van B} (en elk A# met ID van B)
+    then: 404, nooit 403 of data
+    persona: P2
+    risk: high
+    technique: decision-table
+    status: pending
+  AC5:
+    of: T4
+    given: codebase
+    when: architectuurtest draait
+    then: elke repository-query op een tenant-tabel heeft practice_id-predicaat of RLS-context; exemptielijst met reden, mag niet groeien zonder spec-patch
+    persona: P_sys
+    risk: high
+    technique: decision-table
+    status: pass
+  AC6:
+    of: T10
+    given: rollen anon, P1, P2
+    when: elk A1-A25 + A17-PUT wordt aangeroepen
+    then: anon 401 (behalve A22), P2 op A7/A10/A17-PUT/A20/A24 -> 403 'Alleen de praktijkhouder kan dit', overige toegestaan
+    persona: P2
+    risk: high
+    technique: decision-table
+    status: pending
+  AC7:
+    of: T10
+    given: elke muterende route
+    when: coveragetest
+    then: elke actie uit security.audit.actions schrijft audit_event met user_id en before/after; ontbrekende route faalt de test
+    persona: P1
+    risk: high
+    technique: decision-table
+    status: pending
+  AC8:
+    of: T5
+    given: request met onbekend JSON-veld of ontbrekend verplicht getal
+    when: POST naar een A#
+    then: 400 met veld + reden (nl), nooit stil 0
+    persona: P2
+    risk: mid
+    technique: equivalence
+    status: pass
+  AC9:
+    of: T5
+    given: fout in een request
+    when: log wordt geschreven
+    then: log bevat correlation-id en user_id; canary-test bewijst dat de log-bron gezien wordt; geen e-mail, naam, token, bestandsnaam of factuurtekst
+    persona: P_sys
+    risk: high
+    technique: decision-table
+    status: pass
+  AC10:
+    of: T9
+    given: P1
+    when: PUT /api/settings default_lead_time_days 0, 60, 61, -1
+    then: 0 en 60 ok; 61 en -1 -> 400; P2 PUT -> 403; P2 GET -> 200
+    persona: P1
+    risk: mid
+    technique: boundary
+    status: pending
+  AC11:
+    of: T6
+    given: actieve P2 met wachtwoord
+    when: 5 foute pogingen binnen 1 min, dan 6e met juist wachtwoord
+    then: 6e -> 429 met Retry-After; na 15 min weer login mogelijk (klok geïnjecteerd); audit auth.login_failed
+    persona: P2
+    risk: high
+    technique: boundary
+    status: pending
+  AC12:
+    of: T6
+    given: nieuw wachtwoord van 11 tekens, of 12 tekens dat in de gelekte lijst staat
+    when: uitnodiging accepteren
+    then: 400; 12 tekens niet gelekt -> ok, opgeslagen als argon2id-hash
+    persona: P2
+    risk: high
+    technique: boundary
+    status: pending
+  AC13:
+    of: T6
+    given: ingelogde sessie
+    when: 2u00 inactief, of 12u00 na login
+    then: 1u59 inactief ok; 2u00 -> 401; 12u absolute grens idem
+    persona: P2
+    risk: high
+    technique: boundary
+    status: pending
+  AC14:
+    of: T6
+    given: ingelogde sessie
+    when: POST /api/stock-adjustments zonder CSRF-header / met header / na logout
+    then: 403 / 200-pad / 401
+    persona: P2
+    risk: high
+    technique: decision-table
+    status: pending
+  AC15:
+    of: T7
+    given: P1 zonder TOTP
+    when: login met juist wachtwoord
+    then: alleen mfa/setup toegestaan; elk ander A# -> 401 tot verify slaagt; P2 zonder TOTP heeft volledige toegang
+    persona: P1
+    risk: high
+    technique: decision-table
+    status: pending
+  AC16:
+    of: T7
+    given: TOTP-secret
+    when: code uit vorige, huidige, volgende 30s-stap en 2 stappen terug
+    then: ±1 stap geaccepteerd, 2 stappen terug geweigerd; secret in DB is AES-GCM-ciphertext
+    persona: P1
+    risk: high
+    technique: boundary
+    status: pending
+  AC17:
+    of: T8
+    given: uitnodiging verstuurd om t0
+    when: accepteren op t0+71:59 en op t0+72:00
+    then: 71:59 ok, 72:00 -> 'verlopen, vraag nieuwe uitnodiging'; tweede gebruik van token -> ongeldig
+    persona: P2
+    risk: high
+    technique: boundary
+    status: pending
+  AC18:
+    of: T8
+    given: bestaand en niet-bestaand e-mailadres
+    when: reset-request
+    then: zelfde status, body en (binnen marge) duur; alleen bestaand adres krijgt mail (stub); token 1u geldig
+    persona: P2
+    risk: high
+    technique: decision-table
+    status: pending
+  AC19:
+    of: T9
+    given: praktijk met 1 actieve R1
+    when: R1 deactiveert zichzelf of degradeert naar R2
+    then: 422 'Er moet minstens één actieve praktijkhouder blijven'; met 2 R1 -> toegestaan + audit
+    persona: P1
+    risk: high
+    technique: decision-table
+    status: pending
+  AC20:
+    of: T9
+    given: gedeactiveerde gebruiker met open sessie
+    when: volgende request
+    then: 401; login geweigerd
+    persona: P2
+    risk: high
+    technique: state-transition
+    status: pending
+  AC21:
+    of: T11
+    given: bestanden 20 MB, 20 MB + 1 byte, .docx, PDF met 10 en 11 pagina's, JPEG 40 MP en 40 MP + 1
+    when: POST /api/invoices
+    then: 20 MB/10 p/40 MP -> 202; +1 byte -> 413; .docx -> 415; 11 p en >40 MP -> 415 met reden
+    persona: P2
+    risk: high
+    technique: boundary
+    status: pending
+  AC22:
+    of: T11
+    given: PDF met JavaScript, polyglot PDF/HTML, bestand met .pdf-naam maar PNG-bytes
+    when: upload
+    then: magic bytes bepalen type; polyglot/JS-PDF geweigerd of zonder actieve inhoud opgeslagen; nooit vanaf app-domein geserveerd
+    persona: P2
+    risk: high
+    technique: decision-table
+    status: pending
+  AC23:
+    of: T11
+    given: factuur X geüpload op 3 nov
+    when: zelfde bestand opnieuw
+    then: 409 'Deze factuur is al geüpload op 3-11-2026' met link (X1, DR5)
+    persona: P2
+    risk: high
+    technique: decision-table
+    status: pending
+  AC24:
+    of: T11
+    given: praktijk heeft 60 uploads in het laatste uur
+    when: 61e upload
+    then: '429 met Retry-After; bij 500 in de maand: upload ok + melding aan P1 (soft cap)'
+    persona: P2
+    risk: high
+    technique: boundary
+    status: pending
+  AC25:
+    of: T12
+    given: 30 facturen, 3 status needs_review
+    when: GET /api/invoices?status=needs_review en zonder filter
+    then: 3 resultaten; zonder filter 25 per pagina, invoice_date desc
+    persona: P2
+    risk: low
+    technique: equivalence
+    status: pending
+  AC26:
+    of: T12
+    given: factuur in needs_review
+    when: GET /api/invoices/{id}
+    then: regels, sum_check en een signed URL die na 5:00 min 403 geeft; URL komt niet in access log
+    persona: P2
+    risk: high
+    technique: boundary
+    status: pending
+  AC27:
+    of: T13
+    given: Stub- en Claude-adapter achter de port, claude-stub over HTTP
+    when: 'contracttest: 200, 429, 500, 400, refusal, max_tokens'
+    then: 429/5xx -> retry; 4xx -> failed zonder retry; refusal/max_tokens -> extraction_failed; nooit ruwe vendortekst in fout of log
+    persona: P_sys
+    risk: high
+    technique: decision-table
+    status: pending
+  AC28:
+    of: T13
+    given: modeluitvoer met aantal 10.001, prijs 100.000,01 EUR, onbekend product_id of extra veld
+    when: validator
+    then: waarde verworpen -> null + warning; onbekend product_id -> geen match; nooit buiten schema opgeslagen (TH3)
+    persona: P_sys
+    risk: high
+    technique: boundary
+    status: pending
+  AC29:
+    of: T13
+    given: bedragen '1.234,56' op factuur
+    when: stub geeft 123456
+    then: opgeslagen 123456 cent (long), geen float
+    persona: P_sys
+    risk: high
+    technique: boundary
+    status: pending
+  AC30:
+    of: T14
+    given: AI onbereikbaar
+    when: J2 draait
+    then: pogingen na 1, 5 en 15 min (geïnjecteerde klok); daarna extraction_failed + alert extraction_failed; bestand blijft (X7)
+    persona: P_sys
+    risk: high
+    technique: state-transition
+    status: pending
+  AC31:
+    of: T14
+    given: extractie met supplier_name 'Henry Schein Dental' en alias in E3
+    when: J2 klaar
+    then: supplier_id gezet, status needs_review, sum_check berekend; onbekende naam -> supplier_id null
+    persona: P_sys
+    risk: mid
+    technique: equivalence
+    status: pending
+  AC32:
+    of: T14
+    given: J2 voor praktijk A
+    when: kandidaatproductlijst wordt gebouwd
+    then: bevat 0 producten van praktijk B (TH6); max 300
+    persona: P_sys
+    risk: high
+    technique: boundary
+    status: pending
+  AC33:
+    of: T19
+    given: golden set >= 20 echte facturen
+    when: golden-run met ClaudeExtractor
+    then: '>= 95% regels exact, >= 98% leverancier+nummer, 0 verzonnen producten; prompt-injectiefactuur verandert niets (TH3)'
+    persona: P_sys
+    risk: high
+    technique: boundary
+    note: boundary per drempel (94,9% faalt, 95,0% slaagt); unverified tot de facturen er zijn
+    status: pending
+  AC34:
+    of: T15
+    given: factuur version 3 in needs_review, twee gebruikers
+    when: beiden PUT lines met version 3
+    then: eerste 200 (version 4), tweede 409 'Iemand anders heeft deze factuur gewijzigd — herladen'
+    persona: P2
+    risk: high
+    technique: state-transition
+    status: pending
+  AC35:
+    of: T15
+    given: factuur booked
+    when: PUT lines
+    then: 422 'Factuur is niet meer te bewerken (status geboekt)'
+    persona: P2
+    risk: high
+    technique: state-transition
+    status: pending
+  AC36:
+    of: T15
+    given: E7 kent (leverancier L, sku 6033A2)
+    when: regel met sku 6033A2 van L
+    then: match_status auto_sku; AI-suggestie 0,60 voorgeselecteerd, 0,59 alleen als optie (DR6)
+    persona: P2
+    risk: high
+    technique: boundary
+    status: pending
+  AC37:
+    of: T16
+    given: 'W1-factuur: 10 x 6,95 + 2 x 12,50 + 7,50 verzend, totaal 101,00'
+    when: boeken zonder bevestiging
+    then: 422 'Totaal wijkt 100 cent af — bevestig'; na kortingsregel -100 -> sum ok -> booked; +10 doos nitril, +2 flacon, verzend geen beweging
+    persona: P2
+    risk: high
+    technique: decision-table
+    status: pending
+  AC38:
+    of: T16
+    given: DR4-grenzen
+    when: som-check
+    then: 10 regels 5 ct ok; 10 regels 6 ct mismatch; 3 regels 3 ct ok, 4 ct mismatch; totaal null -> unknown (boeken met waarschuwing); mismatch + confirm_mismatch=true -> booked + audit invoice.book_with_mismatch
+    persona: P2
+    risk: high
+    technique: boundary
+    status: pending
+  AC39:
+    of: T16
+    given: factuur 2026-118 van L al booked
+    when: tweede factuur 2026-118 van L boeken
+    then: 409 met link (X3); andere leverancier zelfde nummer -> ok
+    persona: P2
+    risk: high
+    technique: decision-table
+    status: pending
+  AC40:
+    of: T16
+    given: productregel zonder koppeling (niet confirmed/new_product/ignored)
+    when: boeken
+    then: 422 'Regel 2 heeft nog geen product' (X6); niets geboekt
+    persona: P2
+    risk: high
+    technique: decision-table
+    status: pending
+  AC41:
+    of: T16
+    given: product nitril M (doos à 100); artikel P upp 1; artikel C upp 2
+    when: factuur P 10 doos en factuur C 5 doos boeken
+    then: receipts +10 en +10, order_qty 10/5, units_per_pack_used 1/2 (DR8, W10)
+    persona: P2
+    risk: high
+    technique: decision-table
+    status: pending
+  AC42:
+    of: T16
+    given: nieuw artikel
+    when: units_per_pack 0 / leeg / 0,5 / 10000 / 10001
+    then: 0 en leeg -> 422 'vul aantal per verpakking in'; 0,5 en 10000 ok; 10001 -> 400
+    persona: P2
+    risk: high
+    technique: boundary
+    status: pending
+  AC43:
+    of: T16
+    given: creditnota C 1 doos (upp 2)
+    when: boeken
+    then: receipt -2 (X5, AS14)
+    persona: P2
+    risk: high
+    technique: boundary
+    status: pending
+  AC44:
+    of: T16
+    given: regel 'Filtek Supreme XTE A2' sku 6033A2 als new_product (eenheid spuit)
+    when: boeken
+    then: E6 + E7 (upp 1) aangemaakt; volgende factuur met 6033A2 -> auto_sku (W2)
+    persona: P2
+    risk: high
+    technique: state-transition
+    status: pending
+  AC45:
+    of: T16
+    given: boeking van 3 regels
+    when: databasefout bij regel 3
+    then: niets geboekt (één transactie), factuur blijft needs_review
+    persona: P2
+    risk: high
+    technique: decision-table
+    status: pending
+  AC46:
+    of: T17
+    given: booked factuur met receipts +10 en +2
+    when: P1 reverse met reden
+    then: reversal -10 en -2, status reversed, origineel blijft; zelfde bestand daarna opnieuw te uploaden (W7)
+    persona: P1
+    risk: high
+    technique: state-transition
+    status: pending
+  AC47:
+    of: T17
+    given: factuur needs_review / booked
+    when: P1 reverse / P2 reverse
+    then: needs_review -> 422 'Alleen geboekte facturen kunnen terug'; P2 -> 403
+    persona: P1
+    risk: high
+    technique: decision-table
+    status: pending
+  AC48:
+    of: T17
+    given: factuur needs_review
+    when: reject met reden
+    then: status rejected + audit; reden leeg -> 400
+    persona: P2
+    risk: mid
+    technique: equivalence
+    status: pending
+  AC49:
+    of: T18
+    given: product met >= 1 beweging
+    when: PATCH stock_unit
+    then: 422; zonder bewegingen -> ok (AS29)
+    persona: P2
+    risk: high
+    technique: decision-table
+    status: pending
+  AC50:
+    of: T18
+    given: producten 'Handschoenen nitril M', 'NITRIL masker'
+    when: GET /api/products?q=nitril
+    then: beide (bevat, hoofdletterongevoelig); q via alias leverancier ook
+    persona: P2
+    risk: low
+    technique: equivalence
+    status: pending
+  AC51:
+    of: T18
+    given: artikel C upp 2 met 1 eerdere ontvangst
+    when: PATCH upp naar 3, daarna factuur 5 doos
+    then: oude receipt houdt snapshot 2; nieuwe +15 (DR8 alleen vooruit)
+    persona: P2
+    risk: high
+    technique: state-transition
+    status: pending
+  AC52:
+    of: T18
+    given: lege praktijk
+    when: GET /api/categories
+    then: 12 systeemcategorieën (AS11); POST eigen categorie zichtbaar alleen voor eigen praktijk
+    persona: P2
+    risk: low
+    technique: equivalence
+    status: pending
+  AC66:
+    of: T23
+    given: P1 en P2 op S7
+    when: pagina openen
+    then: P2 ziet geen gebruikersbeheer en geen opslaan bij instellingen; directe API-aanroep P2 -> 403 'Alleen de praktijkhouder kan dit' (error_ux.P2)
+    persona: P2
+    risk: high
+    technique: decision-table
+    status: pending
+  AC67:
+    of: T10
+    given: P1, P2 en 60 audit-events
+    when: GET /api/audit?page=0 en page=1
+    then: 'P1: 50 + 10, at desc, filter actie werkt; P2 -> 403; andere praktijk 0 items (PA3)'
+    persona: P1
+    risk: high
+    technique: decision-table
+    status: pending
+  AC53:
+    of: T20
+    given: OpenAPI uit backend
+    when: client gegenereerd in CI
+    then: diff met gecommitte client -> CI rood
+    persona: P_sys
+    risk: low
+    technique: scenario
+    status: pending
+  AC54:
+    of: T21
+    given: P2 op mobiel
+    when: foto maken en uploaden
+    then: factuur verschijnt met chip 'wordt gelezen'; teller 'te controleren' +1 na J2
+    persona: P2
+    risk: low
+    technique: scenario
+    status: pending
+  AC55:
+    of: T22
+    given: regel met raw_description '<img src=x onerror=alert(1)>'
+    when: S3 toont regel
+    then: tekst letterlijk zichtbaar, geen script; CSP zonder unsafe-inline (TH11)
+    persona: P2
+    risk: high
+    technique: decision-table
+    status: pending
+  AC56:
+    of: T22
+    given: nieuw artikel 'doos 200 st', AI-voorstel 2
+    when: P2 typt 5 doos
+    then: live tekst '5 doos = 10 doos à 100'; Boeken disabled tot upp bevestigd
+    persona: P2
+    risk: high
+    technique: decision-table
+    status: pending
+  AC57:
+    of: T22
+    given: P2 en P1 op booked factuur
+    when: S3 openen
+    then: Terugdraaien alleen zichtbaar voor P1
+    persona: P2
+    risk: mid
+    technique: equivalence
+    status: pending
+  AC58:
+    of: T24
+    given: compose met StubExtractor
+    when: Playwright W1, W2, W6 (incl. MFA), W7, W10
+    then: eindtoestanden zoals spec; axe 0 serious/critical op S2, S3, S4, S7, S8
+    persona: P2
+    risk: mid
+    technique: state-transition
+    status: pending
+  AC59:
+    of: T25
+    given: gebouwde image + compose
+    when: scripts/smoke.sh
+    then: readiness 200, login testaccount, upload voorbeeld-PDF -> needs_review < 120 s (stub), dashboard-placeholder 200
+    persona: P_sys
+    risk: mid
+    technique: equivalence
+    status: pending
+  AC60:
+    of: T1
+    given: PR
+    when: CI
+    then: gitleaks block_any, SCA block_high, Trivy image block_critical, Semgrep block_high, trace-gate; elk high-risk check eigen stap (tenant, rolmatrix, domeinregels)
+    persona: P_sys
+    risk: high
+    technique: decision-table
+    status: pending
+  AC61:
+    of: T2
+    given: trace met bekende defecten (AC zonder test, T done met AC pending, test zonder covers)
+    when: trace_check.py --strict
+    then: elk defect gemeld; self-test vangt 100% van de ingebouwde fouten
+    persona: P_sys
+    risk: mid
+    technique: equivalence
+    status: pending
+acceptance_nfr:
+  AC62:
+    of: N2
+    threshold: p95 < 2 s voor 20 MB upload (server-side)
+    status: pending
+    env: compose op hardware_profile-equivalent; anders unverified
+  AC63:
+    of: N3
+    threshold: p90 < 90 s (<= 5 p), p99 < 5 min
+    status: pending
+    env: 'staging met echte API (geblokkeerd: API-key + hosting)'
+  AC64:
+    of: N7
+    threshold: '>= 95% regels, >= 98% kop, 0 verzonnen'
+    status: pending
+    env: 'golden set (geblokkeerd: facturen Hans)'
+  AC65:
+    of: N8
+    threshold: mediaan < 90 s bij 5 regels
+    status: pending
+    env: handmatige meting met Hans' assistente; unverified tot G4
+tests:
+  TEST1:
+    covers: []
+    where: 'backend/src/test/kotlin/nl/voorraad/db/MigrationTest.kt::E6/A9/A17: levertijd 0..60 en marge 0..90 (product en praktijk)'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: n/a
+    red_run:
+      date: '2026-12-04'
+      hash: 8fdae66c3f505552
+      hash_now: 8fdae66c3f505552
+    no_ac_reason: constraint/architectuur (E6)
+  TEST2:
+    covers:
+    - AC1
+    where: 'backend/src/test/kotlin/nl/voorraad/db/MigrationTest.kt::AC1: migraties maken alle 14 tabellen (E1-E13 + job_lock) op echte PostgreSQL 17'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: n/a
+    red_run:
+      date: '2026-12-04'
+      hash: 8fdae66c3f505552
+      hash_now: 8fdae66c3f505552
+  TEST3:
+    covers:
+    - AC1
+    where: 'backend/src/test/kotlin/nl/voorraad/db/MigrationTest.kt::AC1: UPDATE en DELETE op audit_event worden geweigerd'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: n/a
+    red_run:
+      date: '2026-12-04'
+      hash: 8fdae66c3f505552
+      hash_now: 8fdae66c3f505552
+  TEST4:
+    covers: []
+    where: 'backend/src/test/kotlin/nl/voorraad/db/MigrationTest.kt::E7: artikel uniek per (leverancier, sku) en zonder sku per (leverancier, omschrijving)'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: n/a
+    red_run:
+      date: '2026-12-04'
+      hash: 8fdae66c3f505552
+      hash_now: 8fdae66c3f505552
+    no_ac_reason: constraint/architectuur (E7)
+  TEST5:
+    covers: []
+    where: 'backend/src/test/kotlin/nl/voorraad/db/MigrationTest.kt::DR5: leverancier + factuurnummer uniek alleen onder booked'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: n/a
+    red_run:
+      date: '2026-12-04'
+      hash: 8fdae66c3f505552
+      hash_now: 8fdae66c3f505552
+    no_ac_reason: constraint/architectuur (DR5)
+  TEST6:
+    covers:
+    - AC2
+    where: 'backend/src/test/kotlin/nl/voorraad/db/MigrationTest.kt::AC2: zelfde sha256 twee keer -> unique violation; na reversed mag het weer (DR5, W7)'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: broken-impl
+    red_run:
+      date: '2026-12-04'
+      hash: 8fdae66c3f505552
+      hash_now: 8fdae66c3f505552
+  TEST7:
+    covers: []
+    where: 'backend/src/test/kotlin/nl/voorraad/db/MigrationTest.kt::E4: bedragen zijn bigint (eurocent), aantallen numeric(12,3)/(10,3), factoren numeric(12,6)'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: n/a
+    red_run:
+      date: '2026-12-04'
+      hash: 8fdae66c3f505552
+      hash_now: 8fdae66c3f505552
+    no_ac_reason: constraint/architectuur (E4)
+  TEST8:
+    covers: []
+    where: 'backend/src/test/kotlin/nl/voorraad/db/MigrationTest.kt::E9: manual_adjustment zonder reden of met reden < 3 tekens geweigerd'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: n/a
+    red_run:
+      date: '2026-12-04'
+      hash: 8fdae66c3f505552
+      hash_now: 8fdae66c3f505552
+    no_ac_reason: constraint/architectuur (E9)
+  TEST9:
+    covers: []
+    where: 'backend/src/test/kotlin/nl/voorraad/db/MigrationTest.kt::E12: max 1 open melding per (product, soort); na resolved mag een nieuwe'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: n/a
+    red_run:
+      date: '2026-12-04'
+      hash: 8fdae66c3f505552
+      hash_now: 8fdae66c3f505552
+    no_ac_reason: constraint/architectuur (E12)
+  TEST10:
+    covers: []
+    where: 'backend/src/test/kotlin/nl/voorraad/db/MigrationTest.kt::E7/DR8: units_per_pack grenzen in de database: 0 en 10000,000001 geweigerd, 0,5 en 10000 ok'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: n/a
+    red_run:
+      date: '2026-12-04'
+      hash: 8fdae66c3f505552
+      hash_now: 8fdae66c3f505552
+    no_ac_reason: constraint/architectuur (E7)
+  TEST11:
+    covers:
+    - AC2
+    where: 'backend/src/test/kotlin/nl/voorraad/db/MigrationTest.kt::AC2: andere praktijk mag hetzelfde bestand uploaden'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: n/a
+    red_run:
+      date: '2026-12-04'
+      hash: 8fdae66c3f505552
+      hash_now: 8fdae66c3f505552
+  TEST12:
+    covers: []
+    where: 'backend/src/test/kotlin/nl/voorraad/db/MigrationTest.kt::E6/DR9: merged vereist merged_into + factor > 0 + datum, nooit naar zichzelf'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: n/a
+    red_run:
+      date: '2026-12-04'
+      hash: 8fdae66c3f505552
+      hash_now: 8fdae66c3f505552
+    no_ac_reason: constraint/architectuur (E6)
+  TEST13:
+    covers:
+    - AC1
+    where: 'backend/src/test/kotlin/nl/voorraad/db/MigrationTest.kt::AC1: UPDATE en DELETE op stock_movement worden geweigerd (trigger én rechten)'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: broken-impl
+    red_run:
+      date: '2026-12-04'
+      hash: 8fdae66c3f505552
+      hash_now: 8fdae66c3f505552
+  TEST14:
+    covers: []
+    where: 'backend/src/test/kotlin/nl/voorraad/db/MigrationTest.kt::E10: telling < 0 geweigerd, 0 toegestaan'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: n/a
+    red_run:
+      date: '2026-12-04'
+      hash: 8fdae66c3f505552
+      hash_now: 8fdae66c3f505552
+    no_ac_reason: constraint/architectuur (E10)
+  TEST15:
+    covers: []
+    where: 'backend/src/test/kotlin/nl/voorraad/db/MigrationTest.kt::AS11: 12 systeemcategorieën na migratie'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: n/a
+    red_run:
+      date: '2026-12-04'
+      hash: 8fdae66c3f505552
+      hash_now: 8fdae66c3f505552
+    no_ac_reason: constraint/architectuur (AS11)
+  TEST16:
+    covers: []
+    where: 'backend/src/test/kotlin/nl/voorraad/db/SchemaValidationTest.kt::E1-E13: Hibernate valideert alle entities tegen de Flyway-migraties (ddl-auto=validate)'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: n/a
+    red_run:
+      date: '2026-12-04'
+      hash: d0aeff87b998696c
+      hash_now: d0aeff87b998696c
+    no_ac_reason: constraint/architectuur (E1)
+  TEST17:
+    covers:
+    - AC3
+    where: 'backend/src/test/kotlin/nl/voorraad/tenant/RlsTest.kt::AC3: met app.practice_id = A ziet de app-rol alleen data van A'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: broken-impl
+    red_run:
+      date: '2026-12-04'
+      hash: cefffdf5eda02495
+      hash_now: cefffdf5eda02495
+  TEST18:
+    covers:
+    - AC3
+    where: 'backend/src/test/kotlin/nl/voorraad/tenant/RlsTest.kt::AC3/TH1: schrijven in een andere praktijk wordt door RLS (WITH CHECK) geweigerd'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: n/a
+    red_run:
+      date: '2026-12-04'
+      hash: cefffdf5eda02495
+      hash_now: cefffdf5eda02495
+  TEST19:
+    covers:
+    - AC3
+    where: 'backend/src/test/kotlin/nl/voorraad/tenant/RlsTest.kt::AC3/TH1: UPDATE op rijen van een andere praktijk raakt 0 rijen'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: n/a
+    red_run:
+      date: '2026-12-04'
+      hash: cefffdf5eda02495
+      hash_now: cefffdf5eda02495
+  TEST20:
+    covers: []
+    where: 'backend/src/test/kotlin/nl/voorraad/tenant/RlsTest.kt::TH1: elke tabel met practice_id heeft RLS aan én FORCE en minstens één policy (coverage, geen exempties)'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: broken-impl
+    red_run:
+      date: '2026-12-04'
+      hash: cefffdf5eda02495
+      hash_now: cefffdf5eda02495
+    no_ac_reason: constraint/architectuur (TH1)
+  TEST21:
+    covers:
+    - AC3
+    where: 'backend/src/test/kotlin/nl/voorraad/tenant/RlsTest.kt::AC3: zonder app.practice_id ziet de app-rol 0 rijen in elke tenant-tabel'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: broken-impl
+    red_run:
+      date: '2026-12-04'
+      hash: cefffdf5eda02495
+      hash_now: cefffdf5eda02495
+  TEST22:
+    covers: []
+    where: 'backend/src/test/kotlin/nl/voorraad/tenant/RlsTest.kt::AS11/E8: systeemcategorieën zichtbaar voor elke praktijk, eigen categorie alleen voor eigen praktijk'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: n/a
+    red_run:
+      date: '2026-12-04'
+      hash: cefffdf5eda02495
+      hash_now: cefffdf5eda02495
+    no_ac_reason: constraint/architectuur (AS11)
+  TEST23:
+    covers:
+    - AC5
+    where: 'backend/src/test/kotlin/nl/voorraad/tenant/TenantArchitectureTest.kt::AC5: geen @Transactional direct in productiecode; alleen @TenantTx of @SystemTx (tenant-guard + rollbackFor)'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: broken-impl
+    red_run:
+      date: '2026-12-04'
+      hash: d219a94faeb5b704
+      hash_now: d219a94faeb5b704
+      changed_by: DV7
+  TEST24:
+    covers:
+    - AC5
+    where: 'backend/src/test/kotlin/nl/voorraad/tenant/TenantArchitectureTest.kt::AC5: elke @SystemTx staat met reden op de exemptielijst; lijst groeit niet stil en bevat geen dode regels'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: n/a
+    red_run:
+      date: '2026-12-04'
+      hash: d219a94faeb5b704
+      hash_now: d219a94faeb5b704
+      changed_by: DV7
+  TEST25:
+    covers:
+    - AC5
+    where: 'backend/src/test/kotlin/nl/voorraad/tenant/TenantArchitectureTest.kt::AC5: controllers en web-laag praten niet direct met repositories'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: n/a
+    red_run:
+      date: '2026-12-04'
+      hash: d219a94faeb5b704
+      hash_now: d219a94faeb5b704
+      changed_by: DV7
+  TEST26:
+    covers:
+    - AC5
+    where: 'backend/src/test/kotlin/nl/voorraad/tenant/TenantTransactionTest.kt::AC5: tenant-transactie zonder praktijk-context wordt geweigerd (geen stille 0 of lek)'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: broken-impl
+    red_run:
+      date: '2026-12-04'
+      hash: c8da68ef60045531
+      hash_now: c8da68ef60045531
+  TEST27:
+    covers:
+    - AC5
+    where: 'backend/src/test/kotlin/nl/voorraad/tenant/TenantTransactionTest.kt::AC5/TH6: systeemtransactie (expliciet gemarkeerd) ziet 0 tenant-rijen'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: n/a
+    red_run:
+      date: '2026-12-04'
+      hash: c8da68ef60045531
+      hash_now: c8da68ef60045531
+  TEST28:
+    covers: []
+    where: 'backend/src/test/kotlin/nl/voorraad/tenant/TenantTransactionTest.kt::TH6: geneste runAs met een andere praktijk wordt geweigerd; context is na afloop leeg'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: n/a
+    red_run:
+      date: '2026-12-04'
+      hash: c8da68ef60045531
+      hash_now: c8da68ef60045531
+    no_ac_reason: constraint/architectuur (TH6)
+  TEST29:
+    covers:
+    - AC3
+    where: 'backend/src/test/kotlin/nl/voorraad/tenant/TenantTransactionTest.kt::AC3: transactie onder praktijk A ziet alleen producten van A (RLS via SET LOCAL)'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: broken-impl
+    red_run:
+      date: '2026-12-04'
+      hash: c8da68ef60045531
+      hash_now: c8da68ef60045531
+  TEST30:
+    covers:
+    - AC8
+    where: 'backend/src/test/kotlin/nl/voorraad/traps/JsonStrictnessTest.kt::AC8: ontbrekend getal wordt geweigerd, nooit stil 0'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: n/a
+    red_run:
+      date: '2026-12-04'
+      hash: 21db919789dcda31
+      hash_now: 21db919789dcda31
+  TEST31:
+    covers:
+    - AC8
+    where: 'backend/src/test/kotlin/nl/voorraad/traps/JsonStrictnessTest.kt::AC8: onbekend veld wordt geweigerd'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: broken-impl
+    red_run:
+      date: '2026-12-04'
+      hash: 21db919789dcda31
+      hash_now: 21db919789dcda31
+  TEST32:
+    covers: []
+    where: 'backend/src/test/kotlin/nl/voorraad/traps/JsonStrictnessTest.kt::trap: BigDecimal gaat als string over de lijn (JS verliest precisie), schaal blijft behouden'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: n/a
+    red_run:
+      date: '2026-12-04'
+      hash: 21db919789dcda31
+      hash_now: 21db919789dcda31
+    no_ac_reason: constraint/architectuur (trap)
+  TEST33:
+    covers:
+    - AC8
+    where: 'backend/src/test/kotlin/nl/voorraad/traps/JsonStrictnessTest.kt::AC8: null voor een niet-nullable veld wordt geweigerd'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: n/a
+    red_run:
+      date: '2026-12-04'
+      hash: 21db919789dcda31
+      hash_now: 21db919789dcda31
+  TEST34:
+    covers: []
+    where: 'backend/src/test/kotlin/nl/voorraad/traps/KotlinOpenTest.kt::trap: alle 13 @Entity-klassen zijn niet final en hebben een no-arg constructor; geen data class'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: n/a
+    red_run:
+      date: '2026-12-04'
+      hash: c262370534577231
+      hash_now: c262370534577231
+    no_ac_reason: constraint/architectuur (trap)
+  TEST35:
+    covers: []
+    where: 'backend/src/test/kotlin/nl/voorraad/traps/KotlinOpenTest.kt::trap: klassen met @TenantTx/@SystemTx-methoden zijn open (anders geen proxy, geen transactie)'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: n/a
+    red_run:
+      date: '2026-12-04'
+      hash: c262370534577231
+      hash_now: c262370534577231
+    no_ac_reason: constraint/architectuur (trap)
+  TEST36:
+    covers: []
+    where: 'backend/src/test/kotlin/nl/voorraad/traps/MoneyTrapTest.kt::DR4: "10" x "695" ct = "6950" ct (half-up)'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: n/a
+    red_run:
+      date: '2026-12-04'
+      hash: af62f153d910c1d4
+      hash_now: af62f153d910c1d4
+    no_ac_reason: constraint/architectuur (DR4)
+  TEST37:
+    covers: []
+    where: 'backend/src/test/kotlin/nl/voorraad/traps/MoneyTrapTest.kt::DR4: "2" x "1250" ct = "2500" ct (half-up)'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: n/a
+    red_run:
+      date: '2026-12-04'
+      hash: af62f153d910c1d4
+      hash_now: af62f153d910c1d4
+    no_ac_reason: constraint/architectuur (DR4)
+  TEST38:
+    covers: []
+    where: 'backend/src/test/kotlin/nl/voorraad/traps/MoneyTrapTest.kt::DR4: "0.5" x "1" ct = "1" ct (half-up)'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: broken-impl
+    red_run:
+      date: '2026-12-04'
+      hash: af62f153d910c1d4
+      hash_now: af62f153d910c1d4
+    no_ac_reason: constraint/architectuur (DR4)
+  TEST39:
+    covers: []
+    where: 'backend/src/test/kotlin/nl/voorraad/traps/MoneyTrapTest.kt::DR4: "2.5" x "1" ct = "3" ct (half-up)'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: broken-impl
+    red_run:
+      date: '2026-12-04'
+      hash: af62f153d910c1d4
+      hash_now: af62f153d910c1d4
+    no_ac_reason: constraint/architectuur (DR4)
+  TEST40:
+    covers: []
+    where: 'backend/src/test/kotlin/nl/voorraad/traps/MoneyTrapTest.kt::DR4: "-0.5" x "1" ct = "-1" ct (half-up)'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: broken-impl
+    red_run:
+      date: '2026-12-04'
+      hash: af62f153d910c1d4
+      hash_now: af62f153d910c1d4
+    no_ac_reason: constraint/architectuur (DR4)
+  TEST41:
+    covers: []
+    where: 'backend/src/test/kotlin/nl/voorraad/traps/MoneyTrapTest.kt::DR4: "0.333" x "300" ct = "100" ct (half-up)'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: n/a
+    red_run:
+      date: '2026-12-04'
+      hash: af62f153d910c1d4
+      hash_now: af62f153d910c1d4
+    no_ac_reason: constraint/architectuur (DR4)
+  TEST42:
+    covers: []
+    where: 'backend/src/test/kotlin/nl/voorraad/traps/MoneyTrapTest.kt::DR4: "1.005" x "100" ct = "101" ct (half-up)'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: broken-impl
+    red_run:
+      date: '2026-12-04'
+      hash: af62f153d910c1d4
+      hash_now: af62f153d910c1d4
+    no_ac_reason: constraint/architectuur (DR4)
+  TEST43:
+    covers: []
+    where: 'backend/src/test/kotlin/nl/voorraad/traps/MoneyTrapTest.kt::trap: BigDecimal vergelijken met compareTo (2.0 == 2.00), niet equals'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: n/a
+    red_run:
+      date: '2026-12-04'
+      hash: af62f153d910c1d4
+      hash_now: af62f153d910c1d4
+    no_ac_reason: constraint/architectuur (trap)
+  TEST44:
+    covers: []
+    where: 'backend/src/test/kotlin/nl/voorraad/traps/MoneyTrapTest.kt::trap: productiecode gebruikt nooit new BigDecimal(double) of double/float voor geld'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: n/a
+    red_run:
+      date: '2026-12-04'
+      hash: af62f153d910c1d4
+      hash_now: af62f153d910c1d4
+    no_ac_reason: constraint/architectuur (trap)
+  TEST45:
+    covers: []
+    where: 'backend/src/test/kotlin/nl/voorraad/traps/MoneyTrapTest.kt::AS7: overflow bij qty x prijs geeft fout i.p.v. stil omslaan'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: n/a
+    red_run:
+      date: '2026-12-04'
+      hash: af62f153d910c1d4
+      hash_now: af62f153d910c1d4
+    no_ac_reason: constraint/architectuur (AS7)
+  TEST46:
+    covers: []
+    where: 'backend/src/test/kotlin/nl/voorraad/traps/TimeTrapTest.kt::AS13: 07:00 Amsterdam is 06:00 UTC in de winter en 05:00 UTC in de zomer'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: n/a
+    red_run:
+      date: '2026-12-04'
+      hash: 9f86517ea2392cce
+      hash_now: 9f86517ea2392cce
+    no_ac_reason: constraint/architectuur (AS13)
+  TEST47:
+    covers: []
+    where: 'backend/src/test/kotlin/nl/voorraad/traps/TimeTrapTest.kt::trap: Clock is een injecteerbare bean (tests zetten hem vast; nooit Instant.now() in domeincode)'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: n/a
+    red_run:
+      date: '2026-12-04'
+      hash: 9f86517ea2392cce
+      hash_now: 9f86517ea2392cce
+    no_ac_reason: constraint/architectuur (trap)
+  TEST48:
+    covers: []
+    where: 'backend/src/test/kotlin/nl/voorraad/traps/TimeTrapTest.kt::AS24: dagen tellen in kalenderdagen, ook over de DST-wissel (28 mrt -> 30 mrt = 2)'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: n/a
+    red_run:
+      date: '2026-12-04'
+      hash: 9f86517ea2392cce
+      hash_now: 9f86517ea2392cce
+    no_ac_reason: constraint/architectuur (AS24)
+  TEST49:
+    covers: []
+    where: 'backend/src/test/kotlin/nl/voorraad/traps/TimeTrapTest.kt::trap: ''vandaag'' van de praktijk: 23:30 UTC op 28 mrt = 29 mrt in Amsterdam (wintertijd)'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: n/a
+    red_run:
+      date: '2026-12-04'
+      hash: 9f86517ea2392cce
+      hash_now: 9f86517ea2392cce
+    no_ac_reason: constraint/architectuur (trap)
+  TEST50:
+    covers: []
+    where: 'backend/src/test/kotlin/nl/voorraad/traps/TimeTrapTest.kt::trap: zomertijd 25 okt: 22:30 UTC = 23:30 lokaal (zelfde dag), 23:00 UTC = 0:00 volgende dag'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: n/a
+    red_run:
+      date: '2026-12-04'
+      hash: 9f86517ea2392cce
+      hash_now: 9f86517ea2392cce
+    no_ac_reason: constraint/architectuur (trap)
+  TEST51:
+    covers: []
+    where: 'backend/src/test/kotlin/nl/voorraad/traps/TransactionTrapTest.kt::trap: @TenantTx rolt terug bij een checked exception (Spring-default doet dat niet)'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: n/a
+    red_run:
+      date: '2026-12-04'
+      hash: f9d79537ab9a54df
+      hash_now: f9d79537ab9a54df
+    no_ac_reason: constraint/architectuur (trap)
+  TEST52:
+    covers: []
+    where: 'backend/src/test/kotlin/nl/voorraad/web/ErrorHandlerTest.kt::status_map: unique-violation in de database -> 409, check-violation -> 422, niet 500'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: broken-impl
+    red_run:
+      date: '2026-12-04'
+      hash: 525eff4c4f528c0a
+      hash_now: 525eff4c4f528c0a
+    no_ac_reason: constraint/architectuur (status_map)
+  TEST53:
+    covers:
+    - AC8
+    where: 'backend/src/test/kotlin/nl/voorraad/web/ErrorHandlerTest.kt::AC8: onbekend veld -> 400 met veld en Nederlandse reden'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: n/a
+    red_run:
+      date: '2026-12-04'
+      hash: 525eff4c4f528c0a
+      hash_now: 525eff4c4f528c0a
+  TEST54:
+    covers:
+    - AC8
+    where: 'backend/src/test/kotlin/nl/voorraad/web/ErrorHandlerTest.kt::AC8: ontbrekend verplicht getal -> 400 met veld, nooit stil 0'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: n/a
+    red_run:
+      date: '2026-12-04'
+      hash: 525eff4c4f528c0a
+      hash_now: 525eff4c4f528c0a
+  TEST55:
+    covers: []
+    where: 'backend/src/test/kotlin/nl/voorraad/web/ErrorHandlerTest.kt::status_map: onverwachte fout -> 500 met correlation-id, geen stacktrace of interne tekst'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: n/a
+    red_run:
+      date: '2026-12-04'
+      hash: 525eff4c4f528c0a
+      hash_now: 525eff4c4f528c0a
+    no_ac_reason: constraint/architectuur (status_map)
+  TEST56:
+    covers:
+    - AC8
+    where: 'backend/src/test/kotlin/nl/voorraad/web/ErrorHandlerTest.kt::AC8: bean-validatie -> 400 met veld en reden'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: n/a
+    red_run:
+      date: '2026-12-04'
+      hash: 525eff4c4f528c0a
+      hash_now: 525eff4c4f528c0a
+  TEST57:
+    covers: []
+    where: 'backend/src/test/kotlin/nl/voorraad/web/ErrorHandlerTest.kt::status_map: niet gevonden -> 404'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: n/a
+    red_run:
+      date: '2026-12-04'
+      hash: 525eff4c4f528c0a
+      hash_now: 525eff4c4f528c0a
+    no_ac_reason: constraint/architectuur (status_map)
+  TEST58:
+    covers:
+    - AC9
+    where: 'backend/src/test/kotlin/nl/voorraad/web/LogHygieneTest.kt::AC9: fout-log bevat correlation-id maar geen e-mail, naam, token, bestandsnaam of request-body (canary bewijst dat de log gezien wordt)'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: broken-impl
+    red_run:
+      date: '2026-12-04'
+      hash: d3c2eb45d71b017e
+      hash_now: d3c2eb45d71b017e

@@ -185,8 +185,8 @@ acceptance:
   AC55: {of: T22, given: "regel met raw_description '<img src=x onerror=alert(1)>'", when: "S3 toont regel", then: "tekst letterlijk zichtbaar, geen script; CSP zonder unsafe-inline (TH11)", persona: P2, risk: high, technique: decision-table}
   AC56: {of: T22, given: "nieuw artikel 'doos 200 st', AI-voorstel 2", when: "P2 typt 5 doos", then: "live tekst '5 doos = 10 doos à 100'; Boeken disabled tot upp bevestigd", persona: P2, risk: high, technique: decision-table}
   AC57: {of: T22, given: "P2 en P1 op booked factuur", when: "S3 openen", then: "Terugdraaien alleen zichtbaar voor P1", persona: P2, risk: mid, technique: equivalence}
-  AC58: {of: T24, given: "compose met StubExtractor", when: "Playwright W1, W2, W6 (incl. MFA), W7, W10", then: "eindtoestanden zoals spec; axe 0 serious/critical op S2, S3, S4, S7, S8", persona: P2, risk: mid, technique: scenario}
-  AC59: {of: T25, given: "gebouwde image + compose", when: "scripts/smoke.sh", then: "readiness 200, login testaccount, upload voorbeeld-PDF -> needs_review < 120 s (stub), dashboard-placeholder 200", persona: P_sys, risk: mid, technique: scenario}
+  AC58: {of: T24, given: "compose met StubExtractor", when: "Playwright W1, W2, W6 (incl. MFA), W7, W10", then: "eindtoestanden zoals spec; axe 0 serious/critical op S2, S3, S4, S7, S8", persona: P2, risk: mid, technique: state-transition}
+  AC59: {of: T25, given: "gebouwde image + compose", when: "scripts/smoke.sh", then: "readiness 200, login testaccount, upload voorbeeld-PDF -> needs_review < 120 s (stub), dashboard-placeholder 200", persona: P_sys, risk: mid, technique: equivalence}
   AC60: {of: T1, given: "PR", when: "CI", then: "gitleaks block_any, SCA block_high, Trivy image block_critical, Semgrep block_high, trace-gate; elk high-risk check eigen stap (tenant, rolmatrix, domeinregels)", persona: P_sys, risk: high, technique: decision-table}
   AC61: {of: T2, given: "trace met bekende defecten (AC zonder test, T done met AC pending, test zonder covers)", when: "trace_check.py --strict", then: "elk defect gemeld; self-test vangt 100% van de ingebouwde fouten", persona: P_sys, risk: mid, technique: equivalence}
 

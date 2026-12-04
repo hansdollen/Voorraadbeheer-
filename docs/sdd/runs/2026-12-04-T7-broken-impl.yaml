@@ -1,0 +1,5 @@
+- {break: "venster +-2", red: 1, tests: ['AC16: code van vorige, huidige en volgende 30s-stap geaccept']}
+- {break: "MFA-poort uit", red: 1, tests: ['AC15: R1 zonder TOTP: na wachtwoord alleen mfa/setup + verif']}
+- {break: "secret onversleuteld", red: 2, tests: ['AC15: R1 zonder TOTP: na wachtwoord alleen mfa/setup + verif', 'AC16: secret staat als AES-GCM-ciphertext in de database en ']}
+- {break: "R1 hoeft geen MFA", red: 1, tests: ['AC15: R1 zonder TOTP: na wachtwoord alleen mfa/setup + verif']}
+- {break: "geen limiet op MFA", red: 1, tests: ['TH8: 5 foute MFA-codes -> 429 (zelfde limiet als wachtwoord)']}

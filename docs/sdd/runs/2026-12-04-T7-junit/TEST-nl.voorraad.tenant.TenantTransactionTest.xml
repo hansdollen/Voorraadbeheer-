@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="nl.voorraad.tenant.TenantTransactionTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-04T10:36:45.812Z" hostname="vm" time="0.629">
+  <properties/>
+  <testcase name="AC5: tenant-transactie zonder praktijk-context wordt geweigerd (geen stille 0 of lek)" classname="nl.voorraad.tenant.TenantTransactionTest" time="0.014"/>
+  <testcase name="AC5/TH6: systeemtransactie (expliciet gemarkeerd) ziet 0 tenant-rijen" classname="nl.voorraad.tenant.TenantTransactionTest" time="0.532"/>
+  <testcase name="TH6: geneste runAs met een andere praktijk wordt geweigerd; context is na afloop leeg" classname="nl.voorraad.tenant.TenantTransactionTest" time="0.004"/>
+  <testcase name="AC3: transactie onder praktijk A ziet alleen producten van A (RLS via SET LOCAL)" classname="nl.voorraad.tenant.TenantTransactionTest" time="0.052"/>
+  <system-out><![CDATA[{"@timestamp":"2026-12-04T10:36:45.814776683Z","log":{"level":"INFO","logger":"org.springframework.test.context.support.AnnotationConfigContextLoaderUtils"},"process":{"pid":13662,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Could not detect default configuration classes for test class [nl.voorraad.tenant.TenantTransactionTest]: TenantTransactionTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T10:36:45.815565976Z","log":{"level":"INFO","logger":"org.springframework.test.context.support.AnnotationConfigContextLoaderUtils"},"process":{"pid":13662,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Could not detect default configuration classes for test class [nl.voorraad.support.SpringIT]: SpringIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T10:36:45.828330986Z","log":{"level":"INFO","logger":"org.springframework.boot.test.context.SpringBootTestContextBootstrapper"},"process":{"pid":13662,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Found @SpringBootConfiguration nl.voorraad.VoorraadApplication for test class nl.voorraad.tenant.TenantTransactionTest","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

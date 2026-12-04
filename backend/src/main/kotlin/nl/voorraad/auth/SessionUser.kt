@@ -13,6 +13,7 @@ data class SessionUser(
     val role: String,
     val mfaPending: Boolean,
     val authenticatedAt: Instant,
+    val mfaSetupRequired: Boolean = false,
 ) : Serializable
 
 class SessionAuthentication(val user: SessionUser) :

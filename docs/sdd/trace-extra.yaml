@@ -23,5 +23,6 @@ broken_impl:
   - {date: 2026-12-04, phase: P1, source: docs/sdd/runs/2026-12-04-P1-broken-impl.yaml, summary: "7 opzettelijke breuken (raw @Transactional, set_config weg, tenant-guard uit, HALF_EVEN, onbekende velden, MDC weg, 23505->500): elk minstens 1 test rood"}
   - {date: 2026-12-04, break: "invoice_sha_uq niet uniek", red: ["AC2: zelfde sha256 twee keer -> unique violation"], log: docs/sdd/runs/2026-12-04-broken-impl-AC2.log}
   - {date: 2026-12-04, phase: P2, source: docs/sdd/runs/2026-12-04-T6-broken-impl.yaml, summary: "9 breuken T6 (limiet, blokkade, sessiegrenzen, CSRF, deactivatie, argon2, gelekt, lengte): elk rood"}
+  - {date: 2026-12-04, phase: P2, source: docs/sdd/runs/2026-12-04-T7-broken-impl.yaml, summary: "5 breuken T7 (venster, MFA-poort, versleuteling, limiet, R1-plicht): elk rood"}
 accepted_changes:
   backend/src/test/kotlin/nl/voorraad/tenant/TenantArchitectureTest.kt: {hash: d219a94faeb5b704, deviation: DV7}

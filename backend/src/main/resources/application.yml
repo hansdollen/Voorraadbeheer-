@@ -43,3 +43,7 @@ management:
     health:
       probes:
         enabled: true
+
+voorraad:
+  breached-passwords: ${VOORRAAD_BREACHED_PASSWORDS:hibp}
+  totp-key: ${VOORRAAD_TOTP_KEY}

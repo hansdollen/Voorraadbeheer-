@@ -45,7 +45,12 @@ class AuthService(
         }
         limiter.succeeded(key)
         TenantContext.runAs(match.practiceId) { users.touchLogin(match.id) }
-        return SessionUser(match.id, match.practiceId, match.role, mfaPending = match.role == "R1" || match.totp, authenticatedAt = clock.instant())
+        return SessionUser(
+            match.id, match.practiceId, match.role,
+            mfaPending = match.role == "R1" || match.totp,
+            authenticatedAt = clock.instant(),
+            mfaSetupRequired = match.role == "R1" && !match.totp,
+        )
     }
 }
 

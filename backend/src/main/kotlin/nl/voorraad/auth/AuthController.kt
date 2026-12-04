@@ -35,7 +35,7 @@ class AuthController(private val auth: AuthService) {
     fun login(@Valid @RequestBody body: LoginRequest, req: HttpServletRequest, res: HttpServletResponse): LoginResponse {
         val user = auth.login(body.email, body.password, req.remoteAddr)
         signIn(user, req, res)
-        return LoginResponse(mfaRequired = user.mfaPending, mfaSetupRequired = false)
+        return LoginResponse(mfaRequired = user.mfaPending, mfaSetupRequired = user.mfaSetupRequired)
     }
 
     @PostMapping("/logout")

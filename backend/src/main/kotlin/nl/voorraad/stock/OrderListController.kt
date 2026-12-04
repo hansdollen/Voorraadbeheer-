@@ -6,6 +6,10 @@ import nl.voorraad.common.ApiException
 import nl.voorraad.common.PracticeTime
 import nl.voorraad.tenant.TenantContext
 import nl.voorraad.tenant.TenantTx
+import io.swagger.v3.oas.annotations.Operation
+import io.swagger.v3.oas.annotations.media.Content
+import io.swagger.v3.oas.annotations.media.Schema
+import io.swagger.v3.oas.annotations.responses.ApiResponse
 import org.springframework.http.HttpHeaders
 import org.springframework.http.HttpStatus
 import org.springframework.http.MediaType
@@ -131,6 +135,10 @@ object OrderCsv {
 @RestController
 class OrderListController(private val service: OrderListService) {
     @GetMapping("/api/order-list")
+    @Operation(
+        summary = "Bestellijst (A23)",
+        responses = [ApiResponse(responseCode = "200", content = [Content(mediaType = "application/json", schema = Schema(implementation = OrderList::class)), Content(mediaType = "text/csv")])],
+    )
     fun list(@RequestParam(required = false) format: String?): ResponseEntity<Any> {
         if (format != null && format != "csv" && format != "json") throw ApiException(HttpStatus.BAD_REQUEST, "validatie", "Onbekend formaat", "format")
         val list = service.list()

@@ -65,6 +65,18 @@ describe('S5 tellen', () => {
     expect(el.querySelector<HTMLInputElement>('#tel-h')!.placeholder).toBe('8,5');
   });
 
+  it('AC122: dubbel klikken op Opslaan stuurt één verzoek', async () => {
+    const { f, el } = await open();
+    type(el, '#tel-h', '3');
+    const b = btn(el, 'Opslaan')!;
+    b.click(); b.click();
+    const r = http.expectOne('/api/stock-counts');
+    r.flush([{ countId: 'c1', productId: 'h', countedQty: '3.000', countedOn: '2026-12-04', expectedBefore: '10.000', expectedAfter: '3.000', correction: '-7.000', status: 'ok' }]);
+    await settle(f);
+    http.expectOne('/api/dashboard/stock').flush(dash());
+    await settle(f);
+  });
+
   it('AC122: één telling is enkelvoud; datum alleen mee als aangepast', async () => {
     const { f, el } = await open();
     type(el, '#tel-h', '3'); type(el, '#tel-datum', '2026-11-30');

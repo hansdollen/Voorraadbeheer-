@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="nl.voorraad.stock.ConsumptionTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-04T21:41:33.987Z" hostname="vm" time="0.006">
+  <properties/>
+  <testcase name="AC71: 1 ontvangst of 2 op dezelfde dag -&gt; insufficient_data; precies 365 dagen terug telt mee, 366 niet" classname="nl.voorraad.stock.ConsumptionTest" time="0.001"/>
+  <testcase name="AC70: volgorde override &gt; tellingen &gt; ontvangsten &gt; insufficient_data, met datapunten en venster" classname="nl.voorraad.stock.ConsumptionTest" time="0.001"/>
+  <testcase name="AC69: zonder telling is het anker 0 op de dag vóór de eerste ontvangst; verbruik wordt afgetrokken, nooit onder 0" classname="nl.voorraad.stock.ConsumptionTest" time="0.001"/>
+  <testcase name="AC73: DR8-voorbeeld (20/61 = 0,3279); merge_factor telt mee; teruggedraaide ontvangst en creditnota niet" classname="nl.voorraad.stock.ConsumptionTest" time="0.001"/>
+  <testcase name="AC72: telling-methode (oud + ontvangsten - nieuw)/dagen; negatief valt terug op ontvangsten met markering; merge-telling telt niet" classname="nl.voorraad.stock.ConsumptionTest" time="0.001"/>
+  <testcase name="AC68: ontvangst op de telldag zit in de telling (8 op 10 mrt); factuur van 11 mrt komt erbij (13)" classname="nl.voorraad.stock.ConsumptionTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -112,7 +112,7 @@ tasks:
   T32: {feature: F11, title: "A15/A16 meldingen ack/snooze", status: done, batch: B2}
   T33: {feature: F12, title: "A23 bestellijst + CSV", status: done, batch: B2}
   T34: {feature: F9,  title: "Frontend S1 dashboard + bijstellen-paneel", status: done, batch: B2}
-  T35: {feature: F10, title: "Frontend S5, S6, S9, S4-samenvoegen", status: todo, batch: B2}
+  T35: {feature: F10, title: "Frontend S5, S6, S9, S4-samenvoegen", status: done, batch: B2}
   T36: {feature: F13, title: "Perf (k6), security-suite, observability-bestanden, smoke staging, G4-pakket", status: todo, batch: B2}
 
 # ---------------- ACCEPTANCE B1 ----------------

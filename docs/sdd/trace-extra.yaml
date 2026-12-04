@@ -13,6 +13,15 @@ red_run:
   backend/src/test/kotlin/nl/voorraad/stock/OrderListTest.kt: {date: 2026-12-04, hash: ac71c0fb2161bff1, result: '4/4 rood: route A23 had geen handler (404)', log: docs/sdd/runs/2026-12-04-red-T33.xml}
   frontend/src/app/stock/stock-model.spec.ts: {date: 2026-12-04, hash: 172d7ab701e1bd02, result: '7/7 rood: skelet T34', log: docs/sdd/runs/2026-12-04-red-T34}
   frontend/src/app/stock/dashboard.page.spec.ts: {date: 2026-12-04, hash: 74d5b5c5f36f7fb8, result: '11/11 rood: skelet T34', log: docs/sdd/runs/2026-12-04-red-T34}
+  frontend/src/app/alerts/alert-model.spec.ts: {date: 2026-12-04, hash: 9deb151d9934b439, result: '5/5 rood: skelet T35', log: docs/sdd/runs/2026-12-04-red-T35/TEST-frontend.xml}
+  frontend/src/app/alerts/alerts.page.spec.ts: {date: 2026-12-04, hash: 19ac63d4c8228c4e, result: '6/6 rood: skelet T35', log: docs/sdd/runs/2026-12-04-red-T35/TEST-frontend.xml}
+  frontend/src/app/stock/count-model.spec.ts: {date: 2026-12-04, hash: ffd234e7169d276b, result: '5/5 rood: skelet T35', log: docs/sdd/runs/2026-12-04-red-T35/TEST-frontend.xml}
+  frontend/src/app/stock/count.page.spec.ts: {date: 2026-12-04, hash: 89b84ed29d7d35d6, result: '6/6 rood: skelet T35', log: docs/sdd/runs/2026-12-04-red-T35/TEST-frontend.xml}
+  frontend/src/app/stock/order-model.spec.ts: {date: 2026-12-04, hash: 44e360680d958368, result: 'rood: skelet T35', log: docs/sdd/runs/2026-12-04-red-T35/TEST-frontend-s9.xml}
+  frontend/src/app/stock/order-list.page.spec.ts: {date: 2026-12-04, hash: ef4f36c683758d1a, result: 'rood: skelet T35', log: docs/sdd/runs/2026-12-04-red-T35/TEST-frontend-s9.xml}
+  frontend/src/app/products/merge-model.spec.ts: {date: 2026-12-04, hash: 3f1bdde2e3846c43, result: '2/2 rood: skelet T35', log: docs/sdd/runs/2026-12-04-red-T35/TEST-frontend-s4.xml}
+  frontend/src/app/products/merge.section.spec.ts: {date: 2026-12-04, hash: 0a9701b59b365b22, result: '5/5 rood: skelet T35', log: docs/sdd/runs/2026-12-04-red-T35/TEST-frontend-s4.xml}
+  frontend/src/app/app.routes.spec.ts: {date: 2026-12-04, hash: 0f35dc3898fe9df0, result: 'geen rode run: routes en navigatie waren al aangepast toen de test werd geschreven (DV44); vervangend bewijs: breuken Meldingen-link weg', log: docs/sdd/runs/2026-12-04-T35-broken-impl.yaml}
   backend/src/test/kotlin/nl/voorraad/stock/AlertSyncTest.kt: {date: 2026-12-04, hash: cc82108e01ff71fa, result: 'geen rode run: syncAlerts stond al in EstimateService toen de test werd geschreven (DV40); vervangend bewijs: breuken in broken-impl T31'}
   backend/src/test/kotlin/nl/voorraad/stock/DashboardTest.kt: {date: 2026-12-04, hash: 8dae01aa1f9f029c, result: 'geen rode run vóór de tests bestonden: implementatie en tests in één stap geschreven (DV37); vervangend bewijs: 14 breuken, 2 daarvan overleefden eerst, daarna aangescherpt', log: docs/sdd/runs/2026-12-04-T28-broken-impl.yaml}
   frontend/e2e/01-w6-uitnodigen.spec.ts: {date: 2026-12-04, hash: 40a3fc3e29c694b0, result: 'rood tegen kapotte omgeving (zonder nep-AI, mail-sink en sessiebestanden); zie DV31 — geen rode run vóór implementatie, de E2E toetst bestaande T20-T23', log: docs/sdd/runs/2026-12-04-red-T24}
@@ -115,6 +124,7 @@ broken_impl:
   - {date: 2026-12-04, phase: P6, source: docs/sdd/runs/2026-12-04-T32-broken-impl.yaml, summary: "19 breuken A15/A16 (standaardfilter, statusvalidatie, volgorde, all, ack vanuit snoozed/resolved, opnieuw bevestigen, acknowledged_at, audit-actie, snooze-grenzen 0/1/30/31, tijdzone, wissen van acknowledged_at, opgeslagen datum, ontbrekende datum, audit-inhoud): alle gevangen; 1 overleefde eerst (resolved -> DB-CHECK gaf dezelfde 422) en is aangescherpt met een assert op de melding"}
   - {date: 2026-12-04, phase: P6, source: docs/sdd/runs/2026-12-04-T33-broken-impl.yaml, summary: "26 breuken A23 (statusselectie, gearchiveerd/niet gevolgd, leverancier van laatste niet-teruggedraaide ontvangst, artikelkeuze op sku, verpakkingen, regeltotaal en afronding, subtotaal, totaal, groepsvolgorde, meldingstatus, CSV: BOM, scheiding, = + - @ , aanhalen, decimaalteken, bestandsnaam, formaatvalidatie): alle gevangen; 1 gelijkwaardige mutant; 2 overleefden eerst (leverancier van eerste ontvangst, CSV-tekens/bestandsnaam door verkeerd ankerpatroon) en zijn aangescherpt of opnieuw gedraaid"}
   - {date: 2026-12-04, phase: P6, source: docs/sdd/runs/2026-12-04-T34-broken-impl.yaml, summary: "28 breuken frontend S1 (datum/reden/trim-grenzen, focusval, Esc en focusherstel, versie bij PATCH, wissen = null, 409-herlaad, afronding half-up, grens 10.000/dag, sortering en aria-sort, tegelfilter, categoriefilter en -volgorde, herlaad na opslaan, labels): 27 gevangen, 1 niet muteerbaar (type-guard); 4 overleefden eerst (reden 201, dubbel indienen, grens 10.000/dag, categorievolgorde) en zijn met nieuwe tests gevangen (DV43)"}
+  - {date: 2026-12-04, phase: P6, source: docs/sdd/runs/2026-12-04-T35-broken-impl.yaml, summary: "53 breuken frontend S6/S5/S9/S4 (meldingen, tellen, bestellijst en CSV, samenvoegen, focusval, nav): 49 gevangen, 1 compileerfout (niet geteld), 3 gelijkwaardig/niet apart; 9 overleefden eerst (dubbel opslaan, CSV-decimalen, totaal zonder prijzen, vaste factor, ander doel, dialoog sluit, dubbel voorbeeld, fix-anker, verbruikregel) en zijn met tests gevangen (DV44)"}
   - {date: 2026-12-04, phase: P5, source: docs/sdd/runs/2026-12-04-eindpoort-broken-impl.yaml, summary: "1 breuk AC4 (404 -> 403 op alle id-endpoints): gevangen; RLS-breuken staan al in T4"}
 accepted_changes:
   backend/src/test/kotlin/nl/voorraad/security/SpaServingTest.kt: {hash: 34a26d63fc11767a, deviation: DV32}
@@ -151,3 +161,8 @@ accepted_changes:
   backend/src/test/kotlin/nl/voorraad/stock/OrderListTest.kt: {hash: 1ad6a77150596e22, deviation: DV42}
   frontend/src/app/stock/dashboard.page.spec.ts: {hash: 8db64af09ba13f65, deviation: DV43}
   frontend/src/app/stock/stock-model.spec.ts: {hash: f444fb691935e993, deviation: DV43}
+  frontend/src/app/alerts/alerts.page.spec.ts: {hash: 19ac63d4c8228c4e, deviation: DV44}
+  frontend/src/app/stock/count.page.spec.ts: {hash: 89b84ed29d7d35d6, deviation: DV44}
+  frontend/src/app/stock/order-list.page.spec.ts: {hash: ef4f36c683758d1a, deviation: DV44}
+  frontend/src/app/stock/order-model.spec.ts: {hash: 44e360680d958368, deviation: DV44}
+  frontend/src/app/products/merge.section.spec.ts: {hash: 0a9701b59b365b22, deviation: DV44}

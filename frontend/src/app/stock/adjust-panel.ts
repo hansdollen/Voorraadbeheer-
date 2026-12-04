@@ -5,6 +5,7 @@ import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import type { components } from '../api/schema';
 import { errorMessage } from '../api/http-errors';
+import { trapFocus } from '../shared/focus-trap';
 import { formatDecimalNl } from '../shared/money';
 import { DashItem, parseCount, parseDelta, parseWeeklyUsage, weeklyUsage } from './stock-model';
 
@@ -15,7 +16,6 @@ type Tab = 'telling' | 'correctie' | 'verbruik' | 'instellingen';
 const TABS: { id: Tab; label: string }[] = [
   { id: 'telling', label: 'Telling' }, { id: 'correctie', label: 'Correctie' }, { id: 'verbruik', label: 'Verbruik' }, { id: 'instellingen', label: 'Instellingen' },
 ];
-const FOCUSABLE = 'button, input, a[href], select, textarea';
 
 function todayIso(): string {
   const d = new Date();
@@ -114,14 +114,7 @@ export class AdjustPanel implements AfterViewInit {
   /** Tab houdt de focus binnen het paneel (WCAG 2.4.3); Esc sluit. */
   onKey(e: KeyboardEvent): void {
     if (e.key === 'Escape') { e.stopPropagation(); this.closed.emit(); return; }
-    if (e.key !== 'Tab') return;
-    const nodes = [...(this.host.nativeElement.querySelector('[role=dialog]')?.querySelectorAll<HTMLElement>(FOCUSABLE) ?? [])];
-    if (nodes.length === 0) return;
-    const first = nodes[0]!;
-    const last = nodes[nodes.length - 1]!;
-    const active = document.activeElement;
-    if (e.shiftKey && (active === first || !nodes.includes(active as HTMLElement))) { e.preventDefault(); last.focus(); }
-    else if (!e.shiftKey && (active === last || !nodes.includes(active as HTMLElement))) { e.preventDefault(); first.focus(); }
+    trapFocus(e, this.host.nativeElement.querySelector('[role=dialog]'));
   }
 
   private fail(message: string, field: '' | 'telling' | 'delta' | 'reason' | 'usage' = ''): void {

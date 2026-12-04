@@ -363,6 +363,7 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
+    /** Bestellijst (A23) */
     get: operations['list_6'];
     put?: never;
     post?: never;
@@ -931,6 +932,54 @@ export interface components {
       categoryId?: string | null;
       name?: string | null;
       stockUnit?: string | null;
+    };
+    OrderArticle: {
+      /** Format: uuid */
+      id: string;
+      orderUnit: string;
+      /** Format: int32 */
+      packs: number;
+      sku?: string | null;
+      /** Format: decimal */
+      unitsPerPack: string;
+    };
+    OrderGroup: {
+      items: components['schemas']['OrderItem'][];
+      /** Format: int64 */
+      subtotalCents?: number | null;
+      /** Format: uuid */
+      supplierId?: string | null;
+      supplierName?: string | null;
+    };
+    OrderItem: {
+      /** Format: uuid */
+      alertId?: string | null;
+      alertStatus?: string | null;
+      article?: components['schemas']['OrderArticle'] | null;
+      /** Format: decimal */
+      dailyUsage?: string | null;
+      /** Format: decimal */
+      expectedQty: string;
+      /** Format: int64 */
+      lastUnitPriceCents?: number | null;
+      /** Format: int64 */
+      lineTotalCents?: number | null;
+      name: string;
+      /** Format: uuid */
+      productId: string;
+      /** Format: decimal */
+      reorderPoint?: string | null;
+      status: string;
+      /** Format: int32 */
+      suggestedUnits: number;
+      unit: string;
+    };
+    OrderList: {
+      /** Format: date */
+      generatedOn: string;
+      groups: components['schemas']['OrderGroup'][];
+      /** Format: int64 */
+      totalCents: number;
     };
     ProductHistory: {
       counts: components['schemas']['CountView'][];
@@ -1736,7 +1785,8 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
-          '*/*': Record<string, never>;
+          'application/json': components['schemas']['OrderList'];
+          'text/csv': unknown;
         };
       };
     };

@@ -1,13 +1,15 @@
 // implements: [S4, A8, A9, A25, AC51, AS29, ux.error_ux.P2, ux.a11y, T23] — productdetail: bewerken, eenheid vast na bewegingen, artikelen met per verpakking
 import { Component, OnInit, computed, inject, input, signal } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import type { components } from '../api/schema';
 import { errorMessage } from '../api/http-errors';
 import { diffProduct, ProductDraft } from '../admin/admin-model';
 import { parseDecimal } from '../shared/decimal-input';
 import { formatDecimalNl } from '../shared/money';
+import { AuthService } from '../auth/auth.service';
+import { MergeSection } from './merge.section';
 
 type S = components['schemas'];
 type ProductView = S['ProductView'];
@@ -18,7 +20,7 @@ const UPP_ERROR = 'Vul een getal in tussen 0 en 10.000';
 
 @Component({
   selector: 'app-product',
-  imports: [RouterLink],
+  imports: [RouterLink, MergeSection],
   template: `
     <main class="product">
       <p><a routerLink="/producten">← Producten</a></p>
@@ -89,12 +91,18 @@ const UPP_ERROR = 'Vul een getal in tussen 0 en 10.000';
             </table>
           }
         </section>
+
+        @if (auth.isOwner()) {
+          <app-merge [productId]="p.id" [name]="p.name" [unit]="p.stockUnit" (merged)="onMerged($event)" />
+        }
       }
     </main>
   `,
 })
 export class ProductPage implements OnInit {
   private readonly http = inject(HttpClient);
+  private readonly router = inject(Router);
+  readonly auth = inject(AuthService);
   readonly id = input.required<string>();
   readonly product = signal<ProductView | null>(null);
   readonly categories = signal<CategoryView[]>([]);
@@ -130,6 +138,13 @@ export class ProductPage implements OnInit {
       if (!this.hasProduct()) this.loadError.set(msg(e));
       else this.articleError.set(msg(e));
     }
+  }
+
+  /** Na samenvoegen bestaat dit product niet meer als actief product: naar het doelproduct. */
+  async onMerged(r: components['schemas']['MergeResult']): Promise<void> {
+    await this.router.navigate(['/producten', r.productId]);
+    await this.load();
+    this.notice.set(`Samengevoegd: ${r.articlesMoved} ${r.articlesMoved === 1 ? 'artikel' : 'artikelen'} verhuisd, ${r.alertsResolved} ${r.alertsResolved === 1 ? 'melding' : 'meldingen'} gesloten`);
   }
 
   private applyProduct(p: ProductView): void {

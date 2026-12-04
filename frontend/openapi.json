@@ -843,6 +843,130 @@
         },
         "type" : "object"
       },
+      "OrderArticle" : {
+        "properties" : {
+          "id" : {
+            "format" : "uuid",
+            "type" : "string"
+          },
+          "orderUnit" : {
+            "type" : "string"
+          },
+          "packs" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "sku" : {
+            "type" : [ "string", "null" ]
+          },
+          "unitsPerPack" : {
+            "type" : "string",
+            "format" : "decimal"
+          }
+        },
+        "required" : [ "id", "orderUnit", "packs", "unitsPerPack" ],
+        "type" : "object"
+      },
+      "OrderGroup" : {
+        "properties" : {
+          "items" : {
+            "items" : {
+              "$ref" : "#/components/schemas/OrderItem"
+            },
+            "type" : "array"
+          },
+          "subtotalCents" : {
+            "format" : "int64",
+            "type" : [ "integer", "null" ]
+          },
+          "supplierId" : {
+            "format" : "uuid",
+            "type" : [ "string", "null" ]
+          },
+          "supplierName" : {
+            "type" : [ "string", "null" ]
+          }
+        },
+        "required" : [ "items" ],
+        "type" : "object"
+      },
+      "OrderItem" : {
+        "properties" : {
+          "alertId" : {
+            "format" : "uuid",
+            "type" : [ "string", "null" ]
+          },
+          "alertStatus" : {
+            "type" : [ "string", "null" ]
+          },
+          "article" : {
+            "oneOf" : [ {
+              "$ref" : "#/components/schemas/OrderArticle"
+            }, {
+              "type" : "null"
+            } ]
+          },
+          "dailyUsage" : {
+            "type" : [ "string", "null" ],
+            "format" : "decimal"
+          },
+          "expectedQty" : {
+            "type" : "string",
+            "format" : "decimal"
+          },
+          "lastUnitPriceCents" : {
+            "format" : "int64",
+            "type" : [ "integer", "null" ]
+          },
+          "lineTotalCents" : {
+            "format" : "int64",
+            "type" : [ "integer", "null" ]
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "productId" : {
+            "format" : "uuid",
+            "type" : "string"
+          },
+          "reorderPoint" : {
+            "type" : [ "string", "null" ],
+            "format" : "decimal"
+          },
+          "status" : {
+            "type" : "string"
+          },
+          "suggestedUnits" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "unit" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "expectedQty", "name", "productId", "status", "suggestedUnits", "unit" ],
+        "type" : "object"
+      },
+      "OrderList" : {
+        "properties" : {
+          "generatedOn" : {
+            "format" : "date",
+            "type" : "string"
+          },
+          "groups" : {
+            "items" : {
+              "$ref" : "#/components/schemas/OrderGroup"
+            },
+            "type" : "array"
+          },
+          "totalCents" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        },
+        "required" : [ "generatedOn", "groups", "totalCents" ],
+        "type" : "object"
+      },
       "ProductHistory" : {
         "properties" : {
           "counts" : {
@@ -2113,15 +2237,17 @@
         "responses" : {
           "200" : {
             "content" : {
-              "*/*" : {
+              "application/json" : {
                 "schema" : {
-                  "type" : "object"
+                  "$ref" : "#/components/schemas/OrderList"
                 }
-              }
+              },
+              "text/csv" : { }
             },
             "description" : "OK"
           }
         },
+        "summary" : "Bestellijst (A23)",
         "tags" : [ "order-list-controller" ]
       }
     },

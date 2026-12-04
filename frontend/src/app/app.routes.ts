@@ -14,10 +14,9 @@ export const routes: Routes = [
   { path: 'producten/:id', title: 'Product · Voorraad', canActivate: [authGuard], loadComponent: () => import('./products/product.page').then((m) => m.ProductPage) },
   { path: 'instellingen', title: 'Instellingen · Voorraad', canActivate: [authGuard], loadComponent: () => import('./admin/settings.page').then((m) => m.SettingsPage) },
   { path: 'voorraad', title: 'Voorraad · Voorraad', canActivate: [authGuard], loadComponent: () => import('./stock/dashboard.page').then((m) => m.DashboardPage) },
-  // S9, S6, S5 volgen in T35; tot dan een tijdelijke pagina
-  { path: 'bestellijst', title: 'Bestellijst · Voorraad', canActivate: [authGuard], loadComponent: () => import('./stock/soon.page').then((m) => m.SoonPage) },
-  { path: 'meldingen', title: 'Meldingen · Voorraad', canActivate: [authGuard], loadComponent: () => import('./stock/soon.page').then((m) => m.SoonPage) },
-  { path: 'tellen', title: 'Tellen · Voorraad', canActivate: [authGuard], loadComponent: () => import('./stock/soon.page').then((m) => m.SoonPage) },
+  { path: 'bestellijst', title: 'Bestellijst · Voorraad', canActivate: [authGuard], loadComponent: () => import('./stock/order-list.page').then((m) => m.OrderListPage) },
+  { path: 'meldingen', title: 'Meldingen · Voorraad', canActivate: [authGuard], loadComponent: () => import('./alerts/alerts.page').then((m) => m.AlertsPage) },
+  { path: 'tellen', title: 'Tellen · Voorraad', canActivate: [authGuard], loadComponent: () => import('./stock/count.page').then((m) => m.CountPage) },
   { path: '', pathMatch: 'full', redirectTo: 'voorraad' },
   { path: '**', redirectTo: '' },
 ];

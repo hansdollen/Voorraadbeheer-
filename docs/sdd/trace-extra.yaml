@@ -1,0 +1,8 @@
+# implements: [T2] — handmatige feiten voor de trace (trace.md 'Manual facts'), toegepast door tools/trace_gen/post.py
+red_run:
+  backend/src/test/kotlin/nl/voorraad/db/MigrationTest.kt: {date: 2026-12-04, hash: 8fdae66c3f505552, result: '21/21 rood: relation does not exist (geen migraties)', log: docs/sdd/runs/2026-12-04-red-T3T4.log}
+  backend/src/test/kotlin/nl/voorraad/tenant/RlsTest.kt: {date: 2026-12-04, hash: cefffdf5eda02495, result: '21/21 rood: relation does not exist (geen migraties)', log: docs/sdd/runs/2026-12-04-red-T3T4.log}
+deferred:
+  F8: {batch: B2, reason: 'DV2 akkoord Hans 2026-12-04'}
+broken_impl:
+  - {date: 2026-12-04, break: "V6 zonder RLS op invoice + V5 trigger alleen op DELETE", red: ["AC1 stock_movement append-only", "AC3 alleen eigen praktijk", "AC3 zonder context 0 rijen", "TH1 RLS-coverage"], log: docs/sdd/runs/2026-12-04-broken-impl-T3T4.log}

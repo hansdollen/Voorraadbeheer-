@@ -1,5 +1,7 @@
 # implements: [T2] — handmatige feiten voor de trace (trace.md 'Manual facts'), toegepast door tools/trace_gen/post.py
 red_run:
+  backend/src/test/kotlin/nl/voorraad/extraction/ExtractionJobTest.kt: {date: 2026-12-04, hash: 06aab875d5f87d66, result: '9/9 rood: SumCheck en ExtractionJob TODO', log: docs/sdd/runs/2026-12-04-red-T14}
+  backend/src/test/kotlin/nl/voorraad/invoice/SumCheckTest.kt: {date: 2026-12-04, hash: 666cd1dd5fa00774, result: '9/9 rood: SumCheck en ExtractionJob TODO', log: docs/sdd/runs/2026-12-04-red-T14}
   backend/src/test/kotlin/nl/voorraad/extraction/ImageNormalizerTest.kt: {date: 2026-12-04, hash: 2f4fefba0d70aa60, result: '15/15 rood: adapter, validator en normalizer TODO', log: docs/sdd/runs/2026-12-04-red-T13}
   backend/src/test/kotlin/nl/voorraad/extraction/ExtractionValidatorTest.kt: {date: 2026-12-04, hash: 8b82c07702b9f768, result: '15/15 rood: adapter, validator en normalizer TODO', log: docs/sdd/runs/2026-12-04-red-T13}
   backend/src/test/kotlin/nl/voorraad/extraction/ClaudeExtractorContractTest.kt: {date: 2026-12-04, hash: b9f3345226f209d9, result: '15/15 rood: adapter, validator en normalizer TODO', log: docs/sdd/runs/2026-12-04-red-T13}

@@ -11,7 +11,7 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    get: operations['list_5'];
+    get: operations['list_6'];
     put?: never;
     post?: never;
     delete?: never;
@@ -315,7 +315,7 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    get?: never;
+    get: operations['one'];
     put?: never;
     post?: never;
     delete?: never;
@@ -333,6 +333,22 @@ export interface paths {
     };
     get: operations['get'];
     put: operations['put'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/supplier-articles': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['list_5'];
+    put?: never;
     post?: never;
     delete?: never;
     options?: never;
@@ -690,6 +706,7 @@ export interface components {
       productId: string;
       /** Format: uuid */
       supplierId: string;
+      supplierName?: string | null;
       supplierSku?: string | null;
       /** Format: decimal */
       unitsPerPack: string;
@@ -736,7 +753,7 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
-  list_5: {
+  list_6: {
     parameters: {
       query?: {
         page?: number;
@@ -1259,6 +1276,28 @@ export interface operations {
       };
     };
   };
+  one: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['ProductView'];
+        };
+      };
+    };
+  };
   update_3: {
     parameters: {
       query?: never;
@@ -1325,6 +1364,28 @@ export interface operations {
         };
         content: {
           '*/*': components['schemas']['SettingsView'];
+        };
+      };
+    };
+  };
+  list_5: {
+    parameters: {
+      query: {
+        productId: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['SupplierArticleView'][];
         };
       };
     };

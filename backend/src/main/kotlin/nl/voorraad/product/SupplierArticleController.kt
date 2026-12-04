@@ -24,6 +24,8 @@ import java.util.UUID
 data class SupplierArticleView(
     val id: UUID, val supplierId: UUID, val supplierSku: String?, val normalizedDescription: String, val orderUnit: String,
     val unitsPerPack: BigDecimal, val productId: UUID, val confirmedCount: Int,
+    /** S4 (T23): voor de artikelentabel per product. */
+    val supplierName: String? = null,
 )
 
 private const val UPP_MESSAGE = "Aantal per verpakking moet tussen 0 en 10.000 liggen"
@@ -59,6 +61,21 @@ class SupplierArticleService(private val jdbc: JdbcTemplate, private val audit: 
         return find(id, lock = false)!!
     }
 
+    /** S4 (T23, DV26): geleerde artikelen van één product, alleen eigen praktijk. */
+    @TenantTx(readOnly = true)
+    fun forProduct(productId: UUID): List<SupplierArticleView> = jdbc.query(
+        "SELECT a.*, s.name AS supplier_name FROM supplier_article a JOIN supplier s ON s.id = a.supplier_id AND s.practice_id = a.practice_id " +
+            "WHERE a.product_id = ? AND a.practice_id = ? ORDER BY s.name, a.normalized_description",
+        { rs, _ -> rs.article(rs.getString("supplier_name")) },
+        productId, TenantContext.current(),
+    )
+
+    private fun java.sql.ResultSet.article(supplierName: String?) = SupplierArticleView(
+        getObject("id", UUID::class.java), getObject("supplier_id", UUID::class.java), getString("supplier_sku"),
+        getString("normalized_description"), getString("order_unit"), getBigDecimal("units_per_pack"),
+        getObject("product_id", UUID::class.java), getInt("confirmed_count"), supplierName,
+    )
+
     private fun find(id: UUID, lock: Boolean): SupplierArticleView? = jdbc.query(
         "SELECT * FROM supplier_article WHERE id = ? AND practice_id = ?" + if (lock) " FOR UPDATE" else "",
         { rs, _ ->
@@ -74,6 +91,9 @@ class SupplierArticleService(private val jdbc: JdbcTemplate, private val audit: 
 
 @RestController
 class SupplierArticleController(private val articles: SupplierArticleService) {
+    @org.springframework.web.bind.annotation.GetMapping("/api/supplier-articles")
+    fun list(@org.springframework.web.bind.annotation.RequestParam productId: UUID): List<SupplierArticleView> = articles.forProduct(productId)
+
     @PatchMapping("/api/supplier-articles/{id}")
     fun update(@PathVariable id: UUID, @RequestBody body: JsonNode): SupplierArticleView = articles.update(currentSessionUser().userId, id, body)
 }

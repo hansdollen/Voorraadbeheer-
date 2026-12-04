@@ -1,0 +1,6 @@
+export function validateSettings(_v: { lead: string; safety: string; time: string }): { ok: true; value: { defaultLeadTimeDays: number; defaultSafetyDays: number; notifyTime: string } } | { ok: false; errors: Record<string, string> } { return { ok: false, errors: {} }; }
+export function parseAliases(_t: string): { ok: true; value: string[] } | { ok: false; error: string } { return { ok: false, error: 'TODO' }; }
+export function validateInvite(_v: { name: string; email: string; role: string }): { ok: true; value: { name: string; email: string; role: string } } | { ok: false; errors: Record<string, string> } { return { ok: false, errors: {} }; }
+export interface ProductOriginal { id: string; name: string; categoryId: string; stockUnit: string; leadTimeDays?: number | null; safetyDays?: number | null; tracking: boolean; status: string; hasMovements: boolean; version: number }
+export interface ProductDraft { name: string; categoryId: string; stockUnit: string; leadTime: string; safety: string; tracking: boolean; archived: boolean }
+export function diffProduct(_o: ProductOriginal, _d: ProductDraft): { ok: true; patch: Record<string, unknown> } | { ok: false; errors: Record<string, string> } { return { ok: false, errors: {} }; }

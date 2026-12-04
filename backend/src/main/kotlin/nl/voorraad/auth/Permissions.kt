@@ -51,6 +51,8 @@ object Permissions {
         r("A7", POST, "/api/invoices/{id}/reverse", Access.OWNER, INVOICE_REVERSE),
         // producten
         r("A8", GET, "/api/products", Access.BOTH),
+        r("A8", GET, "/api/products/{id}", Access.BOTH), // S4 (T23): één product
+        r("A25", GET, "/api/supplier-articles", Access.BOTH), // S4 (T23, DV26): artikelen per product
         r("A9", POST, "/api/products", Access.BOTH, PRODUCT_CREATE),
         r("A9", PATCH, "/api/products/{id}", Access.BOTH, PRODUCT_UPDATE, PRODUCT_USAGE_OVERRIDE),
         r("A10", POST, "/api/products/{id}/merge", Access.OWNER, PRODUCT_MERGE),

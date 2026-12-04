@@ -81,6 +81,11 @@ class ErrorHandler {
     fun typeMismatch(e: org.springframework.web.method.annotation.MethodArgumentTypeMismatchException) =
         body(HttpStatus.BAD_REQUEST, "validatie", "Ongeldige waarde", e.name)
 
+    /** Verplichte queryparameter ontbreekt (T23: GET /api/supplier-articles zonder productId): 400, niet de generieke 500. */
+    @ExceptionHandler(org.springframework.web.bind.MissingServletRequestParameterException::class)
+    fun missingParam(e: org.springframework.web.bind.MissingServletRequestParameterException) =
+        body(HttpStatus.BAD_REQUEST, "validatie", "Verplicht veld ontbreekt", e.parameterName)
+
     @ExceptionHandler(org.springframework.web.HttpRequestMethodNotSupportedException::class)
     fun method(@Suppress("UNUSED_PARAMETER") e: org.springframework.web.HttpRequestMethodNotSupportedException) =
         body(HttpStatus.METHOD_NOT_ALLOWED, "methode", "Methode niet toegestaan")

@@ -708,6 +708,9 @@
             "format" : "uuid",
             "type" : "string"
           },
+          "supplierName" : {
+            "type" : [ "string", "null" ]
+          },
           "supplierSku" : {
             "type" : [ "string", "null" ]
           },
@@ -826,7 +829,7 @@
   "paths" : {
     "/api/audit" : {
       "get" : {
-        "operationId" : "list_5",
+        "operationId" : "list_6",
         "parameters" : [ {
           "in" : "query",
           "name" : "page",
@@ -1499,6 +1502,31 @@
       }
     },
     "/api/products/{id}" : {
+      "get" : {
+        "operationId" : "one",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "format" : "uuid",
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProductView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "product-controller" ]
+      },
       "patch" : {
         "operationId" : "update_3",
         "parameters" : [ {
@@ -1577,6 +1605,36 @@
           }
         },
         "tags" : [ "settings-controller" ]
+      }
+    },
+    "/api/supplier-articles" : {
+      "get" : {
+        "operationId" : "list_5",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "productId",
+          "required" : true,
+          "schema" : {
+            "format" : "uuid",
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "items" : {
+                    "$ref" : "#/components/schemas/SupplierArticleView"
+                  },
+                  "type" : "array"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "supplier-article-controller" ]
       }
     },
     "/api/supplier-articles/{id}" : {

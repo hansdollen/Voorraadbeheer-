@@ -138,6 +138,11 @@ class ProductService(private val jdbc: JdbcTemplate, private val audit: AuditSer
         return get(id)
     }
 
+    /** S4 (T23): één product; RLS + expliciete praktijk -> 404 voor een ander (geen bestaan lekken). */
+    @TenantTx(readOnly = true)
+    fun one(id: UUID): ProductView =
+        jdbc.query("$SELECT WHERE p.id = ? AND p.practice_id = ?", { rs, _ -> rs.view() }, id, TenantContext.current()).firstOrNull() ?: throw NotFoundException()
+
     private fun get(id: UUID): ProductView = jdbc.query("$SELECT WHERE p.id = ?", { rs, _ -> rs.view() }, id).first()
 
     private fun usage(b: Body): BigDecimal? = b.decimal("usageOverridePerDay")?.also {
@@ -175,6 +180,9 @@ class ProductController(private val products: ProductService) {
     @PostMapping
     fun create(@RequestBody body: JsonNode): ResponseEntity<ProductView> =
         ResponseEntity.status(HttpStatus.CREATED).body(products.create(currentSessionUser().userId, body))
+
+    @GetMapping("/{id}")
+    fun one(@PathVariable id: UUID): ProductView = products.one(id)
 
     @PatchMapping("/{id}")
     fun update(@PathVariable id: UUID, @RequestBody body: JsonNode): ProductView = products.update(currentSessionUser().userId, id, body)

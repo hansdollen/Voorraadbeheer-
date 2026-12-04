@@ -1,0 +1,160 @@
+<testsuites id="" name="" tests="11" failures="0" skipped="0" errors="7" time="26.670683">
+<testsuite name="01-w6-uitnodigen.spec.ts" timestamp="2026-12-04T17:13:43.169Z" hostname="chromium" tests="1" failures="0" skipped="0" time="20.027" errors="1">
+<testcase name="AC58 W6: uitnodigen als R1, link uit de mail, wachtwoord + MFA, inloggen als R2" classname="01-w6-uitnodigen.spec.ts" time="20.027">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../home/user/voorraad/frontend/test-results/01-w6-uitnodigen-AC58-W6-u-c4553-htwoord-MFA-inloggen-als-R2-chromium/error-context.md]]
+]]>
+</system-out>
+<error message="Test timeout of 20000ms exceeded." type="Error">
+<![CDATA[  [chromium] › 01-w6-uitnodigen.spec.ts:7:5 › AC58 W6: uitnodigen als R1, link uit de mail, wachtwoord + MFA, inloggen als R2 
+
+    Test timeout of 20000ms exceeded.
+
+    Error: locator.innerText: Test timeout of 20000ms exceeded.
+    Call log:
+      - waiting for locator('code.secret')
+
+
+       at support.ts:30
+
+      28 |   let secret = knownSecret;
+      29 |   if (!secret) {
+    > 30 |     const text = await page.locator('code.secret').innerText();
+         |                                                    ^
+      31 |     secret = text.replace(/\s/g, '');
+      32 |   }
+      33 |   await page.getByLabel('Code').fill(await freshCode(secret));
+        at completeMfa (/home/user/voorraad/frontend/e2e/support.ts:30:52)
+        at loginOwner (/home/user/voorraad/frontend/e2e/support.ts:70:24)
+        at /home/user/voorraad/frontend/e2e/01-w6-uitnodigen.spec.ts:10:3
+
+    Error Context: ../test-results/01-w6-uitnodigen-AC58-W6-u-c4553-htwoord-MFA-inloggen-als-R2-chromium/error-context.md
+]]>
+</error>
+</testcase>
+</testsuite>
+<testsuite name="02-w2-nieuw-product.spec.ts" timestamp="2026-12-04T17:13:43.169Z" hostname="chromium" tests="1" failures="0" skipped="0" time="0.006" errors="1">
+<testcase name="AC58 W2: nieuwe producten vanuit factuurregels; mismatch bevestigen; boeken; voorraad in S4" classname="02-w2-nieuw-product.spec.ts" time="0.006">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../home/user/voorraad/frontend/test-results/02-w2-nieuw-product-AC58-W-219e1-tigen-boeken-voorraad-in-S4-chromium/error-context.md]]
+]]>
+</system-out>
+<error message="Error reading storage state from /home/user/voorraad/frontend/build/e2e-state/assistant.json:" type="Error">
+<![CDATA[  [chromium] › 02-w2-nieuw-product.spec.ts:20:5 › AC58 W2: nieuwe producten vanuit factuurregels; mismatch bevestigen; boeken; voorraad in S4 
+
+    Error: Error reading storage state from /home/user/voorraad/frontend/build/e2e-state/assistant.json:
+    ENOENT: no such file or directory, open '/home/user/voorraad/frontend/build/e2e-state/assistant.json'
+
+    Error Context: ../test-results/02-w2-nieuw-product-AC58-W-219e1-tigen-boeken-voorraad-in-S4-chromium/error-context.md
+]]>
+</error>
+</testcase>
+</testsuite>
+<testsuite name="03-w1-bekende-regels.spec.ts" timestamp="2026-12-04T17:13:43.169Z" hostname="chromium" tests="1" failures="0" skipped="0" time="0.005" errors="1">
+<testcase name="AC58 W1: bekende artikelen worden vanzelf gekoppeld en omgerekend; boeken verhoogt de voorraad" classname="03-w1-bekende-regels.spec.ts" time="0.005">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../home/user/voorraad/frontend/test-results/03-w1-bekende-regels-AC58--1cc76-boeken-verhoogt-de-voorraad-chromium/error-context.md]]
+]]>
+</system-out>
+<error message="Error reading storage state from /home/user/voorraad/frontend/build/e2e-state/assistant.json:" type="Error">
+<![CDATA[  [chromium] › 03-w1-bekende-regels.spec.ts:8:5 › AC58 W1: bekende artikelen worden vanzelf gekoppeld en omgerekend; boeken verhoogt de voorraad 
+
+    Error: Error reading storage state from /home/user/voorraad/frontend/build/e2e-state/assistant.json:
+    ENOENT: no such file or directory, open '/home/user/voorraad/frontend/build/e2e-state/assistant.json'
+
+    Error Context: ../test-results/03-w1-bekende-regels-AC58--1cc76-boeken-verhoogt-de-voorraad-chromium/error-context.md
+]]>
+</error>
+</testcase>
+</testsuite>
+<testsuite name="04-w10-ander-merk.spec.ts" timestamp="2026-12-04T17:13:43.169Z" hostname="chromium" tests="1" failures="0" skipped="0" time="0.005" errors="1">
+<testcase name="AC58 W10: AI-voorstel bevestigen, verpakkingsgrootte invullen, boeken op het bestaande product" classname="04-w10-ander-merk.spec.ts" time="0.005">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../home/user/voorraad/frontend/test-results/04-w10-ander-merk-AC58-W10-63dd2-en-op-het-bestaande-product-chromium/error-context.md]]
+]]>
+</system-out>
+<error message="Error reading storage state from /home/user/voorraad/frontend/build/e2e-state/assistant.json:" type="Error">
+<![CDATA[  [chromium] › 04-w10-ander-merk.spec.ts:8:5 › AC58 W10: AI-voorstel bevestigen, verpakkingsgrootte invullen, boeken op het bestaande product 
+
+    Error: Error reading storage state from /home/user/voorraad/frontend/build/e2e-state/assistant.json:
+    ENOENT: no such file or directory, open '/home/user/voorraad/frontend/build/e2e-state/assistant.json'
+
+    Error Context: ../test-results/04-w10-ander-merk-AC58-W10-63dd2-en-op-het-bestaande-product-chromium/error-context.md
+]]>
+</error>
+</testcase>
+</testsuite>
+<testsuite name="05-w7-terugdraaien.spec.ts" timestamp="2026-12-04T17:13:43.169Z" hostname="chromium" tests="1" failures="0" skipped="0" time="0.004" errors="1">
+<testcase name="AC58 W7: alleen de praktijkhouder kan terugdraaien; tegenboeking haalt de voorraad terug" classname="05-w7-terugdraaien.spec.ts" time="0.004">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../home/user/voorraad/frontend/test-results/05-w7-terugdraaien-AC58-W7-8f26d-ing-haalt-de-voorraad-terug-chromium/error-context.md]]
+]]>
+</system-out>
+<error message="Error reading storage state from /home/user/voorraad/frontend/build/e2e-state/assistant.json:" type="Error">
+<![CDATA[  [chromium] › 05-w7-terugdraaien.spec.ts:5:5 › AC58 W7: alleen de praktijkhouder kan terugdraaien; tegenboeking haalt de voorraad terug 
+
+    Error: Error reading storage state from /home/user/voorraad/frontend/build/e2e-state/assistant.json:
+    ENOENT: no such file or directory, open '/home/user/voorraad/frontend/build/e2e-state/assistant.json'
+
+       5 | test('AC58 W7: alleen de praktijkhouder kan terugdraaien; tegenboeking haalt de voorraad terug', async ({ browser }) => {
+       6 |   // P2 ziet de knop niet
+    >  7 |   const a = await browser.newContext({ storageState: assistantStatePath });
+         |             ^
+       8 |   const ap = await a.newPage();
+       9 |   await ap.goto('/facturen');
+      10 |   await ap.locator('table tbody tr', { hasText: '2026-140' }).getByRole('link').first().click();
+        at /home/user/voorraad/frontend/e2e/05-w7-terugdraaien.spec.ts:7:13
+
+    Error Context: ../test-results/05-w7-terugdraaien-AC58-W7-8f26d-ing-haalt-de-voorraad-terug-chromium/error-context.md
+]]>
+</error>
+</testcase>
+</testsuite>
+<testsuite name="06-a11y.spec.ts" timestamp="2026-12-04T17:13:43.169Z" hostname="chromium" tests="6" failures="0" skipped="0" time="2.223" errors="2">
+<testcase name="S8 zonder sessie › AC58 axe inloggen" classname="06-a11y.spec.ts" time="0.611">
+</testcase>
+<testcase name="S8 zonder sessie › AC58 axe wachtwoord vergeten" classname="06-a11y.spec.ts" time="0.583">
+</testcase>
+<testcase name="S8 zonder sessie › AC58 axe uitnodiging" classname="06-a11y.spec.ts" time="0.521">
+</testcase>
+<testcase name="S8 zonder sessie › AC58 axe reset" classname="06-a11y.spec.ts" time="0.5">
+</testcase>
+<testcase name="ingelogd als P1 › AC58 axe S2 facturen, S3 controleren, S4 producten en detail, S7 instellingen" classname="06-a11y.spec.ts" time="0.001">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../home/user/voorraad/frontend/test-results/06-a11y-ingelogd-als-P1-AC-bd290-n-en-detail-S7-instellingen-chromium/error-context.md]]
+]]>
+</system-out>
+<error message="Error reading storage state from /home/user/voorraad/frontend/build/e2e-state/owner.json:" type="Error">
+<![CDATA[  [chromium] › 06-a11y.spec.ts:24:7 › ingelogd als P1 › AC58 axe S2 facturen, S3 controleren, S4 producten en detail, S7 instellingen 
+
+    Error: Error reading storage state from /home/user/voorraad/frontend/build/e2e-state/owner.json:
+    ENOENT: no such file or directory, open '/home/user/voorraad/frontend/build/e2e-state/owner.json'
+
+    Error Context: ../test-results/06-a11y-ingelogd-als-P1-AC-bd290-n-en-detail-S7-instellingen-chromium/error-context.md
+]]>
+</error>
+</testcase>
+<testcase name="ingelogd als P1 › AC58 axe S3 met openstaande regels en dialoog" classname="06-a11y.spec.ts" time="0.007">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../home/user/voorraad/frontend/test-results/06-a11y-ingelogd-als-P1-AC-7a860-enstaande-regels-en-dialoog-chromium/error-context.md]]
+]]>
+</system-out>
+<error message="Error reading storage state from /home/user/voorraad/frontend/build/e2e-state/owner.json:" type="Error">
+<![CDATA[  [chromium] › 06-a11y.spec.ts:49:7 › ingelogd als P1 › AC58 axe S3 met openstaande regels en dialoog 
+
+    Error: Error reading storage state from /home/user/voorraad/frontend/build/e2e-state/owner.json:
+    ENOENT: no such file or directory, open '/home/user/voorraad/frontend/build/e2e-state/owner.json'
+
+    Error Context: ../test-results/06-a11y-ingelogd-als-P1-AC-7a860-enstaande-regels-en-dialoog-chromium/error-context.md
+]]>
+</error>
+</testcase>
+</testsuite>
+</testsuites>

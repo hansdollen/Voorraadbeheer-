@@ -10,7 +10,10 @@
     "api:gen": "openapi-typescript openapi.json -o src/app/api/schema.ts && prettier --write src/app/api/schema.ts",
     "api:check": "node scripts/api-check.mjs",
     "csp:check": "node scripts/csp-check.mjs dist",
-    "ci": "npm run api:check && npm test && ng build && npm run csp:check"
+    "ci": "npm run api:check && npm test && ng build && npm run csp:check",
+    "e2e": "playwright test --trace off",
+    "e2e:up": "bash e2e/harness/stack.sh up",
+    "e2e:down": "bash e2e/harness/stack.sh down"
   },
   "private": true,
   "packageManager": "npm@10.9.9",
@@ -28,11 +31,13 @@
     "@angular/build": "22.3.0",
     "@angular/cli": "22.3.0",
     "@angular/compiler-cli": "22.3.2",
+    "@axe-core/playwright": "4.10.2",
+    "@playwright/test": "1.63.0",
     "jsdom": "31.0.1",
+    "openapi-typescript": "7.13.0",
     "prettier": "3.10.2",
     "typescript": "6.0.3",
-    "vitest": "5.1.2",
-    "openapi-typescript": "7.13.0"
+    "vitest": "5.1.2"
   },
   "overrides": {
     "openapi-typescript": {

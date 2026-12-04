@@ -1,0 +1,4 @@
+# T24 opzettelijke breuken tegen de E2E-suite (frontend herbouwd per breuk, draaiende stack)
+- {break: "terugdraaien ook voor R2", red: 1, result: "   1 failed     [chromium] › e2e/05-w7-terugdraaien.spec.ts:5:5 › W7: alleen de praktijkhouder kan terugdraaien; tegenboeking haalt de voorraad terug"}
+- {break: "login zonder label op e-mailveld", red: 1, result: "   1 failed     [chromium] › e2e/06-a11y.spec.ts:13:9 › S8 zonder sessie › axe inloggen ────────────────────────"}
+- {break: "boeken toegestaan met blokkades", red: 1, result: "   1 failed     [chromium] › e2e/04-w10-ander-merk.spec.ts:8:5 › W10: AI-voorstel bevestigen, verpakkingsgrootte invullen, boeken op het bestaande product"}

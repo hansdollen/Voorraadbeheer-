@@ -614,6 +614,98 @@
         },
         "type" : "object"
       },
+      "MergePreview" : {
+        "properties" : {
+          "alertsClosing" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "articlesMoving" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "expectedAfter" : {
+            "type" : "string",
+            "format" : "decimal"
+          },
+          "expectedBefore" : {
+            "type" : "string",
+            "format" : "decimal"
+          },
+          "expectedSource" : {
+            "type" : "string",
+            "format" : "decimal"
+          },
+          "expiresAt" : {
+            "type" : "string"
+          },
+          "factor" : {
+            "type" : "string",
+            "format" : "decimal"
+          },
+          "intoProductId" : {
+            "format" : "uuid",
+            "type" : "string"
+          },
+          "newUsagePerDay" : {
+            "type" : [ "string", "null" ],
+            "format" : "decimal"
+          },
+          "previewToken" : {
+            "type" : "string"
+          },
+          "warning" : {
+            "type" : [ "string", "null" ]
+          }
+        },
+        "required" : [ "alertsClosing", "articlesMoving", "expectedAfter", "expectedBefore", "expectedSource", "expiresAt", "factor", "intoProductId", "previewToken" ],
+        "type" : "object"
+      },
+      "MergeRequest" : {
+        "properties" : {
+          "factor" : {
+            "type" : [ "string", "null" ],
+            "format" : "decimal"
+          },
+          "intoProductId" : {
+            "format" : "uuid",
+            "type" : [ "string", "null" ]
+          },
+          "previewToken" : {
+            "type" : [ "string", "null" ]
+          }
+        },
+        "type" : "object"
+      },
+      "MergeResult" : {
+        "properties" : {
+          "alertsResolved" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "articlesMoved" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "expectedBefore" : {
+            "type" : "string",
+            "format" : "decimal"
+          },
+          "productId" : {
+            "format" : "uuid",
+            "type" : "string"
+          },
+          "startpoint" : {
+            "type" : "string",
+            "format" : "decimal"
+          },
+          "status" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "alertsResolved", "articlesMoved", "expectedBefore", "productId", "startpoint", "status" ],
+        "type" : "object"
+      },
       "MfaSetupResponse" : {
         "properties" : {
           "otpauthUri" : {
@@ -2012,6 +2104,80 @@
           }
         },
         "tags" : [ "stock-controller" ]
+      }
+    },
+    "/api/products/{id}/merge" : {
+      "post" : {
+        "operationId" : "merge",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "format" : "uuid",
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/MergeRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/MergeResult"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "merge-controller" ]
+      }
+    },
+    "/api/products/{id}/merge-preview" : {
+      "post" : {
+        "operationId" : "preview",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "format" : "uuid",
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/MergeRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/MergePreview"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "merge-controller" ]
       }
     },
     "/api/settings" : {

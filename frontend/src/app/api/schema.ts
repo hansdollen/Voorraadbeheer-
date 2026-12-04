@@ -356,6 +356,38 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/products/{id}/merge': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['merge'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/products/{id}/merge-preview': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['preview'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/settings': {
     parameters: {
       query?: never;
@@ -741,6 +773,47 @@ export interface components {
     MePatch: {
       name?: string | null;
       notifyEmail?: boolean | null;
+    };
+    MergePreview: {
+      /** Format: int32 */
+      alertsClosing: number;
+      /** Format: int32 */
+      articlesMoving: number;
+      /** Format: decimal */
+      expectedAfter: string;
+      /** Format: decimal */
+      expectedBefore: string;
+      /** Format: decimal */
+      expectedSource: string;
+      expiresAt: string;
+      /** Format: decimal */
+      factor: string;
+      /** Format: uuid */
+      intoProductId: string;
+      /** Format: decimal */
+      newUsagePerDay?: string | null;
+      previewToken: string;
+      warning?: string | null;
+    };
+    MergeRequest: {
+      /** Format: decimal */
+      factor?: string | null;
+      /** Format: uuid */
+      intoProductId?: string | null;
+      previewToken?: string | null;
+    };
+    MergeResult: {
+      /** Format: int32 */
+      alertsResolved: number;
+      /** Format: int32 */
+      articlesMoved: number;
+      /** Format: decimal */
+      expectedBefore: string;
+      /** Format: uuid */
+      productId: string;
+      /** Format: decimal */
+      startpoint: string;
+      status: string;
     };
     MfaSetupResponse: {
       otpauthUri: string;
@@ -1602,6 +1675,58 @@ export interface operations {
         };
         content: {
           '*/*': components['schemas']['ProductHistory'];
+        };
+      };
+    };
+  };
+  merge: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['MergeRequest'];
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['MergeResult'];
+        };
+      };
+    };
+  };
+  preview: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['MergeRequest'];
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['MergePreview'];
         };
       };
     };

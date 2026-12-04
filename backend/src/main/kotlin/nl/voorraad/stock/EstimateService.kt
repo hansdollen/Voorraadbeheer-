@@ -101,6 +101,16 @@ class EstimateService(private val jdbc: JdbcTemplate, private val clock: Clock) 
         return Expected.qty(on, counts, own, usage.perDay)
     }
 
+    /** A24: verbruik van A nadat B (en wat eerder in B was samengevoegd) is samengevoegd met factor [f]. */
+    fun usageAfterMerge(aId: UUID, bId: UUID, f: BigDecimal): BigDecimal? {
+        val practiceId = TenantContext.current()
+        val today = PracticeTime.today(clock, settings(practiceId).zone)
+        val a = load(practiceId, aId)
+        val b = load(practiceId, bId)
+        val viaB = (movements(practiceId, bId, f) + b.merged.map { it.copy(factor = it.factor.multiply(f)) })
+        return ConsumptionEstimator.usage(today, overrideOf(practiceId, aId), a.counts, a.own + a.merged + viaB).perDay
+    }
+
     /** A14: verbruik nu en de verwachte voorraad per [stepDays] over de laatste [spanDays] dagen (+ vandaag). */
     fun series(productId: UUID, spanDays: Int = 84, stepDays: Int = 7): Pair<Usage, List<Pair<LocalDate, BigDecimal>>> {
         val practiceId = TenantContext.current()

@@ -1,0 +1,20 @@
+# T30 opzettelijke breuken: A24 preview + A10 samenvoegen (DR9)
+# gelijkwaardige mutant (niet meegeteld): "B=A toegestaan (merge-guard)" - de dubbele guard in merge() wordt door check() gedekt, zelfde 422
+- {break: "samengevoegd B toegestaan", red: 1, tests: ["AC91: ongeldige samenvoegingen: zelf/samengevoegd 422, A gearchiveerd 422, "]}
+- {break: "gearchiveerd doel toegestaan", red: 1, tests: ["AC91: ongeldige samenvoegingen: zelf/samengevoegd 422, "]}
+- {break: "factor 0 toegestaan", red: 1, tests: ["AC91: ongeldige samenvoegingen: zelf/samengevoegd 422, "]}
+- {break: "factor 7 decimalen toegestaan", red: 1, tests: ["AC91: ongeldige samenvoegingen: zelf/samengevoegd 422, "]}
+- {break: "factor 1.000.000 toegestaan", red: 1, tests: ["AC91: ongeldige samenvoegingen: zelf/samengevoegd 422, "]}
+- {break: "startpunt zonder factor", red: 3, tests: ["AC92: samenvoegen B in A: artikelen x factor, B merged,", "AC93: property: startpunt = verwacht A + verwacht B x f", "AC90/W9: preview A24: verwacht A 3 -> 5,5, verhuizende "]}
+- {break: "token verloopt nooit", red: 1, tests: ["AC90/W9: preview A24: verwacht A 3 -> 5,5, verhuizende "]}
+- {break: "vingerafdruk genegeerd", red: 1, tests: ["AC91: ongeldige samenvoegingen: zelf/samengevoegd 422, "]}
+- {break: "artikel units_per_pack niet omgerekend", red: 2, tests: ["AC94: verbruik van A telt ontvangsten van A + B x f (te", "AC92: samenvoegen B in A: artikelen x factor, B merged,"]}
+- {break: "ketenfactor niet vermenigvuldigd", red: 1, tests: ["AC92: samenvoegen B in A: artikelen x factor, B merged,"]}
+- {break: "mergetelling = verwacht A (startpunt fout)", red: 1, tests: ["AC92: samenvoegen B in A: artikelen x factor, B merged,"]}
+- {break: "alerts B niet gesloten", red: 2, tests: ["AC92: samenvoegen B in A: artikelen x factor, B merged,", "AC90/W9: preview A24: verwacht A 3 -> 5,5, verhuizende "]}
+- {break: "review-regels niet verplaatst", red: 1, tests: ["AC92: samenvoegen B in A: artikelen x factor, B merged,"]}
+- {break: "review-regels niet omgerekend", red: 3, tests: ["AC94: verbruik van A telt ontvangsten van A + B x f (te", "AC92: samenvoegen B in A: artikelen x factor, B merged,", "AC90/W9: preview A24: verwacht A 3 -> 5,5, verhuizende "]}
+- {break: "artikel >10000 niet geweigerd", red: 1, tests: ["AC92: samenvoegen B in A: artikelen x factor, B merged, keten platgeslagen, "]}
+- {break: "audit op verkeerd id", red: 1, tests: ["AC92: samenvoegen B in A: artikelen x factor, B merged,"]}
+- {break: "E11 niet herberekend", red: 2, tests: ["AC94: verbruik van A telt ontvangsten van A + B x f (te", "AC92: samenvoegen B in A: artikelen x factor, B merged,"]}
+- {break: "eenheid-waarschuwing weg", red: 1, tests: ["AC90/W9: preview A24: verwacht A 3 -> 5,5, verhuizende "]}

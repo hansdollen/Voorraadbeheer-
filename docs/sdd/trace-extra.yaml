@@ -1,5 +1,6 @@
 # implements: [T2] — handmatige feiten voor de trace (trace.md 'Manual facts'), toegepast door tools/trace_gen/post.py
 red_run:
+  backend/src/test/kotlin/nl/voorraad/invoice/InvoiceQueryTest.kt: {date: 2026-12-04, hash: b0be1e4381263838, result: '3/3 rood: GET /api/invoices en /{id} ontbreken', log: docs/sdd/runs/2026-12-04-red-T12}
   backend/src/test/kotlin/nl/voorraad/storage/S3FileStoreTest.kt: {date: 2026-12-04, hash: d3db99461e9f3cf1, result: '9/9 rood: /api/invoices ontbreekt (404), S3FileStore TODO', log: docs/sdd/runs/2026-12-04-red-T11}
   backend/src/test/kotlin/nl/voorraad/invoice/UploadTest.kt: {date: 2026-12-04, hash: 33cc496ff6e91635, result: '9/9 rood: /api/invoices ontbreekt (404), S3FileStore TODO', log: docs/sdd/runs/2026-12-04-red-T11}
   backend/src/test/kotlin/nl/voorraad/audit/AuditReadTest.kt: {date: 2026-12-04, hash: 0c92fe6c04ca2215, result: 'rood (8 van 9; matrix slaagt leeg, spec-vergelijking faalt): permissietabel leeg, AuditAction onvolledig, /api/audit ontbreekt', log: docs/sdd/runs/2026-12-04-red-T10}

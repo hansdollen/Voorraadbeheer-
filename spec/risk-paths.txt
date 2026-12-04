@@ -1,0 +1,29 @@
+# implements: P0 (lane-regels, bron spec.yaml: G3-onderwerpen, pii/sens, geld, domeinregels)
+# migraties en databaseschema (datamodel = G3)
+zwaar: backend/src/main/resources/db/migration/**
+volledig: backend/src/main/resources/db/migration/**
+# auth, sessie, MFA, RBAC, tenant-isolatie (E2 pii)
+zwaar: backend/src/main/kotlin/nl/voorraad/auth/**
+zwaar: backend/src/main/kotlin/nl/voorraad/users/**
+zwaar: backend/src/main/kotlin/nl/voorraad/tenant/**
+zwaar: backend/src/main/kotlin/nl/voorraad/config/SecurityConfig.kt
+# geld en domeinregels DR1-DR9
+zwaar: backend/src/main/kotlin/nl/voorraad/invoice/**
+zwaar: backend/src/main/kotlin/nl/voorraad/product/**
+zwaar: backend/src/main/kotlin/nl/voorraad/stock/**
+zwaar: backend/src/main/kotlin/nl/voorraad/forecast/**
+# AI-prompt en schema (G3)
+zwaar: backend/src/main/kotlin/nl/voorraad/extraction/**
+zwaar: backend/src/main/resources/extraction/**
+# bestanden (TH4)
+zwaar: backend/src/main/kotlin/nl/voorraad/storage/**
+# configuratie en dependencies -> volledige suite
+volledig: backend/build.gradle.kts
+volledig: frontend/package.json
+volledig: frontend/package-lock.json
+volledig: settings.gradle.kts
+volledig: gradle/libs.versions.toml
+volledig: backend/src/main/resources/application*.yml
+# licht
+licht: docs/**
+licht: README.md

@@ -1,0 +1,2 @@
+sdd-pipeline skill 9 (scripts/risk_lane.py, scripts/sdd_stop.py, gekopieerd 2026-12-04, self-tests 28/28 gedraaid)
+reference tools (trace.py, trace_check.py, trace_build.py, trace_gen/post.py, proof_by_ac.py, mutation_proof.py, diagrammen.py, spec_leesbaar.py): NIET AANWEZIG (geen plugin sdd, geen referentierepo) -> zie deviations DV1

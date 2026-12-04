@@ -1,0 +1,7 @@
+build/
+.gradle/
+.kotlin/
+node_modules/
+.env
+.env.*
+*.log

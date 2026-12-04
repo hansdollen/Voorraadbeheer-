@@ -1,0 +1,2 @@
+- {datum: 2026-12-04, stage: SPEC, lane: zwaar, stops: 3, herstelrondes: 1, minuten_doorloop: 25, suite_tijd_s: null, tests_geselecteerd: null, tests_totaal: null, mutatiescore: null, review_bevindingen: 8, deviations_open_gebruiker: 1, vragen_na_overdracht: null}
+- {datum: 2026-12-04, stage: BUILD-P0, lane: zwaar, stops: 1, herstelrondes: 0, minuten_doorloop: 12, suite_tijd_s: null, tests_geselecteerd: null, tests_totaal: null, mutatiescore: null, review_bevindingen: null, deviations_open_gebruiker: 2, vragen_na_overdracht: 0}

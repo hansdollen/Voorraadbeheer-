@@ -1,0 +1,320 @@
+# implements: P0 (plan BUILD, lane zwaar) — spec/spec.yaml G1 2026-12-04 incl. PA2
+# Status: VOORSTEL, wacht op GO van Hans (stop "plan P0" in lane zwaar)
+meta:
+  date: 2026-12-04
+  stage: BUILD
+  lane: "zwaar — geld (eurocent), AI-prompt (G3), datamodel/domeinregels DR8/DR9 (PA2), pii E2, 2 rollen"
+  skill_version: 9
+  batches:
+    B1: "sprint 1 — Factuur erin, voorraad geboekt (roadmap.sprint1)"
+    B2: "sprint 2 — Weten wat op raakt (roadmap.sprint2)"
+  package: "nl.voorraad (AANNAME)"
+
+stack:
+  rationale:
+    - "Kotlin/Spring Boot + Angular + PostgreSQL = AS15 in de G1-goedgekeurde spec; spec leunt erop (Anthropic Java SDK, Flyway, ShedLock, RLS, Angular-escaping TH11)."
+    - "Eén image, MVC op virtual threads (geen reactive: gewone CRUD + 1 job-pool), Gradle multi-project backend/ + frontend/."
+  pinned (preflight 2026-12-04; pinned_by_user via Go Hans 2026-12-04, zie spec constraints.stack):
+    jdk: "25.0.5 LTS (Temurin, via mirror.gcr.io; host had alleen 21)"
+    gradle: "9.9.3 (wrapper)"
+    kotlin: "2.4.21 (Boot-managed)"
+    spring_boot: "4.2.0"
+    hibernate: "7.4.15.Final (Boot-managed)"
+    jackson: "3.1.8 (Boot-managed, package tools.jackson)"
+    flyway: "12.11.0 (Boot-managed; community-editie, geen Redgate-features)"
+    postgresql_driver: "42.7.14"
+    postgres_server: "17 (image mirror.gcr.io/library/postgres:17-alpine, digest pinnen in P5)"
+    testcontainers: "2.0.5"
+    shedlock: "7.12.0 (versie op Boot 4 ongeverifieerd -> DV4)"
+    anthropic_java: "3.17.0"
+    archunit: "1.5.1"
+    pitest: "1.30.2 (Kotlin-mutatie zonder arcmutate niet meetbaar -> DV3)"
+    bouncycastle: "1.87 (argon2id)"
+    angular: "22.3.x"
+    vitest: "5.1.2"
+    playwright: "1.65.2"
+
+preflight:
+  reachable: ["repo.maven.apache.org", "plugins.gradle.org", "services.gradle.org", "registry.npmjs.org", "mirror.gcr.io", "auth.docker.io", "api.github.com", "api.anthropic.com"]
+  problems:
+    - "registry-1.docker.io: 429 (anonieme rate limit via gedeelde proxy) -> Testcontainers en compose gebruiken mirror.gcr.io/library/* (techniek, DV5)"
+    - "api.adoptium.net / api.foojay.io: geblokkeerd -> geen Gradle toolchain-download; JDK 25 uit Temurin-image gekopieerd (gedraaid)"
+    - "Docker-daemon stond uit; gestart in container (gedraaid)"
+  to_allow_optional: ["api.foojay.io", "api.adoptium.net", "registry-1.docker.io (met login)"]
+
+stack_traps:   # één test per trap, in T5 (backend) en T20 (frontend)
+  - {trap: "geld: BigDecimal/Long, HALF_UP alleen bij qty x prijs, compareTo i.p.v. equals", test: "backend/src/test/kotlin/nl/voorraad/traps/MoneyTrapTest.kt"}
+  - {trap: "Jackson 3: onbekend veld geaccepteerd, ontbrekend veld -> 0/default (Kotlin)", test: "backend/src/test/kotlin/nl/voorraad/traps/JsonStrictnessTest.kt"}
+  - {trap: "BigDecimal als JSON-getal verliest precisie in JS -> strings voor aantallen/factoren", test: "backend/src/test/kotlin/nl/voorraad/traps/JsonStrictnessTest.kt"}
+  - {trap: "tijd: Europe/Amsterdam, DST, LocalDate vs Instant, geïnjecteerde Clock", test: "backend/src/test/kotlin/nl/voorraad/traps/TimeTrapTest.kt"}
+  - {trap: "nl-NL komma/punt bij invoer (a11y delta)", test: "frontend/src/app/shared/decimal-input.spec.ts"}
+  - {trap: "kotlin-spring/kotlin-jpa: entities en @Transactional beans echt open", test: "backend/src/test/kotlin/nl/voorraad/traps/KotlinOpenTest.kt"}
+  - {trap: "@Transactional self-invocation / rollback alleen RuntimeException", test: "backend/src/test/kotlin/nl/voorraad/traps/TransactionTrapTest.kt"}
+  - {trap: "N+1 bij facturen+regels (query count)", test: "backend/src/test/kotlin/nl/voorraad/traps/QueryCountTest.kt"}
+  - {trap: "savepoint/unique violation -> 409, niet 500", test: "backend/src/test/kotlin/nl/voorraad/traps/ConstraintMappingTest.kt"}
+  - {trap: "access log schrijft volledige URL incl. querystring (signed URL/tokens)", test: "backend/src/test/kotlin/nl/voorraad/traps/AccessLogTest.kt"}
+  - {trap: "CSRF Spring SPA-handler + Angular X-XSRF-TOKEN (zonder header 403, met 200, na login/logout)", test: "backend/src/test/kotlin/nl/voorraad/auth/CsrfFlowTest.kt + e2e"}
+  - {trap: "@Scheduled op elke instance -> ShedLock", test: "backend/src/test/kotlin/nl/voorraad/traps/SchedulerLockTest.kt"}
+  - {trap: "virtual threads: DB-pool is bottleneck -> pool cap", test: "backend/src/test/kotlin/nl/voorraad/traps/PoolCapTest.kt"}
+  - {trap: "Prometheus/alertvensters in UTC", test: "ops/alerts/alerts_test.yaml (promtool, B2)"}
+
+# ---------------- FEATURES ----------------
+features:
+  F1:  {title: "Inloggen, MFA, uitnodigen, gebruikers", refs: [A20, A21, A22, E2, W6, S8, TH8, TH12, TH13], must: true, batch: B1}
+  F2:  {title: "Factuur uploaden en bekijken", refs: [A1, A2, A3, E4, DR5, X1, S2, TH4, TH7, TH15, N2], must: true, batch: B1}
+  F3:  {title: "AI-extractie", refs: [J2, E5, X2, X7, TH3, TH5, N3, N7, ai_extraction], must: true, batch: B1}
+  F4:  {title: "Controleren en boeken", refs: [A4, A5, A6, DR4, DR6, DR8, E7, E9, W1, W2, W10, X3, X4, X5, X6, S3, N8], must: true, batch: B1}
+  F5:  {title: "Factuur terugdraaien", refs: [A7, W7], must: true, batch: B1}
+  F6:  {title: "Producten, leveranciers, categorieën, artikelen", refs: [A8, A9, A18, A19, A25, E3, E6, E8, S4], must: true, batch: B1}
+  F7:  {title: "Platform: tenant-isolatie, RBAC, audit, instellingen", refs: [E1, E13, A17, TH1, TH2, TH6, TH9, TH10, TH14, S7, P1, P2, P_sys], must: true, batch: B1}
+  F8:  {title: "Producten samenvoegen", refs: [A10, A24, DR9, W9], must: true, batch: B2, note: "VOORSTEL verplaatst uit sprint 1: DR9 stap 3 heeft verwachte voorraad (DR1/DR2) nodig, die pas in B2 komt -> DV2"}
+  F9:  {title: "Verwachte voorraad en dashboard", refs: [DR1, DR2, DR3, E11, A11, S1, N1, N5], must: true, batch: B2}
+  F10: {title: "Tellen en bijstellen", refs: [A12, A13, A14, E10, W3, W8, S5], must: true, batch: B2}
+  F11: {title: "Meldingen, dagjob en digest", refs: [J1, E12, A15, A16, W4, W5, S6, N4, TH13], must: true, batch: B2}
+  F12: {title: "Bestellijst", refs: [DR7, A23, S9], must: true, batch: B2}
+  F13: {title: "Kwaliteit en release", refs: [N6, N1, N4, N5, testing.perf, testing.smoke, G4], must: true, batch: B2}
+
+# ---------------- TASKS B1 (≤ 1 dev-dag, 25 taken ~ 21-23 dagen) ----------------
+tasks:
+  T1:  {feature: F7, title: "Repo-skelet: Gradle multi-project, Angular-workspace, compose (postgres, minio, mailpit, claude-stub), CI-skelet met gitleaks/Trivy/Semgrep/trace-gate, Renovate", status: todo}
+  T2:  {feature: F7, title: "SDD-tools porten (trace.py, trace_check.py, trace_build.py, trace_gen/post.py, proof_by_ac.py) met self-tests op bekende defecten (DV1)", status: todo}
+  T3:  {feature: F7, title: "Migraties V1-V6: E1-E13 + job_lock, constraints, partial uniques, append-only trigger + DB-rol app (INSERT/SELECT op ledger/audit)", status: todo}
+  T4:  {feature: F7, title: "Tenant-context + RLS (app.practice_id per transactie, ook in jobs) + architectuurtest tenant-predicaat", status: todo}
+  T5:  {feature: F7, title: "Stack-trap-tests + config (Jackson strikt, Clock, BigDecimal, foutmapper status_map nl, correlation-id, logs zonder pii)", status: todo}
+  T6:  {feature: F1, title: "Login/logout: argon2id (m=19MiB,t=2,p=1), gelekte-wachtwoordcheck (port + k-anon adapter + stub), sessie 12u/2u, CSRF, rate limit 5/min + 15 min blokkade", status: todo}
+  T7:  {feature: F1, title: "TOTP: setup/verify, verplicht R1, secret AES-GCM", status: todo}
+  T8:  {feature: F1, title: "Uitnodigen/accepteren/reset: tokens 32 bytes gehasht, 72u/1u, Mail-port + SMTP-adapter + stub, geen enumeratie", status: todo}
+  T9:  {feature: F1, title: "Gebruikers A20, /me A21, instellingen A17; laatste actieve R1 beschermd", status: todo}
+  T10: {feature: F7, title: "RBAC per endpoint + rol x endpoint matrixtest + auditservice + audit-coveragetest (exemptielijst) + A26 audit lezen (PA3)", status: todo}
+  T11: {feature: F2, title: "Upload A1: magic bytes, 20 MB, 10 pagina's, 40 MP, sha256-duplicaat (DR5), FileStore-port + S3-adapter, rate limit 60/u + soft cap 500/maand", status: todo}
+  T12: {feature: F2, title: "Factuurlijst A2 (filters, paginering 25) en detail A3 (regels, signed URL 5 min, duplicaat-hints, sum_check)", status: todo}
+  T13: {feature: F3, title: "InvoiceExtractor-port, ClaudeExtractor (Anthropic Java SDK, structured output), StubExtractor, prompt+schema v1 in repo, uitvoervalidatie (TH3-grenzen), contracttest per adapter", status: todo}
+  T14: {feature: F3, title: "J2: oppakken uploaded -> extracting -> needs_review|extraction_failed; pogingen 1/5/15 min; leverancier herkennen (aliases); DR4; alerts extraction_failed/sum_mismatch", status: todo}
+  T15: {feature: F4, title: "Review A4: regels bewerken, optimistic locking, new_product, units_per_pack; DR6 matching (auto_sku, ai_suggested, drempel 0,60)", status: todo}
+  T16: {feature: F4, title: "Boeken A5: DR4-bevestiging, DR5 leverancier+nummer, DR8 omrekening + snapshot, E9 receipts, E7 leren; X3-X6", status: todo}
+  T17: {feature: F5, title: "Afwijzen A6 en terugdraaien A7 (P1, tegenboekingen, sha-blokkade vervalt)", status: todo}
+  T18: {feature: F6, title: "Producten A8/A9 (zoeken trigram, stock_unit vast na bewegingen), leveranciers A18, categorieën A19 (startlijst AS11), artikelen A25", status: todo}
+  T19: {feature: F3, title: "Golden-set-harnas: verwachte JSON per factuur, N7-meting, prompt-injectiefactuur; CI alleen bij prompt/schema-wijziging", status: todo, blocked_by: "10-20 echte facturen van Hans (vóór dag 3)"}
+  T20: {feature: F1, title: "Frontend-basis: Angular 22 zoneless, API-client uit OpenAPI (diff faalt CI), CSRF, nl-NL, schermen S8 (login, uitnodiging, reset, MFA)", status: todo}
+  T21: {feature: F2, title: "Frontend S2: dropzone + camera, lijst met statuschips, teller te controleren", status: todo}
+  T22: {feature: F4, title: "Frontend S3: viewer + regels, productkoppeling, per-verpakking-veld met live omrekening, somcontrole-balk, boeken/afwijzen/terugdraaien", status: todo}
+  T23: {feature: F6, title: "Frontend S7 (gebruikers, instellingen, leveranciers, categorieën) en S4-basis (product, artikelen met units_per_pack)", status: todo}
+  T24: {feature: F4, title: "E2E Playwright W1, W6, W7 (+ W2, W10) met StubExtractor; axe a11y per scherm", status: todo}
+  T25: {feature: F7, title: "P5 B1: Dockerfile (multi-stage, non-root, digest), compose-profielen, CI volledig, smoke-script live tegen compose", status: todo}
+
+  # ---- B2 (AC volgen bij start B2, zelfde P0-plan uitgebreid) ----
+  T26: {feature: F9,  title: "DR1 verwachte voorraad + DR2 dagverbruik (puur, golden cases)", status: todo, batch: B2}
+  T27: {feature: F9,  title: "DR3 status/bestelpunt + DR7 voorstel incl. per artikel", status: todo, batch: B2}
+  T28: {feature: F9,  title: "E11 herberekening synchroon na boeken/telling (N5) + A11 dashboard (N1)", status: todo, batch: B2}
+  T29: {feature: F10, title: "A12 tellingen (alles-of-niets), A13 correcties, A14 historie", status: todo, batch: B2}
+  T30: {feature: F8,  title: "A24 preview + token, A10 samenvoegen DR9 (ketens, review-regels, property-test)", status: todo, batch: B2}
+  T31: {feature: F11, title: "J1 dagjob per praktijk + alerts open/resolve/heropen (AS25) + digest-mail", status: todo, batch: B2}
+  T32: {feature: F11, title: "A15/A16 meldingen ack/snooze", status: todo, batch: B2}
+  T33: {feature: F12, title: "A23 bestellijst + CSV", status: todo, batch: B2}
+  T34: {feature: F9,  title: "Frontend S1 dashboard + bijstellen-paneel", status: todo, batch: B2}
+  T35: {feature: F10, title: "Frontend S5, S6, S9, S4-samenvoegen", status: todo, batch: B2}
+  T36: {feature: F13, title: "Perf (k6), security-suite, observability-bestanden, smoke staging, G4-pakket", status: todo, batch: B2}
+
+# ---------------- ACCEPTANCE B1 ----------------
+# risk: high = geld, privacy, security, domeinregels, G3; technique past bij risk (trace.md)
+acceptance:
+  # F7 platform
+  AC1:  {of: T3, given: "lege PostgreSQL 17", when: "Flyway migreert V1-V6", then: "alle 14 tabellen bestaan; UPDATE of DELETE op stock_movement en audit_event geeft fout (trigger) en DB-rol app heeft geen UPDATE/DELETE-recht", persona: P_sys, risk: high, technique: decision-table}
+  AC2:  {of: T3, given: "factuur met sha X status booked", when: "tweede insert met sha X", then: "unique violation; met eerste op reversed: insert slaagt", persona: P_sys, risk: high, technique: state-transition}
+  AC3:  {of: T4, given: "praktijken A en B met elk 1 factuur", when: "query op invoice zonder app.practice_id", then: "0 rijen; met app.practice_id=A alleen factuur A", persona: P_sys, risk: high, technique: decision-table}
+  AC4:  {of: T4, given: "P2 van praktijk A", when: "GET /api/invoices/{id van B} (en elk A# met ID van B)", then: "404, nooit 403 of data", persona: P2, risk: high, technique: decision-table}
+  AC5:  {of: T4, given: "codebase", when: "architectuurtest draait", then: "elke repository-query op een tenant-tabel heeft practice_id-predicaat of RLS-context; exemptielijst met reden, mag niet groeien zonder spec-patch", persona: P_sys, risk: high, technique: decision-table}
+  AC6:  {of: T10, given: "rollen anon, P1, P2", when: "elk A1-A25 + A17-PUT wordt aangeroepen", then: "anon 401 (behalve A22), P2 op A7/A10/A17-PUT/A20/A24 -> 403 'Alleen de praktijkhouder kan dit', overige toegestaan", persona: P2, risk: high, technique: decision-table}
+  AC7:  {of: T10, given: "elke muterende route", when: "coveragetest", then: "elke actie uit security.audit.actions schrijft audit_event met user_id en before/after; ontbrekende route faalt de test", persona: P1, risk: high, technique: decision-table}
+  AC8:  {of: T5, given: "request met onbekend JSON-veld of ontbrekend verplicht getal", when: "POST naar een A#", then: "400 met veld + reden (nl), nooit stil 0", persona: P2, risk: mid, technique: equivalence}
+  AC9:  {of: T5, given: "fout in een request", when: "log wordt geschreven", then: "log bevat correlation-id en user_id; canary-test bewijst dat de log-bron gezien wordt; geen e-mail, naam, token, bestandsnaam of factuurtekst", persona: P_sys, risk: high, technique: decision-table}
+  AC10: {of: T9, given: "P1", when: "PUT /api/settings default_lead_time_days 0, 60, 61, -1", then: "0 en 60 ok; 61 en -1 -> 400; P2 PUT -> 403; P2 GET -> 200", persona: P1, risk: mid, technique: boundary}
+  # F1 auth
+  AC11: {of: T6, given: "actieve P2 met wachtwoord", when: "5 foute pogingen binnen 1 min, dan 6e met juist wachtwoord", then: "6e -> 429 met Retry-After; na 15 min weer login mogelijk (klok geïnjecteerd); audit auth.login_failed", persona: P2, risk: high, technique: boundary}
+  AC12: {of: T6, given: "nieuw wachtwoord van 11 tekens, of 12 tekens dat in de gelekte lijst staat", when: "uitnodiging accepteren", then: "400; 12 tekens niet gelekt -> ok, opgeslagen als argon2id-hash", persona: P2, risk: high, technique: boundary}
+  AC13: {of: T6, given: "ingelogde sessie", when: "2u00 inactief, of 12u00 na login", then: "1u59 inactief ok; 2u00 -> 401; 12u absolute grens idem", persona: P2, risk: high, technique: boundary}
+  AC14: {of: T6, given: "ingelogde sessie", when: "POST /api/stock-adjustments zonder CSRF-header / met header / na logout", then: "403 / 200-pad / 401", persona: P2, risk: high, technique: decision-table}
+  AC15: {of: T7, given: "P1 zonder TOTP", when: "login met juist wachtwoord", then: "alleen mfa/setup toegestaan; elk ander A# -> 401 tot verify slaagt; P2 zonder TOTP heeft volledige toegang", persona: P1, risk: high, technique: decision-table}
+  AC16: {of: T7, given: "TOTP-secret", when: "code uit vorige, huidige, volgende 30s-stap en 2 stappen terug", then: "±1 stap geaccepteerd, 2 stappen terug geweigerd; secret in DB is AES-GCM-ciphertext", persona: P1, risk: high, technique: boundary}
+  AC17: {of: T8, given: "uitnodiging verstuurd om t0", when: "accepteren op t0+71:59 en op t0+72:00", then: "71:59 ok, 72:00 -> 'verlopen, vraag nieuwe uitnodiging'; tweede gebruik van token -> ongeldig", persona: P2, risk: high, technique: boundary}
+  AC18: {of: T8, given: "bestaand en niet-bestaand e-mailadres", when: "reset-request", then: "zelfde status, body en (binnen marge) duur; alleen bestaand adres krijgt mail (stub); token 1u geldig", persona: P2, risk: high, technique: decision-table}
+  AC19: {of: T9, given: "praktijk met 1 actieve R1", when: "R1 deactiveert zichzelf of degradeert naar R2", then: "422 'Er moet minstens één actieve praktijkhouder blijven'; met 2 R1 -> toegestaan + audit", persona: P1, risk: high, technique: decision-table}
+  AC20: {of: T9, given: "gedeactiveerde gebruiker met open sessie", when: "volgende request", then: "401; login geweigerd", persona: P2, risk: high, technique: state-transition}
+  # F2 upload
+  AC21: {of: T11, given: "bestanden 20 MB, 20 MB + 1 byte, .docx, PDF met 10 en 11 pagina's, JPEG 40 MP en 40 MP + 1", when: "POST /api/invoices", then: "20 MB/10 p/40 MP -> 202; +1 byte -> 413; .docx -> 415; 11 p en >40 MP -> 415 met reden", persona: P2, risk: high, technique: boundary}
+  AC22: {of: T11, given: "PDF met JavaScript, polyglot PDF/HTML, bestand met .pdf-naam maar PNG-bytes", when: "upload", then: "magic bytes bepalen type; polyglot/JS-PDF geweigerd of zonder actieve inhoud opgeslagen; nooit vanaf app-domein geserveerd", persona: P2, risk: high, technique: decision-table}
+  AC23: {of: T11, given: "factuur X geüpload op 3 nov", when: "zelfde bestand opnieuw", then: "409 'Deze factuur is al geüpload op 3-11-2026' met link (X1, DR5)", persona: P2, risk: high, technique: decision-table}
+  AC24: {of: T11, given: "praktijk heeft 60 uploads in het laatste uur", when: "61e upload", then: "429 met Retry-After; bij 500 in de maand: upload ok + melding aan P1 (soft cap)", persona: P2, risk: high, technique: boundary}
+  AC25: {of: T12, given: "30 facturen, 3 status needs_review", when: "GET /api/invoices?status=needs_review en zonder filter", then: "3 resultaten; zonder filter 25 per pagina, invoice_date desc", persona: P2, risk: low, technique: equivalence}
+  AC26: {of: T12, given: "factuur in needs_review", when: "GET /api/invoices/{id}", then: "regels, sum_check en een signed URL die na 5:00 min 403 geeft; URL komt niet in access log", persona: P2, risk: high, technique: boundary}
+  # F3 extractie
+  AC27: {of: T13, given: "Stub- en Claude-adapter achter de port, claude-stub over HTTP", when: "contracttest: 200, 429, 500, 400, refusal, max_tokens", then: "429/5xx -> retry; 4xx -> failed zonder retry; refusal/max_tokens -> extraction_failed; nooit ruwe vendortekst in fout of log", persona: P_sys, risk: high, technique: decision-table}
+  AC28: {of: T13, given: "modeluitvoer met aantal 10.001, prijs 100.000,01 EUR, onbekend product_id of extra veld", when: "validator", then: "waarde verworpen -> null + warning; onbekend product_id -> geen match; nooit buiten schema opgeslagen (TH3)", persona: P_sys, risk: high, technique: boundary}
+  AC29: {of: T13, given: "bedragen '1.234,56' op factuur", when: "stub geeft 123456", then: "opgeslagen 123456 cent (long), geen float", persona: P_sys, risk: high, technique: boundary}
+  AC30: {of: T14, given: "AI onbereikbaar", when: "J2 draait", then: "pogingen na 1, 5 en 15 min (geïnjecteerde klok); daarna extraction_failed + alert extraction_failed; bestand blijft (X7)", persona: P_sys, risk: high, technique: state-transition}
+  AC31: {of: T14, given: "extractie met supplier_name 'Henry Schein Dental' en alias in E3", when: "J2 klaar", then: "supplier_id gezet, status needs_review, sum_check berekend; onbekende naam -> supplier_id null", persona: P_sys, risk: mid, technique: equivalence}
+  AC32: {of: T14, given: "J2 voor praktijk A", when: "kandidaatproductlijst wordt gebouwd", then: "bevat 0 producten van praktijk B (TH6); max 300", persona: P_sys, risk: high, technique: boundary}
+  AC33: {of: T19, given: "golden set >= 20 echte facturen", when: "golden-run met ClaudeExtractor", then: ">= 95% regels exact, >= 98% leverancier+nummer, 0 verzonnen producten; prompt-injectiefactuur verandert niets (TH3)", persona: P_sys, risk: high, technique: boundary, note: "boundary per drempel (94,9% faalt, 95,0% slaagt); unverified tot de facturen er zijn"}
+  # F4 review en boeken
+  AC34: {of: T15, given: "factuur version 3 in needs_review, twee gebruikers", when: "beiden PUT lines met version 3", then: "eerste 200 (version 4), tweede 409 'Iemand anders heeft deze factuur gewijzigd — herladen'", persona: P2, risk: high, technique: state-transition}
+  AC35: {of: T15, given: "factuur booked", when: "PUT lines", then: "422 'Factuur is niet meer te bewerken (status geboekt)'", persona: P2, risk: high, technique: state-transition}
+  AC36: {of: T15, given: "E7 kent (leverancier L, sku 6033A2)", when: "regel met sku 6033A2 van L", then: "match_status auto_sku; AI-suggestie 0,60 voorgeselecteerd, 0,59 alleen als optie (DR6)", persona: P2, risk: high, technique: boundary}
+  AC37: {of: T16, given: "W1-factuur: 10 x 6,95 + 2 x 12,50 + 7,50 verzend, totaal 101,00", when: "boeken zonder bevestiging", then: "422 'Totaal wijkt 100 cent af — bevestig'; na kortingsregel -100 -> sum ok -> booked; +10 doos nitril, +2 flacon, verzend geen beweging", persona: P2, risk: high, technique: decision-table}
+  AC38: {of: T16, given: "DR4-grenzen", when: "som-check", then: "10 regels 5 ct ok; 10 regels 6 ct mismatch; 3 regels 3 ct ok, 4 ct mismatch; totaal null -> unknown (boeken met waarschuwing); mismatch + confirm_mismatch=true -> booked + audit invoice.book_with_mismatch", persona: P2, risk: high, technique: boundary}
+  AC39: {of: T16, given: "factuur 2026-118 van L al booked", when: "tweede factuur 2026-118 van L boeken", then: "409 met link (X3); andere leverancier zelfde nummer -> ok", persona: P2, risk: high, technique: decision-table}
+  AC40: {of: T16, given: "productregel zonder koppeling (niet confirmed/new_product/ignored)", when: "boeken", then: "422 'Regel 2 heeft nog geen product' (X6); niets geboekt", persona: P2, risk: high, technique: decision-table}
+  AC41: {of: T16, given: "product nitril M (doos à 100); artikel P upp 1; artikel C upp 2", when: "factuur P 10 doos en factuur C 5 doos boeken", then: "receipts +10 en +10, order_qty 10/5, units_per_pack_used 1/2 (DR8, W10)", persona: P2, risk: high, technique: decision-table}
+  AC42: {of: T16, given: "nieuw artikel", when: "units_per_pack 0 / leeg / 0,5 / 10000 / 10001", then: "0 en leeg -> 422 'vul aantal per verpakking in'; 0,5 en 10000 ok; 10001 -> 400", persona: P2, risk: high, technique: boundary}
+  AC43: {of: T16, given: "creditnota C 1 doos (upp 2)", when: "boeken", then: "receipt -2 (X5, AS14)", persona: P2, risk: high, technique: boundary}
+  AC44: {of: T16, given: "regel 'Filtek Supreme XTE A2' sku 6033A2 als new_product (eenheid spuit)", when: "boeken", then: "E6 + E7 (upp 1) aangemaakt; volgende factuur met 6033A2 -> auto_sku (W2)", persona: P2, risk: high, technique: state-transition}
+  AC45: {of: T16, given: "boeking van 3 regels", when: "databasefout bij regel 3", then: "niets geboekt (één transactie), factuur blijft needs_review", persona: P2, risk: high, technique: decision-table}
+  # F5 terugdraaien
+  AC46: {of: T17, given: "booked factuur met receipts +10 en +2", when: "P1 reverse met reden", then: "reversal -10 en -2, status reversed, origineel blijft; zelfde bestand daarna opnieuw te uploaden (W7)", persona: P1, risk: high, technique: state-transition}
+  AC47: {of: T17, given: "factuur needs_review / booked", when: "P1 reverse / P2 reverse", then: "needs_review -> 422 'Alleen geboekte facturen kunnen terug'; P2 -> 403", persona: P1, risk: high, technique: decision-table}
+  AC48: {of: T17, given: "factuur needs_review", when: "reject met reden", then: "status rejected + audit; reden leeg -> 400", persona: P2, risk: mid, technique: equivalence}
+  # F6 producten
+  AC49: {of: T18, given: "product met >= 1 beweging", when: "PATCH stock_unit", then: "422; zonder bewegingen -> ok (AS29)", persona: P2, risk: high, technique: decision-table}
+  AC50: {of: T18, given: "producten 'Handschoenen nitril M', 'NITRIL masker'", when: "GET /api/products?q=nitril", then: "beide (bevat, hoofdletterongevoelig); q via alias leverancier ook", persona: P2, risk: low, technique: equivalence}
+  AC51: {of: T18, given: "artikel C upp 2 met 1 eerdere ontvangst", when: "PATCH upp naar 3, daarna factuur 5 doos", then: "oude receipt houdt snapshot 2; nieuwe +15 (DR8 alleen vooruit)", persona: P2, risk: high, technique: state-transition}
+  AC52: {of: T18, given: "lege praktijk", when: "GET /api/categories", then: "12 systeemcategorieën (AS11); POST eigen categorie zichtbaar alleen voor eigen praktijk", persona: P2, risk: low, technique: equivalence}
+  # F1-F6 frontend en e2e
+  AC66: {of: T23, given: "P1 en P2 op S7", when: "pagina openen", then: "P2 ziet geen gebruikersbeheer en geen opslaan bij instellingen; directe API-aanroep P2 -> 403 'Alleen de praktijkhouder kan dit' (error_ux.P2)", persona: P2, risk: high, technique: decision-table}
+  AC67: {of: T10, given: "P1, P2 en 60 audit-events", when: "GET /api/audit?page=0 en page=1", then: "P1: 50 + 10, at desc, filter actie werkt; P2 -> 403; andere praktijk 0 items (PA3)", persona: P1, risk: high, technique: decision-table}
+  AC53: {of: T20, given: "OpenAPI uit backend", when: "client gegenereerd in CI", then: "diff met gecommitte client -> CI rood", persona: P_sys, risk: low, technique: scenario}
+  AC54: {of: T21, given: "P2 op mobiel", when: "foto maken en uploaden", then: "factuur verschijnt met chip 'wordt gelezen'; teller 'te controleren' +1 na J2", persona: P2, risk: low, technique: scenario}
+  AC55: {of: T22, given: "regel met raw_description '<img src=x onerror=alert(1)>'", when: "S3 toont regel", then: "tekst letterlijk zichtbaar, geen script; CSP zonder unsafe-inline (TH11)", persona: P2, risk: high, technique: decision-table}
+  AC56: {of: T22, given: "nieuw artikel 'doos 200 st', AI-voorstel 2", when: "P2 typt 5 doos", then: "live tekst '5 doos = 10 doos à 100'; Boeken disabled tot upp bevestigd", persona: P2, risk: high, technique: decision-table}
+  AC57: {of: T22, given: "P2 en P1 op booked factuur", when: "S3 openen", then: "Terugdraaien alleen zichtbaar voor P1", persona: P2, risk: mid, technique: equivalence}
+  AC58: {of: T24, given: "compose met StubExtractor", when: "Playwright W1, W2, W6 (incl. MFA), W7, W10", then: "eindtoestanden zoals spec; axe 0 serious/critical op S2, S3, S4, S7, S8", persona: P2, risk: mid, technique: scenario}
+  AC59: {of: T25, given: "gebouwde image + compose", when: "scripts/smoke.sh", then: "readiness 200, login testaccount, upload voorbeeld-PDF -> needs_review < 120 s (stub), dashboard-placeholder 200", persona: P_sys, risk: mid, technique: scenario}
+  AC60: {of: T1, given: "PR", when: "CI", then: "gitleaks block_any, SCA block_high, Trivy image block_critical, Semgrep block_high, trace-gate; elk high-risk check eigen stap (tenant, rolmatrix, domeinregels)", persona: P_sys, risk: high, technique: decision-table}
+  AC61: {of: T2, given: "trace met bekende defecten (AC zonder test, T done met AC pending, test zonder covers)", when: "trace_check.py --strict", then: "elk defect gemeld; self-test vangt 100% van de ingebouwde fouten", persona: P_sys, risk: mid, technique: equivalence}
+
+acceptance_nfr:   # B1-relevant; rest in B2
+  AC62: {of: N2, threshold: "p95 < 2 s voor 20 MB upload (server-side)", status: pending, env: "compose op hardware_profile-equivalent; anders unverified"}
+  AC63: {of: N3, threshold: "p90 < 90 s (<= 5 p), p99 < 5 min", status: pending, env: "staging met echte API (geblokkeerd: API-key + hosting)"}
+  AC64: {of: N7, threshold: ">= 95% regels, >= 98% kop, 0 verzonnen", status: pending, env: "golden set (geblokkeerd: facturen Hans)"}
+  AC65: {of: N8, threshold: "mediaan < 90 s bij 5 regels", status: pending, env: "handmatige meting met Hans' assistente; unverified tot G4"}
+
+# ---------------- FILES per task (phase, purpose, implements) ----------------
+files:
+  # P0 / T1-T2
+  - {path: settings.gradle.kts, phase: P0, task: T1, purpose: "multi-project backend+frontend", implements: [T1]}
+  - {path: gradle/libs.versions.toml, phase: P0, task: T1, purpose: "gepinde versies", implements: [T1, TH10]}
+  - {path: backend/build.gradle.kts, phase: P0, task: T1, purpose: "Kotlin/Spring, kotlin-spring/jpa, ktlint, allWarningsAsErrors, jacoco fail-under", implements: [T1, testing.coverage]}
+  - {path: frontend/package.json, phase: P0, task: T1, purpose: "Angular 22, Vitest, Playwright, axe", implements: [T1]}
+  - {path: compose.yaml, phase: P0, task: T1, purpose: "postgres, minio, mailpit; profiel stubs (claude-stub, hibp-stub), profiel monitoring", implements: [T1, deployment.envs.local]}
+  - {path: stubs/claude-stub/, phase: P0, task: T13, purpose: "WireMock-mappings Messages API (200/429/500/400/refusal)", implements: [T13, AC27]}
+  - {path: .github/workflows/ci.yml, phase: P0, task: T1, purpose: "on_pr-stappen per spec, elke high-risk check eigen stap", implements: [T1, AC60, deployment.cicd]}
+  - {path: renovate.json, phase: P0, task: T1, purpose: "wekelijks gegroepeerd, security direct", implements: [TH10]}
+  - {path: .gitleaks.toml, phase: P0, task: T1, purpose: "secrets-scan", implements: [TH9]}
+  - {path: tools/trace.py, phase: P0, task: T2, purpose: "ID-headers en plan-dekking", implements: [T2]}
+  - {path: tools/trace_check.py, phase: P0, task: T2, purpose: "F->T->AC->TEST-gate, --strict", implements: [T2, AC61]}
+  - {path: tools/trace_build.py, phase: P0, task: T2, purpose: "trace.yaml genereren uit junit.xml + plan", implements: [T2]}
+  - {path: tools/trace_gen/post.py, phase: P0, task: T2, purpose: "trace-extra toepassen (red_run, broken_impl, deferred)", implements: [T2]}
+  - {path: tools/proof_by_ac.py, phase: P0, task: T2, purpose: "gerichte mutant per AC (eigen mutaties, DV3)", implements: [T2]}
+  - {path: tools/test_trace_check.py, phase: P0, task: T2, purpose: "self-test op bekende defecten", implements: [AC61]}
+  - {path: tools/risk_lane.py, phase: P0, task: T2, purpose: "lane (gekopieerd uit skill, self-test 28/28)", implements: [P0]}
+  # P1 / T3-T5
+  - {path: backend/src/main/resources/db/migration/V1__practice_user_category_supplier.sql, phase: P1, task: T3, implements: [E1, E2, E3, E8, AS11]}
+  - {path: backend/src/main/resources/db/migration/V2__invoice.sql, phase: P1, task: T3, implements: [E4, E5, DR5]}
+  - {path: backend/src/main/resources/db/migration/V3__product_article.sql, phase: P1, task: T3, implements: [E6, E7, DR8, DR9]}
+  - {path: backend/src/main/resources/db/migration/V4__ledger_counts_estimate_alert.sql, phase: P1, task: T3, implements: [E9, E10, E11, E12]}
+  - {path: backend/src/main/resources/db/migration/V5__audit_joblock_roles.sql, phase: P1, task: T3, implements: [E13, AC1]}
+  - {path: backend/src/main/resources/db/migration/V6__rls.sql, phase: P1, task: T4, implements: [TH1, AC3]}
+  - {path: backend/src/main/kotlin/nl/voorraad/domain/*.kt, phase: P1, task: T3, purpose: "JPA-entities E1-E13 (geen data class)", implements: [E1, E2, E3, E4, E5, E6, E7, E8, E9, E10, E11, E12, E13]}
+  - {path: backend/src/main/kotlin/nl/voorraad/tenant/TenantContext.kt, phase: P1, task: T4, implements: [TH1, TH6, P_sys]}
+  - {path: backend/src/main/kotlin/nl/voorraad/tenant/TenantTransactionListener.kt, phase: P1, task: T4, purpose: "SET LOCAL app.practice_id", implements: [TH1, AC3]}
+  - {path: backend/src/main/kotlin/nl/voorraad/config/JacksonConfig.kt, phase: P1, task: T5, implements: [AC8]}
+  - {path: backend/src/main/kotlin/nl/voorraad/config/ClockConfig.kt, phase: P1, task: T5, implements: [T5]}
+  - {path: backend/src/main/kotlin/nl/voorraad/web/ErrorHandler.kt, phase: P1, task: T5, purpose: "errors.status_map, nl-meldingen", implements: [errors.status_map, AC8]}
+  - {path: backend/src/main/kotlin/nl/voorraad/web/CorrelationIdFilter.kt, phase: P1, task: T5, implements: [observability.logs, AC9]}
+  - {path: backend/src/main/resources/logback-spring.xml, phase: P1, task: T5, purpose: "JSON-logs, geen pii", implements: [observability.logs, AC9]}
+  # P2 / T6-T19
+  - {path: backend/src/main/kotlin/nl/voorraad/config/SecurityConfig.kt, phase: P2, task: T6, implements: [A22, TH12, AC14, R1, R2]}
+  - {path: backend/src/main/kotlin/nl/voorraad/auth/AuthController.kt, phase: P2, task: T6, implements: [A22]}
+  - {path: backend/src/main/kotlin/nl/voorraad/auth/PasswordService.kt, phase: P2, task: T6, implements: [AC12]}
+  - {path: backend/src/main/kotlin/nl/voorraad/auth/BreachedPasswordPort.kt, phase: P2, task: T6, purpose: "port + k-anon-adapter + stub", implements: [AC12]}
+  - {path: backend/src/main/kotlin/nl/voorraad/auth/LoginRateLimiter.kt, phase: P2, task: T6, implements: [TH8, AC11]}
+  - {path: backend/src/main/kotlin/nl/voorraad/auth/TotpService.kt, phase: P2, task: T7, implements: [AC15, AC16]}
+  - {path: backend/src/main/kotlin/nl/voorraad/auth/SecretCrypto.kt, phase: P2, task: T7, purpose: "AES-GCM TOTP-secret", implements: [AC16]}
+  - {path: backend/src/main/kotlin/nl/voorraad/auth/InviteResetService.kt, phase: P2, task: T8, implements: [W6, AC17, AC18]}
+  - {path: backend/src/main/kotlin/nl/voorraad/mail/MailPort.kt, phase: P2, task: T8, purpose: "port + SMTP-adapter + stub (mailpit)", implements: [W6, AS13]}
+  - {path: backend/src/main/kotlin/nl/voorraad/users/UserController.kt, phase: P2, task: T9, implements: [A20, A21, AC19, AC20]}
+  - {path: backend/src/main/kotlin/nl/voorraad/practice/SettingsController.kt, phase: P2, task: T9, implements: [A17, E1, AC10]}
+  - {path: backend/src/main/kotlin/nl/voorraad/auth/Permissions.kt, phase: P2, task: T10, purpose: "P# -> R# -> perms in code", implements: [P1, P2, R1, R2, TH2, AC6]}
+  - {path: backend/src/main/kotlin/nl/voorraad/audit/AuditService.kt, phase: P2, task: T10, implements: [E13, TH14, AC7]}
+  - {path: backend/src/main/kotlin/nl/voorraad/audit/AuditController.kt, phase: P2, task: T10, implements: [A26, AC67]}
+  - {path: backend/src/main/kotlin/nl/voorraad/storage/FileStore.kt, phase: P2, task: T11, purpose: "port + S3-adapter (signed URL 5 min) + MinIO in tests", implements: [TH7, AC26]}
+  - {path: backend/src/main/kotlin/nl/voorraad/invoice/FileValidation.kt, phase: P2, task: T11, implements: [TH4, AC21, AC22]}
+  - {path: backend/src/main/kotlin/nl/voorraad/invoice/UploadService.kt, phase: P2, task: T11, implements: [A1, DR5, X1, TH15, AC23, AC24]}
+  - {path: backend/src/main/kotlin/nl/voorraad/invoice/InvoiceController.kt, phase: P2, task: T12, implements: [A1, A2, A3, A4, A5, A6, A7]}
+  - {path: backend/src/main/kotlin/nl/voorraad/invoice/InvoiceQueryService.kt, phase: P2, task: T12, implements: [A2, A3, AC25, AC26]}
+  - {path: backend/src/main/kotlin/nl/voorraad/extraction/InvoiceExtractor.kt, phase: P2, task: T13, purpose: "port", implements: [ai_extraction.port]}
+  - {path: backend/src/main/kotlin/nl/voorraad/extraction/ClaudeExtractor.kt, phase: P2, task: T13, implements: [ai_extraction.model, ai_extraction.sdk, TH5, AC27]}
+  - {path: backend/src/main/kotlin/nl/voorraad/extraction/StubExtractor.kt, phase: P2, task: T13, implements: [ai_extraction.port]}
+  - {path: backend/src/main/kotlin/nl/voorraad/extraction/ExtractionValidator.kt, phase: P2, task: T13, implements: [TH3, AC28, AC29]}
+  - {path: backend/src/main/kotlin/nl/voorraad/extraction/ImageNormalizer.kt, phase: P2, task: T13, purpose: "EXIF-rotatie, 40 MP, 2000 px", implements: [ai_extraction.input]}
+  - {path: backend/src/main/resources/extraction/prompt-v1.md, phase: P2, task: T13, purpose: "G3-artefact", implements: [ai_extraction.prompt_rules, TH3]}
+  - {path: backend/src/main/resources/extraction/schema-v1.json, phase: P2, task: T13, implements: [ai_extraction.output_schema], note: "JSON: geen header, hier vermeld"}
+  - {path: backend/src/main/kotlin/nl/voorraad/extraction/ExtractionJob.kt, phase: P2, task: T14, implements: [J2, X2, X7, AC30, AC31, AC32]}
+  - {path: backend/src/main/kotlin/nl/voorraad/invoice/SumCheck.kt, phase: P2, task: T14, purpose: "DR4 puur", implements: [DR4, AC38]}
+  - {path: backend/src/main/kotlin/nl/voorraad/product/LineMatcher.kt, phase: P2, task: T15, implements: [DR6, AS12, AC36]}
+  - {path: backend/src/main/kotlin/nl/voorraad/invoice/ReviewService.kt, phase: P2, task: T15, implements: [A4, AC34, AC35]}
+  - {path: backend/src/main/kotlin/nl/voorraad/product/PackConversion.kt, phase: P2, task: T16, purpose: "DR8 puur", implements: [DR8, AC41, AC42, AC43]}
+  - {path: backend/src/main/kotlin/nl/voorraad/invoice/BookingService.kt, phase: P2, task: T16, implements: [A5, DR4, DR5, DR8, E9, E7, W1, W2, W10, X3, X4, X5, X6, AC37, AC39, AC40, AC44, AC45]}
+  - {path: backend/src/main/kotlin/nl/voorraad/invoice/ReversalService.kt, phase: P2, task: T17, implements: [A6, A7, W7, AC46, AC47, AC48]}
+  - {path: backend/src/main/kotlin/nl/voorraad/product/ProductController.kt, phase: P2, task: T18, implements: [A8, A9, E6, AC49, AC50]}
+  - {path: backend/src/main/kotlin/nl/voorraad/product/SupplierArticleController.kt, phase: P2, task: T18, implements: [A25, E7, AC51]}
+  - {path: backend/src/main/kotlin/nl/voorraad/supplier/SupplierController.kt, phase: P2, task: T18, implements: [A18, E3]}
+  - {path: backend/src/main/kotlin/nl/voorraad/category/CategoryController.kt, phase: P2, task: T18, implements: [A19, E8, AC52]}
+  - {path: backend/src/test/resources/golden/, phase: P2, task: T19, purpose: "facturen + verwachte JSON (niet in git als ze persoonsgegevens bevatten: alleen leverancier/praktijk, AS6)", implements: [N7, AC33]}
+  # P3 / T20-T24
+  - {path: frontend/src/app/api/, phase: P3, task: T20, purpose: "gegenereerd uit OpenAPI", implements: [AC53], generated: true}
+  - {path: frontend/src/app/auth/, phase: P3, task: T20, implements: [S8, A22]}
+  - {path: frontend/src/app/shared/decimal-input.ts, phase: P3, task: T20, implements: [ux.a11y]}
+  - {path: frontend/src/app/invoices/invoice-list.ts, phase: P3, task: T21, implements: [S2, A1, A2, AC54]}
+  - {path: frontend/src/app/invoices/invoice-review.ts, phase: P3, task: T22, implements: [S3, A3, A4, A5, A6, A7, TH11, AC55, AC56, AC57]}
+  - {path: frontend/src/app/settings/, phase: P3, task: T23, implements: [S7, A17, A18, A19, A20, A21]}
+  - {path: frontend/src/app/products/product-detail.ts, phase: P3, task: T23, implements: [S4, A9, A25]}
+  - {path: frontend/e2e/*.spec.ts, phase: P3, task: T24, implements: [W1, W2, W6, W7, W10, AC58]}
+  # P5 / T25
+  - {path: Dockerfile, phase: P5, task: T25, implements: [deployment.containers]}
+  - {path: scripts/smoke.sh, phase: P5, task: T25, implements: [testing.smoke, AC59]}
+  - {path: README.md, phase: P5, task: T25, implements: [T25]}
+  # B2 (defer)
+  - {path: backend/src/main/kotlin/nl/voorraad/forecast/, defer: {batch: B2, ids: [DR1, DR2, DR3, DR7, E11, A11, A23, N1, N5]}}
+  - {path: backend/src/main/kotlin/nl/voorraad/product/MergeService.kt, defer: {batch: B2, ids: [DR9, A10, A24, W9]}}
+  - {path: backend/src/main/kotlin/nl/voorraad/stock/, defer: {batch: B2, ids: [A12, A13, A14, E10, W3, W8]}}
+  - {path: backend/src/main/kotlin/nl/voorraad/jobs/DailyJob.kt, defer: {batch: B2, ids: [J1, W4, TH13, N4, AS25]}}
+  - {path: backend/src/main/kotlin/nl/voorraad/alerts/AlertController.kt, defer: {batch: B2, ids: [A15, A16, W5]}}
+  - {path: frontend/src/app/dashboard/, defer: {batch: B2, ids: [S1, S5, S6, S9]}}
+  - {path: ops/, defer: {batch: B2, ids: [observability.alerts, observability.dashboards, N6]}}
+
+# test-bestand per T# (backend/src/test/kotlin/nl/voorraad/<pakket>/<Naam>Test.kt) + per spec.testing-regel
+tests_per_testing_line:
+  e2e: "frontend/e2e/w1-upload-book.spec.ts, w6-invite-mfa.spec.ts, w7-reverse.spec.ts (B1); w3, w5 (B2)"
+  perf: "perf/k6/*.js (B2, opt-in env PERF=1, eigen CI-job)"
+  security: "RoleMatrixTest, TenantLeakTest, RlsTest, FileAttackTest, PromptInjectionGoldenTest, AsvsL1Test"
+  golden_cases: "DomainGoldenCases (DR4, DR8 in B1; DR1-DR3, DR7, DR9 in B2) uit één bron golden/*.yaml"
+
+scanners: {gitleaks: "block_any", sca: "Trivy fs (block_high) — Trivy-action op commit-SHA, nooit 0.69.4-0.69.6", trivy_image: "block_critical", semgrep: "block_high", sbom: "CycloneDX"}
+
+spec_id_coverage:   # elk spec-ID -> T# (orphan = buildfout)
+  entities: {E1: T3, E2: T3, E3: T3, E4: T3, E5: T3, E6: T3, E7: T3, E8: T3, E9: T3, E10: T3, E11: T3, E12: T3, E13: T3}
+  api: {A1: T11, A2: T12, A3: T12, A4: T15, A5: T16, A6: T17, A7: T17, A8: T18, A9: T18, A10: T30, A11: T28, A12: T29, A13: T29, A14: T29, A15: T32, A16: T32, A17: T9, A18: T18, A19: T18, A20: T9, A21: T9, A22: "T6,T7,T8", A23: T33, A24: T30, A25: T18, A26: T10, J1: T31, J2: T14}
+  workflows: {W1: "T16,T24", W2: "T16,T24", W3: T29, W4: T31, W5: T32, W6: "T8,T24", W7: "T17,T24", W8: T29, W9: T30, W10: "T16,T24"}
+  domain_rules: {DR1: T26, DR2: T26, DR3: T27, DR4: "T14,T16", DR5: "T11,T16", DR6: T15, DR7: T27, DR8: "T16,T18", DR9: T30}
+  screens: {S1: T34, S2: T21, S3: T22, S4: "T23,T35", S5: T35, S6: T35, S7: T23, S8: T20, S9: T35}
+  threats: {TH1: T4, TH2: T10, TH3: "T13,T19", TH4: T11, TH5: T13, TH6: "T4,T14,T31", TH7: T12, TH8: T6, TH9: T1, TH10: T1, TH11: T22, TH12: T6, TH13: T31, TH14: T10, TH15: T11}
+  nfr: {N1: T28, N2: T11, N3: T14, N4: T31, N5: T28, N6: T36, N7: T19, N8: T36}
+  errors: {X1: T11, X2: T14, X3: T16, X4: T16, X5: T16, X6: T16, X7: T14}
+  personas_roles: {P1: T10, P2: T10, P_sys: T4, R1: T10, R2: T10}
+
+approved_at_go:   # Hans "Go" 2026-12-04 10:05 UTC, gelezen als akkoord op 1-3
+  - "stack gepind (constraints.stack)"
+  - "DV2: samenvoegen naar B2"
+  - "DV6 -> spec-patch PA3 (A26)"
+open_for_hans:
+  - "Repo-locatie: GitHub-repo nodig voor CI (spec: GitHub Actions) en G4-goedkeuring"
+  - "Blokkerend: 10-20 echte facturen vóór dag 3 (T19, AC33, N7)"

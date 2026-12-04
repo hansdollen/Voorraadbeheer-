@@ -1,0 +1,558 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="202" failures="18" errors="0" time="2.141715476">
+    <testsuite name="src/app/admin/admin-model.spec.ts" timestamp="2026-12-04T21:47:27.811Z" hostname="vm" tests="22" failures="0" errors="0" skipped="0" time="0.004449003">
+        <testcase classname="src/app/admin/admin-model.spec.ts" name="validateSettings (A17: levertijd 0-60, veiligheid 0-90, tijd HH:mm) &gt; geldige waarden" time="0.0005175">
+        </testcase>
+        <testcase classname="src/app/admin/admin-model.spec.ts" name="validateSettings (A17: levertijd 0-60, veiligheid 0-90, tijd HH:mm) &gt; levertijd 0 ok (grens)" time="0.000794146">
+        </testcase>
+        <testcase classname="src/app/admin/admin-model.spec.ts" name="validateSettings (A17: levertijd 0-60, veiligheid 0-90, tijd HH:mm) &gt; levertijd 60 ok (grens)" time="0.000198685">
+        </testcase>
+        <testcase classname="src/app/admin/admin-model.spec.ts" name="validateSettings (A17: levertijd 0-60, veiligheid 0-90, tijd HH:mm) &gt; levertijd 61, -1, 1,5 of leeg -&gt; fout bij dat veld" time="0.000211618">
+        </testcase>
+        <testcase classname="src/app/admin/admin-model.spec.ts" name="validateSettings (A17: levertijd 0-60, veiligheid 0-90, tijd HH:mm) &gt; veiligheid 90 ok, 91 fout" time="0.000125948">
+        </testcase>
+        <testcase classname="src/app/admin/admin-model.spec.ts" name="validateSettings (A17: levertijd 0-60, veiligheid 0-90, tijd HH:mm) &gt; tijd 24:00 -&gt; fout" time="0.000098625">
+        </testcase>
+        <testcase classname="src/app/admin/admin-model.spec.ts" name="validateSettings (A17: levertijd 0-60, veiligheid 0-90, tijd HH:mm) &gt; tijd 7:00 -&gt; fout" time="0.000068716">
+        </testcase>
+        <testcase classname="src/app/admin/admin-model.spec.ts" name="validateSettings (A17: levertijd 0-60, veiligheid 0-90, tijd HH:mm) &gt; tijd 07:60 -&gt; fout" time="0.000122826">
+        </testcase>
+        <testcase classname="src/app/admin/admin-model.spec.ts" name="validateSettings (A17: levertijd 0-60, veiligheid 0-90, tijd HH:mm) &gt; tijd ochtend -&gt; fout" time="0.000078181">
+        </testcase>
+        <testcase classname="src/app/admin/admin-model.spec.ts" name="validateSettings (A17: levertijd 0-60, veiligheid 0-90, tijd HH:mm) &gt; tijd  -&gt; fout" time="0.000059851">
+        </testcase>
+        <testcase classname="src/app/admin/admin-model.spec.ts" name="validateSettings (A17: levertijd 0-60, veiligheid 0-90, tijd HH:mm) &gt; meerdere fouten tegelijk" time="0.000110935">
+        </testcase>
+        <testcase classname="src/app/admin/admin-model.spec.ts" name="parseAliases (A18: max 20 aliassen van max 200 tekens, dubbelen zonder hoofdletters weg) &gt; regels en komma&apos;s, trimmen, lege weg, dubbelen (hoofdletterongevoelig) weg, volgorde behouden" time="0.000286944">
+        </testcase>
+        <testcase classname="src/app/admin/admin-model.spec.ts" name="parseAliases (A18: max 20 aliassen van max 200 tekens, dubbelen zonder hoofdletters weg) &gt; 20 mag, 21 niet" time="0.000242383">
+        </testcase>
+        <testcase classname="src/app/admin/admin-model.spec.ts" name="parseAliases (A18: max 20 aliassen van max 200 tekens, dubbelen zonder hoofdletters weg) &gt; 200 tekens mag, 201 niet" time="0.000164432">
+        </testcase>
+        <testcase classname="src/app/admin/admin-model.spec.ts" name="parseAliases (A18: max 20 aliassen van max 200 tekens, dubbelen zonder hoofdletters weg) &gt; leeg -&gt; lege lijst" time="0.00009784">
+        </testcase>
+        <testcase classname="src/app/admin/admin-model.spec.ts" name="validateInvite (A20) &gt; naam, e-mail en rol vereist" time="0.000260596">
+        </testcase>
+        <testcase classname="src/app/admin/admin-model.spec.ts" name="validateInvite (A20) &gt; geldig: e-mail getrimd" time="0.000162614">
+        </testcase>
+        <testcase classname="src/app/admin/admin-model.spec.ts" name="diffProduct (A9 PATCH: alleen gewijzigde velden; eenheid niet meer na bewegingen) &gt; niets gewijzigd -&gt; lege patch" time="0.000095143">
+        </testcase>
+        <testcase classname="src/app/admin/admin-model.spec.ts" name="diffProduct (A9 PATCH: alleen gewijzigde velden; eenheid niet meer na bewegingen) &gt; naam, categorie, eenheid, levertijd (leeg -&gt; terug naar standaard = null), veiligheid, tracking, archiveren" time="0.000105291">
+        </testcase>
+        <testcase classname="src/app/admin/admin-model.spec.ts" name="diffProduct (A9 PATCH: alleen gewijzigde velden; eenheid niet meer na bewegingen) &gt; weer actief maken" time="0.000107014">
+        </testcase>
+        <testcase classname="src/app/admin/admin-model.spec.ts" name="diffProduct (A9 PATCH: alleen gewijzigde velden; eenheid niet meer na bewegingen) &gt; eenheid wijzigen na bewegingen -&gt; fout, geen patch" time="0.000157147">
+        </testcase>
+        <testcase classname="src/app/admin/admin-model.spec.ts" name="diffProduct (A9 PATCH: alleen gewijzigde velden; eenheid niet meer na bewegingen) &gt; lege naam en levertijd buiten bereik -&gt; fouten" time="0.000143232">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/admin/settings.page.spec.ts" timestamp="2026-12-04T21:47:27.821Z" hostname="vm" tests="11" failures="0" errors="0" skipped="0" time="0.516287319">
+        <testcase classname="src/app/admin/settings.page.spec.ts" name="S7 instellingen en gebruikers &gt; AC66: P2 ziet geen gebruikersbeheer, geen activiteit en geen opslaan bij instellingen; er gaan geen calls naar /api/users en /api/audit" time="0.09104425">
+        </testcase>
+        <testcase classname="src/app/admin/settings.page.spec.ts" name="S7 instellingen en gebruikers &gt; AC66: P1 ziet alle onderdelen" time="0.043301939">
+        </testcase>
+        <testcase classname="src/app/admin/settings.page.spec.ts" name="S7 instellingen en gebruikers &gt; instellingen opslaan: PUT met getallen; ongeldig -&gt; fout bij het veld en geen call" time="0.038174056">
+        </testcase>
+        <testcase classname="src/app/admin/settings.page.spec.ts" name="S7 instellingen en gebruikers &gt; gebruikerslijst: rol, status met tekst, laatste login nl-datum; gedeactiveerd heeft Activeren" time="0.028562906">
+        </testcase>
+        <testcase classname="src/app/admin/settings.page.spec.ts" name="S7 instellingen en gebruikers &gt; uitnodigen: validatie, POST, nieuwe gebruiker verschijnt als &quot;Uitgenodigd&quot;; backend-fout zichtbaar" time="0.060662344">
+        </testcase>
+        <testcase classname="src/app/admin/settings.page.spec.ts" name="S7 instellingen en gebruikers &gt; deactiveren: bevestigingsdialoog noemt het effect; bevestigen -&gt; PATCH status; &quot;laatste praktijkhouder&quot;-fout blijft in de dialoog" time="0.114353486">
+        </testcase>
+        <testcase classname="src/app/admin/settings.page.spec.ts" name="S7 instellingen en gebruikers &gt; rol wijzigen: PATCH role; Activeren: PATCH status active" time="0.029183787">
+        </testcase>
+        <testcase classname="src/app/admin/settings.page.spec.ts" name="S7 instellingen en gebruikers &gt; leverancier: aliassen opslaan (gedubbeld/te veel -&gt; fout zonder call), nieuwe leverancier toevoegen" time="0.022899662">
+        </testcase>
+        <testcase classname="src/app/admin/settings.page.spec.ts" name="S7 instellingen en gebruikers &gt; categorieën: standaard-markering, toevoegen, dubbele naam -&gt; melding van de backend" time="0.028973448">
+        </testcase>
+        <testcase classname="src/app/admin/settings.page.spec.ts" name="S7 instellingen en gebruikers &gt; mijn gegevens: PATCH naam en e-mailmeldingen" time="0.018466873">
+        </testcase>
+        <testcase classname="src/app/admin/settings.page.spec.ts" name="S7 instellingen en gebruikers &gt; activiteit: nieuwste eerst, leesbare actienaam, datum+tijd nl; filter op actie stuurt action mee en gaat terug naar pagina 0" time="0.040002001">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/api/http-errors.spec.ts" timestamp="2026-12-04T21:47:27.824Z" hostname="vm" tests="5" failures="0" errors="0" skipped="0" time="0.001709735">
+        <testcase classname="src/app/api/http-errors.spec.ts" name="errorMessage &gt; neemt de Nederlandse melding van de backend over" time="0.000326432">
+        </testcase>
+        <testcase classname="src/app/api/http-errors.spec.ts" name="errorMessage &gt; geen verbinding (status 0)" time="0.000508775">
+        </testcase>
+        <testcase classname="src/app/api/http-errors.spec.ts" name="errorMessage &gt; 5xx zonder foutformaat -&gt; algemene melding met correlatie-id als die er is" time="0.000327819">
+        </testcase>
+        <testcase classname="src/app/api/http-errors.spec.ts" name="errorMessage &gt; 429 noemt de wachttijd uit Retry-After" time="0.000273479">
+        </testcase>
+        <testcase classname="src/app/api/http-errors.spec.ts" name="errorMessage &gt; toont nooit ruwe HTML of stacktraces" time="0.00014664">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/auth/auth.guard.spec.ts" timestamp="2026-12-04T21:47:27.825Z" hostname="vm" tests="4" failures="0" errors="0" skipped="0" time="0.007691826">
+        <testcase classname="src/app/auth/auth.guard.spec.ts" name="authGuard &gt; anoniem -&gt; /inloggen met terug-url" time="0.003039038">
+        </testcase>
+        <testcase classname="src/app/auth/auth.guard.spec.ts" name="authGuard &gt; MFA nog niet afgerond -&gt; /mfa" time="0.001682804">
+        </testcase>
+        <testcase classname="src/app/auth/auth.guard.spec.ts" name="authGuard &gt; ingelogd -&gt; doorlaten" time="0.001427051">
+        </testcase>
+        <testcase classname="src/app/auth/auth.guard.spec.ts" name="authGuard &gt; ownerGuard: R2 -&gt; startpagina (knoppen/schermen voor P1 niet zichtbaar), R1 -&gt; doorlaten" time="0.001416484">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/auth/auth.service.spec.ts" timestamp="2026-12-04T21:47:27.826Z" hostname="vm" tests="6" failures="0" errors="0" skipped="0" time="0.013808288">
+        <testcase classname="src/app/auth/auth.service.spec.ts" name="AuthService &gt; load(): 200 -&gt; sessie bekend; 401 -&gt; anoniem (null), geen fout" time="0.001959691">
+        </testcase>
+        <testcase classname="src/app/auth/auth.service.spec.ts" name="AuthService &gt; login zonder MFA: haalt eerst CSRF-cookie, post, ververst CSRF (nieuwe sessie) en sessie -&gt; stap &quot;klaar&quot;" time="0.002235647">
+        </testcase>
+        <testcase classname="src/app/auth/auth.service.spec.ts" name="AuthService &gt; login met MFA-instellen vereist -&gt; stap &quot;mfa-instellen&quot;; met MFA -&gt; &quot;mfa&quot;" time="0.00183978">
+        </testcase>
+        <testcase classname="src/app/auth/auth.service.spec.ts" name="AuthService &gt; logout: post, sessie leeg, CSRF opnieuw opgehaald" time="0.001406835">
+        </testcase>
+        <testcase classname="src/app/auth/auth.service.spec.ts" name="AuthService &gt; CSRF: muterende request krijgt header X-XSRF-TOKEN uit cookie XSRF-TOKEN; GET niet" time="0.003455498">
+        </testcase>
+        <testcase classname="src/app/auth/auth.service.spec.ts" name="AuthService &gt; wachtwoord-reset aanvragen: altijd dezelfde melding (geen account-enumeratie)" time="0.002710673">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/auth/pages/s8.spec.ts" timestamp="2026-12-04T21:47:27.828Z" hostname="vm" tests="10" failures="0" errors="0" skipped="0" time="0.135808974">
+        <testcase classname="src/app/auth/pages/s8.spec.ts" name="S8 inloggen &gt; velden hebben labels en autocomplete; fout van de backend komt in een role=alert" time="0.021779563">
+        </testcase>
+        <testcase classname="src/app/auth/pages/s8.spec.ts" name="S8 inloggen &gt; lege velden -&gt; melding, geen request" time="0.009515653">
+        </testcase>
+        <testcase classname="src/app/auth/pages/s8.spec.ts" name="S8 inloggen &gt; na geslaagde login naar terug-url (alleen interne paden), MFA -&gt; /mfa" time="0.012615472">
+        </testcase>
+        <testcase classname="src/app/auth/pages/s8.spec.ts" name="S8 inloggen &gt; open redirect geblokkeerd: externe terug-url -&gt; /" time="0.011135233">
+        </testcase>
+        <testcase classname="src/app/auth/pages/s8.spec.ts" name="S8 MFA &gt; instellen: toont geheim als tekst (geen externe QR-dienst), code invoeren -&gt; verify -&gt; sessie verversen" time="0.016941182">
+        </testcase>
+        <testcase classname="src/app/auth/pages/s8.spec.ts" name="S8 MFA &gt; code onjuist -&gt; melding in role=alert, veld leeg" time="0.01507321">
+        </testcase>
+        <testcase classname="src/app/auth/pages/s8.spec.ts" name="S8 uitnodiging en wachtwoord herstellen &gt; uitnodiging: token uit #fragment (gaat niet naar server-logs), wachtwoorden moeten gelijk en &gt;= 12 tekens" time="0.016962528">
+        </testcase>
+        <testcase classname="src/app/auth/pages/s8.spec.ts" name="S8 uitnodiging en wachtwoord herstellen &gt; reset zonder token -&gt; melding &quot;Link ongeldig&quot;, geen formulier" time="0.006875946">
+        </testcase>
+        <testcase classname="src/app/auth/pages/s8.spec.ts" name="S8 uitnodiging en wachtwoord herstellen &gt; reset: verlopen link -&gt; melding van backend + link naar opnieuw aanvragen" time="0.012692759">
+        </testcase>
+        <testcase classname="src/app/auth/pages/s8.spec.ts" name="S8 uitnodiging en wachtwoord herstellen &gt; wachtwoord vergeten: na versturen altijd dezelfde bevestiging (role=status)" time="0.01162229">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/auth/unauthorized.interceptor.spec.ts" timestamp="2026-12-04T21:47:27.830Z" hostname="vm" tests="3" failures="0" errors="0" skipped="0" time="0.014385011">
+        <testcase classname="src/app/auth/unauthorized.interceptor.spec.ts" name="unauthorizedInterceptor &gt; 401 op een API-call -&gt; sessie null, naar /inloggen?terug=huidige url, fout gaat door naar de aanroeper" time="0.007750319">
+        </testcase>
+        <testcase classname="src/app/auth/unauthorized.interceptor.spec.ts" name="unauthorizedInterceptor &gt; 401 op /api/auth/* (login, sessie-check, MFA) -&gt; geen redirect" time="0.003779514">
+        </testcase>
+        <testcase classname="src/app/auth/unauthorized.interceptor.spec.ts" name="unauthorizedInterceptor &gt; andere fouten (403, 500) -&gt; geen redirect" time="0.002520182">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/invoices/draft-store.spec.ts" timestamp="2026-12-04T21:47:27.831Z" hostname="vm" tests="4" failures="0" errors="0" skipped="0" time="0.003380488">
+        <testcase classname="src/app/invoices/draft-store.spec.ts" name="draft-store &gt; opslaan en terughalen voor dezelfde factuur en versie" time="0.000485113">
+        </testcase>
+        <testcase classname="src/app/invoices/draft-store.spec.ts" name="draft-store &gt; andere versie (iemand anders wijzigde) -&gt; geen concept, oud concept weg" time="0.000328583">
+        </testcase>
+        <testcase classname="src/app/invoices/draft-store.spec.ts" name="draft-store &gt; wissen na opslaan op de server" time="0.00026426">
+        </testcase>
+        <testcase classname="src/app/invoices/draft-store.spec.ts" name="draft-store &gt; opslag niet beschikbaar of kapot -&gt; geen crash" time="0.002160358">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/invoices/invoice-status.spec.ts" timestamp="2026-12-04T21:47:27.833Z" hostname="vm" tests="4" failures="0" errors="0" skipped="0" time="0.001417171">
+        <testcase classname="src/app/invoices/invoice-status.spec.ts" name="invoice status &gt; elke backend-status heeft tekst en icoon" time="0.000564975">
+        </testcase>
+        <testcase classname="src/app/invoices/invoice-status.spec.ts" name="invoice status &gt; labels zoals de spec (S2)" time="0.000312099">
+        </testcase>
+        <testcase classname="src/app/invoices/invoice-status.spec.ts" name="invoice status &gt; onbekende status -&gt; &quot;Onbekend&quot;, geen crash" time="0.00020831">
+        </testcase>
+        <testcase classname="src/app/invoices/invoice-status.spec.ts" name="invoice status &gt; filters: één per status die de gebruiker kiest, &quot;wordt gelezen&quot; filtert op extracting" time="0.000204908">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/invoices/invoice.service.spec.ts" timestamp="2026-12-04T21:47:27.834Z" hostname="vm" tests="5" failures="0" errors="0" skipped="0" time="0.011704463">
+        <testcase classname="src/app/invoices/invoice.service.spec.ts" name="InvoiceService &gt; lijst: page en status als query; zonder status geen status-param" time="0.001717121">
+        </testcase>
+        <testcase classname="src/app/invoices/invoice.service.spec.ts" name="InvoiceService &gt; teller te controleren = total van status=needs_review; zet signal" time="0.001659247">
+        </testcase>
+        <testcase classname="src/app/invoices/invoice.service.spec.ts" name="InvoiceService &gt; upload: multipart veld &quot;file&quot;, voortgang en resultaat" time="0.00290821">
+        </testcase>
+        <testcase classname="src/app/invoices/invoice.service.spec.ts" name="InvoiceService &gt; upload 409 duplicaat -&gt; melding + link naar eerdere factuur" time="0.002474262">
+        </testcase>
+        <testcase classname="src/app/invoices/invoice.service.spec.ts" name="InvoiceService &gt; upload 429 -&gt; melding met wachttijd; 415 -&gt; reden van de backend" time="0.002728578">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/invoices/invoices.page.spec.ts" timestamp="2026-12-04T21:47:27.835Z" hostname="vm" tests="11" failures="0" errors="0" skipped="0" time="0.359997119">
+        <testcase classname="src/app/invoices/invoices.page.spec.ts" name="S2 facturen &gt; tabel: datum nl (3-11-2026), leverancier, nummer, bedrag in euro, chip met icoon + tekst, link naar controleren" time="0.043120509">
+        </testcase>
+        <testcase classname="src/app/invoices/invoices.page.spec.ts" name="S2 facturen &gt; creditnota: bedrag negatief en label; onbekende velden -&gt; streepje" time="0.013322242">
+        </testcase>
+        <testcase classname="src/app/invoices/invoices.page.spec.ts" name="S2 facturen &gt; lege lijst -&gt; uitleg" time="0.018541926">
+        </testcase>
+        <testcase classname="src/app/invoices/invoices.page.spec.ts" name="S2 facturen &gt; statusfilter: knop met aria-pressed, request met status, pagina terug naar 0" time="0.050500275">
+        </testcase>
+        <testcase classname="src/app/invoices/invoices.page.spec.ts" name="S2 facturen &gt; paginering: volgende alleen als er meer zijn" time="0.038640517">
+        </testcase>
+        <testcase classname="src/app/invoices/invoices.page.spec.ts" name="S2 facturen &gt; paginering: precies 25 -&gt; 1 pagina, volgende uit" time="0.057337428">
+        </testcase>
+        <testcase classname="src/app/invoices/invoices.page.spec.ts" name="S2 facturen &gt; AC54: camera-invoer en bestandskeuze aanwezig en toegankelijk" time="0.019013655">
+        </testcase>
+        <testcase classname="src/app/invoices/invoices.page.spec.ts" name="S2 facturen &gt; AC54: slepen: twee bestanden na elkaar; resultaat per bestand; duplicaat met link; lijst + teller ververst" time="0.0645988">
+        </testcase>
+        <testcase classname="src/app/invoices/invoices.page.spec.ts" name="S2 facturen &gt; niet-toegestaan bestand -&gt; melding, geen request" time="0.021957348">
+        </testcase>
+        <testcase classname="src/app/invoices/invoices.page.spec.ts" name="S2 facturen &gt; AC54: ververst automatisch zolang er een factuur gelezen wordt, stopt daarna" time="0.021289107">
+        </testcase>
+        <testcase classname="src/app/invoices/invoices.page.spec.ts" name="S2 facturen &gt; weg van de pagina -&gt; geplande verversing geannuleerd" time="0.010991748">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/invoices/product-picker.spec.ts" timestamp="2026-12-04T21:47:27.838Z" hostname="vm" tests="5" failures="0" errors="0" skipped="0" time="0.044348244">
+        <testcase classname="src/app/invoices/product-picker.spec.ts" name="ProductPicker &gt; combobox-attributen: label, aria-expanded, aria-controls, aria-autocomplete" time="0.011497718">
+        </testcase>
+        <testcase classname="src/app/invoices/product-picker.spec.ts" name="ProductPicker &gt; zoekt pas na de debounce en met minstens 2 tekens; toont opties + &quot;Nieuw product&quot;" time="0.009986847">
+        </testcase>
+        <testcase classname="src/app/invoices/product-picker.spec.ts" name="ProductPicker &gt; pijltjes + Enter kiest; aria-activedescendant volgt; Esc sluit" time="0.014010271">
+        </testcase>
+        <testcase classname="src/app/invoices/product-picker.spec.ts" name="ProductPicker &gt; &quot;Nieuw product&quot; geeft de getypte naam, of de omschrijving van de factuur als er niets getypt is" time="0.00527979">
+        </testcase>
+        <testcase classname="src/app/invoices/product-picker.spec.ts" name="ProductPicker &gt; huidige koppeling staat als waarde in het veld" time="0.003244004">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/invoices/review-model.spec.ts" timestamp="2026-12-04T21:47:27.839Z" hostname="vm" tests="12" failures="0" errors="0" skipped="0" time="0.003975043">
+        <testcase classname="src/app/invoices/review-model.spec.ts" name="badge (DR6) &gt; auto, AI met percentage, nieuw, bevestigd, genegeerd, geen" time="0.000585415">
+        </testcase>
+        <testcase classname="src/app/invoices/review-model.spec.ts" name="blockers (AC40, AC42) &gt; klaar: auto met aantal per verpakking -&gt; geen blokkades" time="0.000209826">
+        </testcase>
+        <testcase classname="src/app/invoices/review-model.spec.ts" name="blockers (AC40, AC42) &gt; AC56: productregel zonder product; AI &lt; 0,60 niet voorgeselecteerd; zonder per verpakking; aantal 0" time="0.000324095">
+        </testcase>
+        <testcase classname="src/app/invoices/review-model.spec.ts" name="blockers (AC40, AC42) &gt; genegeerde regel en nieuw product met naam/categorie/eenheid zijn klaar" time="0.000264946">
+        </testcase>
+        <testcase classname="src/app/invoices/review-model.spec.ts" name="toUpdate (A4): alleen gewijzigde regels, met versie &gt; ongewijzigd -&gt; geen regels" time="0.000346061">
+        </testcase>
+        <testcase classname="src/app/invoices/review-model.spec.ts" name="toUpdate (A4): alleen gewijzigde regels, met versie &gt; &quot;5.000&quot; van de server en &quot;5&quot; in het concept zijn gelijk -&gt; geen wijziging" time="0.000292157">
+        </testcase>
+        <testcase classname="src/app/invoices/review-model.spec.ts" name="toUpdate (A4): alleen gewijzigde regels, met versie &gt; AI-voorstel onder de drempel bevestigen (zelfde product) -&gt; productId mee" time="0.000167821">
+        </testcase>
+        <testcase classname="src/app/invoices/review-model.spec.ts" name="toUpdate (A4): alleen gewijzigde regels, met versie &gt; aantal, per verpakking, product kiezen, negeren, nieuw product, toegevoegde regel" time="0.000328448">
+        </testcase>
+        <testcase classname="src/app/invoices/review-model.spec.ts" name="sumState (DR4) &gt; ok binnen tolerantie (1 ct per regel, max 5), mismatch met verschil, unknown zonder totaal of met leeg regeltotaal" time="0.000263754">
+        </testcase>
+        <testcase classname="src/app/invoices/review-model.spec.ts" name="sumState (DR4) &gt; tolerantie maximaal 5 ct, ook bij 8 regels" time="0.000237596">
+        </testcase>
+        <testcase classname="src/app/invoices/review-model.spec.ts" name="conversionText (DR8, live omrekening) &gt; AC56: &quot;5 doos × 100 = 500 stuk&quot;; decimalen nl; zonder gegevens null" time="0.000346741">
+        </testcase>
+        <testcase classname="src/app/invoices/review-model.spec.ts" name="conversionText (DR8, live omrekening) &gt; nieuw product: eenheid uit het nieuwe product; zonder unitRaw &quot;verpakking&quot;" time="0.000267908">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/invoices/review.page.spec.ts" timestamp="2026-12-04T21:47:27.842Z" hostname="vm" tests="14" failures="0" errors="0" skipped="0" time="0.714722442">
+        <testcase classname="src/app/invoices/review.page.spec.ts" name="S3 factuur controleren &gt; kop, regels, badge, somcontrole ok, PDF-viewer met titel" time="0.113068205">
+        </testcase>
+        <testcase classname="src/app/invoices/review.page.spec.ts" name="S3 factuur controleren &gt; foto: afbeelding met alt en zoomknoppen" time="0.026545554">
+        </testcase>
+        <testcase classname="src/app/invoices/review.page.spec.ts" name="S3 factuur controleren &gt; AC55: bestands-URL die geen https is (bv. javascript:) wordt niet geladen" time="0.043840552">
+        </testcase>
+        <testcase classname="src/app/invoices/review.page.spec.ts" name="S3 factuur controleren &gt; AC55: omschrijving met HTML wordt letterlijk getoond, geen element of script (Angular-escaping)" time="0.034654589">
+        </testcase>
+        <testcase classname="src/app/invoices/review.page.spec.ts" name="S3 factuur controleren &gt; somcontrole mismatch en onbekend; duplicaat-waarschuwing met link" time="0.029881766">
+        </testcase>
+        <testcase classname="src/app/invoices/review.page.spec.ts" name="S3 factuur controleren &gt; boeken uit tot elke productregel gekoppeld of genegeerd is; blokkades zichtbaar" time="0.046008624">
+        </testcase>
+        <testcase classname="src/app/invoices/review.page.spec.ts" name="S3 factuur controleren &gt; AC56: aantal en per verpakking wijzigen: live omrekening, concept lokaal bewaard; boeken = eerst opslaan (versie), dan boeken" time="0.061626934">
+        </testcase>
+        <testcase classname="src/app/invoices/review.page.spec.ts" name="S3 factuur controleren &gt; ongeldig aantal -&gt; foutmelding bij het veld en boeken uit" time="0.027042106">
+        </testcase>
+        <testcase classname="src/app/invoices/review.page.spec.ts" name="S3 factuur controleren &gt; verschil in totaal -&gt; bevestigingsdialoog met bedrag; bevestigen boekt met confirmMismatch" time="0.085671204">
+        </testcase>
+        <testcase classname="src/app/invoices/review.page.spec.ts" name="S3 factuur controleren &gt; 409 bij opslaan -&gt; melding &quot;Iemand anders...&quot; met Herladen; herladen haalt de factuur opnieuw op" time="0.086390441">
+        </testcase>
+        <testcase classname="src/app/invoices/review.page.spec.ts" name="S3 factuur controleren &gt; afwijzen: reden verplicht; daarna POST reject" time="0.035430734">
+        </testcase>
+        <testcase classname="src/app/invoices/review.page.spec.ts" name="S3 factuur controleren &gt; AC57: geboekt: alleen lezen; terugdraaien alleen voor praktijkhouder, dialoog noemt het effect" time="0.055581881">
+        </testcase>
+        <testcase classname="src/app/invoices/review.page.spec.ts" name="S3 factuur controleren &gt; mislukt uitlezen: reden zichtbaar, afwijzen kan, geen regels bewerken" time="0.025956887">
+        </testcase>
+        <testcase classname="src/app/invoices/review.page.spec.ts" name="S3 factuur controleren &gt; concept van vóór het verlopen van de sessie wordt hersteld (zelfde versie) met melding" time="0.039724271">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/products/products.spec.ts" timestamp="2026-12-04T21:47:27.845Z" hostname="vm" tests="10" failures="0" errors="0" skipped="0" time="0.20237605">
+        <testcase classname="src/app/products/products.spec.ts" name="S4 producten &gt; lijst: naam als link, categorie, voorraad nl-notatie met eenheid, laatste prijs; zoeken met debounce" time="0.017240682">
+        </testcase>
+        <testcase classname="src/app/products/products.spec.ts" name="S4 producten &gt; statusfilter: standaard actief; &quot;Gearchiveerd tonen&quot; stuurt status=archived mee" time="0.006629755">
+        </testcase>
+        <testcase classname="src/app/products/products.spec.ts" name="S4 productdetail &gt; toont velden; stuurt niets als er niets gewijzigd is" time="0.021814334">
+        </testcase>
+        <testcase classname="src/app/products/products.spec.ts" name="S4 productdetail &gt; wijzigen: PATCH met alleen gewijzigde velden; scherm toont het antwoord" time="0.026579255">
+        </testcase>
+        <testcase classname="src/app/products/products.spec.ts" name="S4 productdetail &gt; AS29: eenheid is vergrendeld na voorraadbewegingen, met uitleg; zonder bewegingen bewerkbaar" time="0.020496551">
+        </testcase>
+        <testcase classname="src/app/products/products.spec.ts" name="S4 productdetail &gt; archiveren: checkbox -&gt; status archived; backend-fout (422) komt bij het formulier" time="0.032083966">
+        </testcase>
+        <testcase classname="src/app/products/products.spec.ts" name="S4 productdetail &gt; ongeldige levertijd -&gt; fout bij het veld, geen call" time="0.019327046">
+        </testcase>
+        <testcase classname="src/app/products/products.spec.ts" name="S4 productdetail &gt; AC51: artikelen per leverancier met per verpakking (nl); wijzigen -&gt; PATCH unitsPerPack; ongeldig -&gt; fout; geldt voor nieuwe ontvangsten" time="0.027891664">
+        </testcase>
+        <testcase classname="src/app/products/products.spec.ts" name="S4 productdetail &gt; geen artikelen -&gt; uitleg dat ze vanzelf ontstaan bij boeken" time="0.014857443">
+        </testcase>
+        <testcase classname="src/app/products/products.spec.ts" name="S4 productdetail &gt; niet gevonden (404) -&gt; melding, geen formulier" time="0.014672737">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/shared/decimal-input.spec.ts" timestamp="2026-12-04T21:47:27.847Z" hostname="vm" tests="27" failures="0" errors="0" skipped="0" time="0.004835834">
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; 1,5 -&gt; 1.5" time="0.000311597">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; 1.5 -&gt; 1.5" time="0.000191338">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt;  12  -&gt; 12" time="0.000133175">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; 0,125 -&gt; 0.125" time="0.00017433">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; 1.000,5 -&gt; 1000.5" time="0.000293428">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; 1,000.5 -&gt; 1000.5" time="0.000291472">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; 1.000.000 -&gt; 1000000" time="0.000223459">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; 10, -&gt; 10" time="0.000130398">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; ,5 -&gt; 0.5" time="0.000126843">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; 007 -&gt; 7" time="0.000101739">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; leeg -&gt; null zonder fout (veld optioneel)" time="0.000144834">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; abc -&gt; fout &quot;Vul een getal in&quot;" time="0.000124194">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; 1,2,3x -&gt; fout &quot;Vul een getal in&quot;" time="0.000156912">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; 1e3 -&gt; fout &quot;Vul een getal in&quot;" time="0.000095401">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; --1 -&gt; fout &quot;Vul een getal in&quot;" time="0.000097343">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; 1..2 -&gt; fout &quot;Vul een getal in&quot;" time="0.00009495">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; NaN -&gt; fout &quot;Vul een getal in&quot;" time="0.000088574">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; Infinity -&gt; fout &quot;Vul een getal in&quot;" time="0.000095632">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; negatief alleen als toegestaan" time="0.00032976">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; maximaal 3 decimalen (backend scale 3), standaard" time="0.000239494">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; geen float-afronding: grote waarde blijft exact" time="0.000200612">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="formatDecimal (decimale string -&gt; nl-NL weergave) &gt; 1.5 -&gt; 1,5" time="0.00023889">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="formatDecimal (decimale string -&gt; nl-NL weergave) &gt; 1000.5 -&gt; 1.000,5" time="0.000109644">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="formatDecimal (decimale string -&gt; nl-NL weergave) &gt; -1234567.125 -&gt; -1.234.567,125" time="0.000088877">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="formatDecimal (decimale string -&gt; nl-NL weergave) &gt; 12 -&gt; 12" time="0.000141869">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="formatDecimal (decimale string -&gt; nl-NL weergave) &gt; 0.100 -&gt; 0,1" time="0.000110523">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="formatDecimal (decimale string -&gt; nl-NL weergave) &gt; null -&gt; lege string" time="0.000122826">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/shared/decimal-math.spec.ts" timestamp="2026-12-04T21:47:27.853Z" hostname="vm" tests="19" failures="0" errors="0" skipped="0" time="0.002149974">
+        <testcase classname="src/app/shared/decimal-math.spec.ts" name="multiplyDecimal (HALF_UP, scale 3 zoals PackConversion) &gt; 5 x 100 = 500" time="0.000212673">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-math.spec.ts" name="multiplyDecimal (HALF_UP, scale 3 zoals PackConversion) &gt; 2.5 x 12 = 30" time="0.000080042">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-math.spec.ts" name="multiplyDecimal (HALF_UP, scale 3 zoals PackConversion) &gt; 0.333 x 3 = 0.999" time="0.000057259">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-math.spec.ts" name="multiplyDecimal (HALF_UP, scale 3 zoals PackConversion) &gt; 1.0005 x 1 = 1.001" time="0.000053562">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-math.spec.ts" name="multiplyDecimal (HALF_UP, scale 3 zoals PackConversion) &gt; 1.0004 x 1 = 1" time="0.000045962">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-math.spec.ts" name="multiplyDecimal (HALF_UP, scale 3 zoals PackConversion) &gt; -2 x 50 = -100" time="0.000093877">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-math.spec.ts" name="multiplyDecimal (HALF_UP, scale 3 zoals PackConversion) &gt; -1.0005 x 1 = -1.001" time="0.000066919">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-math.spec.ts" name="multiplyDecimal (HALF_UP, scale 3 zoals PackConversion) &gt; 9007199254740993 x 10 = 90071992547409930" time="0.000054514">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-math.spec.ts" name="multiplyDecimal (HALF_UP, scale 3 zoals PackConversion) &gt; 0.1 x 0.2 = 0.02" time="0.000049635">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-math.spec.ts" name="eurosToCents &gt; 12,34 -&gt; 1234" time="0.0002014">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-math.spec.ts" name="eurosToCents &gt; 12.34 -&gt; 1234" time="0.000082287">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-math.spec.ts" name="eurosToCents &gt; 1.234,5 -&gt; 123450" time="0.000149427">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-math.spec.ts" name="eurosToCents &gt; 0,07 -&gt; 7" time="0.000065902">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-math.spec.ts" name="eurosToCents &gt; -3,50 -&gt; -350" time="0.000121144">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-math.spec.ts" name="eurosToCents &gt; 100 -&gt; 10000" time="0.000070967">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-math.spec.ts" name="eurosToCents &gt; meer dan 2 decimalen -&gt; fout; leeg -&gt; null" time="0.000200595">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-math.spec.ts" name="eurosToCents &gt; grens veilig geheel getal: exact tot 2^53-1 centen, daarboven fout (geen float-afronding)" time="0.000129983">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-math.spec.ts" name="eurosToCents &gt; negatief alleen als toegestaan (kortingsregel)" time="0.000130668">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-math.spec.ts" name="eurosToCents &gt; centsToEuroInput: 123450 -&gt; &quot;1234,50&quot;, -7 -&gt; &quot;-0,07&quot;, null -&gt; &quot;&quot;" time="0.000114902">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/shared/upload-prep.spec.ts" timestamp="2026-12-04T21:47:27.856Z" hostname="vm" tests="12" failures="0" errors="0" skipped="0" time="0.008475762">
+        <testcase classname="src/app/shared/upload-prep.spec.ts" name="prepareFile &gt; 20 MB exact mag; 20 MB + 1 byte -&gt; melding (backend blijft de echte grens)" time="0.002149324">
+        </testcase>
+        <testcase classname="src/app/shared/upload-prep.spec.ts" name="prepareFile &gt; leeg bestand -&gt; melding" time="0.000431805">
+        </testcase>
+        <testcase classname="src/app/shared/upload-prep.spec.ts" name="prepareFile &gt; f.pdf (application/pdf) gaat ongewijzigd door" time="0.000352917">
+        </testcase>
+        <testcase classname="src/app/shared/upload-prep.spec.ts" name="prepareFile &gt; f.jpg (image/jpeg) gaat ongewijzigd door" time="0.000216925">
+        </testcase>
+        <testcase classname="src/app/shared/upload-prep.spec.ts" name="prepareFile &gt; f.JPEG () gaat ongewijzigd door" time="0.000261964">
+        </testcase>
+        <testcase classname="src/app/shared/upload-prep.spec.ts" name="prepareFile &gt; f.png (image/png) gaat ongewijzigd door" time="0.000210819">
+        </testcase>
+        <testcase classname="src/app/shared/upload-prep.spec.ts" name="prepareFile &gt; f.docx -&gt; niet toegestaan" time="0.000370909">
+        </testcase>
+        <testcase classname="src/app/shared/upload-prep.spec.ts" name="prepareFile &gt; f.gif -&gt; niet toegestaan" time="0.000631383">
+        </testcase>
+        <testcase classname="src/app/shared/upload-prep.spec.ts" name="prepareFile &gt; f -&gt; niet toegestaan" time="0.000281679">
+        </testcase>
+        <testcase classname="src/app/shared/upload-prep.spec.ts" name="prepareFile &gt; HEIC/HEIF -&gt; omgezet naar JPEG met .jpg-naam" time="0.002341318">
+        </testcase>
+        <testcase classname="src/app/shared/upload-prep.spec.ts" name="prepareFile &gt; HEIC die de browser niet kan lezen -&gt; uitleg wat de gebruiker kan doen" time="0.000414605">
+        </testcase>
+        <testcase classname="src/app/shared/upload-prep.spec.ts" name="prepareFile &gt; omgezette JPEG boven 20 MB -&gt; melding" time="0.000381907">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/stock/dashboard.page.spec.ts" timestamp="2026-12-04T21:47:27.859Z" hostname="vm" tests="11" failures="11" errors="0" skipped="0" time="0.078995997">
+        <testcase classname="src/app/stock/dashboard.page.spec.ts" name="S1 dashboard &gt; AC112: tegels met aantallen, tabel met kolommen en labels (icoon + tekst), ongeteld-label, link naar de bestellijst" time="0.039020875">
+            <failure message="Expected one matching request for criteria &quot;Match URL: /api/dashboard/stock&quot;, found none." type="Error">
+Error: Expected one matching request for criteria &quot;Match URL: /api/dashboard/stock&quot;, found none.
+ ❯ HttpClientTestingBackend.expectOne ../k8-fastbuild-ST-fdfa778d11ba/bin/packages/common/http/testing/src/backend.ts:112:13
+ ❯ open src/app/stock/dashboard.page.spec.ts:42:10
+ ❯ src/app/stock/dashboard.page.spec.ts:48:26
+            </failure>
+        </testcase>
+        <testcase classname="src/app/stock/dashboard.page.spec.ts" name="S1 dashboard &gt; AC112: tegel = filter (aria-pressed, nogmaals klikken wist), categorie en zoekveld, lege uitkomst" time="0.005514333">
+            <failure message="Expected one matching request for criteria &quot;Match URL: /api/dashboard/stock&quot;, found none." type="Error">
+Error: Expected one matching request for criteria &quot;Match URL: /api/dashboard/stock&quot;, found none.
+ ❯ HttpClientTestingBackend.expectOne ../k8-fastbuild-ST-fdfa778d11ba/bin/packages/common/http/testing/src/backend.ts:112:13
+ ❯ open src/app/stock/dashboard.page.spec.ts:42:10
+ ❯ src/app/stock/dashboard.page.spec.ts:66:29
+            </failure>
+        </testcase>
+        <testcase classname="src/app/stock/dashboard.page.spec.ts" name="S1 dashboard &gt; AC112: sorteerbare kolomkoppen met aria-sort: oplopend, aflopend, terug naar de volgorde van de server" time="0.00356106">
+            <failure message="Expected one matching request for criteria &quot;Match URL: /api/dashboard/stock&quot;, found none." type="Error">
+Error: Expected one matching request for criteria &quot;Match URL: /api/dashboard/stock&quot;, found none.
+ ❯ HttpClientTestingBackend.expectOne ../k8-fastbuild-ST-fdfa778d11ba/bin/packages/common/http/testing/src/backend.ts:112:13
+ ❯ open src/app/stock/dashboard.page.spec.ts:42:10
+ ❯ src/app/stock/dashboard.page.spec.ts:84:29
+            </failure>
+        </testcase>
+        <testcase classname="src/app/stock/dashboard.page.spec.ts" name="S1 dashboard &gt; AC112: laadfout toont melding met opnieuw proberen" time="0.004405504">
+            <failure message="Expected one matching request for criteria &quot;Match URL: /api/dashboard/stock&quot;, found none." type="Error">
+Error: Expected one matching request for criteria &quot;Match URL: /api/dashboard/stock&quot;, found none.
+ ❯ HttpClientTestingBackend.expectOne ../k8-fastbuild-ST-fdfa778d11ba/bin/packages/common/http/testing/src/backend.ts:112:13
+ ❯ src/app/stock/dashboard.page.spec.ts:102:10
+            </failure>
+        </testcase>
+        <testcase classname="src/app/stock/dashboard.page.spec.ts" name="S1 dashboard &gt; bijstellen-paneel &gt; AC113: opent als dialoog met focus erin, Tab blijft in het paneel, Esc sluit en geeft de focus terug" time="0.003790655">
+            <failure message="Expected one matching request for criteria &quot;Match URL: /api/dashboard/stock&quot;, found none." type="Error">
+Error: Expected one matching request for criteria &quot;Match URL: /api/dashboard/stock&quot;, found none.
+ ❯ HttpClientTestingBackend.expectOne ../k8-fastbuild-ST-fdfa778d11ba/bin/packages/common/http/testing/src/backend.ts:112:13
+ ❯ open src/app/stock/dashboard.page.spec.ts:42:10
+ ❯ panel src/app/stock/dashboard.page.spec.ts:114:23
+ ❯ src/app/stock/dashboard.page.spec.ts:123:44
+            </failure>
+        </testcase>
+        <testcase classname="src/app/stock/dashboard.page.spec.ts" name="S1 dashboard &gt; bijstellen-paneel &gt; AC114: telling: komma-invoer -&gt; POST zonder datum, toast oud -&gt; nieuw, paneel dicht, dashboard ververst; datum wordt meegestuurd als aangepast" time="0.003142833">
+            <failure message="Expected one matching request for criteria &quot;Match URL: /api/dashboard/stock&quot;, found none." type="Error">
+Error: Expected one matching request for criteria &quot;Match URL: /api/dashboard/stock&quot;, found none.
+ ❯ HttpClientTestingBackend.expectOne ../k8-fastbuild-ST-fdfa778d11ba/bin/packages/common/http/testing/src/backend.ts:112:13
+ ❯ open src/app/stock/dashboard.page.spec.ts:42:10
+ ❯ panel src/app/stock/dashboard.page.spec.ts:114:23
+ ❯ src/app/stock/dashboard.page.spec.ts:150:36
+            </failure>
+        </testcase>
+        <testcase classname="src/app/stock/dashboard.page.spec.ts" name="S1 dashboard &gt; bijstellen-paneel &gt; AC114: ongeldig aantal geeft een melding en stuurt niets" time="0.002881739">
+            <failure message="Expected one matching request for criteria &quot;Match URL: /api/dashboard/stock&quot;, found none." type="Error">
+Error: Expected one matching request for criteria &quot;Match URL: /api/dashboard/stock&quot;, found none.
+ ❯ HttpClientTestingBackend.expectOne ../k8-fastbuild-ST-fdfa778d11ba/bin/packages/common/http/testing/src/backend.ts:112:13
+ ❯ open src/app/stock/dashboard.page.spec.ts:42:10
+ ❯ panel src/app/stock/dashboard.page.spec.ts:114:23
+ ❯ src/app/stock/dashboard.page.spec.ts:176:32
+            </failure>
+        </testcase>
+        <testcase classname="src/app/stock/dashboard.page.spec.ts" name="S1 dashboard &gt; bijstellen-paneel &gt; AC115: correctie: + of - met reden (3-200 tekens) -&gt; POST, toast met nieuwe verwachte waarde" time="0.002621064">
+            <failure message="Expected one matching request for criteria &quot;Match URL: /api/dashboard/stock&quot;, found none." type="Error">
+Error: Expected one matching request for criteria &quot;Match URL: /api/dashboard/stock&quot;, found none.
+ ❯ HttpClientTestingBackend.expectOne ../k8-fastbuild-ST-fdfa778d11ba/bin/packages/common/http/testing/src/backend.ts:112:13
+ ❯ open src/app/stock/dashboard.page.spec.ts:42:10
+ ❯ panel src/app/stock/dashboard.page.spec.ts:114:23
+ ❯ src/app/stock/dashboard.page.spec.ts:186:36
+            </failure>
+        </testcase>
+        <testcase classname="src/app/stock/dashboard.page.spec.ts" name="S1 dashboard &gt; bijstellen-paneel &gt; AC116: verbruik per week: opslaan als per dag met versie; wissen = terug naar automatisch; Instellingen verwijst naar het product" time="0.004353013">
+            <failure message="Expected one matching request for criteria &quot;Match URL: /api/dashboard/stock&quot;, found none." type="Error">
+Error: Expected one matching request for criteria &quot;Match URL: /api/dashboard/stock&quot;, found none.
+ ❯ HttpClientTestingBackend.expectOne ../k8-fastbuild-ST-fdfa778d11ba/bin/packages/common/http/testing/src/backend.ts:112:13
+ ❯ open src/app/stock/dashboard.page.spec.ts:42:10
+ ❯ panel src/app/stock/dashboard.page.spec.ts:114:23
+ ❯ src/app/stock/dashboard.page.spec.ts:204:36
+            </failure>
+        </testcase>
+        <testcase classname="src/app/stock/dashboard.page.spec.ts" name="S1 dashboard &gt; bijstellen-paneel &gt; AC116: verbruik opslaan met een verouderde versie (409) toont de melding en herlaadt het product" time="0.003127751">
+            <failure message="Expected one matching request for criteria &quot;Match URL: /api/dashboard/stock&quot;, found none." type="Error">
+Error: Expected one matching request for criteria &quot;Match URL: /api/dashboard/stock&quot;, found none.
+ ❯ HttpClientTestingBackend.expectOne ../k8-fastbuild-ST-fdfa778d11ba/bin/packages/common/http/testing/src/backend.ts:112:13
+ ❯ open src/app/stock/dashboard.page.spec.ts:42:10
+ ❯ panel src/app/stock/dashboard.page.spec.ts:114:23
+ ❯ src/app/stock/dashboard.page.spec.ts:241:32
+            </failure>
+        </testcase>
+        <testcase classname="src/app/stock/dashboard.page.spec.ts" name="S1 dashboard &gt; AC117: /voorraad is de startpagina en staat in de routes; leeg pad gaat ernaartoe" time="0.004005015">
+            <failure message="expected undefined to be 1 // Object.is equality" type="AssertionError">
+AssertionError: expected undefined to be 1 // Object.is equality
+
+- Expected:
+1
+
++ Received:
+undefined
+
+ ❯ src/app/stock/dashboard.page.spec.ts:258:52
+            </failure>
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/stock/stock-model.spec.ts" timestamp="2026-12-04T21:47:27.869Z" hostname="vm" tests="7" failures="7" errors="0" skipped="0" time="0.011196733">
+        <testcase classname="src/app/stock/stock-model.spec.ts" name="AC109 invoer van aantallen &gt; telling: komma en punt, 0 mag, max 3 decimalen, geen negatief of leeg" time="0.005252885">
+            <failure message="T34" type="Error">
+Error: T34
+ ❯ parseCount src/app/stock/stock-model.ts:5:59
+ ❯ src/app/stock/stock-model.spec.ts:11:12
+            </failure>
+        </testcase>
+        <testcase classname="src/app/stock/stock-model.spec.ts" name="AC109 invoer van aantallen &gt; correctie: + of - ervoor, 0 niet toegestaan, leeg niet" time="0.001047864">
+            <failure message="T34" type="Error">
+Error: T34
+ ❯ parseDelta src/app/stock/stock-model.ts:6:59
+ ❯ src/app/stock/stock-model.spec.ts:26:12
+            </failure>
+        </testcase>
+        <testcase classname="src/app/stock/stock-model.spec.ts" name="AC110 verbruik per week &lt;-&gt; per dag &gt; per week -&gt; per dag op 4 decimalen half-up; 0 mag; negatief niet" time="0.000713462">
+            <failure message="T34" type="Error">
+Error: T34
+ ❯ parseWeeklyUsage src/app/stock/stock-model.ts:7:65
+ ❯ src/app/stock/stock-model.spec.ts:39:12
+            </failure>
+        </testcase>
+        <testcase classname="src/app/stock/stock-model.spec.ts" name="AC110 verbruik per week &lt;-&gt; per dag &gt; weergave per week: per dag x 7, nl-notatie, geen overbodige nullen; onbekend = streepje" time="0.000537813">
+            <failure message="T34" type="Error">
+Error: T34
+ ❯ weeklyUsage src/app/stock/stock-model.ts:8:79
+ ❯ src/app/stock/stock-model.spec.ts:52:12
+            </failure>
+        </testcase>
+        <testcase classname="src/app/stock/stock-model.spec.ts" name="AC111 labels, sorteren, filteren &gt; status: icoon en tekst (nooit alleen kleur) en methode-labels" time="0.000817785">
+            <failure message="T34" type="Error">
+Error: T34
+ ❯ statusInfo src/app/stock/stock-model.ts:9:97
+ ❯ src/app/stock/stock-model.spec.ts:63:12
+            </failure>
+        </testcase>
+        <testcase classname="src/app/stock/stock-model.spec.ts" name="AC111 labels, sorteren, filteren &gt; zoeken op naam (hoofdletterongevoelig, getrimd) en categorie" time="0.000508692">
+            <failure message="T34" type="Error">
+Error: T34
+ ❯ filterItems src/app/stock/stock-model.ts:11:92
+ ❯ src/app/stock/stock-model.spec.ts:78:12
+            </failure>
+        </testcase>
+        <testcase classname="src/app/stock/stock-model.spec.ts" name="AC111 labels, sorteren, filteren &gt; sorteren: standaard blijft de volgorde van de server; kolom oplopend/aflopend; onbekend/leeg altijd onderaan; stabiel" time="0.000362674">
+            <failure message="T34" type="Error">
+Error: T34
+ ❯ sortItems src/app/stock/stock-model.ts:12:106
+ ❯ src/app/stock/stock-model.spec.ts:90:12
+            </failure>
+        </testcase>
+    </testsuite>
+</testsuites>

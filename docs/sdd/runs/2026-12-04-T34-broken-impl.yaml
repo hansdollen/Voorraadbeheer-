@@ -1,0 +1,28 @@
+# T34 opzettelijke breuken: frontend S1 dashboard + bijstellen-paneel
+- {break: "datum altijd meesturen bij telling", red: 1, tests: ["S1 dashboard > bijstellen-paneel > AC114: telling: komma-invoer -> POST zonder datum"]}
+- {break: "reden van 2 tekens toegestaan", red: 5, tests: ["S1 dashboard > bijstellen-paneel > AC115: correctie: + of - met reden (3-200 tekens) -> POST"]}
+- {break: "reden van 201 tekens toegestaan", red: 0, tests: [], note: "overleefde eerst; test toegevoegd (DV43), daarna 3 rood"}
+- {break: "reden niet getrimd", red: 1, tests: ['AC115: correctie']}
+- {break: "Esc sluit het paneel niet", red: 1, tests: ["S1 dashboard > bijstellen-paneel > AC113: opent als dialoog met focus erin, Tab blijft in het paneel"]}
+- {break: "Shift+Tab niet gevangen", red: 1, tests: ["S1 dashboard > bijstellen-paneel > AC113: opent als dialoog met focus erin, Tab blijft in het paneel"]}
+- {break: "Tab op laatste element niet gevangen", red: 1, tests: ["S1 dashboard > bijstellen-paneel > AC113: opent als dialoog met focus erin, Tab blijft in het paneel"]}
+- {break: "versie niet meegestuurd bij verbruik", red: 1, tests: ["S1 dashboard > bijstellen-paneel > AC116: verbruik per week: opslaan als per dag met versie"]}
+- {break: "wissen stuurt 0 in plaats van null", red: 1, tests: ["S1 dashboard > bijstellen-paneel > AC116: verbruik per week: opslaan als per dag met versie"]}
+- {break: "geen herlaad van het product na 409", red: 1, tests: ["S1 dashboard > bijstellen-paneel > AC116: verbruik opslaan met een verouderde versie (409) toont de melding"]}
+- {break: "dubbel indienen niet geblokkeerd", red: 0, tests: [], note: "overleefde eerst; test toegevoegd (DV43), daarna 1 rood"}
+- {break: "product niet geladen bij tab Verbruik", red: 2, tests: ["S1 dashboard > bijstellen-paneel > AC116: verbruik per week: opslaan als per dag met versie"]}
+- {break: "verbruik afgekapt in plaats van half-up afgerond", red: 1, tests: ["AC110 verbruik per week <-> per dag > per week -> per dag op 4 decimalen"]}
+- {break: "grens 10.000 per dag (>= i.p.v. >)", red: 0, tests: [], note: "overleefde eerst; test toegevoegd (DV43), daarna 1 rood"}
+- {break: "lege waarden bovenaan bij sorteren", red: 1, tests: ["AC111 labels, sorteren, filteren > sorteren: standaard blijft de volgorde"]}
+- {break: "correctie van 0 toegestaan", red: 6, tests: ["AC109 invoer van aantallen > correctie: + of - ervoor, 0 niet toegestaan", "S1 dashboard > bijstellen-paneel > AC115: correctie: + of - met reden (3-200 tekens) -> POST"]}
+- {break: "categoriefilter weg", red: 2, tests: ["AC111 labels, sorteren, filteren > zoeken op naam (hoofdletterongevoelig", "S1 dashboard > AC112: tegel = filter (aria-pressed, nogmaals klikken wist)"]}
+- {break: "telling te groot (>999.999.999) toegestaan", red: 1, tests: ["AC109 invoer van aantallen > telling: komma en punt, 0 mag, max 3 decimalen"]}
+- {break: "derde klik wist sortering niet", red: 1, tests: ["S1 dashboard > AC112: sorteerbare kolomkoppen met aria-sort"]}
+- {break: "tegel wist filter niet bij nogmaals klikken", red: 1, tests: ["S1 dashboard > AC112: tegel = filter (aria-pressed, nogmaals klikken wist)"]}
+- {break: "geen herlaad van het dashboard na opslaan", red: 3, tests: ["S1 dashboard > bijstellen-paneel > AC114: telling: komma-invoer -> POST zonder datum", "S1 dashboard > bijstellen-paneel > AC115: correctie: + of - met reden (3-200 tekens) -> POST", "S1 dashboard > bijstellen-paneel > AC116: verbruik per week: opslaan als per dag met versie"]}
+- {break: "focus niet teruggegeven aan opener", red: 1, tests: ["S1 dashboard > bijstellen-paneel > AC113: opent als dialoog met focus erin, Tab blijft in het paneel"]}
+- {break: "ongeteld-label omgekeerd", red: 1, tests: ["S1 dashboard > AC112: tegels met aantallen, tabel met kolommen en labels"]}
+- {break: "categorieën niet alfabetisch", red: 0, tests: [], note: "overleefde eerst (testdata stond al alfabetisch); test toegevoegd (DV43), daarna 1 rood"}
+- {break: "tellingen-wijken-af-label weg", red: 1, tests: ["S1 dashboard > AC112: tegels met aantallen, tabel met kolommen en labels"]}
+- {break: "aria-pressed altijd false", red: 1, tests: ["S1 dashboard > AC112: tegel = filter (aria-pressed, nogmaals klikken wist)"]}
+- {break: "ongeldige correctie niet geweigerd (type-guard)", red: null, tests: [], note: "gelijkwaardig/niet muteerbaar: verwijderen van de guard geeft een TypeScript-fout (d.value op de foutvariant); ook de eerste run telde dit ten onrechte als 0 rood, het script controleert nu of de suite draait"}

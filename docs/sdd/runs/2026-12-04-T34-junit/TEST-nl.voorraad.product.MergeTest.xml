@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="nl.voorraad.product.MergeTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-04T21:41:27.172Z" hostname="vm" time="2.73">
+  <properties/>
+  <testcase name="AC94: verbruik van A telt ontvangsten van A + B x f (tellingen van B niet); het artikel van B wijst naar A met aantal x f" classname="nl.voorraad.product.MergeTest" time="0.336"/>
+  <testcase name="AC91: ongeldige samenvoegingen: zelf/samengevoegd 422, A gearchiveerd 422, factor 400, token ontbreekt 400, ander paar/factor of gewijzigde gegevens 409, vreemd product 404; niets gewijzigd" classname="nl.voorraad.product.MergeTest" time="0.741"/>
+  <testcase name="AC92: samenvoegen B in A: artikelen x factor, B merged, keten platgeslagen, merge-telling 5,5, meldingen resolved, review-regels verhuisd, audit; fout halverwege laat alles ongemoeid" classname="nl.voorraad.product.MergeTest" time="0.892"/>
+  <testcase name="AC93: property: startpunt = verwacht A + verwacht B x f, ketenfactor = product van factoren, artikel-aantal x f; 500 willekeurige gevallen" classname="nl.voorraad.product.MergeTest" time="0.008"/>
+  <testcase name="AC90/W9: preview A24: verwacht A 3 -&gt; 5,5, verhuizende artikelen, te sluiten meldingen, waarschuwing bij eenheden, token 10 min (9:59 ok, 10:01 -&gt; 409), P2 403, schrijft niets" classname="nl.voorraad.product.MergeTest" time="0.736"/>
+  <system-out><![CDATA[{"@timestamp":"2026-12-04T21:41:27.174054830Z","log":{"level":"INFO","logger":"org.springframework.test.context.support.AnnotationConfigContextLoaderUtils"},"process":{"pid":24275,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Could not detect default configuration classes for test class [nl.voorraad.product.MergeTest]: MergeTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T21:41:27.174607223Z","log":{"level":"INFO","logger":"org.springframework.test.context.support.AnnotationConfigContextLoaderUtils"},"process":{"pid":24275,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Could not detect default configuration classes for test class [nl.voorraad.support.SpringIT]: SpringIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-04T21:41:27.183846163Z","log":{"level":"INFO","logger":"org.springframework.boot.test.context.SpringBootTestContextBootstrapper"},"process":{"pid":24275,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Found @SpringBootConfiguration nl.voorraad.VoorraadApplication for test class nl.voorraad.product.MergeTest","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

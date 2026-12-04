@@ -15,6 +15,7 @@ import { AuthService } from './auth/auth.service';
         <header class="top">
           <a routerLink="/" class="brand">Voorraad</a>
           <nav aria-label="Hoofdmenu">
+            <a routerLink="/voorraad" routerLinkActive="active" ariaCurrentWhenActive="page">Voorraad</a>
             <a routerLink="/facturen" routerLinkActive="active" ariaCurrentWhenActive="page">Facturen
               @if (invoices.reviewCount() > 0) { <span class="badge" [attr.aria-label]="invoices.reviewCount() + ' te controleren'">{{ invoices.reviewCount() }}</span> }
             </a>

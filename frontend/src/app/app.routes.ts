@@ -13,7 +13,11 @@ export const routes: Routes = [
   { path: 'producten', title: 'Producten · Voorraad', canActivate: [authGuard], loadComponent: () => import('./products/products.page').then((m) => m.ProductsPage) },
   { path: 'producten/:id', title: 'Product · Voorraad', canActivate: [authGuard], loadComponent: () => import('./products/product.page').then((m) => m.ProductPage) },
   { path: 'instellingen', title: 'Instellingen · Voorraad', canActivate: [authGuard], loadComponent: () => import('./admin/settings.page').then((m) => m.SettingsPage) },
-  // S1-dashboard komt in B2; tot dan is Facturen de startpagina
-  { path: '', pathMatch: 'full', redirectTo: 'facturen' },
+  { path: 'voorraad', title: 'Voorraad · Voorraad', canActivate: [authGuard], loadComponent: () => import('./stock/dashboard.page').then((m) => m.DashboardPage) },
+  // S9, S6, S5 volgen in T35; tot dan een tijdelijke pagina
+  { path: 'bestellijst', title: 'Bestellijst · Voorraad', canActivate: [authGuard], loadComponent: () => import('./stock/soon.page').then((m) => m.SoonPage) },
+  { path: 'meldingen', title: 'Meldingen · Voorraad', canActivate: [authGuard], loadComponent: () => import('./stock/soon.page').then((m) => m.SoonPage) },
+  { path: 'tellen', title: 'Tellen · Voorraad', canActivate: [authGuard], loadComponent: () => import('./stock/soon.page').then((m) => m.SoonPage) },
+  { path: '', pathMatch: 'full', redirectTo: 'voorraad' },
   { path: '**', redirectTo: '' },
 ];

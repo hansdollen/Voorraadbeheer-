@@ -99,6 +99,15 @@ Fouten: 0 · gaten: 11
 | F12 | T33 | AC106 | high | pass | 1 | broken-impl |
 | F12 | T33 | AC107 | mid | pass | 1 | broken-impl |
 | F12 | T33 | AC108 | high | pass | 1 | broken-impl |
+| F9 | T34 | AC109 | high | pass | 2 | broken-impl |
+| F9 | T34 | AC110 | mid | pass | 2 | broken-impl,n/a |
+| F9 | T34 | AC111 | mid | pass | 3 | broken-impl,n/a |
+| F9 | T34 | AC112 | high | pass | 5 | broken-impl,n/a |
+| F9 | T34 | AC113 | high | pass | 1 | broken-impl |
+| F9 | T34 | AC114 | high | pass | 2 | broken-impl,n/a |
+| F9 | T34 | AC115 | high | pass | 2 | broken-impl,n/a |
+| F9 | T34 | AC116 | high | pass | 2 | broken-impl |
+| F9 | T34 | AC117 | low | pass | 1 | n/a |
 | F1 | T20 | AC53 | low | pass | 3 | broken-impl,n/a |
 | F2 | T21 | AC54 | low | pass | 3 | broken-impl |
 | F4 | T22 | AC55 | high | pass | 3 | broken-impl |
@@ -116,10 +125,10 @@ Fouten: 0 · gaten: 11
 - [test] AC33 heeft geen test
 - [test] AC60 heeft geen test
 - [test] AC61 heeft geen test
-- [test] TEST259 (backend/src/test/kotlin/nl/voorraad/extraction/ExtractionJob) zonder covers en zonder reden
-- [test] TEST265 (backend/src/test/kotlin/nl/voorraad/extraction/ExtractionJob) zonder covers en zonder reden
-- [test] TEST267 (backend/src/test/kotlin/nl/voorraad/extraction/ExtractionJob) zonder covers en zonder reden
-- [test] TEST274 (backend/src/test/kotlin/nl/voorraad/extraction/ImageNormaliz) zonder covers en zonder reden
-- [test] TEST275 (backend/src/test/kotlin/nl/voorraad/extraction/ImageNormaliz) zonder covers en zonder reden
-- [test] TEST276 (backend/src/test/kotlin/nl/voorraad/extraction/ImageNormaliz) zonder covers en zonder reden
-- [test] TEST413 (backend/src/test/kotlin/nl/voorraad/users/UserTransitionsTes) zonder covers en zonder reden
+- [test] TEST279 (backend/src/test/kotlin/nl/voorraad/extraction/ExtractionJob) zonder covers en zonder reden
+- [test] TEST285 (backend/src/test/kotlin/nl/voorraad/extraction/ExtractionJob) zonder covers en zonder reden
+- [test] TEST287 (backend/src/test/kotlin/nl/voorraad/extraction/ExtractionJob) zonder covers en zonder reden
+- [test] TEST294 (backend/src/test/kotlin/nl/voorraad/extraction/ImageNormaliz) zonder covers en zonder reden
+- [test] TEST295 (backend/src/test/kotlin/nl/voorraad/extraction/ImageNormaliz) zonder covers en zonder reden
+- [test] TEST296 (backend/src/test/kotlin/nl/voorraad/extraction/ImageNormaliz) zonder covers en zonder reden
+- [test] TEST433 (backend/src/test/kotlin/nl/voorraad/users/UserTransitionsTes) zonder covers en zonder reden

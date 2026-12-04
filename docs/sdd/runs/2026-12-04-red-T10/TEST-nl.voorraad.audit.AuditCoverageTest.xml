@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="nl.voorraad.audit.AuditCoverageTest" tests="3" skipped="0" failures="3" errors="0" timestamp="2026-12-04T11:00:03.287Z" hostname="vm" time="0.518">
+  <properties/>
+  <testcase name="AC7: audit-bewaker — geslaagde mutatie zonder (juiste) audit is een overtreding; met audit, mislukt of vrijgesteld niet" classname="nl.voorraad.audit.AuditCoverageTest" time="0.212">
+    <failure message="org.opentest4j.AssertionFailedError: settings.update ontbreekt ==&gt; expected: &lt;1&gt; but was: &lt;0&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: settings.update ontbreekt ==&gt; expected: &lt;1&gt; but was: &lt;0&gt;
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:601)
+	at nl.voorraad.audit.AuditCoverageTest.guard(AuditCoverageTest.kt:58)
+</failure>
+  </testcase>
+  <testcase name="AC7: elke actie uit security.audit.actions bestaat als AuditAction; extra acties zijn expliciet gemarkeerd" classname="nl.voorraad.audit.AuditCoverageTest" time="0.008">
+    <failure message="org.opentest4j.AssertionFailedError: spec-acties zonder AuditAction ==&gt; expected: &lt;[]&gt; but was: &lt;[invoice.upload, invoice.book, invoice.book_with_mismatch, invoice.reject, invoice.reverse, invoice.lines_edit, product.create, product.update, product.merge, product.usage_override, stock.count, stock.adjust, alert.ack, alert.snooze, user.invite, user.role_change, user.deactivate, auth.login_failed, auth.mfa_reset]&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: spec-acties zonder AuditAction ==&gt; expected: &lt;[]&gt; but was: &lt;[invoice.upload, invoice.book, invoice.book_with_mismatch, invoice.reject, invoice.reverse, invoice.lines_edit, product.create, product.update, product.merge, product.usage_override, stock.count, stock.adjust, alert.ack, alert.snooze, user.invite, user.role_change, user.deactivate, auth.login_failed, auth.mfa_reset]&gt;
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1210)
+	at nl.voorraad.audit.AuditCoverageTest.actionsMatchSpec(AuditCoverageTest.kt:25)
+</failure>
+  </testcase>
+  <testcase name="AC7: elke muterende route heeft audit-acties of een vrijstelling met reden; spec-acties zijn aan een route of job gekoppeld" classname="nl.voorraad.audit.AuditCoverageTest" time="0.014">
+    <failure message="org.opentest4j.AssertionFailedError: spec-acties die nergens geschreven worden ==&gt; expected: &lt;[]&gt; but was: &lt;[invoice.upload, invoice.book, invoice.book_with_mismatch, invoice.reject, invoice.reverse, invoice.lines_edit, product.create, product.update, product.merge, product.usage_override, stock.count, stock.adjust, alert.ack, alert.snooze, user.invite, user.role_change, user.deactivate, settings.update, auth.login_failed, auth.mfa_reset]&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: spec-acties die nergens geschreven worden ==&gt; expected: &lt;[]&gt; but was: &lt;[invoice.upload, invoice.book, invoice.book_with_mismatch, invoice.reject, invoice.reverse, invoice.lines_edit, product.create, product.update, product.merge, product.usage_override, stock.count, stock.adjust, alert.ack, alert.snooze, user.invite, user.role_change, user.deactivate, settings.update, auth.login_failed, auth.mfa_reset]&gt;
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1210)
+	at nl.voorraad.audit.AuditCoverageTest.everyMutationDeclaresAudit(AuditCoverageTest.kt:39)
+</failure>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,4 +1,4 @@
-// implements: [T4, T5] — basis voor Spring-integratietests op echte PostgreSQL (app-rol, RLS actief)
+// implements: [T4, T5, T10, AC7] — basis voor Spring-integratietests op echte PostgreSQL (app-rol, RLS actief)
 package nl.voorraad.support
 
 import org.springframework.boot.test.context.SpringBootTest
@@ -7,6 +7,14 @@ import org.springframework.test.context.DynamicPropertySource
 
 @SpringBootTest
 abstract class SpringIT {
+    /** AC7: elke geslaagde muterende API-call in elke integratietest moet de gedeclareerde audit-actie schrijven. */
+    @org.junit.jupiter.api.AfterEach
+    fun auditGuard() {
+        val v = nl.voorraad.audit.AuditGuard.violations.toList()
+        nl.voorraad.audit.AuditGuard.violations.clear()
+        org.junit.jupiter.api.Assertions.assertEquals(emptyList<String>(), v, "mutaties zonder audit")
+    }
+
     companion object {
         @JvmStatic
         @DynamicPropertySource
@@ -20,6 +28,7 @@ abstract class SpringIT {
             r.add("spring.flyway.placeholders.app_role") { Pg.APP_ROLE }
             r.add("voorraad.breached-passwords") { "stub" }
             r.add("voorraad.mail") { "stub" }
+            r.add("voorraad.audit.strict") { "true" }
             r.add("voorraad.totp-key") { "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=" } // alleen test
         }
     }

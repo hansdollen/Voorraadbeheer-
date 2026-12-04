@@ -130,7 +130,7 @@ class UsersSettingsTest : SpringIT() {
         call(PATCH, "/api/users/${owner.id}", so, """{"status":"deactivated"}""").andExpect(status().isUnprocessableContent).andExpect(jsonPath("$.message").value(lastOwner))
         call(PATCH, "/api/users/${owner.id}", so, """{"role":"R2"}""").andExpect(status().isUnprocessableContent).andExpect(jsonPath("$.message").value(lastOwner))
         assertEquals("R1" to "active", dbUser(owner.id))
-        assertTrue(audits(owner.practiceId, "user.update").isEmpty())
+        assertTrue(audits(owner.practiceId, "user.role_change").isEmpty() && audits(owner.practiceId, "user.deactivate").isEmpty())
     }
 
     @Test
@@ -140,7 +140,7 @@ class UsersSettingsTest : SpringIT() {
         val b = Users.create(encoder, role = "R1", practiceId = a.practiceId)
         val sa = s(a, "R1")
         call(PATCH, "/api/users/${b.id}", sa, """{"role":"R2"}""").andExpect(status().isOk).andExpect(jsonPath("$.role").value("R2"))
-        val audit = audits(a.practiceId, "user.update").single()
+        val audit = audits(a.practiceId, "user.role_change").single()
         assertTrue(audit.first!!.contains("R1") && audit.second!!.contains("R2"), "audit before/after: $audit")
         call(PATCH, "/api/users/${a.id}", sa, """{"status":"deactivated"}""").andExpect(status().isUnprocessableContent).andExpect(jsonPath("$.message").value(lastOwner))
         call(PATCH, "/api/users/${b.id}", sa, """{"status":"deactivated"}""").andExpect(status().isOk).andExpect(jsonPath("$.status").value("deactivated"))
@@ -192,7 +192,7 @@ class UsersSettingsTest : SpringIT() {
         call(PATCH, "/api/users/${assistant.id}", s(owner, "R1"), """{"status":"deactivated"}""").andExpect(status().isOk)
         call(GET, "/api/settings", sa).andExpect(status().isUnauthorized)
         call(POST, "/api/auth/login", MockHttpSession(), """{"email":"${assistant.email}","password":"${Users.PASSWORD}"}""").andExpect(status().isUnauthorized)
-        assertEquals(1, audits(owner.practiceId, "user.update").size)
+        assertEquals(1, audits(owner.practiceId, "user.deactivate").size)
     }
 
     @Test

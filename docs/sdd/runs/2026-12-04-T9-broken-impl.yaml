@@ -1,0 +1,8 @@
+- {break: "laatste-R1-grens <= 1 -> < 1", red: 3, tests: ['AC19: twee R1 degraderen elkaar tegelijk -> er blijft altijd', 'AC19: enige actieve R1 deactiveert zichzelf of degradeert na', 'AC19: met 2 actieve R1 is degraderen/deactiveren toegestaan ']}
+- {break: "geen rolcheck in guard", red: 1, tests: ['AC19: wie zichzelf degradeert of wordt gedegradeerd, heeft b']}
+- {break: "lead time max 61", red: 1, tests: ['AC10: default_lead_time_days 0 en 60 ok, 61 en -1 -> 400 (gr']}
+- {break: "settings PUT open voor R2", red: 1, tests: ['AC10: P2 (R2) PUT /api/settings -> 403, GET -> 200; niets ge']}
+- {break: "users open voor R2", red: 1, tests: ['A20: R2 mag gebruikers niet zien of beheren (403); R1 kan ge']}
+- {break: "geen audit bij user.update", red: 2, tests: ['AC20: R1 deactiveert een gebruiker via A20 -> diens open ses', 'AC19: met 2 actieve R1 is degraderen/deactiveren toegestaan ']}
+- {break: "uitnodiging omzeilen", red: 1, tests: ['A20: uitgenodigde gebruiker direct op active zetten -> 422 (']}
+- {break: "geen praktijklock (race laatste R1)", red: 1, tests: ['AC19: twee R1 degraderen elkaar tegelijk -> er blijft altijd'], note: "2x herhaald, beide keren rood (race, 8 rondes)"}

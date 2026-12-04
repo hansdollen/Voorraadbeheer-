@@ -35,6 +35,8 @@ class SecurityConfig {
             .sessionManagement { it.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED) }
             .authorizeHttpRequests {
                 it.requestMatchers(*anonymous).permitAll()
+                it.requestMatchers("/api/users", "/api/users/**").hasRole("R1")
+                it.requestMatchers(org.springframework.http.HttpMethod.PUT, "/api/settings").hasRole("R1")
                 it.anyRequest().authenticated()
             }
             .exceptionHandling {

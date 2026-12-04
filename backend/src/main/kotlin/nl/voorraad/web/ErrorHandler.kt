@@ -60,8 +60,18 @@ class ErrorHandler {
     @ExceptionHandler(MethodArgumentNotValidException::class)
     fun invalid(e: MethodArgumentNotValidException): ResponseEntity<ApiError> {
         val fe = e.bindingResult.fieldErrors.firstOrNull()
-        return body(HttpStatus.BAD_REQUEST, "validatie", fe?.defaultMessage ?: "Ongeldige invoer", fe?.field)
+        val message = when (fe?.code) {
+            "NotBlank", "NotNull", "NotEmpty" -> "Verplicht veld ontbreekt"
+            null -> "Ongeldige invoer"
+            else -> "Ongeldige waarde"
+        }
+        return body(HttpStatus.BAD_REQUEST, "validatie", message, fe?.field)
     }
+
+    /** Onbekende route: 404, niet de generieke 500. */
+    @ExceptionHandler(org.springframework.web.servlet.resource.NoResourceFoundException::class)
+    fun noRoute(@Suppress("UNUSED_PARAMETER") e: org.springframework.web.servlet.resource.NoResourceFoundException) =
+        body(HttpStatus.NOT_FOUND, "niet_gevonden", "Niet gevonden")
 
     @ExceptionHandler(OptimisticLockingFailureException::class)
     fun stale(@Suppress("UNUSED_PARAMETER") e: OptimisticLockingFailureException) =

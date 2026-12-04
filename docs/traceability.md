@@ -1,6 +1,6 @@
 # Traceability (gegenereerd door tools/trace_check.py)
 
-Fouten: 0 · gaten: 48
+Fouten: 0 · gaten: 47
 
 | F | T | AC | risk | status | tests | proof |
 |---|---|---|---|---|---|---|
@@ -13,7 +13,7 @@ Fouten: 0 · gaten: 48
 | F7 | T10 | AC7 | high | pending | 0 |  |
 | F7 | T5 | AC8 | mid | pass | 6 | broken-impl,n/a |
 | F7 | T5 | AC9 | high | pass | 1 | broken-impl |
-| F1 | T9 | AC10 | mid | pending | 0 |  |
+| F1 | T9 | AC10 | mid | pass | 3 | broken-impl,n/a |
 | F1 | T6 | AC11 | high | pass | 3 | broken-impl |
 | F1 | T6 | AC12 | high | pass | 5 | broken-impl,n/a |
 | F1 | T6 | AC13 | high | pass | 1 | broken-impl |
@@ -22,8 +22,8 @@ Fouten: 0 · gaten: 48
 | F1 | T7 | AC16 | high | pass | 3 | broken-impl,n/a |
 | F1 | T8 | AC17 | high | pass | 4 | broken-impl,n/a |
 | F1 | T8 | AC18 | high | pass | 3 | broken-impl,n/a |
-| F1 | T9 | AC19 | high | pending | 0 |  |
-| F1 | T9 | AC20 | high | pass | 1 | broken-impl |
+| F1 | T9 | AC19 | high | pass | 4 | broken-impl |
+| F1 | T9 | AC20 | high | pass | 3 | broken-impl,n/a |
 | F2 | T11 | AC21 | high | pending | 0 |  |
 | F2 | T11 | AC22 | high | pending | 0 |  |
 | F2 | T11 | AC23 | high | pending | 0 |  |
@@ -74,8 +74,6 @@ Fouten: 0 · gaten: 48
 - [test] AC4 heeft geen test
 - [test] AC6 heeft geen test
 - [test] AC7 heeft geen test
-- [test] AC10 heeft geen test
-- [test] AC19 heeft geen test
 - [test] AC21 heeft geen test
 - [test] AC22 heeft geen test
 - [test] AC23 heeft geen test
@@ -119,3 +117,4 @@ Fouten: 0 · gaten: 48
 - [test] AC59 heeft geen test
 - [test] AC60 heeft geen test
 - [test] AC61 heeft geen test
+- [test] TEST81 (backend/src/test/kotlin/nl/voorraad/users/UserTransitionsTes) zonder covers en zonder reden

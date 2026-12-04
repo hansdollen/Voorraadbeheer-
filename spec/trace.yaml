@@ -217,7 +217,7 @@ tasks:
   T9:
     feature: F1
     title: Gebruikers A20, /me A21, instellingen A17; laatste actieve R1 beschermd
-    status: doing
+    status: done
   T10:
     feature: F7
     title: RBAC per endpoint + rol x endpoint matrixtest + auditservice + audit-coveragetest (exemptielijst) + A26 audit lezen (PA3)
@@ -428,7 +428,7 @@ acceptance:
     persona: P1
     risk: mid
     technique: boundary
-    status: pending
+    status: pass
   AC11:
     of: T6
     given: actieve P2 met wachtwoord
@@ -509,7 +509,7 @@ acceptance:
     persona: P1
     risk: high
     technique: decision-table
-    status: pending
+    status: pass
   AC20:
     of: T9
     given: gedeactiveerde gebruiker met open sessie
@@ -1981,6 +1981,199 @@ tests:
     no_ac_reason: constraint/architectuur (trap)
   TEST81:
     covers: []
+    where: 'backend/src/test/kotlin/nl/voorraad/users/UserTransitionsTest.kt::T9: onbekende route -> 404 JSON (niet 500)'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: n/a
+    red_run:
+      date: '2026-12-04'
+      hash: a4962abfdfc485a5
+      hash_now: a4962abfdfc485a5
+    no_ac_reason: null
+  TEST82:
+    covers: []
+    where: 'backend/src/test/kotlin/nl/voorraad/users/UserTransitionsTest.kt::A20: uitgenodigde gebruiker direct op active zetten -> 422 (uitnodiging niet omzeilen); intrekken (deactivated) mag'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: broken-impl
+    red_run:
+      date: '2026-12-04'
+      hash: a4962abfdfc485a5
+      hash_now: a4962abfdfc485a5
+    no_ac_reason: constraint/architectuur (A20)
+  TEST83:
+    covers:
+    - AC20
+    where: 'backend/src/test/kotlin/nl/voorraad/users/UserTransitionsTest.kt::AC20: gedeactiveerde gebruiker met wachtwoord heractiveren -> 200; zonder wachtwoord -> 422; status ''invited'' zetten -> 400'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: n/a
+    red_run:
+      date: '2026-12-04'
+      hash: a4962abfdfc485a5
+      hash_now: a4962abfdfc485a5
+  TEST84:
+    covers:
+    - AC19
+    where: 'backend/src/test/kotlin/nl/voorraad/users/UsersSettingsTest.kt::AC19: twee R1 degraderen elkaar tegelijk -> er blijft altijd minstens één actieve R1 (race)'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: broken-impl
+    red_run:
+      date: '2026-12-04'
+      hash: 0bc482054d9d36ab
+      hash_now: 0bc482054d9d36ab
+      changed_by: DV13
+  TEST85:
+    covers:
+    - AC10
+    where: 'backend/src/test/kotlin/nl/voorraad/users/UsersSettingsTest.kt::AC10: instellingen zijn per praktijk; een andere praktijk ziet ze niet'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: n/a
+    red_run:
+      date: '2026-12-04'
+      hash: 0bc482054d9d36ab
+      hash_now: 0bc482054d9d36ab
+      changed_by: DV13
+  TEST86:
+    covers: []
+    where: 'backend/src/test/kotlin/nl/voorraad/users/UsersSettingsTest.kt::A20: R2 mag gebruikers niet zien of beheren (403); R1 kan geen gebruiker van een andere praktijk wijzigen (404)'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: broken-impl
+    red_run:
+      date: '2026-12-04'
+      hash: 0bc482054d9d36ab
+      hash_now: 0bc482054d9d36ab
+      changed_by: DV13
+    no_ac_reason: constraint/architectuur (A20)
+  TEST87:
+    covers: []
+    where: 'backend/src/test/kotlin/nl/voorraad/users/UsersSettingsTest.kt::A21: PATCH /api/me wijzigt eigen naam en notify_email (R1 en R2); rol/status via /me -> 400'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: n/a
+    red_run:
+      date: '2026-12-04'
+      hash: 0bc482054d9d36ab
+      hash_now: 0bc482054d9d36ab
+      changed_by: DV13
+    no_ac_reason: constraint/architectuur (A21)
+  TEST88:
+    covers:
+    - AC20
+    where: 'backend/src/test/kotlin/nl/voorraad/users/UsersSettingsTest.kt::AC20: R1 deactiveert een gebruiker via A20 -> diens open sessie 401 bij volgend request; login geweigerd'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: broken-impl
+    red_run:
+      date: '2026-12-04'
+      hash: 0bc482054d9d36ab
+      hash_now: 0bc482054d9d36ab
+      changed_by: DV13
+  TEST89:
+    covers: []
+    where: 'backend/src/test/kotlin/nl/voorraad/users/UsersSettingsTest.kt::A20: R1 nodigt uit via POST /api/users -> 201, status invited, mail; lijst toont geen hashes'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: n/a
+    red_run:
+      date: '2026-12-04'
+      hash: 0bc482054d9d36ab
+      hash_now: 0bc482054d9d36ab
+      changed_by: DV13
+    no_ac_reason: constraint/architectuur (A20)
+  TEST90:
+    covers:
+    - AC19
+    where: 'backend/src/test/kotlin/nl/voorraad/users/UsersSettingsTest.kt::AC19: wie zichzelf degradeert of wordt gedegradeerd, heeft bij het volgende request geen R1-sessie meer'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: broken-impl
+    red_run:
+      date: '2026-12-04'
+      hash: 0bc482054d9d36ab
+      hash_now: 0bc482054d9d36ab
+      changed_by: DV13
+  TEST91:
+    covers:
+    - AC10
+    where: 'backend/src/test/kotlin/nl/voorraad/users/UsersSettingsTest.kt::AC10: P2 (R2) PUT /api/settings -> 403, GET -> 200; niets gewijzigd'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: broken-impl
+    red_run:
+      date: '2026-12-04'
+      hash: 0bc482054d9d36ab
+      hash_now: 0bc482054d9d36ab
+      changed_by: DV13
+  TEST92:
+    covers:
+    - AC19
+    where: 'backend/src/test/kotlin/nl/voorraad/users/UsersSettingsTest.kt::AC19: enige actieve R1 deactiveert zichzelf of degradeert naar R2 -> 422, niets gewijzigd'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: broken-impl
+    red_run:
+      date: '2026-12-04'
+      hash: 0bc482054d9d36ab
+      hash_now: 0bc482054d9d36ab
+      changed_by: DV13
+  TEST93:
+    covers:
+    - AC19
+    where: 'backend/src/test/kotlin/nl/voorraad/users/UsersSettingsTest.kt::AC19: met 2 actieve R1 is degraderen/deactiveren toegestaan + audit; daarna is de laatste weer beschermd'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: broken-impl
+    red_run:
+      date: '2026-12-04'
+      hash: 0bc482054d9d36ab
+      hash_now: 0bc482054d9d36ab
+      changed_by: DV13
+  TEST94:
+    covers:
+    - AC10
+    where: 'backend/src/test/kotlin/nl/voorraad/users/UsersSettingsTest.kt::AC10: default_lead_time_days 0 en 60 ok, 61 en -1 -> 400 (grenswaarden)'
+    level: integration
+    last_run:
+      result: pass
+      date: '2026-12-04'
+    proof: broken-impl
+    red_run:
+      date: '2026-12-04'
+      hash: 0bc482054d9d36ab
+      hash_now: 0bc482054d9d36ab
+      changed_by: DV13
+  TEST95:
+    covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/web/ErrorHandlerTest.kt::status_map: unique-violation in de database -> 409, check-violation -> 422, niet 500'
     level: integration
     last_run:
@@ -1992,7 +2185,7 @@ tests:
       hash: 525eff4c4f528c0a
       hash_now: 525eff4c4f528c0a
     no_ac_reason: constraint/architectuur (status_map)
-  TEST82:
+  TEST96:
     covers:
     - AC8
     where: 'backend/src/test/kotlin/nl/voorraad/web/ErrorHandlerTest.kt::AC8: onbekend veld -> 400 met veld en Nederlandse reden'
@@ -2005,7 +2198,7 @@ tests:
       date: '2026-12-04'
       hash: 525eff4c4f528c0a
       hash_now: 525eff4c4f528c0a
-  TEST83:
+  TEST97:
     covers:
     - AC8
     where: 'backend/src/test/kotlin/nl/voorraad/web/ErrorHandlerTest.kt::AC8: ontbrekend verplicht getal -> 400 met veld, nooit stil 0'
@@ -2018,7 +2211,7 @@ tests:
       date: '2026-12-04'
       hash: 525eff4c4f528c0a
       hash_now: 525eff4c4f528c0a
-  TEST84:
+  TEST98:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/web/ErrorHandlerTest.kt::status_map: onverwachte fout -> 500 met correlation-id, geen stacktrace of interne tekst'
     level: integration
@@ -2031,7 +2224,7 @@ tests:
       hash: 525eff4c4f528c0a
       hash_now: 525eff4c4f528c0a
     no_ac_reason: constraint/architectuur (status_map)
-  TEST85:
+  TEST99:
     covers:
     - AC8
     where: 'backend/src/test/kotlin/nl/voorraad/web/ErrorHandlerTest.kt::AC8: bean-validatie -> 400 met veld en reden'
@@ -2044,7 +2237,7 @@ tests:
       date: '2026-12-04'
       hash: 525eff4c4f528c0a
       hash_now: 525eff4c4f528c0a
-  TEST86:
+  TEST100:
     covers: []
     where: 'backend/src/test/kotlin/nl/voorraad/web/ErrorHandlerTest.kt::status_map: niet gevonden -> 404'
     level: integration
@@ -2057,7 +2250,7 @@ tests:
       hash: 525eff4c4f528c0a
       hash_now: 525eff4c4f528c0a
     no_ac_reason: constraint/architectuur (status_map)
-  TEST87:
+  TEST101:
     covers:
     - AC9
     where: 'backend/src/test/kotlin/nl/voorraad/web/LogHygieneTest.kt::AC9: fout-log bevat correlation-id maar geen e-mail, naam, token, bestandsnaam of request-body (canary bewijst dat de log gezien wordt)'

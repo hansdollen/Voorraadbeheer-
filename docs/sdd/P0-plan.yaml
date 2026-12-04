@@ -84,7 +84,7 @@ tasks:
   T6:  {feature: F1, title: "Login/logout: argon2id (m=19MiB,t=2,p=1), gelekte-wachtwoordcheck (port + k-anon adapter + stub), sessie 12u/2u, CSRF, rate limit 5/min + 15 min blokkade", status: todo}
   T7:  {feature: F1, title: "TOTP: setup/verify, verplicht R1, secret AES-GCM", status: todo}
   T8:  {feature: F1, title: "Uitnodigen/accepteren/reset: tokens 32 bytes gehasht, 72u/1u, Mail-port + SMTP-adapter + stub, geen enumeratie", status: todo}
-  T9:  {feature: F1, title: "Gebruikers A20, /me A21, instellingen A17; laatste actieve R1 beschermd", status: todo}
+  T9:  {feature: F1, title: "Gebruikers A20, /me A21, instellingen A17; laatste actieve R1 beschermd", status: done}
   T10: {feature: F7, title: "RBAC per endpoint + rol x endpoint matrixtest + auditservice + audit-coveragetest (exemptielijst) + A26 audit lezen (PA3)", status: todo}
   T11: {feature: F2, title: "Upload A1: magic bytes, 20 MB, 10 pagina's, 40 MP, sha256-duplicaat (DR5), FileStore-port + S3-adapter, rate limit 60/u + soft cap 500/maand", status: todo}
   T12: {feature: F2, title: "Factuurlijst A2 (filters, paginering 25) en detail A3 (regels, signed URL 5 min, duplicaat-hints, sum_check)", status: todo}

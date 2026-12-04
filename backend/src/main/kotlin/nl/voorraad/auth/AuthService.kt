@@ -56,8 +56,9 @@ class AuthService(
 
 @Service
 class UserStatus(private val users: AppUserRepository, private val clock: Clock) {
+    /** Huidige rol als de gebruiker actief is, anders null (per request, zodat deactiveren/degraderen direct werkt). */
     @TenantTx(readOnly = true)
-    fun isActive(userId: UUID): Boolean = users.findById(userId).map { it.status == "active" }.orElse(false)
+    fun roleIfActive(userId: UUID): String? = users.findById(userId).filter { it.status == "active" }.map { it.role }.orElse(null)
 
     @TenantTx
     fun touchLogin(userId: UUID) {

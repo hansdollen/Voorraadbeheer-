@@ -1,4 +1,4 @@
-// implements: [AC13, AC20, TH1, T6] — per request: absolute sessiegrens 12 u, gebruiker nog actief, MFA-poort, tenant-context
+// implements: [AC13, AC19, AC20, TH1, T6, T9] — per request: absolute sessiegrens 12 u, gebruiker nog actief, MFA-poort, tenant-context
 package nl.voorraad.auth
 
 import jakarta.servlet.FilterChain
@@ -34,8 +34,10 @@ class SessionGuardFilter(
             return
         }
         TenantContext.runAs(u.practiceId) {
+            val role = users.roleIfActive(u.userId)
             when {
-                !users.isActive(u.userId) -> reject(req, res, "niet_ingelogd", "Niet ingelogd")
+                role == null -> reject(req, res, "niet_ingelogd", "Niet ingelogd")
+                role != u.role -> reject(req, res, "sessie_verlopen", "Je rechten zijn gewijzigd, log opnieuw in")
                 u.mfaPending && req.requestURI !in mfaAllowed -> reject(req, res, "mfa_vereist", "Bevestig eerst met je authenticator-app", invalidate = false)
                 else -> chain.doFilter(req, res)
             }

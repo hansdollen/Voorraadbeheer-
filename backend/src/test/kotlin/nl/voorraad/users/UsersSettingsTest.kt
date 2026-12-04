@@ -50,6 +50,17 @@ class UsersSettingsTest : SpringIT() {
         mail.sent.clear()
     }
 
+    /** Praktijk met precies deze ene R1: de seed-eigenaar uit Pg.newPractice wordt verwijderd (AC19-premisse). */
+    private fun r1(): Users.TestUser {
+        val u = Users.create(encoder, role = "R1")
+        Pg.owner().use { c ->
+            c.prepareStatement("DELETE FROM app_user WHERE practice_id = ? AND id <> ? AND email LIKE 'r1-%@example.test'").use {
+                it.setObject(1, u.practiceId); it.setObject(2, u.id); it.executeUpdate()
+            }
+        }
+        return u
+    }
+
     private fun s(u: Users.TestUser, role: String) = Sessions.of(u, role, clock)
     private fun call(m: org.springframework.http.HttpMethod, path: String, s: MockHttpSession, body: String? = null): ResultActions = Sessions.send(mvc, m, path, s, body)
 
@@ -75,7 +86,7 @@ class UsersSettingsTest : SpringIT() {
     @Test
     @DisplayName("AC10: default_lead_time_days 0 en 60 ok, 61 en -1 -> 400 (grenswaarden)")
     fun leadTimeBoundaries() {
-        val owner = Users.create(encoder, role = "R1")
+        val owner = r1()
         val so = s(owner, "R1")
         call(PUT, "/api/settings", so, settings(0)).andExpect(status().isOk).andExpect(jsonPath("$.defaultLeadTimeDays").value(0))
         call(PUT, "/api/settings", so, settings(60, 90, "06:30")).andExpect(status().isOk)
@@ -92,7 +103,7 @@ class UsersSettingsTest : SpringIT() {
     @Test
     @DisplayName("AC10: P2 (R2) PUT /api/settings -> 403, GET -> 200; niets gewijzigd")
     fun assistantReadsOnly() {
-        val owner = Users.create(encoder, role = "R1")
+        val owner = r1()
         val assistant = Users.create(encoder, role = "R2", practiceId = owner.practiceId)
         val sa = s(assistant, "R2")
         call(PUT, "/api/settings", sa, settings(10)).andExpect(status().isForbidden)
@@ -102,8 +113,8 @@ class UsersSettingsTest : SpringIT() {
     @Test
     @DisplayName("AC10: instellingen zijn per praktijk; een andere praktijk ziet ze niet")
     fun settingsPerPractice() {
-        val a = Users.create(encoder, role = "R1")
-        val b = Users.create(encoder, role = "R1")
+        val a = r1()
+        val b = r1()
         call(PUT, "/api/settings", s(a, "R1"), settings(42)).andExpect(status().isOk)
         call(GET, "/api/settings", s(b, "R1")).andExpect(status().isOk).andExpect(jsonPath("$.defaultLeadTimeDays").value(3))
     }
@@ -113,7 +124,7 @@ class UsersSettingsTest : SpringIT() {
     @Test
     @DisplayName("AC19: enige actieve R1 deactiveert zichzelf of degradeert naar R2 -> 422, niets gewijzigd")
     fun lastOwnerProtected() {
-        val owner = Users.create(encoder, role = "R1")
+        val owner = r1()
         Users.create(encoder, role = "R2", practiceId = owner.practiceId)
         val so = s(owner, "R1")
         call(PATCH, "/api/users/${owner.id}", so, """{"status":"deactivated"}""").andExpect(status().isUnprocessableContent).andExpect(jsonPath("$.message").value(lastOwner))
@@ -125,7 +136,7 @@ class UsersSettingsTest : SpringIT() {
     @Test
     @DisplayName("AC19: met 2 actieve R1 is degraderen/deactiveren toegestaan + audit; daarna is de laatste weer beschermd")
     fun twoOwnersAllowed() {
-        val a = Users.create(encoder, role = "R1")
+        val a = r1()
         val b = Users.create(encoder, role = "R1", practiceId = a.practiceId)
         val sa = s(a, "R1")
         call(PATCH, "/api/users/${b.id}", sa, """{"role":"R2"}""").andExpect(status().isOk).andExpect(jsonPath("$.role").value("R2"))
@@ -141,7 +152,7 @@ class UsersSettingsTest : SpringIT() {
         val pool = Executors.newFixedThreadPool(2)
         try {
             repeat(8) {
-                val a = Users.create(encoder, role = "R1")
+                val a = r1()
                 val b = Users.create(encoder, role = "R1", practiceId = a.practiceId)
                 val barrier = CyclicBarrier(2)
                 val jobs = listOf(a to b, b to a).map { (by, target) ->
@@ -163,7 +174,7 @@ class UsersSettingsTest : SpringIT() {
     @Test
     @DisplayName("AC19: wie zichzelf degradeert of wordt gedegradeerd, heeft bij het volgende request geen R1-sessie meer")
     fun demotedSessionLosesRights() {
-        val a = Users.create(encoder, role = "R1")
+        val a = r1()
         val b = Users.create(encoder, role = "R1", practiceId = a.practiceId)
         val sb = s(b, "R1")
         call(GET, "/api/users", sb).andExpect(status().isOk)
@@ -174,7 +185,7 @@ class UsersSettingsTest : SpringIT() {
     @Test
     @DisplayName("AC20: R1 deactiveert een gebruiker via A20 -> diens open sessie 401 bij volgend request; login geweigerd")
     fun deactivateEndsSession() {
-        val owner = Users.create(encoder, role = "R1")
+        val owner = r1()
         val assistant = Users.create(encoder, role = "R2", practiceId = owner.practiceId)
         val sa = s(assistant, "R2")
         call(GET, "/api/settings", sa).andExpect(status().isOk)
@@ -187,7 +198,7 @@ class UsersSettingsTest : SpringIT() {
     @Test
     @DisplayName("A20: R1 nodigt uit via POST /api/users -> 201, status invited, mail; lijst toont geen hashes")
     fun inviteViaEndpoint() {
-        val owner = Users.create(encoder, role = "R1")
+        val owner = r1()
         val so = s(owner, "R1")
         val email = "nieuw-${UUID.randomUUID()}@praktijk.test"
         call(POST, "/api/users", so, """{"email":"$email","name":"Nieuwe Assistent","role":"R2"}""")
@@ -203,13 +214,13 @@ class UsersSettingsTest : SpringIT() {
     @Test
     @DisplayName("A20: R2 mag gebruikers niet zien of beheren (403); R1 kan geen gebruiker van een andere praktijk wijzigen (404)")
     fun usersAccess() {
-        val owner = Users.create(encoder, role = "R1")
+        val owner = r1()
         val assistant = Users.create(encoder, role = "R2", practiceId = owner.practiceId)
         val sa = s(assistant, "R2")
         call(GET, "/api/users", sa).andExpect(status().isForbidden)
         call(POST, "/api/users", sa, """{"email":"x@praktijk.test","name":"X","role":"R1"}""").andExpect(status().isForbidden)
         call(PATCH, "/api/users/${assistant.id}", sa, """{"role":"R1"}""").andExpect(status().isForbidden)
-        val other = Users.create(encoder, role = "R1")
+        val other = r1()
         call(PATCH, "/api/users/${assistant.id}", s(other, "R1"), """{"status":"deactivated"}""").andExpect(status().isNotFound)
         assertEquals("R2" to "active", dbUser(assistant.id))
     }
@@ -219,7 +230,7 @@ class UsersSettingsTest : SpringIT() {
     @Test
     @DisplayName("A21: PATCH /api/me wijzigt eigen naam en notify_email (R1 en R2); rol/status via /me -> 400")
     fun patchMe() {
-        val owner = Users.create(encoder, role = "R1")
+        val owner = r1()
         val assistant = Users.create(encoder, role = "R2", practiceId = owner.practiceId)
         val sa = s(assistant, "R2")
         call(PATCH, "/api/me", sa, """{"name":"Sanne de Vries","notifyEmail":false}""").andExpect(status().isOk)

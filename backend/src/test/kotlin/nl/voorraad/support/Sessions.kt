@@ -25,8 +25,11 @@ object Sessions {
 
     /** Request met CSRF-cookie + header, zoals de SPA hem stuurt. */
     fun send(mvc: MockMvc, method: HttpMethod, path: String, s: MockHttpSession, body: String? = null): ResultActions {
-        val t = mvc.perform(get("/api/auth/csrf").session(s)).andReturn().response.getCookie("XSRF-TOKEN")!!.value
-        val b = request(method, path).session(s).cookie(Cookie("XSRF-TOKEN", t)).header("X-XSRF-TOKEN", t)
+        val b = request(method, path).session(s)
+        if (method != HttpMethod.GET) {
+            val t = mvc.perform(get("/api/auth/csrf").session(s)).andReturn().response.getCookie("XSRF-TOKEN")!!.value
+            b.cookie(Cookie("XSRF-TOKEN", t)).header("X-XSRF-TOKEN", t)
+        }
         if (body != null) b.contentType(MediaType.APPLICATION_JSON).content(body)
         return mvc.perform(b)
     }

@@ -26,3 +26,8 @@ class SessionAuthentication(val user: SessionUser) :
 
     override fun getPrincipal(): SessionUser = user
 }
+
+/** De ingelogde gebruiker van dit request; 401 als er geen is. */
+fun currentSessionUser(): SessionUser =
+    (org.springframework.security.core.context.SecurityContextHolder.getContext().authentication as? SessionAuthentication)?.user
+        ?: throw nl.voorraad.common.UnauthorizedException()

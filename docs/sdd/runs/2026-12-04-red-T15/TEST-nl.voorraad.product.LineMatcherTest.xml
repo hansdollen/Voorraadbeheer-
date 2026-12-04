@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="nl.voorraad.product.LineMatcherTest" tests="3" skipped="0" failures="3" errors="0" timestamp="2026-12-04T12:17:51.136Z" hostname="vm" time="0.004">
+  <properties/>
+  <testcase name="AC36/DR6: AI-suggestie 0,60 voorgeselecteerd; 0,59 alleen als optie (product blijft zichtbaar, niet voorgeselecteerd)" classname="nl.voorraad.product.LineMatcherTest" time="0.001">
+    <failure message="kotlin.NotImplementedError: An operation is not implemented: T15" type="kotlin.NotImplementedError">kotlin.NotImplementedError: An operation is not implemented: T15
+	at nl.voorraad.product.LineMatcher.match(LineMatcher.kt:11)
+	at nl.voorraad.product.LineMatcherTest.threshold(LineMatcherTest.kt:33)
+</failure>
+  </testcase>
+  <testcase name="DR6: voorselectie per status: auto_sku/confirmed/new_product ja, ai_suggested vanaf 0,60, ignored/leeg nee" classname="nl.voorraad.product.LineMatcherTest" time="0.001">
+    <failure message="kotlin.NotImplementedError: An operation is not implemented: T15" type="kotlin.NotImplementedError">kotlin.NotImplementedError: An operation is not implemented: T15
+	at nl.voorraad.product.LineMatcher.preselected(LineMatcher.kt:12)
+	at nl.voorraad.product.LineMatcherTest.preselected(LineMatcherTest.kt:44)
+</failure>
+  </testcase>
+  <testcase name="AC36/DR6: (leverancier, sku) bekend in E7 -&gt; auto_sku met units_per_pack uit E7, ook als de AI iets anders voorstelt" classname="nl.voorraad.product.LineMatcherTest" time="0.0">
+    <failure message="kotlin.NotImplementedError: An operation is not implemented: T15" type="kotlin.NotImplementedError">kotlin.NotImplementedError: An operation is not implemented: T15
+	at nl.voorraad.product.LineMatcher.match(LineMatcher.kt:11)
+	at nl.voorraad.product.LineMatcherTest.autoSku(LineMatcherTest.kt:22)
+</failure>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

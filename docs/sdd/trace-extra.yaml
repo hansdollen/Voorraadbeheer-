@@ -1,5 +1,9 @@
 # implements: [T2] — handmatige feiten voor de trace (trace.md 'Manual facts'), toegepast door tools/trace_gen/post.py
 red_run:
+  frontend/src/app/invoices/invoices.page.spec.ts: {date: 2026-12-04, hash: 5aa498f7ba3037d8, result: '10/10 rood: S2 leeg (skelet)', log: docs/sdd/runs/2026-12-04-red-T21}
+  frontend/src/app/invoices/invoice.service.spec.ts: {date: 2026-12-04, hash: 026e9eeaa30333c3, result: '5/5 rood: InvoiceService skelet', log: docs/sdd/runs/2026-12-04-red-T21}
+  frontend/src/app/invoices/invoice-status.spec.ts: {date: 2026-12-04, hash: 7ab4fcf6b39aaa8c, result: '4/4 rood: statuskaart leeg', log: docs/sdd/runs/2026-12-04-red-T21}
+  frontend/src/app/shared/upload-prep.spec.ts: {date: 2026-12-04, hash: 0d4f0d14c6c43adf, result: '12/12 rood: prepareFile TODO', log: docs/sdd/runs/2026-12-04-red-T21}
   frontend/src/app/auth/pages/s8.spec.ts: {date: 2026-12-04, hash: a79e98069e57607b, result: '10/10 rood: S8-schermen leeg (skelet)', log: docs/sdd/runs/2026-12-04-red-T20}
   frontend/src/app/auth/auth.guard.spec.ts: {date: 2026-12-04, hash: 5c36e23a798a07ee, result: '2/4 rood (anon, MFA open); doorlaat-gevallen groen op skelet dat alles doorlaat', log: docs/sdd/runs/2026-12-04-red-T20}
   frontend/src/app/auth/auth.service.spec.ts: {date: 2026-12-04, hash: 487756f967a831d7, result: '6/6 rood: AuthService skelet', log: docs/sdd/runs/2026-12-04-red-T20}

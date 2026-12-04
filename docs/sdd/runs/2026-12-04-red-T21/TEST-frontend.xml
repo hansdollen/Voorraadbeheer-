@@ -1,0 +1,489 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="83" failures="31" errors="0" time="0.511275937">
+    <testsuite name="src/app/api/http-errors.spec.ts" timestamp="2026-12-04T13:44:41.020Z" hostname="vm" tests="5" failures="0" errors="0" skipped="0" time="0.001763786">
+        <testcase classname="src/app/api/http-errors.spec.ts" name="errorMessage &gt; neemt de Nederlandse melding van de backend over" time="0.000380303">
+        </testcase>
+        <testcase classname="src/app/api/http-errors.spec.ts" name="errorMessage &gt; geen verbinding (status 0)" time="0.000364249">
+        </testcase>
+        <testcase classname="src/app/api/http-errors.spec.ts" name="errorMessage &gt; 5xx zonder foutformaat -&gt; algemene melding met correlatie-id als die er is" time="0.000209417">
+        </testcase>
+        <testcase classname="src/app/api/http-errors.spec.ts" name="errorMessage &gt; 429 noemt de wachttijd uit Retry-After" time="0.000463263">
+        </testcase>
+        <testcase classname="src/app/api/http-errors.spec.ts" name="errorMessage &gt; toont nooit ruwe HTML of stacktraces" time="0.00019642">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/auth/auth.guard.spec.ts" timestamp="2026-12-04T13:44:41.022Z" hostname="vm" tests="4" failures="0" errors="0" skipped="0" time="0.015083684">
+        <testcase classname="src/app/auth/auth.guard.spec.ts" name="authGuard &gt; anoniem -&gt; /inloggen met terug-url" time="0.007471358">
+        </testcase>
+        <testcase classname="src/app/auth/auth.guard.spec.ts" name="authGuard &gt; MFA nog niet afgerond -&gt; /mfa" time="0.002670158">
+        </testcase>
+        <testcase classname="src/app/auth/auth.guard.spec.ts" name="authGuard &gt; ingelogd -&gt; doorlaten" time="0.002042676">
+        </testcase>
+        <testcase classname="src/app/auth/auth.guard.spec.ts" name="authGuard &gt; ownerGuard: R2 -&gt; startpagina (knoppen/schermen voor P1 niet zichtbaar), R1 -&gt; doorlaten" time="0.002511633">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/auth/auth.service.spec.ts" timestamp="2026-12-04T13:44:41.023Z" hostname="vm" tests="6" failures="0" errors="0" skipped="0" time="0.057402594">
+        <testcase classname="src/app/auth/auth.service.spec.ts" name="AuthService &gt; load(): 200 -&gt; sessie bekend; 401 -&gt; anoniem (null), geen fout" time="0.025570771">
+        </testcase>
+        <testcase classname="src/app/auth/auth.service.spec.ts" name="AuthService &gt; login zonder MFA: haalt eerst CSRF-cookie, post, ververst CSRF (nieuwe sessie) en sessie -&gt; stap &quot;klaar&quot;" time="0.011360313">
+        </testcase>
+        <testcase classname="src/app/auth/auth.service.spec.ts" name="AuthService &gt; login met MFA-instellen vereist -&gt; stap &quot;mfa-instellen&quot;; met MFA -&gt; &quot;mfa&quot;" time="0.005040468">
+        </testcase>
+        <testcase classname="src/app/auth/auth.service.spec.ts" name="AuthService &gt; logout: post, sessie leeg, CSRF opnieuw opgehaald" time="0.003727497">
+        </testcase>
+        <testcase classname="src/app/auth/auth.service.spec.ts" name="AuthService &gt; CSRF: muterende request krijgt header X-XSRF-TOKEN uit cookie XSRF-TOKEN; GET niet" time="0.006365667">
+        </testcase>
+        <testcase classname="src/app/auth/auth.service.spec.ts" name="AuthService &gt; wachtwoord-reset aanvragen: altijd dezelfde melding (geen account-enumeratie)" time="0.003212589">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/auth/pages/s8.spec.ts" timestamp="2026-12-04T13:44:41.025Z" hostname="vm" tests="10" failures="0" errors="0" skipped="0" time="0.238344853">
+        <testcase classname="src/app/auth/pages/s8.spec.ts" name="S8 inloggen &gt; velden hebben labels en autocomplete; fout van de backend komt in een role=alert" time="0.088981686">
+        </testcase>
+        <testcase classname="src/app/auth/pages/s8.spec.ts" name="S8 inloggen &gt; lege velden -&gt; melding, geen request" time="0.016209459">
+        </testcase>
+        <testcase classname="src/app/auth/pages/s8.spec.ts" name="S8 inloggen &gt; na geslaagde login naar terug-url (alleen interne paden), MFA -&gt; /mfa" time="0.013653835">
+        </testcase>
+        <testcase classname="src/app/auth/pages/s8.spec.ts" name="S8 inloggen &gt; open redirect geblokkeerd: externe terug-url -&gt; /" time="0.015978373">
+        </testcase>
+        <testcase classname="src/app/auth/pages/s8.spec.ts" name="S8 MFA &gt; instellen: toont geheim als tekst (geen externe QR-dienst), code invoeren -&gt; verify -&gt; sessie verversen" time="0.025780044">
+        </testcase>
+        <testcase classname="src/app/auth/pages/s8.spec.ts" name="S8 MFA &gt; code onjuist -&gt; melding in role=alert, veld leeg" time="0.011387793">
+        </testcase>
+        <testcase classname="src/app/auth/pages/s8.spec.ts" name="S8 uitnodiging en wachtwoord herstellen &gt; uitnodiging: token uit #fragment (gaat niet naar server-logs), wachtwoorden moeten gelijk en &gt;= 12 tekens" time="0.022253651">
+        </testcase>
+        <testcase classname="src/app/auth/pages/s8.spec.ts" name="S8 uitnodiging en wachtwoord herstellen &gt; reset zonder token -&gt; melding &quot;Link ongeldig&quot;, geen formulier" time="0.010811243">
+        </testcase>
+        <testcase classname="src/app/auth/pages/s8.spec.ts" name="S8 uitnodiging en wachtwoord herstellen &gt; reset: verlopen link -&gt; melding van backend + link naar opnieuw aanvragen" time="0.016691998">
+        </testcase>
+        <testcase classname="src/app/auth/pages/s8.spec.ts" name="S8 uitnodiging en wachtwoord herstellen &gt; wachtwoord vergeten: na versturen altijd dezelfde bevestiging (role=status)" time="0.014062235">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/invoices/invoice-status.spec.ts" timestamp="2026-12-04T13:44:41.026Z" hostname="vm" tests="4" failures="4" errors="0" skipped="0" time="0.016865925">
+        <testcase classname="src/app/invoices/invoice-status.spec.ts" name="invoice status &gt; elke backend-status heeft tekst en icoon" time="0.004523841">
+            <failure message="uploaded: expected 0 to be greater than 3" type="AssertionError">
+AssertionError: uploaded: expected 0 to be greater than 3
+ ❯ src/app/invoices/invoice-status.spec.ts:8:33
+            </failure>
+        </testcase>
+        <testcase classname="src/app/invoices/invoice-status.spec.ts" name="invoice status &gt; labels zoals de spec (S2)" time="0.00352644">
+            <failure message="expected &apos;&apos; to be &apos;Wordt gelezen&apos; // Object.is equality" type="AssertionError">
+AssertionError: expected &apos;&apos; to be &apos;Wordt gelezen&apos; // Object.is equality
+
+- Expected
++ Received
+
+- Wordt gelezen
+
+ ❯ src/app/invoices/invoice-status.spec.ts:14:42
+            </failure>
+        </testcase>
+        <testcase classname="src/app/invoices/invoice-status.spec.ts" name="invoice status &gt; onbekende status -&gt; &quot;Onbekend&quot;, geen crash" time="0.0062642">
+            <failure message="expected { status: &apos;&apos;, label: &apos;&apos;, …(2) } to match object { label: &apos;Onbekend&apos; }
+(3 matching properties omitted from actual)" type="AssertionError">
+AssertionError: expected { status: &apos;&apos;, label: &apos;&apos;, …(2) } to match object { label: &apos;Onbekend&apos; }
+(3 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   &quot;label&quot;: &quot;Onbekend&quot;,
++   &quot;label&quot;: &quot;&quot;,
+  }
+
+ ❯ src/app/invoices/invoice-status.spec.ts:24:39
+            </failure>
+        </testcase>
+        <testcase classname="src/app/invoices/invoice-status.spec.ts" name="invoice status &gt; filters: één per status die de gebruiker kiest, &quot;wordt gelezen&quot; filtert op extracting" time="0.002104615">
+            <failure message="expected [] to deeply equal [ &apos;needs_review&apos;, &apos;extracting&apos;, …(4) ]" type="AssertionError">
+AssertionError: expected [] to deeply equal [ &apos;needs_review&apos;, &apos;extracting&apos;, …(4) ]
+
+- Expected
++ Received
+
+- [
+-   &quot;needs_review&quot;,
+-   &quot;extracting&quot;,
+-   &quot;extraction_failed&quot;,
+-   &quot;booked&quot;,
+-   &quot;rejected&quot;,
+-   &quot;reversed&quot;,
+- ]
++ []
+
+ ❯ src/app/invoices/invoice-status.spec.ts:28:65
+            </failure>
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/invoices/invoice.service.spec.ts" timestamp="2026-12-04T13:44:41.030Z" hostname="vm" tests="5" failures="5" errors="0" skipped="0" time="0.022432132">
+        <testcase classname="src/app/invoices/invoice.service.spec.ts" name="InvoiceService &gt; lijst: page en status als query; zonder status geen status-param" time="0.008947711">
+            <failure message="Expected one matching request for criteria &quot;Match by function: &quot;, found none." type="Error">
+Error: Expected one matching request for criteria &quot;Match by function: &quot;, found none.
+ ❯ HttpClientTestingBackend.expectOne ../k8-fastbuild-ST-fdfa778d11ba/bin/packages/common/http/testing/src/backend.ts:112:13
+ ❯ src/app/invoices/invoice.service.spec.ts:20:20
+            </failure>
+        </testcase>
+        <testcase classname="src/app/invoices/invoice.service.spec.ts" name="InvoiceService &gt; teller te controleren = total van status=needs_review; zet signal" time="0.00300313">
+            <failure message="Expected one matching request for criteria &quot;Match by function: &quot;, found none." type="Error">
+Error: Expected one matching request for criteria &quot;Match by function: &quot;, found none.
+ ❯ HttpClientTestingBackend.expectOne ../k8-fastbuild-ST-fdfa778d11ba/bin/packages/common/http/testing/src/backend.ts:112:13
+ ❯ src/app/invoices/invoice.service.spec.ts:34:20
+            </failure>
+        </testcase>
+        <testcase classname="src/app/invoices/invoice.service.spec.ts" name="InvoiceService &gt; upload: multipart veld &quot;file&quot;, voortgang en resultaat" time="0.0045979">
+            <failure message="Expected one matching request for criteria &quot;Match method: POST, URL: /api/invoices&quot;, found none." type="Error">
+Error: Expected one matching request for criteria &quot;Match method: POST, URL: /api/invoices&quot;, found none.
+ ❯ HttpClientTestingBackend.expectOne ../k8-fastbuild-ST-fdfa778d11ba/bin/packages/common/http/testing/src/backend.ts:112:13
+ ❯ src/app/invoices/invoice.service.spec.ts:44:20
+            </failure>
+        </testcase>
+        <testcase classname="src/app/invoices/invoice.service.spec.ts" name="InvoiceService &gt; upload 409 duplicaat -&gt; melding + link naar eerdere factuur" time="0.003564911">
+            <failure message="Expected one matching request for criteria &quot;Match URL: /api/invoices&quot;, found none." type="Error">
+Error: Expected one matching request for criteria &quot;Match URL: /api/invoices&quot;, found none.
+ ❯ HttpClientTestingBackend.expectOne ../k8-fastbuild-ST-fdfa778d11ba/bin/packages/common/http/testing/src/backend.ts:112:13
+ ❯ src/app/invoices/invoice.service.spec.ts:58:10
+            </failure>
+        </testcase>
+        <testcase classname="src/app/invoices/invoice.service.spec.ts" name="InvoiceService &gt; upload 429 -&gt; melding met wachttijd; 415 -&gt; reden van de backend" time="0.002044366">
+            <failure message="Expected one matching request for criteria &quot;Match URL: /api/invoices&quot;, found none." type="Error">
+Error: Expected one matching request for criteria &quot;Match URL: /api/invoices&quot;, found none.
+ ❯ HttpClientTestingBackend.expectOne ../k8-fastbuild-ST-fdfa778d11ba/bin/packages/common/http/testing/src/backend.ts:112:13
+ ❯ src/app/invoices/invoice.service.spec.ts:68:10
+            </failure>
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/invoices/invoices.page.spec.ts" timestamp="2026-12-04T13:44:41.033Z" hostname="vm" tests="10" failures="10" errors="0" skipped="0" time="0.127852757">
+        <testcase classname="src/app/invoices/invoices.page.spec.ts" name="S2 facturen &gt; tabel: datum nl (3-11-2026), leverancier, nummer, bedrag in euro, chip met icoon + tekst, link naar controleren" time="0.052345974">
+            <failure message="Expected one matching request for criteria &quot;Match by function: &quot;, found none." type="Error">
+Error: Expected one matching request for criteria &quot;Match by function: &quot;, found none.
+ ❯ HttpClientTestingBackend.expectOne ../k8-fastbuild-ST-fdfa778d11ba/bin/packages/common/http/testing/src/backend.ts:112:13
+ ❯ open src/app/invoices/invoices.page.spec.ts:35:10
+ ❯ src/app/invoices/invoices.page.spec.ts:42:20
+            </failure>
+        </testcase>
+        <testcase classname="src/app/invoices/invoices.page.spec.ts" name="S2 facturen &gt; creditnota: bedrag negatief en label; onbekende velden -&gt; streepje" time="0.015399011">
+            <failure message="Expected one matching request for criteria &quot;Match by function: &quot;, found none." type="Error">
+Error: Expected one matching request for criteria &quot;Match by function: &quot;, found none.
+ ❯ HttpClientTestingBackend.expectOne ../k8-fastbuild-ST-fdfa778d11ba/bin/packages/common/http/testing/src/backend.ts:112:13
+ ❯ open src/app/invoices/invoices.page.spec.ts:35:10
+ ❯ src/app/invoices/invoices.page.spec.ts:57:20
+            </failure>
+        </testcase>
+        <testcase classname="src/app/invoices/invoices.page.spec.ts" name="S2 facturen &gt; lege lijst -&gt; uitleg" time="0.00882942">
+            <failure message="Expected one matching request for criteria &quot;Match by function: &quot;, found none." type="Error">
+Error: Expected one matching request for criteria &quot;Match by function: &quot;, found none.
+ ❯ HttpClientTestingBackend.expectOne ../k8-fastbuild-ST-fdfa778d11ba/bin/packages/common/http/testing/src/backend.ts:112:13
+ ❯ open src/app/invoices/invoices.page.spec.ts:35:10
+ ❯ src/app/invoices/invoices.page.spec.ts:65:20
+            </failure>
+        </testcase>
+        <testcase classname="src/app/invoices/invoices.page.spec.ts" name="S2 facturen &gt; statusfilter: knop met aria-pressed, request met status, pagina terug naar 0" time="0.005718875">
+            <failure message="Expected one matching request for criteria &quot;Match by function: &quot;, found none." type="Error">
+Error: Expected one matching request for criteria &quot;Match by function: &quot;, found none.
+ ❯ HttpClientTestingBackend.expectOne ../k8-fastbuild-ST-fdfa778d11ba/bin/packages/common/http/testing/src/backend.ts:112:13
+ ❯ open src/app/invoices/invoices.page.spec.ts:35:10
+ ❯ src/app/invoices/invoices.page.spec.ts:70:23
+            </failure>
+        </testcase>
+        <testcase classname="src/app/invoices/invoices.page.spec.ts" name="S2 facturen &gt; paginering: volgende alleen als er meer zijn" time="0.006686021">
+            <failure message="Expected one matching request for criteria &quot;Match by function: &quot;, found none." type="Error">
+Error: Expected one matching request for criteria &quot;Match by function: &quot;, found none.
+ ❯ HttpClientTestingBackend.expectOne ../k8-fastbuild-ST-fdfa778d11ba/bin/packages/common/http/testing/src/backend.ts:112:13
+ ❯ open src/app/invoices/invoices.page.spec.ts:35:10
+ ❯ src/app/invoices/invoices.page.spec.ts:80:23
+            </failure>
+        </testcase>
+        <testcase classname="src/app/invoices/invoices.page.spec.ts" name="S2 facturen &gt; camera-invoer en bestandskeuze aanwezig en toegankelijk" time="0.005492363">
+            <failure message="Expected one matching request for criteria &quot;Match by function: &quot;, found none." type="Error">
+Error: Expected one matching request for criteria &quot;Match by function: &quot;, found none.
+ ❯ HttpClientTestingBackend.expectOne ../k8-fastbuild-ST-fdfa778d11ba/bin/packages/common/http/testing/src/backend.ts:112:13
+ ❯ open src/app/invoices/invoices.page.spec.ts:35:10
+ ❯ src/app/invoices/invoices.page.spec.ts:92:20
+            </failure>
+        </testcase>
+        <testcase classname="src/app/invoices/invoices.page.spec.ts" name="S2 facturen &gt; slepen: twee bestanden na elkaar; resultaat per bestand; duplicaat met link; lijst + teller ververst" time="0.005567233">
+            <failure message="Expected one matching request for criteria &quot;Match by function: &quot;, found none." type="Error">
+Error: Expected one matching request for criteria &quot;Match by function: &quot;, found none.
+ ❯ HttpClientTestingBackend.expectOne ../k8-fastbuild-ST-fdfa778d11ba/bin/packages/common/http/testing/src/backend.ts:112:13
+ ❯ open src/app/invoices/invoices.page.spec.ts:35:10
+ ❯ src/app/invoices/invoices.page.spec.ts:104:23
+            </failure>
+        </testcase>
+        <testcase classname="src/app/invoices/invoices.page.spec.ts" name="S2 facturen &gt; niet-toegestaan bestand -&gt; melding, geen request" time="0.009650217">
+            <failure message="Expected one matching request for criteria &quot;Match by function: &quot;, found none." type="Error">
+Error: Expected one matching request for criteria &quot;Match by function: &quot;, found none.
+ ❯ HttpClientTestingBackend.expectOne ../k8-fastbuild-ST-fdfa778d11ba/bin/packages/common/http/testing/src/backend.ts:112:13
+ ❯ open src/app/invoices/invoices.page.spec.ts:35:10
+ ❯ src/app/invoices/invoices.page.spec.ts:130:23
+            </failure>
+        </testcase>
+        <testcase classname="src/app/invoices/invoices.page.spec.ts" name="S2 facturen &gt; ververst automatisch zolang er een factuur gelezen wordt, stopt daarna" time="0.010705749">
+            <failure message="Expected one matching request for criteria &quot;Match by function: &quot;, found none." type="Error">
+Error: Expected one matching request for criteria &quot;Match by function: &quot;, found none.
+ ❯ HttpClientTestingBackend.expectOne ../k8-fastbuild-ST-fdfa778d11ba/bin/packages/common/http/testing/src/backend.ts:112:13
+ ❯ open src/app/invoices/invoices.page.spec.ts:35:10
+ ❯ src/app/invoices/invoices.page.spec.ts:141:19
+            </failure>
+        </testcase>
+        <testcase classname="src/app/invoices/invoices.page.spec.ts" name="S2 facturen &gt; weg van de pagina -&gt; geplande verversing geannuleerd" time="0.005093329">
+            <failure message="Expected one matching request for criteria &quot;Match by function: &quot;, found none." type="Error">
+Error: Expected one matching request for criteria &quot;Match by function: &quot;, found none.
+ ❯ HttpClientTestingBackend.expectOne ../k8-fastbuild-ST-fdfa778d11ba/bin/packages/common/http/testing/src/backend.ts:112:13
+ ❯ open src/app/invoices/invoices.page.spec.ts:35:10
+ ❯ src/app/invoices/invoices.page.spec.ts:154:19
+            </failure>
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/shared/decimal-input.spec.ts" timestamp="2026-12-04T13:44:41.040Z" hostname="vm" tests="27" failures="0" errors="0" skipped="0" time="0.008301103">
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; 1,5 -&gt; 1.5" time="0.000918504">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; 1.5 -&gt; 1.5" time="0.000478098">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt;  12  -&gt; 12" time="0.000439263">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; 0,125 -&gt; 0.125" time="0.000342895">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; 1.000,5 -&gt; 1000.5" time="0.000410652">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; 1,000.5 -&gt; 1000.5" time="0.000329392">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; 1.000.000 -&gt; 1000000" time="0.000253576">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; 10, -&gt; 10" time="0.000277306">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; ,5 -&gt; 0.5" time="0.000348236">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; 007 -&gt; 7" time="0.00035892">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; leeg -&gt; null zonder fout (veld optioneel)" time="0.000200691">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; abc -&gt; fout &quot;Vul een getal in&quot;" time="0.000149764">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; 1,2,3x -&gt; fout &quot;Vul een getal in&quot;" time="0.000089247">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; 1e3 -&gt; fout &quot;Vul een getal in&quot;" time="0.000142966">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; --1 -&gt; fout &quot;Vul een getal in&quot;" time="0.000119902">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; 1..2 -&gt; fout &quot;Vul een getal in&quot;" time="0.000097221">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; NaN -&gt; fout &quot;Vul een getal in&quot;" time="0.00008821">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; Infinity -&gt; fout &quot;Vul een getal in&quot;" time="0.000080359">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; negatief alleen als toegestaan" time="0.000238678">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; maximaal 3 decimalen (backend scale 3), standaard" time="0.000318231">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="parseDecimal (nl-NL invoer -&gt; decimale string) &gt; geen float-afronding: grote waarde blijft exact" time="0.00023685">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="formatDecimal (decimale string -&gt; nl-NL weergave) &gt; 1.5 -&gt; 1,5" time="0.000438425">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="formatDecimal (decimale string -&gt; nl-NL weergave) &gt; 1000.5 -&gt; 1.000,5" time="0.000266405">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="formatDecimal (decimale string -&gt; nl-NL weergave) &gt; -1234567.125 -&gt; -1.234.567,125" time="0.000200209">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="formatDecimal (decimale string -&gt; nl-NL weergave) &gt; 12 -&gt; 12" time="0.000126577">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="formatDecimal (decimale string -&gt; nl-NL weergave) &gt; 0.100 -&gt; 0,1" time="0.000127373">
+        </testcase>
+        <testcase classname="src/app/shared/decimal-input.spec.ts" name="formatDecimal (decimale string -&gt; nl-NL weergave) &gt; null -&gt; lege string" time="0.000196287">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/shared/upload-prep.spec.ts" timestamp="2026-12-04T13:44:41.045Z" hostname="vm" tests="12" failures="12" errors="0" skipped="0" time="0.023229103">
+        <testcase classname="src/app/shared/upload-prep.spec.ts" name="prepareFile &gt; 20 MB exact mag; 20 MB + 1 byte -&gt; melding (backend blijft de echte grens)" time="0.010275287">
+            <failure message="expected { ok: false, error: &apos;TODO&apos; } to match object { ok: true }
+(1 matching property omitted from actual)" type="AssertionError">
+AssertionError: expected { ok: false, error: &apos;TODO&apos; } to match object { ok: true }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   &quot;ok&quot;: true,
++   &quot;ok&quot;: false,
+  }
+
+ ❯ src/app/shared/upload-prep.spec.ts:13:97
+            </failure>
+        </testcase>
+        <testcase classname="src/app/shared/upload-prep.spec.ts" name="prepareFile &gt; leeg bestand -&gt; melding" time="0.003260663">
+            <failure message="expected { ok: false, error: &apos;TODO&apos; } to deeply equal { Object (ok, error) }" type="AssertionError">
+AssertionError: expected { ok: false, error: &apos;TODO&apos; } to deeply equal { Object (ok, error) }
+
+- Expected
++ Received
+
+  {
+-   &quot;error&quot;: &quot;leeg.pdf is leeg&quot;,
++   &quot;error&quot;: &quot;TODO&quot;,
+    &quot;ok&quot;: false,
+  }
+
+ ❯ src/app/shared/upload-prep.spec.ts:19:85
+            </failure>
+        </testcase>
+        <testcase classname="src/app/shared/upload-prep.spec.ts" name="prepareFile &gt; f.pdf (application/pdf) gaat ongewijzigd door" time="0.001463317">
+            <failure message="expected { ok: false, error: &apos;TODO&apos; } to deeply equal { ok: true, file: File{ size: 1000 } }" type="AssertionError">
+AssertionError: expected { ok: false, error: &apos;TODO&apos; } to deeply equal { ok: true, file: File{ size: 1000 } }
+
+- Expected
++ Received
+
+  {
+-   &quot;file&quot;: File {},
+-   &quot;ok&quot;: true,
++   &quot;error&quot;: &quot;TODO&quot;,
++   &quot;ok&quot;: false,
+  }
+
+ ❯ src/app/shared/upload-prep.spec.ts:29:48
+            </failure>
+        </testcase>
+        <testcase classname="src/app/shared/upload-prep.spec.ts" name="prepareFile &gt; f.jpg (image/jpeg) gaat ongewijzigd door" time="0.000910094">
+            <failure message="expected { ok: false, error: &apos;TODO&apos; } to deeply equal { ok: true, file: File{ size: 1000 } }" type="AssertionError">
+AssertionError: expected { ok: false, error: &apos;TODO&apos; } to deeply equal { ok: true, file: File{ size: 1000 } }
+
+- Expected
++ Received
+
+  {
+-   &quot;file&quot;: File {},
+-   &quot;ok&quot;: true,
++   &quot;error&quot;: &quot;TODO&quot;,
++   &quot;ok&quot;: false,
+  }
+
+ ❯ src/app/shared/upload-prep.spec.ts:29:48
+            </failure>
+        </testcase>
+        <testcase classname="src/app/shared/upload-prep.spec.ts" name="prepareFile &gt; f.JPEG () gaat ongewijzigd door" time="0.000912164">
+            <failure message="expected { ok: false, error: &apos;TODO&apos; } to deeply equal { ok: true, file: File{ size: 1000 } }" type="AssertionError">
+AssertionError: expected { ok: false, error: &apos;TODO&apos; } to deeply equal { ok: true, file: File{ size: 1000 } }
+
+- Expected
++ Received
+
+  {
+-   &quot;file&quot;: File {},
+-   &quot;ok&quot;: true,
++   &quot;error&quot;: &quot;TODO&quot;,
++   &quot;ok&quot;: false,
+  }
+
+ ❯ src/app/shared/upload-prep.spec.ts:29:48
+            </failure>
+        </testcase>
+        <testcase classname="src/app/shared/upload-prep.spec.ts" name="prepareFile &gt; f.png (image/png) gaat ongewijzigd door" time="0.000777774">
+            <failure message="expected { ok: false, error: &apos;TODO&apos; } to deeply equal { ok: true, file: File{ size: 1000 } }" type="AssertionError">
+AssertionError: expected { ok: false, error: &apos;TODO&apos; } to deeply equal { ok: true, file: File{ size: 1000 } }
+
+- Expected
++ Received
+
+  {
+-   &quot;file&quot;: File {},
+-   &quot;ok&quot;: true,
++   &quot;error&quot;: &quot;TODO&quot;,
++   &quot;ok&quot;: false,
+  }
+
+ ❯ src/app/shared/upload-prep.spec.ts:29:48
+            </failure>
+        </testcase>
+        <testcase classname="src/app/shared/upload-prep.spec.ts" name="prepareFile &gt; f.docx -&gt; niet toegestaan" time="0.000942397">
+            <failure message="expected { ok: false, error: &apos;TODO&apos; } to deeply equal { ok: false, …(1) }" type="AssertionError">
+AssertionError: expected { ok: false, error: &apos;TODO&apos; } to deeply equal { ok: false, …(1) }
+
+- Expected
++ Received
+
+  {
+-   &quot;error&quot;: &quot;f.docx: alleen PDF, JPEG, PNG of iPhone-foto (HEIC)&quot;,
++   &quot;error&quot;: &quot;TODO&quot;,
+    &quot;ok&quot;: false,
+  }
+
+ ❯ src/app/shared/upload-prep.spec.ts:33:69
+            </failure>
+        </testcase>
+        <testcase classname="src/app/shared/upload-prep.spec.ts" name="prepareFile &gt; f.gif -&gt; niet toegestaan" time="0.000696594">
+            <failure message="expected { ok: false, error: &apos;TODO&apos; } to deeply equal { ok: false, …(1) }" type="AssertionError">
+AssertionError: expected { ok: false, error: &apos;TODO&apos; } to deeply equal { ok: false, …(1) }
+
+- Expected
++ Received
+
+  {
+-   &quot;error&quot;: &quot;f.gif: alleen PDF, JPEG, PNG of iPhone-foto (HEIC)&quot;,
++   &quot;error&quot;: &quot;TODO&quot;,
+    &quot;ok&quot;: false,
+  }
+
+ ❯ src/app/shared/upload-prep.spec.ts:33:69
+            </failure>
+        </testcase>
+        <testcase classname="src/app/shared/upload-prep.spec.ts" name="prepareFile &gt; f -&gt; niet toegestaan" time="0.000969358">
+            <failure message="expected { ok: false, error: &apos;TODO&apos; } to deeply equal { ok: false, …(1) }" type="AssertionError">
+AssertionError: expected { ok: false, error: &apos;TODO&apos; } to deeply equal { ok: false, …(1) }
+
+- Expected
++ Received
+
+  {
+-   &quot;error&quot;: &quot;f: alleen PDF, JPEG, PNG of iPhone-foto (HEIC)&quot;,
++   &quot;error&quot;: &quot;TODO&quot;,
+    &quot;ok&quot;: false,
+  }
+
+ ❯ src/app/shared/upload-prep.spec.ts:33:69
+            </failure>
+        </testcase>
+        <testcase classname="src/app/shared/upload-prep.spec.ts" name="prepareFile &gt; HEIC/HEIF -&gt; omgezet naar JPEG met .jpg-naam" time="0.001438317">
+            <failure message="expected false to be true // Object.is equality" type="AssertionError">
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/app/shared/upload-prep.spec.ts:41:20
+            </failure>
+        </testcase>
+        <testcase classname="src/app/shared/upload-prep.spec.ts" name="prepareFile &gt; HEIC die de browser niet kan lezen -&gt; uitleg wat de gebruiker kan doen" time="0.000660634">
+            <failure message="expected { ok: false, error: &apos;TODO&apos; } to deeply equal { ok: false, …(1) }" type="AssertionError">
+AssertionError: expected { ok: false, error: &apos;TODO&apos; } to deeply equal { ok: false, …(1) }
+
+- Expected
++ Received
+
+  {
+-   &quot;error&quot;: &quot;IMG_9.heic: deze browser kan iPhone-foto&apos;s (HEIC) niet omzetten. Maak de foto met de knop &apos;Foto maken&apos; of kies JPEG/PDF.&quot;,
++   &quot;error&quot;: &quot;TODO&quot;,
+    &quot;ok&quot;: false,
+  }
+
+ ❯ src/app/shared/upload-prep.spec.ts:52:15
+            </failure>
+        </testcase>
+        <testcase classname="src/app/shared/upload-prep.spec.ts" name="prepareFile &gt; omgezette JPEG boven 20 MB -&gt; melding" time="0.000630303">
+            <failure message="expected { ok: false, error: &apos;TODO&apos; } to deeply equal { ok: false, …(1) }" type="AssertionError">
+AssertionError: expected { ok: false, error: &apos;TODO&apos; } to deeply equal { ok: false, …(1) }
+
+- Expected
++ Received
+
+  {
+-   &quot;error&quot;: &quot;x.jpg is groter dan 20 MB&quot;,
++   &quot;error&quot;: &quot;TODO&quot;,
+    &quot;ok&quot;: false,
+  }
+
+ ❯ src/app/shared/upload-prep.spec.ts:58:84
+            </failure>
+        </testcase>
+    </testsuite>
+</testsuites>

@@ -1,0 +1,91 @@
+{
+ "_meta": {
+  "source_type_code": "384",
+  "pages": 4,
+  "expected_sum_diff_cents": 0,
+  "notes": "Rechnungskorrektur (384) met negatieve totalen (correctie op eerdere factuur). Geen creditnota in de zin van schema-v1 (daar blijven bedragen positief). Grensgeval: niet meetellen voor N7 zonder besluit."
+ },
+ "supplier_name": "MUSTERLIEFERANT GMBH",
+ "supplier_vat": "DE123456789",
+ "invoice_number": "RK21012345",
+ "invoice_date": "2018-09-16",
+ "is_credit_note": false,
+ "currency": "EUR",
+ "total_excl_cents": -767,
+ "vat_cents": -112,
+ "total_incl_cents": -879,
+ "lines": [
+  {
+   "line_no": 1,
+   "description": "Zitronensäure 100ml",
+   "supplier_sku": "ZS997",
+   "quantity": -5.0,
+   "unit": "H87",
+   "unit_price_cents": 100,
+   "discount_cents": null,
+   "line_total_cents": -500,
+   "vat_rate": 19.0,
+   "line_type": "product"
+  },
+  {
+   "line_no": 2,
+   "description": "Gelierzucker Extra 250g",
+   "supplier_sku": "GZ250",
+   "quantity": -2.0,
+   "unit": "H87",
+   "unit_price_cents": 145,
+   "discount_cents": null,
+   "line_total_cents": -290,
+   "vat_rate": 7.0,
+   "line_type": "product"
+  },
+  {
+   "line_no": 3,
+   "description": "Rechnungsrabatt 1 -2,00% Basisbetrag: -5,00, MwSt. % 19,0",
+   "supplier_sku": null,
+   "quantity": null,
+   "unit": null,
+   "unit_price_cents": null,
+   "discount_cents": null,
+   "line_total_cents": 10,
+   "vat_rate": 19.0,
+   "line_type": "discount"
+  },
+  {
+   "line_no": 4,
+   "description": "Rechnungsrabatt 1 -2,00% Basisbetrag: -2,90, MwSt. %  7,0",
+   "supplier_sku": null,
+   "quantity": null,
+   "unit": null,
+   "unit_price_cents": null,
+   "discount_cents": null,
+   "line_total_cents": 6,
+   "vat_rate": 7.0,
+   "line_type": "discount"
+  },
+  {
+   "line_no": 5,
+   "description": "Rechnungsrabatt 2       Basisbetrag: -5,00, MwSt. % 19,0",
+   "supplier_sku": null,
+   "quantity": null,
+   "unit": null,
+   "unit_price_cents": null,
+   "discount_cents": null,
+   "line_total_cents": 5,
+   "vat_rate": 19.0,
+   "line_type": "discount"
+  },
+  {
+   "line_no": 6,
+   "description": "Rechnungsrabatt 2       Basisbetrag: -2,90, MwSt. %  7,0",
+   "supplier_sku": null,
+   "quantity": null,
+   "unit": null,
+   "unit_price_cents": null,
+   "discount_cents": null,
+   "line_total_cents": 2,
+   "vat_rate": 7.0,
+   "line_type": "discount"
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "_meta": {
+  "source_type_code": "381",
+  "pages": 1,
+  "expected_sum_diff_cents": 0,
+  "notes": "Franse 'Avoir' (381) = echte creditnota; verwacht is_credit_note=true met positieve bedragen."
+ },
+ "supplier_name": "Au bon moulin",
+ "supplier_vat": "FR11999999998",
+ "invoice_number": "AV-2017-0005",
+ "invoice_date": "2017-11-16",
+ "is_credit_note": true,
+ "currency": "EUR",
+ "total_excl_cents": 21848,
+ "vat_cents": 1499,
+ "total_incl_cents": 23347,
+ "lines": [
+  {
+   "line_no": 1,
+   "description": "Nougat de l'Abbaye 250g",
+   "supplier_sku": null,
+   "quantity": 5.0,
+   "unit": "C62",
+   "unit_price_cents": 410,
+   "discount_cents": 2,
+   "line_total_cents": 2048,
+   "vat_rate": 20.0,
+   "line_type": "product"
+  },
+  {
+   "line_no": 2,
+   "description": "Huile d'olive à l'ancienne",
+   "supplier_sku": null,
+   "quantity": 10.0,
+   "unit": "LTR",
+   "unit_price_cents": 1980,
+   "discount_cents": null,
+   "line_total_cents": 19800,
+   "vat_rate": 5.5,
+   "line_type": "product"
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "_meta": {
+  "source_type_code": "380",
+  "pages": 3,
+  "expected_sum_diff_cents": 0,
+  "notes": "Vreemde valuta (GBP) + regelkorting/toeslag op regelniveau."
+ },
+ "supplier_name": "Rohstoff AG Salzgitter",
+ "supplier_vat": "DE123456789",
+ "invoice_number": "47110815",
+ "invoice_date": "2018-10-31",
+ "is_credit_note": false,
+ "currency": "GBP",
+ "total_excl_cents": 85875,
+ "vat_cents": 16316,
+ "total_incl_cents": 102191,
+ "lines": [
+  {
+   "line_no": 1,
+   "description": "Stahlcoil",
+   "supplier_sku": "CO-123/V2A",
+   "quantity": 10.0,
+   "unit": "C62",
+   "unit_price_cents": 10000,
+   "discount_cents": 15000,
+   "line_total_cents": 85000,
+   "vat_rate": 19.0,
+   "line_type": "product"
+  },
+  {
+   "line_no": 2,
+   "description": "Einwegverpackung",
+   "supplier_sku": null,
+   "quantity": null,
+   "unit": null,
+   "unit_price_cents": null,
+   "discount_cents": null,
+   "line_total_cents": 3000,
+   "vat_rate": 19.0,
+   "line_type": "other"
+  },
+  {
+   "line_no": 3,
+   "description": "Stammkundenrabatt",
+   "supplier_sku": null,
+   "quantity": null,
+   "unit": null,
+   "unit_price_cents": null,
+   "discount_cents": null,
+   "line_total_cents": -2125,
+   "vat_rate": 19.0,
+   "line_type": "discount"
+  }
+ ]
+}

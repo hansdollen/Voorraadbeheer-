@@ -1,0 +1,54 @@
+{
+ "_meta": {
+  "source_type_code": "380",
+  "pages": 1,
+  "expected_sum_diff_cents": 0
+ },
+ "supplier_name": "Bei Spiel GmbH",
+ "supplier_vat": "DE136695976",
+ "invoice_number": "RE-20201121/508",
+ "invoice_date": "2020-11-21",
+ "is_credit_note": false,
+ "currency": "EUR",
+ "total_excl_cents": 49600,
+ "vat_cents": 7504,
+ "total_incl_cents": 57104,
+ "lines": [
+  {
+   "line_no": 1,
+   "description": "Design (hours)",
+   "supplier_sku": null,
+   "quantity": 1.0,
+   "unit": "HUR",
+   "unit_price_cents": 16000,
+   "discount_cents": null,
+   "line_total_cents": 16000,
+   "vat_rate": 7.0,
+   "line_type": "product"
+  },
+  {
+   "line_no": 2,
+   "description": "Ballons",
+   "supplier_sku": null,
+   "quantity": 400.0,
+   "unit": "H87",
+   "unit_price_cents": 79,
+   "discount_cents": null,
+   "line_total_cents": 31600,
+   "vat_rate": 19.0,
+   "line_type": "product"
+  },
+  {
+   "line_no": 3,
+   "description": "Hot air „heiße Luft“ (litres)",
+   "supplier_sku": null,
+   "quantity": 800.0,
+   "unit": "LTR",
+   "unit_price_cents": 3,
+   "discount_cents": 400,
+   "line_total_cents": 2000,
+   "vat_rate": 19.0,
+   "line_type": "product"
+  }
+ ]
+}

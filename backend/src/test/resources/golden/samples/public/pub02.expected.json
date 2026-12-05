@@ -1,0 +1,103 @@
+{
+ "_meta": {
+  "source_type_code": "380",
+  "pages": 3,
+  "expected_sum_diff_cents": 0,
+  "notes": "Kortingen op regel- en kopniveau; kopniveau-toeslagen/kortingen staan als eigen regels (conventie schema-v1)."
+ },
+ "supplier_name": "Lieferant GmbH",
+ "supplier_vat": "DE123456789",
+ "invoice_number": "471102",
+ "invoice_date": "2018-06-05",
+ "is_credit_note": false,
+ "currency": "EUR",
+ "total_excl_cents": 19377,
+ "vat_cents": 2130,
+ "total_incl_cents": 21507,
+ "lines": [
+  {
+   "line_no": 1,
+   "description": "Kunstrasen grün 3m breit",
+   "supplier_sku": "KR3M",
+   "quantity": 3.0,
+   "unit": "MTK",
+   "unit_price_cents": 333,
+   "discount_cents": null,
+   "line_total_cents": 1000,
+   "vat_rate": 19.0,
+   "line_type": "product"
+  },
+  {
+   "line_no": 2,
+   "description": "Schweinesteak",
+   "supplier_sku": "SFK5",
+   "quantity": 5.0,
+   "unit": "KGM",
+   "unit_price_cents": 550,
+   "discount_cents": null,
+   "line_total_cents": 2750,
+   "vat_rate": 7.0,
+   "line_type": "product"
+  },
+  {
+   "line_no": 3,
+   "description": "Mineralwasser Medium 12 x 1,0l PET",
+   "supplier_sku": "GTRWA5",
+   "quantity": 20.0,
+   "unit": "H87",
+   "unit_price_cents": 549,
+   "discount_cents": null,
+   "line_total_cents": 10980,
+   "vat_rate": 7.0,
+   "line_type": "product"
+  },
+  {
+   "line_no": 4,
+   "description": "Pfand",
+   "supplier_sku": "PFA5",
+   "quantity": 20.0,
+   "unit": "C62",
+   "unit_price_cents": 277,
+   "discount_cents": null,
+   "line_total_cents": 5540,
+   "vat_rate": 19.0,
+   "line_type": "product"
+  },
+  {
+   "line_no": 5,
+   "description": "Sondernachlass",
+   "supplier_sku": null,
+   "quantity": null,
+   "unit": null,
+   "unit_price_cents": null,
+   "discount_cents": null,
+   "line_total_cents": -100,
+   "vat_rate": 19.0,
+   "line_type": "discount"
+  },
+  {
+   "line_no": 6,
+   "description": "Sondernachlass",
+   "supplier_sku": null,
+   "quantity": null,
+   "unit": null,
+   "unit_price_cents": null,
+   "discount_cents": null,
+   "line_total_cents": -1373,
+   "vat_rate": 7.0,
+   "line_type": "discount"
+  },
+  {
+   "line_no": 7,
+   "description": "Versandkosten",
+   "supplier_sku": null,
+   "quantity": null,
+   "unit": null,
+   "unit_price_cents": null,
+   "discount_cents": null,
+   "line_total_cents": 580,
+   "vat_rate": 7.0,
+   "line_type": "shipping"
+  }
+ ]
+}

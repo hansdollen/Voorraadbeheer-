@@ -1,0 +1,102 @@
+{
+ "_meta": {
+  "source_type_code": "380",
+  "pages": 3,
+  "expected_sum_diff_cents": 0
+ },
+ "supplier_name": "MUSTERLIEFERANT GMBH",
+ "supplier_vat": null,
+ "invoice_number": "KR87654321012",
+ "invoice_date": "2018-10-06",
+ "is_credit_note": false,
+ "currency": "EUR",
+ "total_excl_cents": 40355,
+ "vat_cents": 7667,
+ "total_incl_cents": 48022,
+ "lines": [
+  {
+   "line_no": 1,
+   "description": "Wirkarbeit HT",
+   "supplier_sku": "WA997",
+   "quantity": 10000.0,
+   "unit": "KWH",
+   "unit_price_cents": 5,
+   "discount_cents": 44800,
+   "line_total_cents": 5200,
+   "vat_rate": 19.0,
+   "line_type": "product"
+  },
+  {
+   "line_no": 2,
+   "description": "Ökosteuer Lieferant",
+   "supplier_sku": "ÖST250",
+   "quantity": 10000.0,
+   "unit": "KWH",
+   "unit_price_cents": 2,
+   "discount_cents": 17950,
+   "line_total_cents": 2050,
+   "vat_rate": 19.0,
+   "line_type": "product"
+  },
+  {
+   "line_no": 3,
+   "description": "Kommissionierer 1250032 D. Muster",
+   "supplier_sku": null,
+   "quantity": 27.5,
+   "unit": "HUR",
+   "unit_price_cents": 1050,
+   "discount_cents": null,
+   "line_total_cents": 28875,
+   "vat_rate": 19.0,
+   "line_type": "product"
+  },
+  {
+   "line_no": 4,
+   "description": "FALTENBEUTEL 16x6x28 CM",
+   "supplier_sku": "FB05",
+   "quantity": 3500.0,
+   "unit": "C62",
+   "unit_price_cents": 1,
+   "discount_cents": null,
+   "line_total_cents": 3675,
+   "vat_rate": 19.0,
+   "line_type": "product"
+  },
+  {
+   "line_no": 5,
+   "description": "Kopierpapier A4",
+   "supplier_sku": "KOP05",
+   "quantity": 1210.0,
+   "unit": "C62",
+   "unit_price_cents": 1,
+   "discount_cents": null,
+   "line_total_cents": 1210,
+   "vat_rate": 19.0,
+   "line_type": "product"
+  },
+  {
+   "line_no": 6,
+   "description": "Sonderrabatt",
+   "supplier_sku": null,
+   "quantity": null,
+   "unit": null,
+   "unit_price_cents": null,
+   "discount_cents": null,
+   "line_total_cents": -2155,
+   "vat_rate": 19.0,
+   "line_type": "discount"
+  },
+  {
+   "line_no": 7,
+   "description": "Transportkosten: Frachbetrag",
+   "supplier_sku": null,
+   "quantity": null,
+   "unit": null,
+   "unit_price_cents": null,
+   "discount_cents": null,
+   "line_total_cents": 1500,
+   "vat_rate": null,
+   "line_type": "shipping"
+  }
+ ]
+}

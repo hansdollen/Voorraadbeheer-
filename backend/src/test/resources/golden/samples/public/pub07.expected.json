@@ -1,0 +1,42 @@
+{
+ "_meta": {
+  "source_type_code": "380",
+  "pages": 2,
+  "expected_sum_diff_cents": 0
+ },
+ "supplier_name": "Global Supplies Ltd.",
+ "supplier_vat": "GB999999999",
+ "invoice_number": "47110818",
+ "invoice_date": "2018-10-31",
+ "is_credit_note": false,
+ "currency": "EUR",
+ "total_excl_cents": 200000,
+ "vat_cents": 0,
+ "total_incl_cents": 200000,
+ "lines": [
+  {
+   "line_no": 1,
+   "description": "Windschutzscheibe",
+   "supplier_sku": "CO-123/V2A",
+   "quantity": 10.0,
+   "unit": "C62",
+   "unit_price_cents": 10000,
+   "discount_cents": null,
+   "line_total_cents": 100000,
+   "vat_rate": 0.0,
+   "line_type": "product"
+  },
+  {
+   "line_no": 2,
+   "description": "Stoßfänger",
+   "supplier_sku": "IM-712/A2A",
+   "quantity": 10.0,
+   "unit": "C62",
+   "unit_price_cents": 10000,
+   "discount_cents": null,
+   "line_total_cents": 100000,
+   "vat_rate": 0.0,
+   "line_type": "product"
+  }
+ ]
+}

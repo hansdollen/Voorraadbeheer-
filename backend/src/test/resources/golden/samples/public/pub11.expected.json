@@ -1,0 +1,10 @@
+{
+ "_meta": {"source_type_code": "380", "pages": 1, "expected_sum_diff_cents": 0, "notes": "Handmatig vastgesteld uit de zichtbare PDF. Het ingebedde ZUGFeRD-XML (BASIC) wijkt af (1 regel 'Saddle', 100 EUR): de zichtbare factuur telt, want ClaudeExtractor leest de weergave. Regels staan op de factuur in volgorde 1, 3, 2."},
+ "supplier_name": "Acme GmbH", "supplier_vat": "DE123456789", "invoice_number": "42", "invoice_date": "2014-01-31",
+ "is_credit_note": false, "currency": "EUR", "total_excl_cents": 142000, "vat_cents": 26980, "total_incl_cents": 158980,
+ "lines": [
+  {"line_no": 1, "description": "Amboss 250 kg", "supplier_sku": null, "quantity": 1.0, "unit": "Stück", "unit_price_cents": 100000, "discount_cents": null, "line_total_cents": 100000, "vat_rate": 19.0, "line_type": "product"},
+  {"line_no": 2, "description": "Kette", "supplier_sku": null, "quantity": 30.0, "unit": "Meter", "unit_price_cents": 1000, "discount_cents": null, "line_total_cents": 30000, "vat_rate": 19.0, "line_type": "product"},
+  {"line_no": 3, "description": "Transport", "supplier_sku": null, "quantity": null, "unit": "Pauschal", "unit_price_cents": 12000, "discount_cents": null, "line_total_cents": 12000, "vat_rate": 19.0, "line_type": "shipping"}
+ ]
+}

@@ -127,6 +127,8 @@ broken_impl:
   - {date: 2026-12-04, phase: P6, source: docs/sdd/runs/2026-12-04-T35-broken-impl.yaml, summary: "53 breuken frontend S6/S5/S9/S4 (meldingen, tellen, bestellijst en CSV, samenvoegen, focusval, nav): 49 gevangen, 1 compileerfout (niet geteld), 3 gelijkwaardig/niet apart; 9 overleefden eerst (dubbel opslaan, CSV-decimalen, totaal zonder prijzen, vaste factor, ander doel, dialoog sluit, dubbel voorbeeld, fix-anker, verbruikregel) en zijn met tests gevangen (DV44)"}
   - {date: 2026-12-04, phase: P5, source: docs/sdd/runs/2026-12-04-eindpoort-broken-impl.yaml, summary: "1 breuk AC4 (404 -> 403 op alle id-endpoints): gevangen; RLS-breuken staan al in T4"}
 accepted_changes:
+  frontend/e2e/support.ts: {hash: bf04a6e3024b6b73, deviation: DV46}
+  frontend/e2e/01-w6-uitnodigen.spec.ts: {hash: 0ec515dfdec2ce84, deviation: DV46}
   backend/src/test/kotlin/nl/voorraad/security/SpaServingTest.kt: {hash: 34a26d63fc11767a, deviation: DV32}
   backend/src/test/kotlin/nl/voorraad/product/ProductReadTest.kt: {hash: f7ab127251f6b2b1, deviation: DV30}
   frontend/src/app/admin/settings.page.spec.ts: {hash: 733b3d7649ca8a06, deviation: DV30}

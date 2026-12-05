@@ -27,3 +27,5 @@ volledig: backend/src/main/resources/application*.yml
 # licht
 licht: docs/**
 licht: README.md
+# PA5 exports (alle praktijkdata in A30)
+zwaar: backend/src/main/kotlin/nl/voorraad/export/**

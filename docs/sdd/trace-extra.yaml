@@ -1,5 +1,9 @@
 # implements: [T2] — handmatige feiten voor de trace (trace.md 'Manual facts'), toegepast door tools/trace_gen/post.py
 red_run:
+  backend/src/test/kotlin/nl/voorraad/export/ExportCsvTest.kt: {date: 2026-12-05, hash: 89228b4ffec58a59, result: '6/6 rood: routes A29 bestonden niet (404)', log: docs/sdd/runs/2026-12-05-red-T37.xml}
+  backend/src/test/kotlin/nl/voorraad/export/FullExportTest.kt: {date: 2026-12-05, hash: 31d39c7a99163358, result: '4/4 rood: A30 had geen route (404) en FullExportService was een stub', log: docs/sdd/runs/2026-12-05-red-T38.xml}
+  frontend/src/app/admin/export-model.spec.ts: {date: 2026-12-05, hash: 9287f8b70ec8b055, result: '2/2 rood: skelet T39', log: docs/sdd/runs/2026-12-05-red-T39/TEST-frontend.xml}
+  frontend/src/app/admin/export.section.spec.ts: {date: 2026-12-05, hash: 69dcfcfc0ed02ff6, result: '4/4 rood: skelet T39', log: docs/sdd/runs/2026-12-05-red-T39/TEST-frontend.xml}
   scripts/smoke.sh: {date: 2026-12-04, hash: a9f2f4fd801ae887, result: '1/1 rood: smoke tegen omgeving met onjuist smoke-account (login 401); geen rode run vóór het script bestond, zie DV32', log: docs/sdd/runs/2026-12-04-red-T25}
   backend/src/test/kotlin/nl/voorraad/security/SpaServingTest.kt: {date: 2026-12-04, hash: de45a496eb5e655f, result: '2/4 rood: SPA niet geserveerd (alleen de twee tests die het ontbrekende gedrag eisen)', log: docs/sdd/runs/2026-12-04-red-T25}
   backend/src/test/kotlin/nl/voorraad/security/CrossTenantIdTest.kt: {date: 2026-12-04, hash: ba71015d423ddb21, result: '1/1 rood: 404 vervangen door 403 (bewust gebroken); geen rode run vóór de test bestond, het gedrag (RLS + 404) was er al sinds T4/T12, zie DV33', log: docs/sdd/runs/2026-12-04-red-AC4.xml}
@@ -126,12 +130,18 @@ broken_impl:
   - {date: 2026-12-04, phase: P6, source: docs/sdd/runs/2026-12-04-T34-broken-impl.yaml, summary: "28 breuken frontend S1 (datum/reden/trim-grenzen, focusval, Esc en focusherstel, versie bij PATCH, wissen = null, 409-herlaad, afronding half-up, grens 10.000/dag, sortering en aria-sort, tegelfilter, categoriefilter en -volgorde, herlaad na opslaan, labels): 27 gevangen, 1 niet muteerbaar (type-guard); 4 overleefden eerst (reden 201, dubbel indienen, grens 10.000/dag, categorievolgorde) en zijn met nieuwe tests gevangen (DV43)"}
   - {date: 2026-12-04, phase: P6, source: docs/sdd/runs/2026-12-04-T35-broken-impl.yaml, summary: "53 breuken frontend S6/S5/S9/S4 (meldingen, tellen, bestellijst en CSV, samenvoegen, focusval, nav): 49 gevangen, 1 compileerfout (niet geteld), 3 gelijkwaardig/niet apart; 9 overleefden eerst (dubbel opslaan, CSV-decimalen, totaal zonder prijzen, vaste factor, ander doel, dialoog sluit, dubbel voorbeeld, fix-anker, verbruikregel) en zijn met tests gevangen (DV44)"}
   - {date: 2026-12-04, phase: P5, source: docs/sdd/runs/2026-12-04-eindpoort-broken-impl.yaml, summary: "1 breuk AC4 (404 -> 403 op alle id-endpoints): gevangen; RLS-breuken staan al in T4"}
+  - {date: 2026-12-05, phase: P6, source: docs/sdd/runs/2026-12-05-T37-broken-impl.yaml, summary: "28 breuken A29 (BOM, scheiding, = + - @ tab CR, getal als tekst, aanhalen, decimaalkomma, nullen, datumformaat, 7-jaargrens en inclusief, from na to, from = to, ontbrekende datum, alleen geboekt, periodefilter, audit en volgorde audit/validatie, statuslabels, kolomvolgorde, rol, leegdatum): 26 gevangen, 2 gelijkwaardig (euro-schaal, tenantfilter achter RLS); 1 overleefde eerst (ontbrekende begindatum) en is met een aangescherpte test gevangen (DV48)"}
+  - {date: 2026-12-05, phase: P6, source: docs/sdd/runs/2026-12-05-T38-broken-impl.yaml, summary: "24 breuken A30 (rol, wachtwoordhash, TOTP-secret, auth_token, ontbrekende tabel, systeemcategorieën, decimale punt, UTC-ISO, RFC-aanhalen en verdubbelen, facturen, extensie, manifest, limiet 10 min en grens, audit, BOM, ZIP in geheugen) + 1 T37-auditbreuk: 21 gevangen, 3 gelijkwaardig (RLS laag 2 twee keer, Retry-After op hele seconden); 'geen aanhalen bij komma' overleefde eerst en is met een aangescherpte test gevangen (DV48)"}
+  - {date: 2026-12-05, phase: P6, source: docs/sdd/runs/2026-12-05-T39-broken-impl.yaml, summary: "16 breuken S7 Exporteren (ZIP-knop P2, periodecheck weg of ook bij voorraad, aria-invalid, blob, bestandsnaam, dubbel klikken, fout-blob, standaardperiode, 7/8 jaar, grens inclusief, from na to, from = to, schrikkeldag, url, leeg): 16 gevangen"}
 accepted_changes:
+  backend/src/test/kotlin/nl/voorraad/export/ExportCsvTest.kt: {hash: 8efde8c98b17dd22, deviation: DV48}
+  backend/src/test/kotlin/nl/voorraad/export/FullExportTest.kt: {hash: d40c074eb26da818, deviation: DV48}
+  frontend/src/app/admin/export-model.spec.ts: {hash: 582086e8ed6e15e4, deviation: DV48}
   frontend/e2e/support.ts: {hash: bf04a6e3024b6b73, deviation: DV46}
   frontend/e2e/01-w6-uitnodigen.spec.ts: {hash: 0ec515dfdec2ce84, deviation: DV46}
   backend/src/test/kotlin/nl/voorraad/security/SpaServingTest.kt: {hash: 34a26d63fc11767a, deviation: DV32}
   backend/src/test/kotlin/nl/voorraad/product/ProductReadTest.kt: {hash: f7ab127251f6b2b1, deviation: DV30}
-  frontend/src/app/admin/settings.page.spec.ts: {hash: 733b3d7649ca8a06, deviation: DV30}
+  frontend/src/app/admin/settings.page.spec.ts: {hash: 03af53df2d2933a1, deviation: DV48}
   frontend/src/app/products/products.spec.ts: {hash: 3b0b0af51e66d1bd, deviation: DV30}
   backend/src/test/kotlin/nl/voorraad/security/CspFileOriginTest.kt: {hash: f4776e4796b7bc9a, deviation: DV29}
   frontend/src/app/invoices/review-model.spec.ts: {hash: d8a27824992f7c29, deviation: DV29}

@@ -1884,7 +1884,7 @@
     },
     "/api/dashboard/stock" : {
       "get" : {
-        "operationId" : "stock",
+        "operationId" : "stock_1",
         "parameters" : [ {
           "in" : "query",
           "name" : "category",
@@ -1914,6 +1914,96 @@
           }
         },
         "tags" : [ "dashboard-controller" ]
+      }
+    },
+    "/api/exports/full.zip" : {
+      "get" : {
+        "operationId" : "full",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/zip" : { }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Volledige export als ZIP (A30, alleen praktijkhouder)",
+        "tags" : [ "full-export-controller" ]
+      }
+    },
+    "/api/exports/invoice-lines.csv" : {
+      "get" : {
+        "operationId" : "invoiceLines",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "from",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "to",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "text/csv" : { }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Factuurregels-CSV (A29)",
+        "tags" : [ "csv-export-controller" ]
+      }
+    },
+    "/api/exports/movements.csv" : {
+      "get" : {
+        "operationId" : "movements",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "from",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "to",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "text/csv" : { }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Bewegingen-CSV (A29)",
+        "tags" : [ "csv-export-controller" ]
+      }
+    },
+    "/api/exports/stock.csv" : {
+      "get" : {
+        "operationId" : "stock",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "text/csv" : { }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Voorraad-CSV (A29)",
+        "tags" : [ "csv-export-controller" ]
       }
     },
     "/api/invoices" : {

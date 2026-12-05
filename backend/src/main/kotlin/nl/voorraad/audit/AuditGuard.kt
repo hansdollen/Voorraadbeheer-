@@ -29,6 +29,8 @@ enum class AuditAction(val code: String, val extra: Boolean = false, val outside
     USER_ROLE_CHANGE("user.role_change"),
     USER_DEACTIVATE("user.deactivate"),
     SETTINGS_UPDATE("settings.update"),
+    EXPORT_CSV("export.csv"),
+    EXPORT_FULL("export.full"),
     AUTH_LOGIN_FAILED("auth.login_failed", outsideRoutes = "login: alleen bij mislukte poging (route is vrijgesteld)"),
     AUTH_MFA_RESET("auth.mfa_reset", outsideRoutes = "MFA-reset door beheer (B2, nog geen route)"),
     USER_INVITE_ACCEPTED("user.invite_accepted", extra = true),

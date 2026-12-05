@@ -1,0 +1,99 @@
+# T38 breuken A30 volledige export (+ 1 herhaalde T37-breuk), na aanscherping (DV48): 21 gevangen, 3 overleefd als gelijkwaardig: ['users zonder tenantfilter', 'limiet over alle praktijken', 'Retry-After 0']
+# gelijkwaardig: 'users zonder tenantfilter' en 'limiet over alle praktijken' (RLS laag 2 filtert al), 'Retry-After 0' (rest in de test is precies 1 s); 'ZIP in geheugen' is alleen gevangen omdat de uitvoer wegviel (zwak), de streaming zelf meet AC155
+- break: 'T37: audit zonder periode'
+  red: 1
+  tests:
+  - 'AC132: anon 401; P1 en P2 200 op alle drie; export van '
+- break: A30 voor beide rollen
+  red: 1
+  tests:
+  - 'AC133: anon 401; P2 403 ''Alleen de praktijkhouder kan d'
+- break: password_hash niet uitgesloten
+  red: 1
+  tests:
+  - 'AC134: geen password_hash, totp_secret of token-hashes '
+- break: totp_secret niet uitgesloten
+  red: 1
+  tests:
+  - 'AC134: geen password_hash, totp_secret of token-hashes '
+- break: tabel product ontbreekt
+  red: 1
+  tests:
+  - 'AC133: anon 401; P2 403 ''Alleen de praktijkhouder kan d'
+- break: users zonder tenantfilter
+  red: 0
+  tests: []
+- break: categorie zonder systeemlijst
+  red: 1
+  tests:
+  - 'AC134: geen password_hash, totp_secret of token-hashes '
+- break: decimale komma
+  red: 1
+  tests:
+  - 'AC133: anon 401; P2 403 ''Alleen de praktijkhouder kan d'
+- break: tijdstip niet in UTC-ISO
+  red: 1
+  tests:
+  - 'AC133: anon 401; P2 403 ''Alleen de praktijkhouder kan d'
+- break: facturen overgeslagen
+  red: 2
+  tests:
+  - 'AC133: anon 401; P2 403 ''Alleen de praktijkhouder kan d'
+  - 'AC155 (N10): A30 gestreamd — 500 facturen van 1 MB geve'
+- break: verkeerde extensie png
+  red: 1
+  tests:
+  - 'AC133: anon 401; P2 403 ''Alleen de praktijkhouder kan d'
+- break: manifest telt rijen fout
+  red: 1
+  tests:
+  - 'AC133: anon 401; P2 403 ''Alleen de praktijkhouder kan d'
+- break: manifest zonder bestanden
+  red: 1
+  tests:
+  - 'AC133: anon 401; P2 403 ''Alleen de praktijkhouder kan d'
+- break: limiet 10:00 nog geweigerd
+  red: 1
+  tests:
+  - 'AC135: export om 09:00:00, opnieuw om 09:09:59 -> 429 '''
+- break: limiet 9 minuten
+  red: 1
+  tests:
+  - 'AC135: export om 09:00:00, opnieuw om 09:09:59 -> 429 '''
+- break: limiet over alle praktijken
+  red: 0
+  tests: []
+- break: geen audit
+  red: 2
+  tests:
+  - 'AC133: anon 401; P2 403 ''Alleen de praktijkhouder kan d'
+  - 'AC135: export om 09:00:00, opnieuw om 09:09:59 -> 429 '''
+- break: Retry-After 0
+  red: 0
+  tests: []
+- break: ZIP in geheugen
+  red: 1
+  tests:
+  - 'AC133: anon 401; P2 403 ''Alleen de praktijkhouder kan d'
+- break: BOM in machineformaat
+  red: 2
+  tests:
+  - 'AC133: anon 401; P2 403 ''Alleen de praktijkhouder kan d'
+  - 'AC134: geen password_hash, totp_secret of token-hashes '
+- break: auth_token mee
+  red: 2
+  tests:
+  - 'AC133: anon 401; P2 403 ''Alleen de praktijkhouder kan d'
+  - 'AC134: geen password_hash, totp_secret of token-hashes '
+- break: geen limiet
+  red: 1
+  tests:
+  - 'AC135: export om 09:00:00, opnieuw om 09:09:59 -> 429 '''
+- break: geen aanhalen bij komma
+  red: 1
+  tests:
+  - 'AC133: anon 401; P2 403 ''Alleen de praktijkhouder kan d'
+- break: aanhalingsteken niet verdubbeld
+  red: 1
+  tests:
+  - 'AC133: anon 401; P2 403 ''Alleen de praktijkhouder kan d'

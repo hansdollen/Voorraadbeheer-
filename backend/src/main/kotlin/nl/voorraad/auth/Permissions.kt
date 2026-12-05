@@ -1,4 +1,4 @@
-// implements: [P1, P2, R1, R2, TH2, AC6, AC7, T10] — één tabel: route -> toegang (anon/sessie/beide rollen/alleen R1) + audit-acties
+// implements: [P1, P2, R1, R2, TH2, AC6, AC7, T10, A29, A30, T37, T38] — één tabel: route -> toegang (anon/sessie/beide rollen/alleen R1) + audit-acties
 package nl.voorraad.auth
 
 import nl.voorraad.audit.AuditAction
@@ -81,6 +81,11 @@ object Permissions {
         r("A21", GET, "/api/me", Access.BOTH), // T23: eigen gegevens lezen
         exempt("A21", PATCH, "/api/me", Access.BOTH, "eigen naam/notify_email; geen voorraad- of factuurdata"),
         r("A26", GET, "/api/audit", Access.OWNER),
+        // exports (PA5): GET, maar schrijven wel audit
+        r("A29", GET, "/api/exports/stock.csv", Access.BOTH, EXPORT_CSV),
+        r("A29", GET, "/api/exports/movements.csv", Access.BOTH, EXPORT_CSV),
+        r("A29", GET, "/api/exports/invoice-lines.csv", Access.BOTH, EXPORT_CSV),
+        r("A30", GET, "/api/exports/full.zip", Access.OWNER, EXPORT_FULL),
     )
 
     fun match(method: String, path: String): Route? = routes.firstOrNull { it.matches(method, path) }

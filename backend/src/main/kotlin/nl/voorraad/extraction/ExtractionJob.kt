@@ -64,8 +64,16 @@ class ExtractionJob(
     private fun process(invoiceId: UUID): Boolean {
         val claim = steps.claim(invoiceId) ?: return false // al door een andere run gepakt of niet meer aan de beurt
         // PA6: e-factuur-XML gaat vóór de AI; los .xml zonder geldige e-factuur faalt, een pdf valt terug op de AI (TH17)
+        // X7: opslag niet bereikbaar of bestand (nog) weg = tijdelijk, opnieuw proberen; alleen de inhoud kan een e-factuur definitief afkeuren
+        val bytes = try {
+            files.get(claim.fileKey)
+        } catch (e: Exception) {
+            log.warn("factuur {} poging {}: bestand niet beschikbaar ({})", invoiceId, claim.attempt, e.javaClass.simpleName)
+            log.info("factuur {} poging {}: {}", invoiceId, claim.attempt, steps.fail(claim, "Bestand of AI-dienst tijdelijk niet beschikbaar", true))
+            return true
+        }
         val einvoice = try {
-            EInvoiceReader.read(files.get(claim.fileKey), claim.mime)
+            EInvoiceReader.read(bytes, claim.mime)
         } catch (e: Exception) {
             if (claim.mime == XML_MIME) EInvoiceRead.Rejected("E-factuur (XML) kon niet worden gelezen") else EInvoiceRead.None
         }
@@ -83,7 +91,7 @@ class ExtractionJob(
             einvoice is EInvoiceRead.Rejected -> log.warn("factuur {}: ingesloten e-factuur-XML genegeerd ({}); AI leest de pdf", invoiceId, einvoice.reason)
         }
         val result = try {
-            extractor.extract(ExtractionRequest(files.get(claim.fileKey), claim.mime, claim.candidates))
+            extractor.extract(ExtractionRequest(bytes, claim.mime, claim.candidates))
         } catch (e: Exception) {
             log.warn("factuur {} poging {}: bestand of extractor niet beschikbaar ({})", invoiceId, claim.attempt, e.javaClass.simpleName)
             ExtractionResult.Failed("Bestand of AI-dienst tijdelijk niet beschikbaar", true)

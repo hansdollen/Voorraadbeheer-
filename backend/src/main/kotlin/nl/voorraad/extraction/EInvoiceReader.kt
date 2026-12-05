@@ -35,6 +35,8 @@ sealed interface EInvoiceRead {
 
 private class XmlRejected(val reason: String) : Exception(reason)
 
+private const val BAD_NUMBER = "E-factuur (XML) bevat een ongeldig getal"
+
 object EInvoiceReader {
     private val json = JsonMapper.builder().build()
     private val preferred = listOf("factur-x.xml", "zugferd-invoice.xml", "xrechnung.xml", "zugferd_invoice.xml")
@@ -57,10 +59,14 @@ object EInvoiceReader {
             return EInvoiceRead.Rejected(e.reason)
         }
         val ubl = root.namespaceURI?.startsWith("urn:oasis:names:specification:ubl:schema:xsd:") == true && root.localName in setOf("Invoice", "CreditNote")
-        return when {
-            ubl -> EInvoiceRead.Found(json.writeValueAsString(Ubl.map(root)), "UBL")
-            root.localName in setOf("CrossIndustryInvoice", "CrossIndustryDocument") -> EInvoiceRead.Found(json.writeValueAsString(Cii.map(root)), "CII")
-            else -> null
+        return try {
+            when {
+                ubl -> EInvoiceRead.Found(json.writeValueAsString(Ubl.map(root)), "UBL")
+                root.localName in setOf("CrossIndustryInvoice", "CrossIndustryDocument") -> EInvoiceRead.Found(json.writeValueAsString(Cii.map(root)), "CII")
+                else -> null
+            }
+        } catch (e: XmlRejected) {
+            EInvoiceRead.Rejected(e.reason)
         }
     }
 
@@ -168,7 +174,9 @@ private object X {
         return x?.textContent?.trim()?.ifEmpty { null }
     }
 
-    fun dec(s: String?): BigDecimal? = s?.let { runCatching { BigDecimal(it) }.getOrNull() }
+    /** Alleen gewone decimalen (max 14 cijfers voor en 6 na de komma): een exponent als 1E+400000000 zou een gigantisch getal opbouwen (TH17, N11). */
+    private val PLAIN = Regex("^[+-]?\\d{1,14}(\\.\\d{1,6})?$")
+    fun dec(s: String?): BigDecimal? = s?.let { if (PLAIN.matches(it)) BigDecimal(it) else throw XmlRejected(BAD_NUMBER) }
     fun cents(s: String?): Long? = dec(s)?.movePointRight(2)?.setScale(0, RoundingMode.HALF_UP)?.toLong()
     fun qty(d: BigDecimal?): BigDecimal? = d?.stripTrailingZeros()?.let { if (it.scale() < 0) it.setScale(0) else it }
 
@@ -194,7 +202,7 @@ private object X {
         for (l in o.withArray("lines")) {
             val q = l["quantity"]; val p = l["unit_price_cents"]; val t = l["line_total_cents"]
             if (q.isNull || p.isNull || t.isNull) continue
-            val d = q.decimalValue().multiply(BigDecimal.valueOf(p.longValue())).setScale(0, RoundingMode.HALF_EVEN).toLong() - t.longValue()
+            val d = q.decimalValue().multiply(BigDecimal.valueOf(p.longValue())).setScale(0, RoundingMode.HALF_UP).toLong() - t.longValue()
             if (d > 0) (l as ObjectNode).put("discount_cents", d)
         }
     }

@@ -104,7 +104,7 @@ class StockImportTest : SpringIT() {
         fun many(n: Int) = "sku;aantal\n" + (1..n).joinToString("\n") { "ONBEKEND-$it;1" }
         assertEquals(200, send(c, many(1000).toByteArray(), true).status)
         val big = send(c, many(1001).toByteArray(), true)
-        assertEquals(400, big.status); assertTrue(big.contentAsString.contains("Maximaal 1.000 regels"), big.contentAsString)
+        assertEquals(400, big.status); assertTrue(big.contentAsString.contains("Bestand te groot of meer dan 1.000 regels"), big.contentAsString)
         val header = "product;aantal\n"
         fun sized(total: Int): ByteArray {
             val line = "x".repeat(1100) + ";1\n"
@@ -115,7 +115,7 @@ class StockImportTest : SpringIT() {
         }
         assertEquals(200, send(c, sized(1024 * 1024), true).status)
         val tooBig = send(c, sized(1024 * 1024 + 1), true)
-        assertEquals(400, tooBig.status); assertTrue(tooBig.contentAsString.contains("Bestand is groter dan 1 MB"), tooBig.contentAsString)
+        assertEquals(400, tooBig.status); assertTrue(tooBig.contentAsString.contains("Bestand te groot of meer dan 1.000 regels"), tooBig.contentAsString)
 
         val p = product(c, "Handschoen M"); val q = product(c, "Handschoen L")
         clock.set(Instant.parse("2026-12-04T09:00:00Z"))
@@ -232,5 +232,20 @@ class StockImportTest : SpringIT() {
         val again = "product;aantal\nArtikel 1;2"
         assertEquals(201, send(p1, again.toByteArray(), false, text(dry(p1, again), "importToken")).status, "P1 mag ook")
         assertEquals(1, rows("SELECT 1 FROM stock_count WHERE product_id = ? AND voided_at IS NULL AND counted_qty = 2", ids[0]).size)
+    }
+
+    @Test
+    @DisplayName("AC143 (replay, DV56): hetzelfde token na een geslaagde import nog eens -> 409, geen dubbele tellingen en één audit")
+    fun replay() {
+        val c = ctx(); val p = product(c, "Replay M")
+        clock.set(Instant.parse("2026-12-04T09:00:00Z"))
+        val ok = "product;aantal\nReplay M;4"
+        val token = text(dry(c, ok), "importToken")!!
+        assertEquals(201, send(c, ok.toByteArray(), false, token).status)
+        val again = send(c, ok.toByteArray(), false, token)
+        assertEquals(409, again.status, again.contentAsString); assertTrue(again.contentAsString.contains("voorbeeld is verlopen"), again.contentAsString)
+        assertEquals(1, rows("SELECT 1 FROM stock_count WHERE product_id = ?", p).size)
+        assertEquals(1, rows("SELECT 1 FROM audit_event WHERE practice_id = ? AND action = 'stock.count_import'", c.practice).size)
+        assertEquals(201, send(c, ok.toByteArray(), false, text(dry(c, ok), "importToken")).status, "nieuw voorbeeld = nieuw token")
     }
 }

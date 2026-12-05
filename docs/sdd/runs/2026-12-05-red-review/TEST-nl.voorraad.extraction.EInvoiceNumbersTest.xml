@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="nl.voorraad.extraction.EInvoiceNumbersTest" tests="3" skipped="0" failures="3" errors="0" timestamp="2026-12-05T13:36:55.109Z" hostname="vm" time="2.551">
+  <properties/>
+  <testcase name="DR4 (half-up, DV56): aantal 0.5 x 0.05 = 2.5 cent -&gt; 3; regeltotaal 0.02 -&gt; korting 1 cent" classname="nl.voorraad.extraction.EInvoiceNumbersTest" time="0.489">
+    <failure message="tools.jackson.databind.exc.JsonNodeException: 'NullNode' method `longValue()` cannot coerce value &lt;null&gt; to `long`: value type not numeric" type="tools.jackson.databind.exc.JsonNodeException">tools.jackson.databind.exc.JsonNodeException: 'NullNode' method `longValue()` cannot coerce value &lt;null&gt; to `long`: value type not numeric
+	at tools.jackson.databind.exc.JsonNodeException.from(JsonNodeException.java:28)
+	at tools.jackson.databind.node.BaseJsonNode._reportCoercionFail(BaseJsonNode.java:700)
+	at tools.jackson.databind.node.BaseJsonNode.longValue(BaseJsonNode.java:144)
+	at nl.voorraad.extraction.EInvoiceNumbersTest.discountHalfUp(EInvoiceNumbersTest.kt:51)
+</failure>
+  </testcase>
+  <testcase name="TH17 (grens, DV56): gewone decimalen blijven geldig: -12.50, +3, 0.000001, 123456789012.99; 15 cijfers voor de komma of 7 erna -&gt; ongeldig getal" classname="nl.voorraad.extraction.EInvoiceNumbersTest" time="0.028">
+    <failure message="java.lang.ClassCastException: class nl.voorraad.extraction.EInvoiceRead$Found cannot be cast to class nl.voorraad.extraction.EInvoiceRead$Rejected (nl.voorraad.extraction.EInvoiceRead$Found and nl.voorraad.extraction.EInvoiceRead$Rejected are in unnamed module of loader 'app')" type="java.lang.ClassCastException">java.lang.ClassCastException: class nl.voorraad.extraction.EInvoiceRead$Found cannot be cast to class nl.voorraad.extraction.EInvoiceRead$Rejected (nl.voorraad.extraction.EInvoiceRead$Found and nl.voorraad.extraction.EInvoiceRead$Rejected are in unnamed module of loader 'app')
+	at nl.voorraad.extraction.EInvoiceNumbersTest.plainDecimals(EInvoiceNumbersTest.kt:41)
+</failure>
+  </testcase>
+  <testcase name="TH17 (exponent-bom, DV56): aantal 1E+400000000, prijs 1e999999999 of totaal 9E+99999 of toeslag 1E+400000000 -&gt; binnen 2 s 'Rejected' met eigen melding; ook ingesloten in pdf" classname="nl.voorraad.extraction.EInvoiceNumbersTest" time="2.016">
+    <failure message="org.opentest4j.AssertionFailedError: execution timed out after 2000 ms" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: execution timed out after 2000 ms
+	at org.junit.jupiter.api.Assertions.assertTimeoutPreemptively(Assertions.java:3570)
+	at nl.voorraad.extraction.EInvoiceNumbersTest.exponentBomb(EInvoiceNumbersTest.kt:28)
+Caused by: org.junit.jupiter.api.timeout.PreemptiveTimeoutUtils$ExecutionTimeoutException: Execution timed out in thread junit-timeout-thread-1
+	at java.base/java.math.BigInteger.add(BigInteger.java:1493)
+	at java.base/java.math.BigInteger.add(BigInteger.java:1389)
+	at java.base/java.math.BigInteger.squareKaratsuba(BigInteger.java:2401)
+	at java.base/java.math.BigInteger.square(BigInteger.java:2266)
+	at java.base/java.math.BigInteger$RecursiveOp$RecursiveSquare.compute(BigInteger.java:2001)
+	at java.base/java.math.BigInteger$RecursiveOp$RecursiveSquare.compute(BigInteger.java:1990)
+	at java.base/java.util.concurrent.RecursiveTask.exec(RecursiveTask.java:110)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:511)
+	at java.base/java.util.concurrent.ForkJoinTask.invoke(ForkJoinTask.java:683)
+	at java.base/java.math.BigInteger$RecursiveOp.forkOrInvoke(BigInteger.java:1969)
+	at java.base/java.math.BigInteger$RecursiveOp.square(BigInteger.java:2010)
+	at java.base/java.math.BigInteger.squareToomCook3(BigInteger.java:2431)
+	at java.base/java.math.BigInteger.square(BigInteger.java:2277)
+	at java.base/java.math.BigInteger.squareToomCook3(BigInteger.java:2435)
+	at java.base/java.math.BigInteger.square(BigInteger.java:2277)
+	at java.base/java.math.BigInteger.squareToomCook3(BigInteger.java:2434)
+	at java.base/java.math.BigInteger.square(BigInteger.java:2277)
+	at java.base/java.math.BigInteger.squareToomCook3(BigInteger.java:2434)
+	at java.base/java.math.BigInteger.square(BigInteger.java:2277)
+	at java.base/java.math.BigInteger.squareToomCook3(BigInteger.java:2434)
+	at java.base/java.math.BigInteger.square(BigInteger.java:2277)
+	at java.base/java.math.BigInteger$RecursiveOp$RecursiveSquare.compute(BigInteger.java:2001)
+	at java.base/java.math.BigInteger$RecursiveOp$RecursiveSquare.compute(BigInteger.java:1990)
+	at java.base/java.util.concurrent.RecursiveTask.exec(RecursiveTask.java:110)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:511)
+	at java.base/java.util.concurrent.ForkJoinTask.invoke(ForkJoinTask.java:683)
+	at java.base/java.math.BigInteger$RecursiveOp.forkOrInvoke(BigInteger.java:1969)
+	at java.base/java.math.BigInteger$RecursiveOp.square(BigInteger.java:2010)
+	at java.base/java.math.BigInteger.squareToomCook3(BigInteger.java:2431)
+	at java.base/java.math.BigInteger.square(BigInteger.java:2277)
+	at java.base/java.math.BigInteger.squareToomCook3(BigInteger.java:2435)
+	at java.base/java.math.BigInteger.square(BigInteger.java:2277)
+	at java.base/java.math.BigInteger.multiply(BigInteger.java:1687)
+	at java.base/java.math.BigInteger.multiply(BigInteger.java:1644)
+	at java.base/java.math.BigInteger.pow(BigInteger.java:2657)
+	at java.base/java.math.BigDecimal.bigTenToThe(BigDecimal.java:4253)
+	at java.base/java.math.BigDecimal.bigMultiplyPowerTen(BigDecimal.java:4388)
+	at java.base/java.math.BigDecimal.setScale(BigDecimal.java:2893)
+	at java.base/java.math.BigDecimal.setScale(BigDecimal.java:2960)
+	at nl.voorraad.extraction.X.qty(EInvoiceReader.kt:173)
+	at nl.voorraad.extraction.X.line(EInvoiceReader.kt:183)
+	at nl.voorraad.extraction.Ubl.map(EInvoiceReader.kt:302)
+	at nl.voorraad.extraction.EInvoiceReader.fromXml(EInvoiceReader.kt:61)
+	at nl.voorraad.extraction.EInvoiceReader.read(EInvoiceReader.kt:46)
+	at nl.voorraad.extraction.EInvoiceNumbersTest.exponentBomb$lambda$0(EInvoiceNumbersTest.kt:30)
+</failure>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

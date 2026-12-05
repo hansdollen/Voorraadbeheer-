@@ -43,9 +43,9 @@ Fouten: 0 · gaten: 14
 | F4 | T16 | AC37 | high | pass | 1 | broken-impl |
 | F4 | T16 | AC38 | high | pass | 3 | broken-impl |
 | F4 | T16 | AC39 | high | pass | 1 | broken-impl |
-| F4 | T16 | AC40 | high | pass | 4 | broken-impl,n/a |
+| F4 | T16 | AC40 | high | pass | 4 | broken-impl |
 | F4 | T16 | AC41 | high | pass | 2 | broken-impl |
-| F4 | T16 | AC42 | high | pass | 5 | broken-impl,n/a |
+| F4 | T16 | AC42 | high | pass | 5 | broken-impl |
 | F4 | T16 | AC43 | high | pass | 2 | broken-impl,n/a |
 | F4 | T16 | AC44 | high | pass | 1 | broken-impl |
 | F4 | T16 | AC45 | high | pass | 1 | broken-impl |
@@ -124,7 +124,7 @@ Fouten: 0 · gaten: 14
 | F4 | T22 | AC55 | high | pass | 3 | broken-impl |
 | F4 | T22 | AC56 | high | pass | 3 | broken-impl |
 | F4 | T22 | AC57 | mid | pass | 1 | broken-impl |
-| F4 | T24 | AC58 | mid | pass | 11 | n/a |
+| F4 | T24 | AC58 | mid | pass | 11 | broken-impl,n/a |
 | F7 | T25 | AC59 | mid | pass | 2 | broken-impl,n/a |
 | F7 | T1 | AC60 | high | pending | 0 |  |
 | F7 | T2 | AC61 | mid | pending | 0 |  |
@@ -132,27 +132,27 @@ Fouten: 0 · gaten: 14
 | F14 | T37 | AC130 | high | pass | 1 | broken-impl |
 | F14 | T37 | AC131 | high | pass | 1 | broken-impl |
 | F14 | T37 | AC132 | high | pass | 2 | broken-impl |
-| F14 | T38 | AC133 | high | pass | 1 | broken-impl |
+| F14 | T38 | AC133 | high | pass | 2 | broken-impl,n/a |
 | F14 | T38 | AC134 | high | pass | 1 | broken-impl |
 | F14 | T38 | AC135 | high | pass | 1 | broken-impl |
-| F14 | T39 | AC136 | mid | pass | 6 | n/a |
+| F14 | T39 | AC136 | mid | pass | 6 | broken-impl,n/a |
 | F15 | T40 | AC137 | high | pass | 1 | broken-impl |
 | F15 | T40 | AC138 | high | pass | 1 | broken-impl |
 | F15 | T40 | AC139 | high | pass | 1 | broken-impl |
 | F15 | T40 | AC140 | high | pass | 1 | broken-impl |
 | F15 | T40 | AC141 | high | pass | 1 | broken-impl |
 | F15 | T40 | AC142 | high | pass | 1 | broken-impl |
-| F15 | T41 | AC143 | high | pass | 1 | broken-impl |
+| F15 | T41 | AC143 | high | pass | 2 | broken-impl,n/a |
 | F15 | T41 | AC144 | high | pass | 1 | broken-impl |
 | F15 | T41 | AC145 | mid | pass | 1 | broken-impl |
 | F15 | T41 | AC146 | high | pass | 1 | broken-impl |
-| F15 | T42 | AC147 | mid | pass | 11 | n/a |
-| F16 | T43 | AC148 | high | pass | 2 | broken-impl |
+| F15 | T42 | AC147 | mid | pass | 11 | broken-impl,n/a |
+| F16 | T43 | AC148 | high | pass | 3 | broken-impl,n/a |
 | F16 | T43 | AC149 | high | pass | 2 | broken-impl |
 | F16 | T43 | AC150 | high | pass | 2 | broken-impl |
-| F16 | T43 | AC151 | mid | pass | 3 | broken-impl,n/a |
+| F16 | T43 | AC151 | mid | pass | 3 | broken-impl |
 | F16 | T44 | AC152 | high | pass | 1 | broken-impl |
-| F16 | T44 | AC153 | low | pass | 1 | n/a |
+| F16 | T44 | AC153 | low | pass | 1 | broken-impl |
 
 ## Fouten
 
@@ -161,13 +161,13 @@ Fouten: 0 · gaten: 14
 - [test] AC33 heeft geen test
 - [test] AC60 heeft geen test
 - [test] AC61 heeft geen test
-- [test] TEST86 (backend/src/test/kotlin/nl/voorraad/extraction/ExtractionJob) zonder covers en zonder reden
-- [test] TEST92 (backend/src/test/kotlin/nl/voorraad/extraction/ExtractionJob) zonder covers en zonder reden
-- [test] TEST94 (backend/src/test/kotlin/nl/voorraad/extraction/ExtractionJob) zonder covers en zonder reden
-- [test] TEST101 (backend/src/test/kotlin/nl/voorraad/extraction/GoldenSampleF) zonder covers en zonder reden
-- [test] TEST103 (backend/src/test/kotlin/nl/voorraad/extraction/GoldenSampleF) zonder covers en zonder reden
-- [test] TEST104 (backend/src/test/kotlin/nl/voorraad/extraction/GoldenSampleR) zonder covers en zonder reden
-- [test] TEST105 (backend/src/test/kotlin/nl/voorraad/extraction/ImageNormaliz) zonder covers en zonder reden
-- [test] TEST106 (backend/src/test/kotlin/nl/voorraad/extraction/ImageNormaliz) zonder covers en zonder reden
-- [test] TEST107 (backend/src/test/kotlin/nl/voorraad/extraction/ImageNormaliz) zonder covers en zonder reden
-- [test] TEST253 (backend/src/test/kotlin/nl/voorraad/users/UserTransitionsTes) zonder covers en zonder reden
+- [test] TEST90 (backend/src/test/kotlin/nl/voorraad/extraction/ExtractionJob) zonder covers en zonder reden
+- [test] TEST96 (backend/src/test/kotlin/nl/voorraad/extraction/ExtractionJob) zonder covers en zonder reden
+- [test] TEST98 (backend/src/test/kotlin/nl/voorraad/extraction/ExtractionJob) zonder covers en zonder reden
+- [test] TEST105 (backend/src/test/kotlin/nl/voorraad/extraction/GoldenSampleF) zonder covers en zonder reden
+- [test] TEST107 (backend/src/test/kotlin/nl/voorraad/extraction/GoldenSampleF) zonder covers en zonder reden
+- [test] TEST108 (backend/src/test/kotlin/nl/voorraad/extraction/GoldenSampleR) zonder covers en zonder reden
+- [test] TEST109 (backend/src/test/kotlin/nl/voorraad/extraction/ImageNormaliz) zonder covers en zonder reden
+- [test] TEST110 (backend/src/test/kotlin/nl/voorraad/extraction/ImageNormaliz) zonder covers en zonder reden
+- [test] TEST111 (backend/src/test/kotlin/nl/voorraad/extraction/ImageNormaliz) zonder covers en zonder reden
+- [test] TEST260 (backend/src/test/kotlin/nl/voorraad/users/UserTransitionsTes) zonder covers en zonder reden

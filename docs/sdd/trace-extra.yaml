@@ -1,13 +1,14 @@
 # implements: [T2] — handmatige feiten voor de trace (trace.md 'Manual facts'), toegepast door tools/trace_gen/post.py
 red_run:
   backend/src/test/kotlin/nl/voorraad/extraction/EInvoiceReaderTest.kt: {date: 2026-12-05, hash: 243b01075a0325b7, result: '3/3 rood: EInvoiceReader was een skelet (altijd None)', log: docs/sdd/runs/2026-12-05-red-T43/TEST-nl.voorraad.extraction.EInvoiceReaderTest.xml}
-  backend/src/test/kotlin/nl/voorraad/extraction/EInvoiceFlowTest.kt: {date: 2026-12-05, hash: 3b2f7115aea1972c, result: '4/4 rood: upload weigerde .xml en pdf met bijlage (415), lezer skelet', log: docs/sdd/runs/2026-12-05-red-T43/TEST-nl.voorraad.extraction.EInvoiceFlowTest.xml}
+  backend/src/test/kotlin/nl/voorraad/extraction/EInvoiceNumbersTest.kt: {date: 2026-12-05, hash: 48046e2bbab3fe8a, result: '3/3 rood: exponent-bom liep > 2 s (time-out), 0x10 en 15 cijfers geaccepteerd, korting half-even gaf 0 i.p.v. 1 cent', log: docs/sdd/runs/2026-12-05-red-review/TEST-nl.voorraad.extraction.EInvoiceNumbersTest.xml}
+  backend/src/test/kotlin/nl/voorraad/extraction/EInvoiceFlowTest.kt: {date: 2026-12-05, hash: 3ee5bd5ea751be82, result: 'review B3 (DV56): X7 los .xml met tijdelijk ontbrekend bestand werd definitief extraction_failed; eerdere rode run T43 3b2f7115aea1972c (4/4)', log: docs/sdd/runs/2026-12-05-red-review/TEST-nl.voorraad.extraction.EInvoiceFlowTest.xml}
   backend/src/test/kotlin/nl/voorraad/extraction/EInvoiceJ2Test.kt: {date: 2026-12-05, hash: 968858a3ee1c5088, result: 'geen rode run: het J2-pad en de lezer kwamen al met T43; vervangend bewijs: breuken op somcontrole en golden-run (DV54)', log: docs/sdd/runs/2026-12-05-T44-be-broken-impl.yaml}
   frontend/src/app/invoices/einvoice.spec.ts: {date: 2026-12-05, hash: 0ea9c2efa3641b06, result: '3/3 rood: skelet T44', log: docs/sdd/runs/2026-12-05-red-T44/TEST-frontend.xml}
   frontend/src/app/stock/import-model.spec.ts: {date: 2026-12-05, hash: 32be3e97841de91f, result: '3/3 rood: skelet T42', log: docs/sdd/runs/2026-12-05-red-T42/TEST-frontend.xml}
   frontend/src/app/products/counts.section.spec.ts: {date: 2026-12-05, hash: 8c0d83dd504e2e9c, result: '4/4 rood: skelet T42', log: docs/sdd/runs/2026-12-05-red-T42/TEST-frontend.xml}
   frontend/src/app/stock/count-import.section.spec.ts: {date: 2026-12-05, hash: cfdac20b53c142b1, result: '4/4 rood: skelet T42', log: docs/sdd/runs/2026-12-05-red-T42/TEST-frontend.xml}
-  backend/src/test/kotlin/nl/voorraad/stock/StockImportTest.kt: {date: 2026-12-05, hash: 4277006e99a2f3fa, result: '4/4 rood: A28 had geen route (404)', log: docs/sdd/runs/2026-12-05-red-T41.xml}
+  backend/src/test/kotlin/nl/voorraad/stock/StockImportTest.kt: {date: 2026-12-05, hash: 25b180559281ea10, result: 'review B3 (DV56): token na geslaagde import opnieuw gaf 201 i.p.v. 409; eerdere rode run T41 4277006e99a2f3fa (4/4)', log: docs/sdd/runs/2026-12-05-red-review/TEST-nl.voorraad.stock.StockImportTest.xml}
   backend/src/test/kotlin/nl/voorraad/stock/CountVoidTest.kt: {date: 2026-12-05, hash: cbf8ed439a8f8ca1, result: '5/5 rood: A27 had geen route (404) en V12 bestond niet', log: docs/sdd/runs/2026-12-05-red-T40/TEST-nl.voorraad.stock.CountVoidTest.xml}
   backend/src/test/kotlin/nl/voorraad/db/CountVoidMigrationTest.kt: {date: 2026-12-05, hash: 9b588caf0fcc528d, result: '1/1 rood: V12 bestond niet (kolommen en trigger ontbraken)', log: docs/sdd/runs/2026-12-05-red-T40/TEST-nl.voorraad.db.CountVoidMigrationTest.xml}
   backend/src/test/kotlin/nl/voorraad/export/ExportCsvTest.kt: {date: 2026-12-05, hash: 89228b4ffec58a59, result: '6/6 rood: routes A29 bestonden niet (404)', log: docs/sdd/runs/2026-12-05-red-T37.xml}
@@ -79,7 +80,7 @@ red_run:
   backend/src/test/kotlin/nl/voorraad/extraction/ExtractionValidatorTest.kt: {date: 2026-12-04, hash: 8b82c07702b9f768, result: '15/15 rood: adapter, validator en normalizer TODO', log: docs/sdd/runs/2026-12-04-red-T13}
   backend/src/test/kotlin/nl/voorraad/extraction/ClaudeExtractorContractTest.kt: {date: 2026-12-04, hash: b9f3345226f209d9, result: '15/15 rood: adapter, validator en normalizer TODO', log: docs/sdd/runs/2026-12-04-red-T13}
   backend/src/test/kotlin/nl/voorraad/invoice/InvoiceQueryTest.kt: {date: 2026-12-04, hash: b0be1e4381263838, result: '3/3 rood: GET /api/invoices en /{id} ontbreken', log: docs/sdd/runs/2026-12-04-red-T12}
-  backend/src/test/kotlin/nl/voorraad/storage/S3FileStoreTest.kt: {date: 2026-12-04, hash: d3db99461e9f3cf1, result: '9/9 rood: /api/invoices ontbreekt (404), S3FileStore TODO', log: docs/sdd/runs/2026-12-04-red-T11}
+  backend/src/test/kotlin/nl/voorraad/storage/S3FileStoreTest.kt: {date: 2026-12-05, hash: 960bffc51deeafc3, result: 'review B3 (DV56): 2/2 nieuwe tests rood (XML inline als application/xml; S3 ontbrekend object gaf NoSuchKeyException); eerdere rode run 2026-12-04 d3db99461e9f3cf1', log: docs/sdd/runs/2026-12-05-red-review/TEST-nl.voorraad.storage.S3FileStoreTest.xml}
   backend/src/test/kotlin/nl/voorraad/invoice/UploadTest.kt: {date: 2026-12-04, hash: 33cc496ff6e91635, result: '9/9 rood: /api/invoices ontbreekt (404), S3FileStore TODO', log: docs/sdd/runs/2026-12-04-red-T11}
   backend/src/test/kotlin/nl/voorraad/audit/AuditReadTest.kt: {date: 2026-12-04, hash: 0c92fe6c04ca2215, result: 'rood (8 van 9; matrix slaagt leeg, spec-vergelijking faalt): permissietabel leeg, AuditAction onvolledig, /api/audit ontbreekt', log: docs/sdd/runs/2026-12-04-red-T10}
   backend/src/test/kotlin/nl/voorraad/audit/AuditCoverageTest.kt: {date: 2026-12-04, hash: 9c909afe7a56e152, result: 'rood (8 van 9; matrix slaagt leeg, spec-vergelijking faalt): permissietabel leeg, AuditAction onvolledig, /api/audit ontbreekt', log: docs/sdd/runs/2026-12-04-red-T10}
@@ -149,6 +150,7 @@ broken_impl:
   - {date: 2026-12-05, phase: P6, source: docs/sdd/runs/2026-12-05-T43-broken-impl.yaml, summary: "31 breuken T43 (DOCTYPE, externe entities, 5 MB beide kanten, diepte 64 beide kanten, geen dieptecontrole, pdf-keuze/ongeldige XML, onbekende XML, UBL btw/creditnota/sku/prijs/toeslag/btw-nummer, CII regeltotaal/totaal/omschrijving, upload xml-herkenning/grens/bijlagen/melding, J2 volgorde/model/los xml/herhaalbaar/pdf-terugval): 30 gevangen; 1 overlever was een dubbele groottecontrole, code verwijderd"}
   - {date: 2026-12-05, phase: P6, source: docs/sdd/runs/2026-12-05-T44-fe-broken-impl.yaml, summary: "12 breuken frontend T44 (xml toestaan, alleen via extensie, 5 MB-grens, melding, accept, XML-weergave, regels, aantal nl, HTML letterlijk, totaal incl, datum): 12 gevangen"}
   - {date: 2026-12-05, phase: P6, source: docs/sdd/runs/2026-12-05-T44-be-broken-impl.yaml, summary: "15 breuken J2/CII (korting per regel, negatieve korting, kopniveau-toeslag, korting-teken, logistieke kosten, basishoeveelheid, btw-nummer, creditnota 389, valuta, datum, aantal, btw leeg, toeslag-type, afronding, somcontrole op XML-totaal): 15 gevangen (3 na aanscherping)"}
+  - {date: 2026-12-05, phase: P6, source: docs/sdd/runs/2026-12-05-review-broken-impl.yaml, summary: "17 breuken op de review-fixes B3 (exponent, decimalen, cijfers, stil null, Rejected, half-up, XML-type/inline bij opslaan en URL, svg, S3 ontbrekend, opslagfout opnieuw, token eenmalig, meldteksten A27/A28): elk rood"}
 accepted_changes:
   backend/src/test/kotlin/nl/voorraad/invoice/UploadTest.kt: {hash: 4fb8fe0927188998, deviation: "DV16,DV17,DV53"}
   frontend/src/app/shared/upload-prep.spec.ts: {hash: 91fd3104e14a4a5a, deviation: DV54}
@@ -177,7 +179,7 @@ accepted_changes:
   backend/src/test/kotlin/nl/voorraad/extraction/ExtractionJobTest.kt: {hash: 1869b9a0702b2d16, deviation: DV21}
   backend/src/test/kotlin/nl/voorraad/extraction/ClaudeExtractorContractTest.kt: {hash: 56c7834c17e2b1f1, deviation: DV20}
   backend/src/test/kotlin/nl/voorraad/extraction/ExtractionValidatorTest.kt: {hash: 44a5f266477a90ab, deviation: DV19}
-  backend/src/test/kotlin/nl/voorraad/storage/S3FileStoreTest.kt: {hash: d3db99461e9f3cf1, deviation: DV17}
+  backend/src/test/kotlin/nl/voorraad/storage/S3FileStoreTest.kt: {hash: 4fe838fdd9668da4, deviation: "DV17,DV56"}
   backend/src/test/kotlin/nl/voorraad/audit/AuditReadTest.kt: {hash: 9fe2593e1e2aebe4, deviation: DV15}
   backend/src/test/kotlin/nl/voorraad/users/UsersSettingsTest.kt: {hash: 4a5239d8d1af0f5c, deviation: "DV13,DV14"}
   backend/src/test/kotlin/nl/voorraad/tenant/TenantArchitectureTest.kt: {hash: d219a94faeb5b704, deviation: DV7}
@@ -197,3 +199,6 @@ accepted_changes:
   frontend/src/app/stock/order-list.page.spec.ts: {hash: ef4f36c683758d1a, deviation: DV44}
   frontend/src/app/stock/order-model.spec.ts: {hash: 44e360680d958368, deviation: DV44}
   frontend/src/app/products/merge.section.spec.ts: {hash: 35258e4654703958, deviation: "DV44,DV52"}
+  backend/src/test/kotlin/nl/voorraad/stock/StockImportTest.kt: {hash: 0685258ce0f32410, deviation: DV56}
+  backend/src/test/kotlin/nl/voorraad/stock/CountVoidTest.kt: {hash: 9b7463a082aa5562, deviation: DV56}
+  backend/src/test/kotlin/nl/voorraad/extraction/EInvoiceFlowTest.kt: {hash: 6f23f5e6886ed6ea, deviation: DV56}

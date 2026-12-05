@@ -3,6 +3,7 @@ package nl.voorraad.extraction
 
 import com.sun.net.httpserver.HttpServer
 import jakarta.servlet.http.Cookie
+import nl.voorraad.storage.FileStore
 import nl.voorraad.support.MutableClock
 import nl.voorraad.support.Pg
 import nl.voorraad.support.Sessions
@@ -10,6 +11,8 @@ import nl.voorraad.support.SpringIT
 import nl.voorraad.support.TestClockConfig
 import nl.voorraad.support.Users
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertNotEquals
+import org.junit.jupiter.api.Assertions.assertNotNull
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
@@ -39,6 +42,7 @@ class EInvoiceFlowTest : SpringIT() {
     @Autowired lateinit var clock: MutableClock
     @Autowired lateinit var job: ExtractionJob
     @Autowired lateinit var stub: StubExtractor
+    @Autowired lateinit var files: FileStore
 
     private val noteMsg = "Alleen PDF, JPG, PNG, HEIC of XML (e-factuur)"
 
@@ -163,5 +167,23 @@ class EInvoiceFlowTest : SpringIT() {
         } finally {
             server.stop(0)
         }
+    }
+
+    @Test
+    @DisplayName("AC148 (X7, DV56): los .xml waarvan het bestand tijdelijk niet te lezen is -> opnieuw proberen (geen definitieve extraction_failed); daarna gelezen")
+    fun storageRetry() {
+        val s = session()
+        val id = idOf(upload(s, EInvoiceFixtures.ubl(number = "X7-${UUID.randomUUID()}").toByteArray(), "factuur.xml", "application/xml"))
+        val key = rows("SELECT file_key FROM invoice WHERE id = ?", id).single()["file_key"] as String
+        val bytes = files.get(key)
+        files.delete(key)
+        job.tick()
+        val failed = rows("SELECT status, next_attempt_at FROM invoice WHERE id = ?", id).single()
+        assertNotEquals("extraction_failed", failed["status"]); assertNotNull(failed["next_attempt_at"])
+        files.put(key, bytes, "application/xml")
+        clock.advance(Duration.ofHours(1))
+        job.tick()
+        assertEquals("needs_review", invoice(id)["status"])
+        assertEquals(0, stub.calls.size)
     }
 }

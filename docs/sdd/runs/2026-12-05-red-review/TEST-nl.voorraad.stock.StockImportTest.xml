@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="nl.voorraad.stock.StockImportTest" tests="5" skipped="0" failures="1" errors="0" timestamp="2026-12-05T13:42:03.243Z" hostname="vm" time="3.125">
+  <properties/>
+  <testcase name="AC143: 1.000 regels ok, 1.001 -&gt; 400; 1 MB ok, 1 MB + 1 byte -&gt; 400; token op 9:59 min geldig, op 10:00 -&gt; 409; bestand gewijzigd na dry-run -&gt; 409" classname="nl.voorraad.stock.StockImportTest" time="0.516"/>
+  <testcase name="AC143 (replay, DV56): hetzelfde token na een geslaagde import nog eens -&gt; 409, geen dubbele tellingen en één audit" classname="nl.voorraad.stock.StockImportTest" time="0.139">
+    <failure message="org.opentest4j.AssertionFailedError: {&quot;imported&quot;:1} ==&gt; expected: &lt;409&gt; but was: &lt;201&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: {&quot;imported&quot;:1} ==&gt; expected: &lt;409&gt; but was: &lt;201&gt;
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:601)
+	at nl.voorraad.stock.StockImportTest.replay(StockImportTest.kt:246)
+</failure>
+  </testcase>
+  <testcase name="AC145: '0,5' en '0.5' -&gt; 0,5; '-1' fout; '1,0005' fout (max 3 decimalen); datums 15-03-2026 en 2026-03-15, leeg = vandaag, morgen fout, vóór de laatste telling fout, gelijk ok met waarschuwing 'heeft al telling van &lt;datum&gt;'" classname="nl.voorraad.stock.StockImportTest" time="0.222"/>
+  <testcase name="AC146: 120 geldige regels -&gt; 120 tellingen source=import, count_correction per product, E11 herberekend (&lt; 1 s per product), audit stock.count_import met 120; anon 401, P1 en P2 ok" classname="nl.voorraad.stock.StockImportTest" time="1.875"/>
+  <testcase name="AC144: sku bij 2 producten -&gt; 'sku dubbelzinnig, gebruik productnaam'; naam in andere hoofdletters gevonden; sku en naam van hetzelfde product -&gt; fout op regel 2; onbekend -&gt; 'product niet gevonden'; samengevoegd/gearchiveerd niet; foutregel -&gt; geen token en niets aangemaakt" classname="nl.voorraad.stock.StockImportTest" time="0.331"/>
+  <system-out><![CDATA[{"@timestamp":"2026-12-05T13:42:03.245834702Z","log":{"level":"INFO","logger":"org.springframework.test.context.support.AnnotationConfigContextLoaderUtils"},"process":{"pid":5944,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Could not detect default configuration classes for test class [nl.voorraad.stock.StockImportTest]: StockImportTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T13:42:03.246676408Z","log":{"level":"INFO","logger":"org.springframework.test.context.support.AnnotationConfigContextLoaderUtils"},"process":{"pid":5944,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Could not detect default configuration classes for test class [nl.voorraad.support.SpringIT]: SpringIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T13:42:03.273462136Z","log":{"level":"INFO","logger":"org.springframework.boot.test.context.SpringBootTestContextBootstrapper"},"process":{"pid":5944,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Found @SpringBootConfiguration nl.voorraad.VoorraadApplication for test class nl.voorraad.stock.StockImportTest","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /api/auth/csrf
+       Parameters = {}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=SessionAuthentication [Principal=SessionUser(userId=a6928312-80d4-46ca-9551-89a57966b094, practiceId=724b725a-2bee-4589-9556-c5ab0247f6a3, role=R2, mfaPending=false, authenticatedAt=2026-12-04T09:00:00Z, mfaSetupRequired=false), Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_R2]]]}
+
+Handler:
+             Type = nl.voorraad.auth.AuthController
+           Method = nl.voorraad.auth.AuthController#csrf(CsrfToken)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [X-Correlation-Id:"71344d90-5c00-4ca8-98d4-8e7787368456", Set-Cookie:"XSRF-TOKEN=3c229329-6812-42db-b9e3-7d3bdf2c38ef; Path=/", Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; img-src 'self' https://files.voorraad.test; frame-src https://files.voorraad.test; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'", Referrer-Policy:"no-referrer"]
+     Content type = application/json
+             Body = {"headerName":"X-XSRF-TOKEN"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = [[Cookie@1d57deae name = 'XSRF-TOKEN', value = '3c229329-6812-42db-b9e3-7d3bdf2c38ef', comment = [null], domain = [null], maxAge = -1, path = '/', secure = false, version = 0, httpOnly = false]]
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/stock-counts/import
+       Parameters = {dry_run=[true]}
+          Headers = [Content-Type:"multipart/form-data;charset=UTF-8", X-XSRF-TOKEN:"3c229329-6812-42db-b9e3-7d3bdf2c38ef", Cookie:"XSRF-TOKEN=3c229329-6812-42db-b9e3-7d3bdf2c38ef"]
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=SessionAuthentication [Principal=SessionUser(userId=a6928312-80d4-46ca-9551-89a57966b094, practiceId=724b725a-2bee-4589-9556-c5ab0247f6a3, role=R2, mfaPending=false, authenticatedAt=2026-12-04T09:00:00Z, mfaSetupRequired=false), Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_R2]]]}
+
+Handler:
+             Type = nl.voorraad.stock.StockImportController
+           Method = nl.voorraad.stock.StockImportController#import(MultipartFile, boolean, String)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [X-Correlation-Id:"ba37a05b-b677-4275-9299-d37e5aa038da", Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; img-src 'self' https://files.voorraad.test; frame-src https://files.voorraad.test; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'", Referrer-Policy:"no-referrer"]
+     Content type = application/json
+             Body = {"lines":[{"line":1,"productId":"6fefa339-ac43-4f7a-af50-f1eb82f67f86","productName":"Replay M","foundVia":"naam","qty":"4","countedOn":"2026-12-04"}],"valid":true,"importToken":"iHqnleTX9xSBhtHycLHaUapSjzE_ZpstPoqwMOG-jEWM-8PervZ0OTGg2Ag1aR6mWUpVw2ULFSF2B7IXFvgYha3XMUWpIt504qcit018Ow19vrG_ZVU_ZxN1V5mWDErnNB1931ps1yUOSGDs_WSrqWArX7WWVJxhhr3XoFvhQquQJIRlOtntgUhgp_13TyilcfyTOBH5OAkAZAmJCUPCNOhinvgONAyD94d-4J41LCrE_HMroAh50ezuJg0"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /api/auth/csrf
+       Parameters = {}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=SessionAuthentication [Principal=SessionUser(userId=a6928312-80d4-46ca-9551-89a57966b094, practiceId=724b725a-2bee-4589-9556-c5ab0247f6a3, role=R2, mfaPending=false, authenticatedAt=2026-12-04T09:00:00Z, mfaSetupRequired=false), Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_R2]]]}
+
+Handler:
+             Type = nl.voorraad.auth.AuthController
+           Method = nl.voorraad.auth.AuthController#csrf(CsrfToken)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [X-Correlation-Id:"a25d0142-ac7c-45f5-ad94-1c05b4824622", Set-Cookie:"XSRF-TOKEN=1241993e-8b0a-43e7-bfcd-34f5fcac165f; Path=/", Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; img-src 'self' https://files.voorraad.test; frame-src https://files.voorraad.test; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'", Referrer-Policy:"no-referrer"]
+     Content type = application/json
+             Body = {"headerName":"X-XSRF-TOKEN"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = [[Cookie@63a72943 name = 'XSRF-TOKEN', value = '1241993e-8b0a-43e7-bfcd-34f5fcac165f', comment = [null], domain = [null], maxAge = -1, path = '/', secure = false, version = 0, httpOnly = false]]
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/stock-counts/import
+       Parameters = {import_token=[iHqnleTX9xSBhtHycLHaUapSjzE_ZpstPoqwMOG-jEWM-8PervZ0OTGg2Ag1aR6mWUpVw2ULFSF2B7IXFvgYha3XMUWpIt504qcit018Ow19vrG_ZVU_ZxN1V5mWDErnNB1931ps1yUOSGDs_WSrqWArX7WWVJxhhr3XoFvhQquQJIRlOtntgUhgp_13TyilcfyTOBH5OAkAZAmJCUPCNOhinvgONAyD94d-4J41LCrE_HMroAh50ezuJg0]}
+          Headers = [Content-Type:"multipart/form-data;charset=UTF-8", X-XSRF-TOKEN:"1241993e-8b0a-43e7-bfcd-34f5fcac165f", Cookie:"XSRF-TOKEN=1241993e-8b0a-43e7-bfcd-34f5fcac165f"]
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=SessionAuthentication [Principal=SessionUser(userId=a6928312-80d4-46ca-9551-89a57966b094, practiceId=724b725a-2bee-4589-9556-c5ab0247f6a3, role=R2, mfaPending=false, authenticatedAt=2026-12-04T09:00:00Z, mfaSetupRequired=false), Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_R2]]]}
+
+Handler:
+             Type = nl.voorraad.stock.StockImportController
+           Method = nl.voorraad.stock.StockImportController#import(MultipartFile, boolean, String)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 201
+    Error message = null
+          Headers = [X-Correlation-Id:"d06587b3-8d22-4baf-a829-25d39094ecdd", Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; img-src 'self' https://files.voorraad.test; frame-src https://files.voorraad.test; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'", Referrer-Policy:"no-referrer"]
+     Content type = application/json
+             Body = {"imported":1}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /api/auth/csrf
+       Parameters = {}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=SessionAuthentication [Principal=SessionUser(userId=a6928312-80d4-46ca-9551-89a57966b094, practiceId=724b725a-2bee-4589-9556-c5ab0247f6a3, role=R2, mfaPending=false, authenticatedAt=2026-12-04T09:00:00Z, mfaSetupRequired=false), Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_R2]]]}
+
+Handler:
+             Type = nl.voorraad.auth.AuthController
+           Method = nl.voorraad.auth.AuthController#csrf(CsrfToken)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [X-Correlation-Id:"643ef0aa-a18d-4b76-a03d-216f7545ead1", Set-Cookie:"XSRF-TOKEN=cb7645cb-8918-4157-aded-0f2d7e81e7ef; Path=/", Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; img-src 'self' https://files.voorraad.test; frame-src https://files.voorraad.test; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'", Referrer-Policy:"no-referrer"]
+     Content type = application/json
+             Body = {"headerName":"X-XSRF-TOKEN"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = [[Cookie@56ba850f name = 'XSRF-TOKEN', value = 'cb7645cb-8918-4157-aded-0f2d7e81e7ef', comment = [null], domain = [null], maxAge = -1, path = '/', secure = false, version = 0, httpOnly = false]]
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/stock-counts/import
+       Parameters = {import_token=[iHqnleTX9xSBhtHycLHaUapSjzE_ZpstPoqwMOG-jEWM-8PervZ0OTGg2Ag1aR6mWUpVw2ULFSF2B7IXFvgYha3XMUWpIt504qcit018Ow19vrG_ZVU_ZxN1V5mWDErnNB1931ps1yUOSGDs_WSrqWArX7WWVJxhhr3XoFvhQquQJIRlOtntgUhgp_13TyilcfyTOBH5OAkAZAmJCUPCNOhinvgONAyD94d-4J41LCrE_HMroAh50ezuJg0]}
+          Headers = [Content-Type:"multipart/form-data;charset=UTF-8", X-XSRF-TOKEN:"cb7645cb-8918-4157-aded-0f2d7e81e7ef", Cookie:"XSRF-TOKEN=cb7645cb-8918-4157-aded-0f2d7e81e7ef"]
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=SessionAuthentication [Principal=SessionUser(userId=a6928312-80d4-46ca-9551-89a57966b094, practiceId=724b725a-2bee-4589-9556-c5ab0247f6a3, role=R2, mfaPending=false, authenticatedAt=2026-12-04T09:00:00Z, mfaSetupRequired=false), Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_R2]]]}
+
+Handler:
+             Type = nl.voorraad.stock.StockImportController
+           Method = nl.voorraad.stock.StockImportController#import(MultipartFile, boolean, String)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 201
+    Error message = null
+          Headers = [X-Correlation-Id:"459dc33f-c492-4fea-84b5-efcc0c6b6811", Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; img-src 'self' https://files.voorraad.test; frame-src https://files.voorraad.test; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'", Referrer-Policy:"no-referrer"]
+     Content type = application/json
+             Body = {"imported":1}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

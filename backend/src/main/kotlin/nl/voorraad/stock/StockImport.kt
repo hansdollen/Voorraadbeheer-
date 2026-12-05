@@ -97,7 +97,7 @@ internal object CountCsv {
     }
 
     fun parse(bytes: ByteArray): List<RawLine> {
-        if (bytes.size > IMPORT_MAX_BYTES) throw badRequest("Bestand is groter dan 1 MB")
+        if (bytes.size > IMPORT_MAX_BYTES) throw badRequest("Bestand te groot of meer dan 1.000 regels")
         val all = decode(bytes).split("\r\n", "\n", "\r").filter { it.isNotBlank() }
         if (all.isEmpty()) throw badRequest("Het bestand is leeg")
         val header = all.first()
@@ -109,7 +109,7 @@ internal object CountCsv {
         if (idCol < 0 || qtyCol < 0) throw badRequest("Kopregel moet de kolommen product (of sku) en aantal bevatten, en eventueel datum")
         val data = all.drop(1)
         if (data.isEmpty()) throw badRequest("Het bestand bevat geen regels onder de kopregel")
-        if (data.size > IMPORT_MAX_LINES) throw badRequest("Maximaal 1.000 regels per bestand")
+        if (data.size > IMPORT_MAX_LINES) throw badRequest("Bestand te groot of meer dan 1.000 regels")
         return data.mapIndexed { i, l ->
             val c = split(l, sep)
             RawLine(i + 1, c.getOrElse(idCol) { "" }.trim(), c.getOrElse(qtyCol) { "" }.trim(), if (dateCol >= 0) c.getOrElse(dateCol) { "" }.trim() else "")
@@ -141,6 +141,14 @@ class StockImportService(
         if (token.isNullOrBlank()) throw ApiException(HttpStatus.BAD_REQUEST, "validatie", "Controleer het bestand eerst (voorbeeld)", "import_token")
         val practiceId = TenantContext.current()
         checkToken(token, practiceId, userId, bytes)
+        // eenmalig token: gelijktijdige pogingen met hetzelfde token wachten op elkaar; een al gebruikt token = 409 (zoals verlopen)
+        val tokenId = sha256(token.toByteArray()).take(32)
+        jdbc.query("SELECT pg_advisory_xact_lock(hashtextextended(?, 0))", { _, _ -> 1 }, "import-token:$tokenId")
+        val used = jdbc.queryForObject(
+            "SELECT count(*) FROM audit_event WHERE practice_id = ? AND action = ? AND after ->> 'token' = ?", Int::class.java,
+            practiceId, AuditAction.STOCK_COUNT_IMPORT.code, tokenId,
+        )!!
+        if (used > 0) throw expired()
         val raw = CountCsv.parse(bytes)
         // vaste volgorde van sloten voorkomt deadlocks met gelijktijdige tellingen
         validate(practiceId, raw).mapNotNull { it.productId }.distinct().sorted().forEach {
@@ -154,7 +162,7 @@ class StockImportService(
         lines.forEach { stock.insertCount(practiceId, userId, it.productId!!, it.qty!!, it.countedOn!!, "import") }
         audit.record(
             userId, AuditAction.STOCK_COUNT_IMPORT, "stock_count", practiceId,
-            after = json.writeValueAsString(mapOf("lines" to lines.size, "sha256" to sha256(bytes).take(16), "products" to lines.map { it.productId.toString() })),
+            after = json.writeValueAsString(mapOf("lines" to lines.size, "sha256" to sha256(bytes).take(16), "token" to tokenId, "products" to lines.map { it.productId.toString() })),
         )
         estimate.recompute(lines.map { it.productId!! })
         return ImportResult(lines.size)
@@ -249,7 +257,7 @@ class StockImportController(private val imports: StockImportService) {
         @RequestParam("dry_run", defaultValue = "false") dryRun: Boolean,
         @RequestParam("import_token", required = false) importToken: String?,
     ): ResponseEntity<Any> {
-        if (file.size > IMPORT_MAX_BYTES) throw badRequest("Bestand is groter dan 1 MB")
+        if (file.size > IMPORT_MAX_BYTES) throw badRequest("Bestand te groot of meer dan 1.000 regels")
         val user = currentSessionUser().userId
         return if (dryRun) ResponseEntity.ok(imports.preview(user, file.bytes))
         else ResponseEntity.status(HttpStatus.CREATED).body(imports.import(user, file.bytes, importToken))

@@ -121,6 +121,8 @@ class StockService(private val jdbc: JdbcTemplate, private val audit: AuditServi
 
     /** Fysieke telling + count_correction (verschil met DR1 op de telldag); gedeeld door A12, A27 (corrigeren) en A28 (import). */
     internal fun insertCount(practiceId: UUID, userId: UUID, productId: UUID, qty: BigDecimal, on: LocalDate, source: String): Staged {
+        // A27/E9: zelfde slot als intrekken, zodat een telling nooit tegelijk met het intrekken van de vorige wordt vastgelegd
+        jdbc.query("SELECT 1 FROM product WHERE id = ? AND practice_id = ? FOR UPDATE", { _, _ -> 1 }, productId, practiceId)
         val now = clock.instant()
         val counted = qty.setScale(3, RoundingMode.HALF_UP)
         val expected = estimate.expectedOn(productId, on)
@@ -146,7 +148,7 @@ class StockService(private val jdbc: JdbcTemplate, private val audit: AuditServi
     @TenantTx
     fun void(userId: UUID, countId: UUID, req: VoidRequest): VoidResult {
         val reason = req.reason?.trim()
-        if (reason == null || reason.length !in 3..200) throw invalid("Reden is verplicht (3 tot 200 tekens)", "reason")
+        if (reason == null || reason.length !in 3..200) throw invalid("Geef een reden van 3 tot 200 tekens", "reason")
         val newQty = req.newCountedQty
         if (newQty != null) {
             if (newQty.signum() < 0) throw invalid("Aantal moet 0 of meer zijn", "newCountedQty")
@@ -161,7 +163,7 @@ class StockService(private val jdbc: JdbcTemplate, private val audit: AuditServi
         // gelijktijdige intrekkingen of tellingen op hetzelfde product na elkaar
         jdbc.queryForObject("SELECT 1 FROM product WHERE id = ? AND practice_id = ? FOR UPDATE", Int::class.java, c.productId, practiceId)
         if (c.voided) throw unprocessable("Deze telling is al ingetrokken")
-        if (c.kind == "merge") throw unprocessable("Een samenvoeg-startpunt kan niet worden ingetrokken")
+        if (c.kind == "merge") throw unprocessable("Een startpunt van samenvoegen kun je niet intrekken")
         if (productStatus(practiceId, c.productId) == "merged") throw unprocessable("Product is samengevoegd")
         val latest = jdbc.queryForObject(
             "SELECT id FROM stock_count WHERE product_id = ? AND practice_id = ? AND voided_at IS NULL ORDER BY counted_on DESC, created_at DESC, id DESC LIMIT 1",

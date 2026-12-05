@@ -1,4 +1,4 @@
-// implements: [J2, X2, X7, N3, AC30, AC31, AC32, TH6, T14] — wachtrij: uploaded -> extracting -> needs_review | extraction_failed
+// implements: [J2, X2, X7, N3, AC30, AC31, AC32, TH6, T14, PA6, TH17, AC148, AC149, T43] — wachtrij: uploaded -> extracting -> needs_review | extraction_failed
 package nl.voorraad.extraction
 
 import nl.voorraad.common.UuidV7
@@ -30,6 +30,7 @@ val MAX_ATTEMPTS = RETRY_BACKOFF.size + 1
 val CLAIM_LEASE: Duration = Duration.ofMinutes(10)
 const val MAX_CANDIDATES = 300
 const val DUE_BATCH = 20
+private const val XML_MIME = "application/xml"
 
 class Claim(val invoiceId: UUID, val attempt: Int, val fileKey: String, val mime: String, val candidates: List<CandidateProduct>)
 
@@ -62,6 +63,25 @@ class ExtractionJob(
 
     private fun process(invoiceId: UUID): Boolean {
         val claim = steps.claim(invoiceId) ?: return false // al door een andere run gepakt of niet meer aan de beurt
+        // PA6: e-factuur-XML gaat vóór de AI; los .xml zonder geldige e-factuur faalt, een pdf valt terug op de AI (TH17)
+        val einvoice = try {
+            EInvoiceReader.read(files.get(claim.fileKey), claim.mime)
+        } catch (e: Exception) {
+            if (claim.mime == XML_MIME) EInvoiceRead.Rejected("E-factuur (XML) kon niet worden gelezen") else EInvoiceRead.None
+        }
+        when {
+            einvoice is EInvoiceRead.Found -> {
+                val validated = ExtractionValidator(claim.candidates.map { it.id }.toSet()).validate(einvoice.json)
+                log.info("factuur {} poging {}: e-factuur ({}) {}", invoiceId, claim.attempt, einvoice.format, steps.succeed(claim, validated, EINVOICE_MODEL, EINVOICE_FORMAT_VERSION))
+                return true
+            }
+            claim.mime == XML_MIME -> {
+                val reason = (einvoice as? EInvoiceRead.Rejected)?.reason ?: "Geen e-factuur (UBL 2.1 of ZUGFeRD/Factur-X)"
+                log.info("factuur {} poging {}: {}", invoiceId, claim.attempt, steps.fail(claim, reason, false))
+                return true
+            }
+            einvoice is EInvoiceRead.Rejected -> log.warn("factuur {}: ingesloten e-factuur-XML genegeerd ({}); AI leest de pdf", invoiceId, einvoice.reason)
+        }
         val result = try {
             extractor.extract(ExtractionRequest(files.get(claim.fileKey), claim.mime, claim.candidates))
         } catch (e: Exception) {

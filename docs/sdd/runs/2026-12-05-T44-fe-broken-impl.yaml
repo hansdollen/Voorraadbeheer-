@@ -1,0 +1,67 @@
+# T44 breuken frontend e-factuur (upload-prep, S2 accept, S3 XML-weergave): 12 gevangen, 0 overleefd (1 breuk compileerde eerst niet; opnieuw gedraaid met ander anker en gevangen)
+- break: xml niet toegestaan
+  red: 2
+  tests:
+  - 'AC151: .xml (ook zonder type) gaat door; 5 MB ok, 5 MB + 1 byte -> melding; ande'
+  - '|frontend| src/app/invoices/einvoice.spec.ts > e-factuur (XML) > AC151: .xml (oo'
+- break: xml alleen met type
+  red: 2
+  tests:
+  - 'AC151: .xml (ook zonder type) gaat door; 5 MB ok, 5 MB + 1 byte -> melding; ande'
+  - '|frontend| src/app/invoices/einvoice.spec.ts > e-factuur (XML) > AC151: .xml (oo'
+- break: xml-grens 5 MB + 1
+  red: 2
+  tests:
+  - 'AC151: .xml (ook zonder type) gaat door; 5 MB ok, 5 MB + 1 byte -> melding; ande'
+  - '|frontend| src/app/invoices/einvoice.spec.ts > e-factuur (XML) > AC151: .xml (oo'
+- break: xml-grens 20 MB
+  red: 2
+  tests:
+  - 'AC151: .xml (ook zonder type) gaat door; 5 MB ok, 5 MB + 1 byte -> melding; ande'
+  - '|frontend| src/app/invoices/einvoice.spec.ts > e-factuur (XML) > AC151: .xml (oo'
+- break: oude melding
+  red: 10
+  tests:
+  - 'AC151: .xml (ook zonder type) gaat door; 5 MB ok, 5 MB + 1 byte -> melding; ande'
+  - f -> niet toegestaan
+  - f.docx -> niet toegestaan
+  - f.gif -> niet toegestaan
+  - niet-toegestaan bestand -> melding, geen request
+  - '|frontend| src/app/invoices/einvoice.spec.ts > e-factuur (XML) > AC151: .xml (oo'
+  - '|frontend| src/app/invoices/invoices.page.spec.ts > S2 facturen > niet-toegestaa'
+  - '|frontend| src/app/shared/upload-prep.spec.ts > prepareFile > f -> niet toegesta'
+  - '|frontend| src/app/shared/upload-prep.spec.ts > prepareFile > f.docx -> niet toe'
+  - '|frontend| src/app/shared/upload-prep.spec.ts > prepareFile > f.gif -> niet toeg'
+- break: accept zonder xml
+  red: 2
+  tests:
+  - 'AC151: bestandskiezer op S2 accepteert .xml'
+  - '|frontend| src/app/invoices/einvoice.spec.ts > e-factuur (XML) > AC151: bestands'
+- break: xml als pdf-viewer
+  red: 2
+  tests:
+  - 'AC153: los .xml -> geen pdf-viewer of foto, maar kop en regels als tabel; HTML l'
+  - '|frontend| src/app/invoices/einvoice.spec.ts > e-factuur (XML) > AC153: los .xml'
+- break: geen regels in xml-tabel
+  red: 1
+  tests: ['herhaald met anker d.lines.slice(0, 0): AC153 rood']
+- break: aantal niet nl
+  red: 2
+  tests:
+  - 'AC153: los .xml -> geen pdf-viewer of foto, maar kop en regels als tabel; HTML l'
+  - '|frontend| src/app/invoices/einvoice.spec.ts > e-factuur (XML) > AC153: los .xml'
+- break: HTML in omschrijving
+  red: 2
+  tests:
+  - 'AC153: los .xml -> geen pdf-viewer of foto, maar kop en regels als tabel; HTML l'
+  - '|frontend| src/app/invoices/einvoice.spec.ts > e-factuur (XML) > AC153: los .xml'
+- break: geen totaal incl
+  red: 2
+  tests:
+  - 'AC153: los .xml -> geen pdf-viewer of foto, maar kop en regels als tabel; HTML l'
+  - '|frontend| src/app/invoices/einvoice.spec.ts > e-factuur (XML) > AC153: los .xml'
+- break: datum ISO
+  red: 2
+  tests:
+  - 'AC153: los .xml -> geen pdf-viewer of foto, maar kop en regels als tabel; HTML l'
+  - '|frontend| src/app/invoices/einvoice.spec.ts > e-factuur (XML) > AC153: los .xml'

@@ -1,0 +1,162 @@
+# T41 breuken A28 CSV-import tellingen: 38 gevangen, 1 overleefd (gelijkwaardig: RLS op supplier_article), 0 niet geteld (BOM-breuk opnieuw gedraaid na ankerherstel)
+- break: 1001 regels toegestaan
+  red: 1
+  tests:
+  - 'AC143: 1.000 regels ok, 1.001 -> 400; 1 MB ok, 1 MB + 1'
+- break: 999 regels max
+  red: 1
+  tests:
+  - 'AC143: 1.000 regels ok, 1.001 -> 400; 1 MB ok, 1 MB + 1'
+- break: 1 MB + 1 toegestaan
+  red: 1
+  tests:
+  - 'AC143: 1.000 regels ok, 1.001 -> 400; 1 MB ok, 1 MB + 1'
+- break: 1 MB geweigerd
+  red: 1
+  tests:
+  - 'AC143: 1.000 regels ok, 1.001 -> 400; 1 MB ok, 1 MB + 1'
+- break: token 11 min
+  red: 1
+  tests:
+  - 'AC143: 1.000 regels ok, 1.001 -> 400; 1 MB ok, 1 MB + 1'
+- break: token geldig t/m 10:00
+  red: 1
+  tests:
+  - 'AC143: 1.000 regels ok, 1.001 -> 400; 1 MB ok, 1 MB + 1'
+- break: bestand niet gecontroleerd
+  red: 1
+  tests:
+  - 'AC143: 1.000 regels ok, 1.001 -> 400; 1 MB ok, 1 MB + 1'
+- break: gebruiker niet gecontroleerd
+  red: 1
+  tests:
+  - 'AC143: 1.000 regels ok, 1.001 -> 400; 1 MB ok, 1 MB + 1'
+- break: token niet verplicht
+  red: 1
+  tests:
+  - 'AC143: 1.000 regels ok, 1.001 -> 400; 1 MB ok, 1 MB + 1'
+- break: token ook bij fouten
+  red: 1
+  tests:
+  - 'AC144: sku bij 2 producten -> ''sku dubbelzinnig, gebrui'
+- break: geen hercontrole bij import
+  red: 1
+  tests:
+  - 'AC144: sku bij 2 producten -> ''sku dubbelzinnig, gebrui'
+- break: sku hoofdlettergevoelig
+  red: 1
+  tests:
+  - 'AC144: sku bij 2 producten -> ''sku dubbelzinnig, gebrui'
+- break: naam niet getrimd
+  red: 1
+  tests:
+  - 'AC144: sku bij 2 producten -> ''sku dubbelzinnig, gebrui'
+- break: 'dubbelzinnige sku: eerste'
+  red: 1
+  tests:
+  - 'AC144: sku bij 2 producten -> ''sku dubbelzinnig, gebrui'
+- break: gearchiveerd gevonden
+  red: 1
+  tests:
+  - 'AC144: sku bij 2 producten -> ''sku dubbelzinnig, gebrui'
+- break: andere praktijk sku
+  red: 0
+  tests: []
+- break: geen dubbelcontrole
+  red: 1
+  tests:
+  - 'AC144: sku bij 2 producten -> ''sku dubbelzinnig, gebrui'
+- break: negatief toegestaan
+  red: 1
+  tests:
+  - 'AC145: ''0,5'' en ''0.5'' -> 0,5; ''-1'' fout; ''1,0005'' fout '
+- break: 4 decimalen toegestaan
+  red: 1
+  tests:
+  - 'AC145: ''0,5'' en ''0.5'' -> 0,5; ''-1'' fout; ''1,0005'' fout '
+- break: komma niet als decimaal
+  red: 1
+  tests:
+  - 'AC145: ''0,5'' en ''0.5'' -> 0,5; ''-1'' fout; ''1,0005'' fout '
+- break: geen getal-controle
+  red: 1
+  tests:
+  - 'AC145: ''0,5'' en ''0.5'' -> 0,5; ''-1'' fout; ''1,0005'' fout '
+- break: toekomst toegestaan
+  red: 1
+  tests:
+  - 'AC145: ''0,5'' en ''0.5'' -> 0,5; ''-1'' fout; ''1,0005'' fout '
+- break: vóór laatste telling toegestaan
+  red: 1
+  tests:
+  - 'AC145: ''0,5'' en ''0.5'' -> 0,5; ''-1'' fout; ''1,0005'' fout '
+- break: gelijke datum fout
+  red: 2
+  tests:
+  - 'AC145: ''0,5'' en ''0.5'' -> 0,5; ''-1'' fout; ''1,0005'' fout '
+  - 'AC146: 120 geldige regels -> 120 tellingen source=impor'
+- break: ingetrokken telling telt als laatste
+  red: 1
+  tests:
+  - 'AC145: ''0,5'' en ''0.5'' -> 0,5; ''-1'' fout; ''1,0005'' fout '
+- break: lege datum = gisteren
+  red: 2
+  tests:
+  - 'AC145: ''0,5'' en ''0.5'' -> 0,5; ''-1'' fout; ''1,0005'' fout '
+  - 'AC146: 120 geldige regels -> 120 tellingen source=impor'
+- break: alleen jjjj-mm-dd
+  red: 1
+  tests:
+  - 'AC145: ''0,5'' en ''0.5'' -> 0,5; ''-1'' fout; ''1,0005'' fout '
+- break: alleen puntkomma
+  red: 1
+  tests:
+  - 'AC145: ''0,5'' en ''0.5'' -> 0,5; ''-1'' fout; ''1,0005'' fout '
+- break: BOM niet weg
+  red: 1
+  tests: ['herhaald in aparte run na ankerherstel (BOM stond als teken in de bron, nu als \\uFEFF)']
+- break: aanhalingstekens niet
+  red: 1
+  tests:
+  - 'AC145: ''0,5'' en ''0.5'' -> 0,5; ''-1'' fout; ''1,0005'' fout '
+- break: kopregel niet gecontroleerd
+  red: 1
+  tests:
+  - 'AC145: ''0,5'' en ''0.5'' -> 0,5; ''-1'' fout; ''1,0005'' fout '
+- break: kopregel hoofdlettergevoelig
+  red: 1
+  tests:
+  - 'AC145: ''0,5'' en ''0.5'' -> 0,5; ''-1'' fout; ''1,0005'' fout '
+- break: leeg bestand ok
+  red: 1
+  tests:
+  - 'AC145: ''0,5'' en ''0.5'' -> 0,5; ''-1'' fout; ''1,0005'' fout '
+- break: source manual
+  red: 2
+  tests:
+  - 'AC143: 1.000 regels ok, 1.001 -> 400; 1 MB ok, 1 MB + 1'
+  - 'AC146: 120 geldige regels -> 120 tellingen source=impor'
+- break: geen herberekening
+  red: 1
+  tests:
+  - 'AC146: 120 geldige regels -> 120 tellingen source=impor'
+- break: audit zonder aantal
+  red: 1
+  tests:
+  - 'AC146: 120 geldige regels -> 120 tellingen source=impor'
+- break: geen audit
+  red: 2
+  tests:
+  - 'AC143: 1.000 regels ok, 1.001 -> 400; 1 MB ok, 1 MB + 1'
+  - 'AC146: 120 geldige regels -> 120 tellingen source=impor'
+- break: A28 alleen R1
+  red: 4
+  tests:
+  - 'AC143: 1.000 regels ok, 1.001 -> 400; 1 MB ok, 1 MB + 1'
+  - 'AC145: ''0,5'' en ''0.5'' -> 0,5; ''-1'' fout; ''1,0005'' fout '
+  - 'AC146: 120 geldige regels -> 120 tellingen source=impor'
+  - 'AC144: sku bij 2 producten -> ''sku dubbelzinnig, gebrui'
+- break: lege regels niet overgeslagen
+  red: 1
+  tests:
+  - 'AC145: ''0,5'' en ''0.5'' -> 0,5; ''-1'' fout; ''1,0005'' fout '

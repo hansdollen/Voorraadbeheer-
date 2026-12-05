@@ -30,7 +30,7 @@ describe('prepareFile', () => {
   });
 
   it.each([['f.docx', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'], ['f.gif', 'image/gif'], ['f', '']])('%s -> niet toegestaan', async (name, type) => {
-    expect(await prepareFile(file(name, type, 1000), neverConvert)).toEqual({ ok: false, error: `${name}: alleen PDF, JPEG, PNG of iPhone-foto (HEIC)` });
+    expect(await prepareFile(file(name, type, 1000), neverConvert)).toEqual({ ok: false, error: `${name}: alleen PDF, JPEG, PNG, iPhone-foto (HEIC) of e-factuur (XML)` });
   });
 
   it('HEIC/HEIF -> omgezet naar JPEG met .jpg-naam', async () => {

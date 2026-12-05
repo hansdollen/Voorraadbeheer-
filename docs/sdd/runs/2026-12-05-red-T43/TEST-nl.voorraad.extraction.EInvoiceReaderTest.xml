@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="nl.voorraad.extraction.EInvoiceReaderTest" tests="3" skipped="0" failures="3" errors="0" timestamp="2026-12-05T12:49:20.986Z" hostname="vm" time="0.06">
+  <properties/>
+  <testcase name="AC150: XML van precies 5 MB ok, 5 MB + 1 byte geweigerd; diepte 64 ok, 65 geweigerd (ook ingesloten in pdf)" classname="nl.voorraad.extraction.EInvoiceReaderTest" time="0.039">
+    <failure message="org.opentest4j.AssertionFailedError: Unexpected type, expected: &lt;nl.voorraad.extraction.EInvoiceRead.Found&gt; but was: &lt;nl.voorraad.extraction.EInvoiceRead.None&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: Unexpected type, expected: &lt;nl.voorraad.extraction.EInvoiceRead.Found&gt; but was: &lt;nl.voorraad.extraction.EInvoiceRead.None&gt;
+	at org.junit.jupiter.api.Assertions.assertInstanceOf(Assertions.java:3699)
+	at nl.voorraad.extraction.EInvoiceReaderTest.limits(EInvoiceReaderTest.kt:102)
+</failure>
+  </testcase>
+  <testcase name="AC149: XXE (file:// en http://) en billion-laughs -&gt; geweigerd zonder bestands- of netwerkaanroep; los .xml en ingesloten in pdf beide 'Rejected'" classname="nl.voorraad.extraction.EInvoiceReaderTest" time="0.016">
+    <failure message="org.opentest4j.AssertionFailedError: Unexpected type, expected: &lt;nl.voorraad.extraction.EInvoiceRead.Rejected&gt; but was: &lt;nl.voorraad.extraction.EInvoiceRead.None&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: Unexpected type, expected: &lt;nl.voorraad.extraction.EInvoiceRead.Rejected&gt; but was: &lt;nl.voorraad.extraction.EInvoiceRead.None&gt;
+	at org.junit.jupiter.api.Assertions.assertInstanceOf(Assertions.java:3699)
+	at nl.voorraad.extraction.EInvoiceReaderTest.xxe(EInvoiceReaderTest.kt:76)
+</failure>
+  </testcase>
+  <testcase name="AC148: los UBL 2.1 met 4 regels -&gt; kop, totalen en regels exact; pdf met ingesloten Factur-X (pub08) -&gt; regels exact als de XML" classname="nl.voorraad.extraction.EInvoiceReaderTest" time="0.003">
+    <failure message="org.opentest4j.AssertionFailedError: Unexpected type, expected: &lt;nl.voorraad.extraction.EInvoiceRead.Found&gt; but was: &lt;nl.voorraad.extraction.EInvoiceRead.None&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: Unexpected type, expected: &lt;nl.voorraad.extraction.EInvoiceRead.Found&gt; but was: &lt;nl.voorraad.extraction.EInvoiceRead.None&gt;
+	at org.junit.jupiter.api.Assertions.assertInstanceOf(Assertions.java:3699)
+	at nl.voorraad.extraction.EInvoiceReaderTest.validated(EInvoiceReaderTest.kt:22)
+	at nl.voorraad.extraction.EInvoiceReaderTest.exact(EInvoiceReaderTest.kt:27)
+</failure>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

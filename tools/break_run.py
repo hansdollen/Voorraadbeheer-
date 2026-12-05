@@ -55,6 +55,10 @@ def frontend():
 
 def main():
     spec = yaml.safe_load(open(sys.argv[1]))
+    # nulmeting: zonder breuk moet alles groen zijn, anders telt elke breuk ten onrechte als gevangen
+    base, err = frontend() if spec.get("frontend") else backend(spec.get("backend_tests", []))
+    if base is None or base:
+        sys.exit(f"nulmeting niet groen ({'bouwfout' if base is None else len(base)} rood); eerst de suite herstellen")
     out = []
     for b in spec["breaks"]:
         path = os.path.join(ROOT, b["file"])

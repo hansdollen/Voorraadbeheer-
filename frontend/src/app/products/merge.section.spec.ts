@@ -160,6 +160,9 @@ describe('S4 samenvoegen', () => {
         else throw new Error('onverwacht ' + r.request.url);
       }
       await settle(f);
+      // T42: het productdetail laadt ook de tellingen (A14)
+      http.match((r) => r.url === '/api/products/p1/history').forEach((r) => r.flush({ counts: [], movements: [], receipts: [], series: [], truncated: false, usage: { perDay: null, method: 'none', dataPoints: 0, windowDays: 0, countInconsistent: false } }));
+      await settle(f);
       return f.nativeElement as HTMLElement;
     };
     expect((await mk('R1')).querySelector('app-merge')).not.toBeNull();

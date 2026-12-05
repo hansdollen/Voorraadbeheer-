@@ -35,14 +35,14 @@ describe('S5 tellen', () => {
 
   it('AC122: per categorie een kop, per product een label met eenheid en een decimaal invoerveld met verwacht als placeholder', async () => {
     const { el } = await open();
-    expect([...el.querySelectorAll('h2')].map((h) => h.textContent!.trim())).toEqual(['Handschoenen', 'Verzorging']);
+    expect([...el.querySelectorAll('h2')].map((h) => h.textContent!.trim())).toEqual(['Handschoenen', 'Verzorging', 'Importeren uit bestand']);
     const input = el.querySelector<HTMLInputElement>('#tel-h')!;
     expect(input.getAttribute('inputmode')).toBe('decimal');
     expect(input.placeholder).toBe('10');
     expect(el.querySelector('label[for="tel-h"]')?.textContent).toContain('Handschoen M');
     expect(el.querySelector('label[for="tel-h"]')?.textContent).toContain('doos');
     expect(el.querySelector<HTMLInputElement>('#tel-z')!.placeholder).toBe('2,5');
-    expect([...el.querySelectorAll('section')].map((s) => [...s.querySelectorAll('label')].map((l) => l.textContent!.trim().split(' ')[0]))).toEqual([['Handschoen'], ['Gaasjes', 'Zalf']]);
+    expect([...el.querySelectorAll('section[aria-labelledby^="cat-"]')].map((s) => [...s.querySelectorAll('label')].map((l) => l.textContent!.trim().split(' ')[0]))).toEqual([['Handschoen'], ['Gaasjes', 'Zalf']]);
   });
 
   it('AC122: opslaan = één POST met alleen de ingevulde regels; daarna bevestiging, lege velden en ververste verwachting', async () => {

@@ -143,7 +143,7 @@ describe('S2 facturen', () => {
     input.dispatchEvent(new Event('change'));
     await flushAll();
     await f.whenStable();
-    expect(el.querySelector('.uploads')?.textContent).toContain('brief.docx: alleen PDF, JPEG, PNG of iPhone-foto (HEIC)');
+    expect(el.querySelector('.uploads')?.textContent).toContain('brief.docx: alleen PDF, JPEG, PNG, iPhone-foto (HEIC) of e-factuur (XML)');
     http.expectNone({ method: 'POST', url: '/api/invoices' });
   });
 

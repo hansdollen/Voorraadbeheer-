@@ -1,0 +1,167 @@
+# T42 breuken S4 tellingen en S5 import: 31 gevangen, 0 overleefd (1 overleefde eerst: waarschuwing ook bij fout; import-model.spec aangescherpt en breuk opnieuw rood), 0 niet geteld; nulmeting groen
+- break: ingetrokken telt als laatste
+  red: 10
+  tests:
+  - 'AC147: Corrigeren stuurt reden en nieuw aantal (komma mag, 0 mag, -1 niet); serv'
+  - 'AC147: Intrekken vraagt een reden (3-200 tekens) en roept A27 aan; daarna opnieu'
+  - 'AC147: alleen de laatste niet-ingetrokken telling is te corrigeren; merge-startp'
+  - 'AC147: ingetrokken telling doorgestreept met wie en reden; Corrigeren en Intrekk'
+  - 'AC147: knop Tellen opent het bijstellen-paneel; Annuleren sluit het intrek-formu'
+  - '|frontend| src/app/products/counts.section.spec.ts > S4 tellingen > AC147: Corri'
+  - '|frontend| src/app/products/counts.section.spec.ts > S4 tellingen > AC147: Intre'
+  - '|frontend| src/app/products/counts.section.spec.ts > S4 tellingen > AC147: inget'
+  - '|frontend| src/app/products/counts.section.spec.ts > S4 tellingen > AC147: knop '
+  - '|frontend| src/app/stock/import-model.spec.ts > import-model > AC147: alleen de '
+- break: merge mag
+  red: 2
+  tests:
+  - 'AC147: alleen de laatste niet-ingetrokken telling is te corrigeren; merge-startp'
+  - '|frontend| src/app/stock/import-model.spec.ts > import-model > AC147: alleen de '
+- break: eerste in lijst i.p.v. nieuwste datum
+  red: 2
+  tests:
+  - 'AC147: alleen de laatste niet-ingetrokken telling is te corrigeren; merge-startp'
+  - '|frontend| src/app/stock/import-model.spec.ts > import-model > AC147: alleen de '
+- break: bij gelijke datum laatste
+  red: 2
+  tests:
+  - 'AC147: alleen de laatste niet-ingetrokken telling is te corrigeren; merge-startp'
+  - '|frontend| src/app/stock/import-model.spec.ts > import-model > AC147: alleen de '
+- break: voorbeeld zonder BOM
+  red: 2
+  tests:
+  - 'AC147: voorbeeldbestand = kopregel + 2 regels, puntkomma, met BOM en CRLF'
+  - '|frontend| src/app/stock/import-model.spec.ts > import-model > AC147: voorbeeldb'
+- break: voorbeeld met LF
+  red: 2
+  tests:
+  - 'AC147: voorbeeldbestand = kopregel + 2 regels, puntkomma, met BOM en CRLF'
+  - '|frontend| src/app/stock/import-model.spec.ts > import-model > AC147: voorbeeldb'
+- break: samenvatting zonder waarschuwing
+  red: 2
+  tests:
+  - 'AC147: samenvatting telt fouten en waarschuwingen (enkelvoud/meervoud)'
+  - '|frontend| src/app/stock/import-model.spec.ts > import-model > AC147: samenvatti'
+- break: waarschuwing ook bij fout
+  red: 0
+  tests: []
+- break: enkelvoud fout
+  red: 4
+  tests:
+  - 'AC147: foute regels rood met de fout, Importeren uit; samenvatting'
+  - 'AC147: samenvatting telt fouten en waarschuwingen (enkelvoud/meervoud)'
+  - '|frontend| src/app/stock/count-import.section.spec.ts > S5 Importeren uit bestan'
+  - '|frontend| src/app/stock/import-model.spec.ts > import-model > AC147: samenvatti'
+- break: Corrigeren bij elke telling
+  red: 2
+  tests:
+  - 'AC147: ingetrokken telling doorgestreept met wie en reden; Corrigeren en Intrekk'
+  - '|frontend| src/app/products/counts.section.spec.ts > S4 tellingen > AC147: inget'
+- break: niet doorgestreept
+  red: 2
+  tests:
+  - 'AC147: ingetrokken telling doorgestreept met wie en reden; Corrigeren en Intrekk'
+  - '|frontend| src/app/products/counts.section.spec.ts > S4 tellingen > AC147: inget'
+- break: geen class voided
+  red: 2
+  tests:
+  - 'AC147: ingetrokken telling doorgestreept met wie en reden; Corrigeren en Intrekk'
+  - '|frontend| src/app/products/counts.section.spec.ts > S4 tellingen > AC147: inget'
+- break: geen intrekker/reden
+  red: 2
+  tests:
+  - 'AC147: ingetrokken telling doorgestreept met wie en reden; Corrigeren en Intrekk'
+  - '|frontend| src/app/products/counts.section.spec.ts > S4 tellingen > AC147: inget'
+- break: reden niet getrimd
+  red: 2
+  tests:
+  - 'AC147: Intrekken vraagt een reden (3-200 tekens) en roept A27 aan; daarna opnieu'
+  - '|frontend| src/app/products/counts.section.spec.ts > S4 tellingen > AC147: Intre'
+- break: reden min 2
+  red: 2
+  tests:
+  - 'AC147: Intrekken vraagt een reden (3-200 tekens) en roept A27 aan; daarna opnieu'
+  - '|frontend| src/app/products/counts.section.spec.ts > S4 tellingen > AC147: Intre'
+- break: geen aantalcontrole
+  red: 2
+  tests:
+  - 'AC147: Corrigeren stuurt reden en nieuw aantal (komma mag, 0 mag, -1 niet); serv'
+  - '|frontend| src/app/products/counts.section.spec.ts > S4 tellingen > AC147: Corri'
+- break: geen nieuw aantal bij corrigeren
+  red: 2
+  tests:
+  - 'AC147: Corrigeren stuurt reden en nieuw aantal (komma mag, 0 mag, -1 niet); serv'
+  - '|frontend| src/app/products/counts.section.spec.ts > S4 tellingen > AC147: Corri'
+- break: niet opnieuw laden
+  red: 2
+  tests:
+  - 'AC147: Intrekken vraagt een reden (3-200 tekens) en roept A27 aan; daarna opnieu'
+  - '|frontend| src/app/products/counts.section.spec.ts > S4 tellingen > AC147: Intre'
+- break: serverfout verborgen
+  red: 2
+  tests:
+  - 'AC147: Corrigeren stuurt reden en nieuw aantal (komma mag, 0 mag, -1 niet); serv'
+  - '|frontend| src/app/products/counts.section.spec.ts > S4 tellingen > AC147: Corri'
+- break: bron niet getoond
+  red: 2
+  tests:
+  - 'AC147: ingetrokken telling doorgestreept met wie en reden; Corrigeren en Intrekk'
+  - '|frontend| src/app/products/counts.section.spec.ts > S4 tellingen > AC147: inget'
+- break: geen Tellen-paneel
+  red: 2
+  tests:
+  - 'AC147: knop Tellen opent het bijstellen-paneel; Annuleren sluit het intrek-formu'
+  - '|frontend| src/app/products/counts.section.spec.ts > S4 tellingen > AC147: knop '
+- break: Importeren ook bij fouten
+  red: 2
+  tests:
+  - 'AC147: foute regels rood met de fout, Importeren uit; samenvatting'
+  - '|frontend| src/app/stock/count-import.section.spec.ts > S5 Importeren uit bestan'
+- break: geen rode regel
+  red: 2
+  tests:
+  - 'AC147: foute regels rood met de fout, Importeren uit; samenvatting'
+  - '|frontend| src/app/stock/count-import.section.spec.ts > S5 Importeren uit bestan'
+- break: geen token mee
+  red: 2
+  tests:
+  - 'AC147: alles goed -> waarschuwing zichtbaar, Importeren stuurt bestand + token; '
+  - '|frontend| src/app/stock/count-import.section.spec.ts > S5 Importeren uit bestan'
+- break: import als dry-run
+  red: 5
+  tests:
+  - 'AC147: alles goed -> waarschuwing zichtbaar, Importeren stuurt bestand + token; '
+  - 'AC147: verlopen voorbeeld (409) of fout bij voorbeeld (400) -> melding, geen tab'
+  - 'AC66: P2 ziet geen gebruikersbeheer, geen activiteit en geen opslaan bij instell'
+  - '|frontend| src/app/admin/settings.page.spec.ts > S7 instellingen en gebruikers >'
+  - '|frontend| src/app/stock/count-import.section.spec.ts > S5 Importeren uit bestan'
+- break: dubbel klikken
+  red: 2
+  tests:
+  - 'AC147: alles goed -> waarschuwing zichtbaar, Importeren stuurt bestand + token; '
+  - '|frontend| src/app/stock/count-import.section.spec.ts > S5 Importeren uit bestan'
+- break: voorbeeld blijft na 409
+  red: 2
+  tests:
+  - 'AC147: verlopen voorbeeld (409) of fout bij voorbeeld (400) -> melding, geen tab'
+  - '|frontend| src/app/stock/count-import.section.spec.ts > S5 Importeren uit bestan'
+- break: geen event na import
+  red: 2
+  tests:
+  - 'AC147: alles goed -> waarschuwing zichtbaar, Importeren stuurt bestand + token; '
+  - '|frontend| src/app/stock/count-import.section.spec.ts > S5 Importeren uit bestan'
+- break: verkeerde bestandsnaam voorbeeld
+  red: 2
+  tests:
+  - 'AC147: voorbeeldbestand is downloadbaar zonder serveraanroep; bestandskiezer hee'
+  - '|frontend| src/app/stock/count-import.section.spec.ts > S5 Importeren uit bestan'
+- break: waarschuwing niet getoond
+  red: 2
+  tests:
+  - 'AC147: alles goed -> waarschuwing zichtbaar, Importeren stuurt bestand + token; '
+  - '|frontend| src/app/stock/count-import.section.spec.ts > S5 Importeren uit bestan'
+- break: accept ontbreekt
+  red: 2
+  tests:
+  - 'AC147: voorbeeldbestand is downloadbaar zonder serveraanroep; bestandskiezer hee'
+  - '|frontend| src/app/stock/count-import.section.spec.ts > S5 Importeren uit bestan'

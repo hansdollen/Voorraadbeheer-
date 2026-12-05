@@ -1,4 +1,4 @@
-// implements: [TH4, AC21, AC22, T11] — type uit magic bytes (nooit uit naam of header), grenzen 20 MB / 10 pagina's / 40 MP, actieve inhoud geweigerd
+// implements: [TH4, AC21, AC22, T11, PA6, AC150, AC151, T43] — type uit magic bytes (nooit uit naam of header), grenzen 20 MB / 10 pagina's / 40 MP, actieve inhoud geweigerd
 package nl.voorraad.invoice
 
 import nl.voorraad.common.ApiException
@@ -21,13 +21,17 @@ object FileValidation {
     const val JPEG = "image/jpeg"
     const val PNG = "image/png"
     const val HEIC = "image/heic"
+    const val XML = "application/xml"
+    const val UNSUPPORTED = "Alleen PDF, JPG, PNG, HEIC of XML (e-factuur)"
 
     private val heicBrands = setOf("heic", "heix", "heim", "heis", "hevc", "hevx", "mif1", "msf1")
     // Lange markers: kans op toevallige treffer in gecomprimeerde data is verwaarloosbaar. Beelden: alleen kop en staart
     // (daar snuffelt een browser); de echte verdediging is serveren met geforceerd type vanaf een eigen domein (TH-files).
     private val htmlMarkers = listOf("<script", "<html", "<iframe").map { it.toByteArray() }
     private val activeActions = setOf("JavaScript", "Launch", "ImportData", "RichMediaExecute", "SubmitForm", "GoToE")
-    private val activeKeys = listOf("JS", "XFA", "RichMedia", "EmbeddedFiles", "AA").map(COSName::getPDFName)
+    private val activeKeys = listOf("JS", "XFA", "RichMedia", "AA").map(COSName::getPDFName)
+    // PA6: ingesloten bestanden alleen als e-factuur-XML (Factur-X/ZUGFeRD); elke andere bijlage blijft geweigerd (TH4)
+    private val embeddedFile = COSName.getPDFName("EF")
     private val rawActive = listOf("/JavaScript", "/Launch", "/RichMedia", "/XFA").map { it.toByteArray() }
 
     private fun unsupported(message: String) = ApiException(HttpStatus.UNSUPPORTED_MEDIA_TYPE, "bestand_geweigerd", message, "file")
@@ -36,12 +40,14 @@ object FileValidation {
     fun check(bytes: ByteArray): String {
         if (bytes.isEmpty()) throw ApiException(HttpStatus.BAD_REQUEST, "validatie", "Bestand is leeg", "file")
         if (bytes.size > MAX_BYTES) throw ApiException(HttpStatus.CONTENT_TOO_LARGE, "te_groot", "Bestand is groter dan 20 MB", "file")
-        val mime = sniff(bytes) ?: throw unsupported("Bestandstype niet ondersteund: alleen PDF, JPEG, PNG of HEIC")
+        val mime = sniff(bytes) ?: throw unsupported(UNSUPPORTED)
+        if (mime == XML && bytes.size > nl.voorraad.extraction.EINVOICE_MAX_BYTES) throw ApiException(HttpStatus.CONTENT_TOO_LARGE, "te_groot", "E-factuur (XML) is groter dan 5 MB", "file")
         val scanned = if (mime == PDF || bytes.size <= 2048) bytes else bytes.copyOfRange(0, 1024) + bytes.copyOfRange(bytes.size - 1024, bytes.size)
         if (htmlMarkers.any { indexOfIgnoreCase(scanned, it) >= 0 }) throw unsupported("Bestand bevat HTML of script en wordt geweigerd")
         when (mime) {
             PDF -> checkPdf(bytes)
             HEIC -> checkPixels(heicSize(bytes) ?: throw unsupported("Foto kan niet worden gelezen"))
+            XML -> Unit // inhoud wordt pas in J2 met de veilige parser gelezen (TH17)
             else -> checkPixels(imageSize(bytes))
         }
         return mime
@@ -52,7 +58,17 @@ object FileValidation {
         b.size >= 3 && b[0] == 0xFF.toByte() && b[1] == 0xD8.toByte() && b[2] == 0xFF.toByte() -> JPEG
         b.startsWith(byteArrayOf(0x89.toByte(), 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A)) -> PNG
         b.size >= 12 && String(b, 4, 4, Charsets.US_ASCII) == "ftyp" && String(b, 8, 4, Charsets.US_ASCII) in heicBrands -> HEIC
+        looksLikeXml(b) -> XML
         else -> null
+    }
+
+    /** Na een eventuele UTF-8-BOM en witruimte: '<?xml' of '<' gevolgd door een letter. */
+    private fun looksLikeXml(b: ByteArray): Boolean {
+        var i = if (b.size >= 3 && b[0] == 0xEF.toByte() && b[1] == 0xBB.toByte() && b[2] == 0xBF.toByte()) 3 else 0
+        while (i < b.size && b[i].toInt().toChar() in " \t\r\n") i++
+        if (i + 1 >= b.size || b[i] != '<'.code.toByte()) return false
+        val next = b[i + 1].toInt().toChar()
+        return next == '?' && b.size >= i + 5 && String(b, i, 5, Charsets.US_ASCII) == "<?xml" || next.isLetter()
     }
 
     private fun checkPixels(size: Pair<Long, Long>) {
@@ -116,8 +132,15 @@ object FileValidation {
             } catch (e: IOException) {
                 null
             }
-            o is COSDictionary && (activeKeys.any(o::containsKey) || o.getCOSName(COSName.S)?.name in activeActions)
+            o is COSDictionary && (activeKeys.any(o::containsKey) || o.getCOSName(COSName.S)?.name in activeActions || nonXmlAttachment(o))
         }
+    }
+
+    /** Bestandsspecificatie met ingesloten bestand (/EF) waarvan de naam niet op .xml eindigt. */
+    private fun nonXmlAttachment(o: COSDictionary): Boolean {
+        if (!o.containsKey(embeddedFile)) return false
+        val name = o.getString(COSName.UF) ?: o.getString(COSName.F) ?: return true
+        return !name.lowercase().endsWith(".xml")
     }
 
     private fun ByteArray.startsWith(p: ByteArray) = size >= p.size && p.indices.all { this[it] == p[it] }

@@ -24,6 +24,7 @@ enum class AuditAction(val code: String, val extra: Boolean = false, val outside
     STOCK_COUNT("stock.count"),
     STOCK_ADJUST("stock.adjust"),
     STOCK_COUNT_VOID("stock.count_void"),
+    STOCK_COUNT_IMPORT("stock.count_import"),
     ALERT_ACK("alert.ack"),
     ALERT_SNOOZE("alert.snooze"),
     USER_INVITE("user.invite"),

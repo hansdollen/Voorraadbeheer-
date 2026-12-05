@@ -35,7 +35,7 @@ def backend(filters):
         return None, (p.stdout + p.stderr)[-2000:]
     red = []
     for f in files:
-        for tc in ET.parse(f).getroot().iter("testcase"):
+        for tc in ET.parse(f).getroot().iter("testcase"):  # nosemgrep: python.lang.security.use-defused-xml-parse.use-defused-xml-parse -- invoer is JUnit-XML uit onze eigen testruns, geen onbetrouwbare bron (DV34)
             if tc.find("failure") is not None or tc.find("error") is not None:
                 red.append(tc.get("name")[:55])
     return red, None

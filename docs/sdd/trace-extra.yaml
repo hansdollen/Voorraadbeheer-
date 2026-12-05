@@ -155,8 +155,8 @@ accepted_changes:
   frontend/src/app/invoices/invoices.page.spec.ts: {hash: 4a6a223b916aaa3d, deviation: "DV29,DV54"}
   frontend/src/app/invoices/einvoice.spec.ts: {hash: 4aeb68341266026a, deviation: DV54}
   frontend/src/app/stock/import-model.spec.ts: {hash: 6128a34fb1bcb1b0, deviation: DV52}
-  backend/src/test/kotlin/nl/voorraad/export/ExportCsvTest.kt: {hash: 8efde8c98b17dd22, deviation: DV48}
-  backend/src/test/kotlin/nl/voorraad/export/FullExportTest.kt: {hash: d40c074eb26da818, deviation: DV48}
+  backend/src/test/kotlin/nl/voorraad/export/ExportCsvTest.kt: {hash: aece29a8a42dbfef, deviation: "DV48,DV55"}
+  backend/src/test/kotlin/nl/voorraad/export/FullExportTest.kt: {hash: 820e45cc684de604, deviation: "DV48,DV55"}
   frontend/src/app/admin/export-model.spec.ts: {hash: 582086e8ed6e15e4, deviation: DV48}
   frontend/e2e/support.ts: {hash: bf04a6e3024b6b73, deviation: DV46}
   frontend/e2e/01-w6-uitnodigen.spec.ts: {hash: 0ec515dfdec2ce84, deviation: DV46}

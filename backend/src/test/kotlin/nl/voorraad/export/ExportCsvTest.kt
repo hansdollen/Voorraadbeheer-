@@ -9,6 +9,7 @@ import nl.voorraad.support.TestClockConfig
 import nl.voorraad.support.Users
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
+import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.Test
 import org.springframework.beans.factory.annotation.Autowired
@@ -33,6 +34,9 @@ class ExportCsvTest : SpringIT() {
     @Autowired lateinit var mvc: MockMvc
     @Autowired lateinit var encoder: PasswordEncoder
     @Autowired lateinit var clock: MutableClock
+
+    // andere testklassen kunnen de gedeelde klok verzet hebben
+    @BeforeEach fun fixClock() = clock.set(java.time.Instant.parse("2026-12-04T09:00:00Z"))
 
     private val glove = UUID.fromString("0193a000-0000-7000-8000-000000000001")
 

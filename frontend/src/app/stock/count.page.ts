@@ -1,4 +1,4 @@
-// implements: [S5, A12, ux.a11y, ux.error_ux, AC122, T35] — tellen: mobiel-eerst lijst per categorie, één batch-opslag
+// implements: [S5, A12, A28, ux.a11y, ux.error_ux, AC122, T35, T42] — tellen: mobiel-eerst lijst per categorie, één batch-opslag
 import { Component, ElementRef, OnInit, computed, inject, signal } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
@@ -7,6 +7,7 @@ import { errorMessage } from '../api/http-errors';
 import { formatDecimalNl } from '../shared/money';
 import { localIsoToday } from '../alerts/alert-model';
 import { buildCountLines, groupByCategory } from './count-model';
+import { CountImportSection } from './count-import.section';
 
 type StockDashboard = components['schemas']['StockDashboard'];
 type CountResult = components['schemas']['CountResult'];
@@ -14,6 +15,7 @@ const msg = (e: unknown) => (e instanceof HttpErrorResponse ? errorMessage(e) : 
 
 @Component({
   selector: 'app-count',
+  imports: [CountImportSection],
   template: `
     <main class="count">
       <h1>Tellen</h1>
@@ -45,6 +47,7 @@ const msg = (e: unknown) => (e instanceof HttpErrorResponse ? errorMessage(e) : 
           </section>
         }
         <div class="count-actions"><button type="button" class="primary" (click)="save()">Opslaan</button></div>
+        <app-count-import (imported)="load()" />
       } @else if (!loadError()) {
         <p>Laden…</p>
       }

@@ -1,9 +1,10 @@
-// implements: [T11, TH7, AC26] — S3-adapter tegen een echte S3-compatibele server (SeaweedFS met SigV4-sleutels)
+// implements: [T11, TH7, TH4, AC26, AC133, DV56] — S3-adapter tegen een echte S3-compatibele server (SeaweedFS met SigV4-sleutels)
 package nl.voorraad.storage
 
 import org.junit.jupiter.api.AfterAll
 import org.junit.jupiter.api.Assertions.assertArrayEquals
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertThrows
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeAll
 import org.junit.jupiter.api.DisplayName
@@ -60,6 +61,29 @@ class S3FileStoreTest {
         assertTrue(res.headers().firstValue("Content-Disposition").orElse("").startsWith("inline"))
         store.delete("0b9a1d2e-0000-4000-8000-000000000001")
         assertEquals(404, fetch(store.signedUrl("0b9a1d2e-0000-4000-8000-000000000001", "application/pdf")).statusCode())
+    }
+
+    @Test
+    @DisplayName("TH4 (DV56): e-factuur-XML (en elk ander niet-pdf/afbeelding-type) via signed URL als text/plain en attachment, nooit inline als XML/SVG")
+    fun xmlNotInline() {
+        val store = S3FileStore(props, Clock.systemUTC())
+        val svg = "<svg xmlns=\"http://www.w3.org/2000/svg\" onload=\"alert(1)\"/>".toByteArray()
+        store.put("0b9a1d2e-0000-4000-8000-000000000003", svg, "application/xml")
+        val res = fetch(store.signedUrl("0b9a1d2e-0000-4000-8000-000000000003", "application/xml"))
+        assertEquals(200, res.statusCode())
+        assertEquals("text/plain; charset=utf-8", res.headers().firstValue("Content-Type").orElse("").lowercase())
+        assertTrue(res.headers().firstValue("Content-Disposition").orElse("").startsWith("attachment"))
+        assertEquals(listOf("application/pdf", "image/png", "text/plain; charset=utf-8", "text/plain; charset=utf-8"), listOf("application/pdf", "image/png", "application/xml", "image/svg+xml").map { servedType(it) })
+        assertTrue(store.signedUrl("0b9a1d2e-0000-4000-8000-000000000003", "application/xml").query.contains("response-content-disposition=attachment"))
+        store.delete("0b9a1d2e-0000-4000-8000-000000000003")
+    }
+
+    @Test
+    @DisplayName("A30/AC133 (DV56): get van een ontbrekend object -> NoSuchElementException (zelfde contract als de in-memory store), zodat de ZIP het als missingFiles meldt")
+    fun missingObject() {
+        val store = S3FileStore(props, Clock.systemUTC())
+        assertThrows(NoSuchElementException::class.java) { store.get("0b9a1d2e-0000-4000-8000-0000000000ff") }
+        assertThrows(NoSuchElementException::class.java) { InMemoryFileStore().get("0b9a1d2e-0000-4000-8000-0000000000ff") }
     }
 
     @Test

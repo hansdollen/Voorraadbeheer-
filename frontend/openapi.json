@@ -268,11 +268,23 @@
           "kind" : {
             "type" : "string"
           },
+          "source" : {
+            "type" : "string"
+          },
           "userName" : {
+            "type" : [ "string", "null" ]
+          },
+          "voidReason" : {
+            "type" : [ "string", "null" ]
+          },
+          "voidedAt" : {
+            "type" : [ "string", "null" ]
+          },
+          "voidedByName" : {
             "type" : [ "string", "null" ]
           }
         },
-        "required" : [ "countedOn", "countedQty", "expectedQtyAtCount", "id", "kind" ],
+        "required" : [ "countedOn", "countedQty", "expectedQtyAtCount", "id", "kind", "source" ],
         "type" : "object"
       },
       "CsrfToken" : {
@@ -1474,6 +1486,43 @@
         },
         "required" : [ "email", "id", "name", "notifyEmail", "role", "status" ],
         "type" : "object"
+      },
+      "VoidRequest" : {
+        "properties" : {
+          "newCountedQty" : {
+            "type" : [ "string", "null" ],
+            "format" : "decimal"
+          },
+          "reason" : {
+            "type" : [ "string", "null" ]
+          }
+        },
+        "type" : "object"
+      },
+      "VoidResult" : {
+        "properties" : {
+          "expectedQty" : {
+            "type" : "string",
+            "format" : "decimal"
+          },
+          "newCountId" : {
+            "format" : "uuid",
+            "type" : [ "string", "null" ]
+          },
+          "productId" : {
+            "format" : "uuid",
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "string"
+          },
+          "voidedCountId" : {
+            "format" : "uuid",
+            "type" : "string"
+          }
+        },
+        "required" : [ "expectedQty", "productId", "status", "voidedCountId" ],
+        "type" : "object"
       }
     }
   },
@@ -1884,7 +1933,7 @@
     },
     "/api/dashboard/stock" : {
       "get" : {
-        "operationId" : "stock",
+        "operationId" : "stock_1",
         "parameters" : [ {
           "in" : "query",
           "name" : "category",
@@ -1914,6 +1963,96 @@
           }
         },
         "tags" : [ "dashboard-controller" ]
+      }
+    },
+    "/api/exports/full.zip" : {
+      "get" : {
+        "operationId" : "full",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/zip" : { }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Volledige export als ZIP (A30, alleen praktijkhouder)",
+        "tags" : [ "full-export-controller" ]
+      }
+    },
+    "/api/exports/invoice-lines.csv" : {
+      "get" : {
+        "operationId" : "invoiceLines",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "from",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "to",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "text/csv" : { }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Factuurregels-CSV (A29)",
+        "tags" : [ "csv-export-controller" ]
+      }
+    },
+    "/api/exports/movements.csv" : {
+      "get" : {
+        "operationId" : "movements",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "from",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "to",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "text/csv" : { }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Bewegingen-CSV (A29)",
+        "tags" : [ "csv-export-controller" ]
+      }
+    },
+    "/api/exports/stock.csv" : {
+      "get" : {
+        "operationId" : "stock",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "text/csv" : { }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Voorraad-CSV (A29)",
+        "tags" : [ "csv-export-controller" ]
       }
     },
     "/api/invoices" : {
@@ -2592,6 +2731,93 @@
               }
             },
             "description" : "Created"
+          }
+        },
+        "tags" : [ "stock-controller" ]
+      }
+    },
+    "/api/stock-counts/import" : {
+      "post" : {
+        "operationId" : "import",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "dry_run",
+          "required" : false,
+          "schema" : {
+            "default" : false,
+            "type" : "boolean"
+          }
+        }, {
+          "in" : "query",
+          "name" : "import_token",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "multipart/form-data" : {
+              "schema" : {
+                "properties" : {
+                  "file" : {
+                    "format" : "binary",
+                    "type" : "string"
+                  }
+                },
+                "required" : [ "file" ],
+                "type" : "object"
+              }
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "object"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "stock-import-controller" ]
+      }
+    },
+    "/api/stock-counts/{id}/void" : {
+      "post" : {
+        "operationId" : "void",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "format" : "uuid",
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/VoidRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/VoidResult"
+                }
+              }
+            },
+            "description" : "OK"
           }
         },
         "tags" : [ "stock-controller" ]

@@ -1,4 +1,4 @@
-// implements: [S4, A8, A9, A25, AC51, AS29, ux.error_ux.P2, ux.a11y, T23] — productdetail: bewerken, eenheid vast na bewegingen, artikelen met per verpakking
+// implements: [S4, A8, A9, A25, AC51, AS29, ux.error_ux.P2, ux.a11y, T23, T42] — productdetail: bewerken, eenheid vast na bewegingen, artikelen met per verpakking
 import { Component, OnInit, computed, inject, input, signal } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Router, RouterLink } from '@angular/router';
@@ -10,6 +10,7 @@ import { parseDecimal } from '../shared/decimal-input';
 import { formatDecimalNl } from '../shared/money';
 import { AuthService } from '../auth/auth.service';
 import { MergeSection } from './merge.section';
+import { CountsSection } from './counts.section';
 
 type S = components['schemas'];
 type ProductView = S['ProductView'];
@@ -20,7 +21,7 @@ const UPP_ERROR = 'Vul een getal in tussen 0 en 10.000';
 
 @Component({
   selector: 'app-product',
-  imports: [RouterLink, MergeSection],
+  imports: [RouterLink, MergeSection, CountsSection],
   template: `
     <main class="product">
       <p><a routerLink="/producten">← Producten</a></p>
@@ -62,6 +63,10 @@ const UPP_ERROR = 'Vul een getal in tussen 0 en 10.000';
 
           <button type="submit" [disabled]="busy()">Opslaan</button>
         </form>
+
+        @if (p.status !== 'merged') {
+          <app-counts [productId]="p.id" [name]="p.name" [unit]="p.stockUnit" [expectedQty]="p.stockOnHand" />
+        }
 
         <section aria-labelledby="h-artikelen">
           <h2 id="h-artikelen">Artikelen per leverancier</h2>

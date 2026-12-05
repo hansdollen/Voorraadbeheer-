@@ -144,3 +144,10 @@ li.alert .detail { margin: 2px 0 6px; color: var(--muted); }
   body { background: #fff; color: #000; }
   .qty-input { border: 0; width: auto; }
 }
+/* T42: tellingen (S4) en import-voorbeeld (S5) */
+tr.voided td { color: var(--muted, #666); }
+tr.row-error td { background: color-mix(in srgb, var(--error) 12%, transparent); }
+tr.row-error td:first-child { border-left: 4px solid var(--error); }
+tr.row-warning td:first-child { border-left: 4px solid #b26b00; }
+.warning { font-weight: 600; }
+.count-import, .void-form { margin-top: 24px; }

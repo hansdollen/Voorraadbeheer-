@@ -1,0 +1,142 @@
+# T43 breuken e-factuur-XML (lezer, upload, J2-pad): 30 gevangen, 1 overleefd -> code verwijderd (dubbele groottecontrole bij pdf; fromXml weigert al > 5 MB), 0 niet geteld (J2-breuk compileerde eerst niet; opnieuw gedraaid en gevangen)
+- break: DOCTYPE toegestaan
+  red: 2
+  tests:
+  - 'AC149: los .xml met XXE -> extraction_failed, geen netw'
+  - 'AC149: XXE (file:// en http://) en billion-laughs -> ge'
+- break: externe entities aan
+  red: 2
+  tests:
+  - 'AC149: los .xml met XXE -> extraction_failed, geen netw'
+  - 'AC149: XXE (file:// en http://) en billion-laughs -> ge'
+- break: max 5 MB + 1
+  red: 2
+  tests:
+  - 'AC150: los .xml van 5 MB -> 202 en gelezen; 5 MB + 1 by'
+  - 'AC150: XML van precies 5 MB ok, 5 MB + 1 byte geweigerd'
+- break: max 5 MB - 1
+  red: 2
+  tests:
+  - 'AC150: los .xml van 5 MB -> 202 en gelezen; 5 MB + 1 by'
+  - 'AC150: XML van precies 5 MB ok, 5 MB + 1 byte geweigerd'
+- break: diepte 65
+  red: 2
+  tests:
+  - 'AC150: los .xml van 5 MB -> 202 en gelezen; 5 MB + 1 by'
+  - 'AC150: XML van precies 5 MB ok, 5 MB + 1 byte geweigerd'
+- break: diepte 63
+  red: 2
+  tests:
+  - 'AC150: los .xml van 5 MB -> 202 en gelezen; 5 MB + 1 by'
+  - 'AC150: XML van precies 5 MB ok, 5 MB + 1 byte geweigerd'
+- break: geen dieptecontrole
+  red: 2
+  tests:
+  - 'AC150: los .xml van 5 MB -> 202 en gelezen; 5 MB + 1 by'
+  - 'AC150: XML van precies 5 MB ok, 5 MB + 1 byte geweigerd'
+- break: 'pdf: grootte ingesloten XML niet gecontroleerd'
+  red: 0
+  tests: []
+- break: 'pdf: ongeldige XML = None'
+  red: 1
+  tests:
+  - 'AC149: XXE (file:// en http://) en billion-laughs -> ge'
+- break: 'pdf: alleen factur-x.xml'
+  red: 4
+  tests:
+  - 'AC148: los UBL en pdf met ingesloten XML -> needs_revie'
+  - 'AC150: XML van precies 5 MB ok, 5 MB + 1 byte geweigerd'
+  - 'AC149: XXE (file:// en http://) en billion-laughs -> ge'
+  - 'AC148: los UBL 2.1 met 4 regels -> kop, totalen en rege'
+- break: onbekende XML = Found leeg
+  red: 2
+  tests:
+  - 'AC149: XXE (file:// en http://) en billion-laughs -> ge'
+  - 'AC148: los UBL 2.1 met 4 regels -> kop, totalen en rege'
+- break: 'UBL: btw niet uit valuta'
+  red: 1
+  tests:
+  - 'AC148: los UBL 2.1 met 4 regels -> kop, totalen en rege'
+- break: 'UBL: creditnota genegeerd'
+  red: 1
+  tests:
+  - 'AC148: los UBL 2.1 met 4 regels -> kop, totalen en rege'
+- break: 'UBL: sku niet gelezen'
+  red: 2
+  tests:
+  - 'AC148: los UBL en pdf met ingesloten XML -> needs_revie'
+  - 'AC148: los UBL 2.1 met 4 regels -> kop, totalen en rege'
+- break: 'UBL: prijs zonder centen-afronding'
+  red: 1
+  tests:
+  - 'AC148: los UBL 2.1 met 4 regels -> kop, totalen en rege'
+- break: 'UBL: toeslag als korting'
+  red: 1
+  tests:
+  - 'AC148: los UBL 2.1 met 4 regels -> kop, totalen en rege'
+- break: 'UBL: geen kopniveau-toeslagen'
+  red: 1
+  tests:
+  - 'AC148: los UBL 2.1 met 4 regels -> kop, totalen en rege'
+- break: 'UBL: btw-nummer niet'
+  red: 1
+  tests:
+  - 'AC148: los UBL 2.1 met 4 regels -> kop, totalen en rege'
+- break: 'CII: regeltotaal uit verkeerde bron'
+  red: 1
+  tests:
+  - 'AC148: los UBL 2.1 met 4 regels -> kop, totalen en rege'
+- break: 'CII: totaal excl leeg'
+  red: 1
+  tests:
+  - 'AC148: los UBL 2.1 met 4 regels -> kop, totalen en rege'
+- break: 'CII: omschrijving leeg'
+  red: 1
+  tests:
+  - 'AC148: los UBL 2.1 met 4 regels -> kop, totalen en rege'
+- break: 'upload: xml niet herkend'
+  red: 4
+  tests:
+  - 'AC150: los .xml van 5 MB -> 202 en gelezen; 5 MB + 1 by'
+  - 'AC151: .xml (UBL) geaccepteerd als application/xml; .ex'
+  - 'AC149: los .xml met XXE -> extraction_failed, geen netw'
+  - 'AC148: los UBL en pdf met ingesloten XML -> needs_revie'
+- break: 'upload: xml zonder groottegrens'
+  red: 1
+  tests:
+  - 'AC150: los .xml van 5 MB -> 202 en gelezen; 5 MB + 1 by'
+- break: 'upload: elke bijlage toegestaan'
+  red: 1
+  tests:
+  - 'AC151: .xml (UBL) geaccepteerd als application/xml; .ex'
+- break: 'upload: elke tekst = xml'
+  red: 1
+  tests:
+  - 'AC151: .xml (UBL) geaccepteerd als application/xml; .ex'
+- break: 'upload: oude melding'
+  red: 1
+  tests:
+  - 'AC151: .xml (UBL) geaccepteerd als application/xml; .ex'
+- break: 'J2: xml niet vóór AI'
+  red: 3
+  tests:
+  - 'AC150: los .xml van 5 MB -> 202 en gelezen; 5 MB + 1 by'
+  - 'AC149: los .xml met XXE -> extraction_failed, geen netw'
+  - 'AC148: los UBL en pdf met ingesloten XML -> needs_revie'
+- break: 'J2: verkeerd model'
+  red: 1
+  tests:
+  - 'AC148: los UBL en pdf met ingesloten XML -> needs_revie'
+- break: 'J2: los xml naar AI bij fout'
+  red: 2
+  tests:
+  - 'AC150: los .xml van 5 MB -> 202 en gelezen; 5 MB + 1 by'
+  - 'AC149: los .xml met XXE -> extraction_failed, geen netw'
+- break: 'J2: los xml herhaalbaar'
+  red: 2
+  tests:
+  - 'AC150: los .xml van 5 MB -> 202 en gelezen; 5 MB + 1 by'
+  - 'AC149: los .xml met XXE -> extraction_failed, geen netw'
+- break: 'J2: pdf met kapotte XML faalt'
+  red: 1
+  tests: ['herhaald met ander anker: AC149 rood']

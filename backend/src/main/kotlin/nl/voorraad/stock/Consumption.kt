@@ -1,4 +1,4 @@
-// implements: [T26, DR1, DR2, DR8, AC68, AC69, AC70, AC71, AC72, AC73] — puur domein: verwachte voorraad en dagverbruik, geen I/O
+// implements: [T26, T40, DR1, DR2, DR8, PA4, AC68, AC69, AC70, AC71, AC72, AC73] — puur domein: verwachte voorraad en dagverbruik, geen I/O
 package nl.voorraad.stock
 
 import java.math.BigDecimal
@@ -8,7 +8,12 @@ import java.time.LocalDate
 import java.time.temporal.ChronoUnit
 import java.util.UUID
 
-enum class MovementType { RECEIPT, REVERSAL, MANUAL_ADJUSTMENT, COUNT_CORRECTION }
+enum class MovementType {
+    RECEIPT, REVERSAL, MANUAL_ADJUSTMENT, COUNT_CORRECTION, COUNT_VOID;
+
+    /** Boekingen van tellingen (correctie en het terugdraaien daarvan, PA4) zitten al in het anker; DR1/DR2 tellen ze niet als beweging. */
+    val countBooking: Boolean get() = this == COUNT_CORRECTION || this == COUNT_VOID
+}
 enum class CountKind { PHYSICAL, MERGE }
 enum class UsageMethod { MANUAL, COUNTS, ORDERS, INSUFFICIENT_DATA }
 
@@ -23,7 +28,7 @@ data class Usage(val perDay: BigDecimal?, val method: UsageMethod, val dataPoint
 object Expected {
     /** DR1. [usagePerDay] null = onbekend (telt als 0). Resultaat numeric(12,3), nooit onder 0. */
     fun qty(today: LocalDate, counts: List<Count>, movements: List<Movement>, usagePerDay: BigDecimal?): BigDecimal {
-        val stockMoves = movements.filter { it.type != MovementType.COUNT_CORRECTION && !it.occurredOn.isAfter(today) }
+        val stockMoves = movements.filter { !it.type.countBooking && !it.occurredOn.isAfter(today) }
         val anchor = counts.filter { !it.on.isAfter(today) }.maxWithOrNull(compareBy<Count>({ it.on }, { it.seq }))
         val anchorDate: LocalDate
         val anchorQty: BigDecimal
@@ -77,7 +82,7 @@ object ConsumptionEstimator {
         val newer = physical.lastOrNull() ?: return null
         val older = physical.lastOrNull { it.on.isBefore(newer.on) } ?: return null
         val days = ChronoUnit.DAYS.between(older.on, newer.on)
-        val between = movements.filter { it.type != MovementType.COUNT_CORRECTION && it.occurredOn.isAfter(older.on) && !it.occurredOn.isAfter(newer.on) }
+        val between = movements.filter { !it.type.countBooking && it.occurredOn.isAfter(older.on) && !it.occurredOn.isAfter(newer.on) }
             .fold(BigDecimal.ZERO) { a, m -> a + m.qtyDelta }
         return (older.qty + between - newer.qty).divide(BigDecimal.valueOf(days), MathContext.DECIMAL64) to days.toInt()
     }

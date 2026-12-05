@@ -72,7 +72,7 @@ def main(pdf, out):
     for l in lines:
         l.pop("_gross")
         if None not in (l["quantity"], l["unit_price_cents"], l["line_total_cents"]):
-            d = round(l["quantity"] * l["unit_price_cents"]) - l["line_total_cents"]
+            d = int((Decimal(str(l["quantity"])) * l["unit_price_cents"]).quantize(Decimal(1), ROUND_HALF_UP)) - l["line_total_cents"]  # DR4: half-up
             if d > 0: l["discount_cents"] = d
     # kopniveau-toeslagen/kortingen als eigen regels (conventie schema-v1: korting = negatief regeltotaal)
     for ac in [x for x in settle if ln(x) == 'SpecifiedTradeAllowanceCharge']:

@@ -1,0 +1,58 @@
+# T44 breuken J2 e-factuurpad (vervangend bewijs, geen rode run): 15 gevangen, 0 overleefd. Eerst 3 overlevers (basishoeveelheid, btw leeg i.p.v. 0, afronding stukprijs): test ciiEdges toegevoegd, btw zonder tarief nu leeg i.p.v. 0%; de 3 breuken daarna rood (afronding op het stukprijs-anker; X.cents op bedragen met 2 decimalen is gelijkwaardig)
+- break: 'CII: korting per regel niet berekend'
+  red: 1
+  tests:
+  - 'AC156: 10 ZUGFeRD/Factur-X-voorbeelden (pub01-pub10) ->'
+- break: korting ook negatief
+  red: 1
+  tests:
+  - 'AC156: 10 ZUGFeRD/Factur-X-voorbeelden (pub01-pub10) ->'
+- break: 'CII: kopniveau-toeslag/korting weg'
+  red: 1
+  tests:
+  - 'AC156: 10 ZUGFeRD/Factur-X-voorbeelden (pub01-pub10) ->'
+- break: 'CII: korting op kopniveau positief'
+  red: 1
+  tests:
+  - 'AC156: 10 ZUGFeRD/Factur-X-voorbeelden (pub01-pub10) ->'
+- break: 'CII: logistieke kosten weg'
+  red: 1
+  tests:
+  - 'AC156: 10 ZUGFeRD/Factur-X-voorbeelden (pub01-pub10) ->'
+- break: 'CII: basishoeveelheid genegeerd'
+  red: 0
+  tests: []
+- break: 'CII: btw-nummer zonder schemeID-filter'
+  red: 1
+  tests:
+  - 'AC156: 10 ZUGFeRD/Factur-X-voorbeelden (pub01-pub10) ->'
+- break: 'CII: creditnota uit 389'
+  red: 1
+  tests:
+  - 'AC156: 10 ZUGFeRD/Factur-X-voorbeelden (pub01-pub10) ->'
+- break: 'CII: totaal uit verkeerde valuta'
+  red: 1
+  tests:
+  - 'AC156: 10 ZUGFeRD/Factur-X-voorbeelden (pub01-pub10) ->'
+- break: 'CII: datum fout'
+  red: 1
+  tests:
+  - 'AC156: 10 ZUGFeRD/Factur-X-voorbeelden (pub01-pub10) ->'
+- break: 'CII: aantal niet genormaliseerd'
+  red: 1
+  tests:
+  - 'AC152: XML-totaal 101,00 en regelsom 102,00 -> DR4 mism'
+- break: 'CII: btw 0 als leeg'
+  red: 0
+  tests: []
+- break: toeslag-type altijd other
+  red: 1
+  tests:
+  - 'AC156: 10 ZUGFeRD/Factur-X-voorbeelden (pub01-pub10) ->'
+- break: centen naar beneden
+  red: 0
+  tests: []
+- break: 'J2: somcontrole niet op XML-totaal'
+  red: 1
+  tests:
+  - 'AC152: XML-totaal 101,00 en regelsom 102,00 -> DR4 mism'

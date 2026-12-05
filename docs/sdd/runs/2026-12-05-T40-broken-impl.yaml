@@ -1,0 +1,161 @@
+# T40 breuken A27 telling intrekken/corrigeren, V12, DR1/DR2: 33 gevangen, 0 overleefd, 0 niet geteld
+- break: ingetrokken tellingen tellen mee in DR1/DR2
+  red: 1
+  tests:
+  - 'AC140: DR2 negeert ingetrokken tellingen (2 tellingen w'
+- break: count_void telt als beweging
+  red: 2
+  tests:
+  - 'AC137 (W12): telling 12 op 01-03, 80 op 15-03; corriger'
+  - 'AC140: DR2 negeert ingetrokken tellingen (2 tellingen w'
+- break: dashboard counted negeert intrekking
+  red: 2
+  tests:
+  - 'AC137 (W12): telling 12 op 01-03, 80 op 15-03; corriger'
+  - 'AC140: DR2 negeert ingetrokken tellingen (2 tellingen w'
+- break: reden min 2
+  red: 1
+  tests:
+  - 'AC138: reden 2, 3, 200, 201 tekens -> 400, ok, ok, 400 '
+- break: reden max 201
+  red: 2
+  tests:
+  - 'AC138: reden 2, 3, 200, 201 tekens -> 400, ok, ok, 400 '
+  - 'AC137 (W12): telling 12 op 01-03, 80 op 15-03; corriger'
+- break: reden niet getrimd
+  red: 1
+  tests:
+  - 'AC138: reden 2, 3, 200, 201 tekens -> 400, ok, ok, 400 '
+- break: negatief aantal toegestaan
+  red: 1
+  tests:
+  - 'AC138: reden 2, 3, 200, 201 tekens -> 400, ok, ok, 400 '
+- break: 0 geweigerd
+  red: 2
+  tests:
+  - 'AC138: reden 2, 3, 200, 201 tekens -> 400, ok, ok, 400 '
+  - 'AC137 (W12): telling 12 op 01-03, 80 op 15-03; corriger'
+- break: 4 decimalen toegestaan
+  red: 2
+  tests:
+  - 'AC138: reden 2, 3, 200, 201 tekens -> 400, ok, ok, 400 '
+  - 'AC137 (W12): telling 12 op 01-03, 80 op 15-03; corriger'
+- break: al ingetrokken toegestaan
+  red: 1
+  tests:
+  - 'AC139: oudere telling terwijl een nieuwere geldt -> 422'
+- break: merge toegestaan
+  red: 1
+  tests:
+  - 'AC139: oudere telling terwijl een nieuwere geldt -> 422'
+- break: oudere telling toegestaan
+  red: 2
+  tests:
+  - 'AC139: oudere telling terwijl een nieuwere geldt -> 422'
+  - 'AC137 (W12): telling 12 op 01-03, 80 op 15-03; corriger'
+- break: laatste incl. ingetrokken
+  red: 1
+  tests:
+  - 'AC139: oudere telling terwijl een nieuwere geldt -> 422'
+- break: andere praktijk
+  red: 1
+  tests:
+  - 'AC137 (W12): telling 12 op 01-03, 80 op 15-03; corriger'
+- break: count_void met verkeerd teken
+  red: 2
+  tests:
+  - 'AC137 (W12): telling 12 op 01-03, 80 op 15-03; corriger'
+  - 'AC140: DR2 negeert ingetrokken tellingen (2 tellingen w'
+- break: count_void op vandaag
+  red: 1
+  tests:
+  - 'AC137 (W12): telling 12 op 01-03, 80 op 15-03; corriger'
+- break: geen count_void
+  red: 2
+  tests:
+  - 'AC137 (W12): telling 12 op 01-03, 80 op 15-03; corriger'
+  - 'AC140: DR2 negeert ingetrokken tellingen (2 tellingen w'
+- break: nieuwe telling op vandaag
+  red: 1
+  tests:
+  - 'AC137 (W12): telling 12 op 01-03, 80 op 15-03; corriger'
+- break: nieuwe telling vóór intrekken
+  red: 5
+  tests:
+  - 'AC138: reden 2, 3, 200, 201 tekens -> 400, ok, ok, 400 '
+  - 'AC139: oudere telling terwijl een nieuwere geldt -> 422'
+  - 'AC141: anon 401; P1 en P2 200; P2 trekt telling van P1 '
+  - 'AC137 (W12): telling 12 op 01-03, 80 op 15-03; corriger'
+  - 'AC140: DR2 negeert ingetrokken tellingen (2 tellingen w'
+- break: geen herberekening
+  red: 2
+  tests:
+  - 'AC137 (W12): telling 12 op 01-03, 80 op 15-03; corriger'
+  - 'AC140: DR2 negeert ingetrokken tellingen (2 tellingen w'
+- break: voided_by = eigenaar telling
+  red: 2
+  tests:
+  - 'AC141: anon 401; P1 en P2 200; P2 trekt telling van P1 '
+  - 'AC137 (W12): telling 12 op 01-03, 80 op 15-03; corriger'
+- break: audit zonder nieuwe telling
+  red: 1
+  tests:
+  - 'AC137 (W12): telling 12 op 01-03, 80 op 15-03; corriger'
+- break: geen audit
+  red: 5
+  tests:
+  - 'AC138: reden 2, 3, 200, 201 tekens -> 400, ok, ok, 400 '
+  - 'AC139: oudere telling terwijl een nieuwere geldt -> 422'
+  - 'AC141: anon 401; P1 en P2 200; P2 trekt telling van P1 '
+  - 'AC137 (W12): telling 12 op 01-03, 80 op 15-03; corriger'
+  - 'AC140: DR2 negeert ingetrokken tellingen (2 tellingen w'
+- break: A27 alleen R1
+  red: 5
+  tests:
+  - 'AC138: reden 2, 3, 200, 201 tekens -> 400, ok, ok, 400 '
+  - 'AC139: oudere telling terwijl een nieuwere geldt -> 422'
+  - 'AC141: anon 401; P1 en P2 200; P2 trekt telling van P1 '
+  - 'AC137 (W12): telling 12 op 01-03, 80 op 15-03; corriger'
+  - 'AC140: DR2 negeert ingetrokken tellingen (2 tellingen w'
+- break: history zonder intrekking
+  red: 1
+  tests:
+  - 'AC137 (W12): telling 12 op 01-03, 80 op 15-03; corriger'
+- break: 'V12: trigger staat elke update toe'
+  red: 2
+  tests:
+  - 'AC142: V12 op echte PostgreSQL — UPDATE counted_qty, DE'
+  - 'AC137 (W12): telling 12 op 01-03, 80 op 15-03; corriger'
+- break: 'V12: terug naar null toegestaan'
+  red: 1
+  tests:
+  - 'AC142: V12 op echte PostgreSQL — UPDATE counted_qty, DE'
+- break: 'V12: andere kolommen mogen mee'
+  red: 2
+  tests:
+  - 'AC142: V12 op echte PostgreSQL — UPDATE counted_qty, DE'
+  - 'AC137 (W12): telling 12 op 01-03, 80 op 15-03; corriger'
+- break: 'V12: delete toegestaan'
+  red: 1
+  tests:
+  - 'AC142: V12 op echte PostgreSQL — UPDATE counted_qty, DE'
+- break: 'V12: reden 2 tekens'
+  red: 3
+  tests:
+  - 'AC142: V12 op echte PostgreSQL — UPDATE counted_qty, DE'
+  - 'AC138: reden 2, 3, 200, 201 tekens -> 400, ok, ok, 400 '
+  - 'AC137 (W12): telling 12 op 01-03, 80 op 15-03; corriger'
+- break: 'V12: half ingevuld toegestaan'
+  red: 1
+  tests:
+  - 'AC142: V12 op echte PostgreSQL — UPDATE counted_qty, DE'
+- break: 'V12: count_void zonder telling'
+  red: 2
+  tests:
+  - 'AC142: V12 op echte PostgreSQL — UPDATE counted_qty, DE'
+  - 'AC137 (W12): telling 12 op 01-03, 80 op 15-03; corriger'
+- break: 'V12: bron vrij'
+  red: 2
+  tests:
+  - 'AC142: V12 op echte PostgreSQL — UPDATE counted_qty, DE'
+  - 'AC137 (W12): telling 12 op 01-03, 80 op 15-03; corriger'

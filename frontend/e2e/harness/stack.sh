@@ -18,6 +18,7 @@ down() {
 }
 
 up() {
+  rm -rf "$ROOT/frontend/build/e2e-state" # verse database = nieuwe MFA-sleutels; oude sleutels uit een vorige run laten inloggen falen
   down; mkdir -p "$RUN"
   docker run -d --name e2e-pg -p 55432:5432 -e POSTGRES_DB=voorraad -e POSTGRES_USER=voorraad_owner -e POSTGRES_PASSWORD=owner-e2e "$PG_IMAGE" >/dev/null
   docker run -d --name e2e-s3 -p 59090:9090 -e COM_ADOBE_TESTING_S3MOCK_STORE_INITIAL_BUCKETS=facturen "$S3_IMAGE" >/dev/null

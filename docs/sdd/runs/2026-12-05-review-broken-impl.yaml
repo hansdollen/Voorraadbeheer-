@@ -1,0 +1,58 @@
+# Review B3 (DV56): 17 breuken op de fixes, 17 gevangen, 0 overleefd. Eerste run (11) liep in de time-out na breuk 12; die (A27-reden) zat op A13 i.p.v. A27 en is met juist anker opnieuw gedraaid.
+- break: exponent weer toegestaan
+  red: 2
+  tests: '(namen niet bewaard: run afgebroken na deze breuk, telling uit log)'
+- break: max 6 decimalen weg
+  red: 1
+  tests: '(namen niet bewaard: run afgebroken na deze breuk, telling uit log)'
+- break: max 14 cijfers weg
+  red: 1
+  tests: '(namen niet bewaard: run afgebroken na deze breuk, telling uit log)'
+- break: ongeldig getal stil null
+  red: 2
+  tests: '(namen niet bewaard: run afgebroken na deze breuk, telling uit log)'
+- break: mapping-fout niet als Rejected
+  red: 2
+  tests: '(namen niet bewaard: run afgebroken na deze breuk, telling uit log)'
+- break: korting weer half-even
+  red: 1
+  tests: '(namen niet bewaard: run afgebroken na deze breuk, telling uit log)'
+- break: xml-type niet vervangen
+  red: 1
+  tests: '(namen niet bewaard: run afgebroken na deze breuk, telling uit log)'
+- break: svg als afbeelding inline
+  red: 1
+  tests: '(namen niet bewaard: run afgebroken na deze breuk, telling uit log)'
+- break: S3 ontbrekend object niet vertaald
+  red: 1
+  tests: '(namen niet bewaard: run afgebroken na deze breuk, telling uit log)'
+- break: token-hergebruik niet gecontroleerd
+  red: 1
+  tests: '(namen niet bewaard: run afgebroken na deze breuk, telling uit log)'
+- break: token niet in audit
+  red: 1
+  tests: '(namen niet bewaard: run afgebroken na deze breuk, telling uit log)'
+- break: A27 reden-tekst afwijkend
+  red: 1
+  tests:
+  - 'AC138: reden 2, 3, 200, 201 tekens -> 400, ok, ok, 400 '
+- break: A27 startpunt-tekst afwijkend
+  red: 1
+  tests:
+  - 'AC139: oudere telling terwijl een nieuwere geldt -> 422'
+- break: A28 400-tekst afwijkend
+  red: 1
+  tests:
+  - 'AC143: 1.000 regels ok, 1.001 -> 400; 1 MB ok, 1 MB + 1'
+- break: xml weer inline in signed URL
+  red: 1
+  tests:
+  - 'TH4 (DV56): e-factuur-XML (en elk ander niet-pdf/afbeel'
+- break: xml bij opslaan weer inline
+  red: 1
+  tests:
+  - 'TH4 (DV56): e-factuur-XML (en elk ander niet-pdf/afbeel'
+- break: opslagfout weer definitief
+  red: 1
+  tests:
+  - 'X7 (DV56): los .xml waarvan het bestand tijdelijk niet '

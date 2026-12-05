@@ -1,0 +1,129 @@
+# T37 breuken A29 CSV-export, na aanscherping (DV48): 26 gevangen, 2 overleefd als gelijkwaardig: ['euro zonder 2 decimalen', 'bewegingen zonder tenantfilter']; 'audit zonder periode' staat (gevangen) in het T38-bestand
+# gelijkwaardig: 'euro zonder 2 decimalen' (movePointLeft(2) op een long geeft al schaal 2), 'bewegingen zonder tenantfilter' (RLS laag 2)
+- break: geen BOM
+  red: 4
+  tests:
+  - 'AC155 (N10): bewegingen-export van 20.000 regels (1 jaa'
+  - 'AC130: factuurregels-CSV in Excel-NL: ; gescheiden, UTF'
+  - 'AC132: voorraad-CSV = A11-kolommen (stand nu) met verwa'
+  - 'AC131 (TH16): tekstcellen die met = + - @ tab of CR beg'
+- break: scheiding komma
+  red: 3
+  tests:
+  - 'AC130: factuurregels-CSV in Excel-NL: ; gescheiden, UTF'
+  - 'AC132: voorraad-CSV = A11-kolommen (stand nu) met verwa'
+  - 'AC131 (TH16): tekstcellen die met = + - @ tab of CR beg'
+- break: = niet geneutraliseerd
+  red: 1
+  tests:
+  - 'AC131 (TH16): tekstcellen die met = + - @ tab of CR beg'
+- break: + niet geneutraliseerd
+  red: 1
+  tests:
+  - 'AC131 (TH16): tekstcellen die met = + - @ tab of CR beg'
+- break: '- niet geneutraliseerd'
+  red: 1
+  tests:
+  - 'AC131 (TH16): tekstcellen die met = + - @ tab of CR beg'
+- break: '@ niet geneutraliseerd'
+  red: 1
+  tests:
+  - 'AC131 (TH16): tekstcellen die met = + - @ tab of CR beg'
+- break: tab niet geneutraliseerd
+  red: 1
+  tests:
+  - 'AC131 (TH16): tekstcellen die met = + - @ tab of CR beg'
+- break: CR niet geneutraliseerd
+  red: 1
+  tests:
+  - 'AC131 (TH16): tekstcellen die met = + - @ tab of CR beg'
+- break: getal als tekst geneutraliseerd
+  red: 1
+  tests:
+  - 'AC131 (TH16): tekstcellen die met = + - @ tab of CR beg'
+- break: ; niet aangehaald
+  red: 1
+  tests:
+  - 'AC131 (TH16): tekstcellen die met = + - @ tab of CR beg'
+- break: decimaalpunt
+  red: 3
+  tests:
+  - 'AC130: factuurregels-CSV in Excel-NL: ; gescheiden, UTF'
+  - 'AC132: voorraad-CSV = A11-kolommen (stand nu) met verwa'
+  - 'AC131 (TH16): tekstcellen die met = + - @ tab of CR beg'
+- break: nullen niet gestript
+  red: 3
+  tests:
+  - 'AC130: factuurregels-CSV in Excel-NL: ; gescheiden, UTF'
+  - 'AC132: voorraad-CSV = A11-kolommen (stand nu) met verwa'
+  - 'AC131 (TH16): tekstcellen die met = + - @ tab of CR beg'
+- break: euro zonder 2 decimalen
+  red: 0
+  tests: []
+- break: datum ISO
+  red: 3
+  tests:
+  - 'AC130: factuurregels-CSV in Excel-NL: ; gescheiden, UTF'
+  - 'AC132: voorraad-CSV = A11-kolommen (stand nu) met verwa'
+  - 'AC131 (TH16): tekstcellen die met = + - @ tab of CR beg'
+- break: 7 jaar exclusief -> inclusief
+  red: 1
+  tests:
+  - 'AC129: periode max 7 jaar, beide grenzen inclusief: 202'
+- break: 7 jaar -> 8 jaar
+  red: 1
+  tests:
+  - 'AC129: periode max 7 jaar, beide grenzen inclusief: 202'
+- break: from na to toegestaan
+  red: 2
+  tests:
+  - 'AC132: anon 401; P1 en P2 200 op alle drie; export van '
+  - 'AC129: periode max 7 jaar, beide grenzen inclusief: 202'
+- break: from = to geweigerd
+  red: 2
+  tests:
+  - 'AC129: periode max 7 jaar, beide grenzen inclusief: 202'
+  - 'AC131 (TH16): tekstcellen die met = + - @ tab of CR beg'
+- break: ook niet-geboekte facturen
+  red: 1
+  tests:
+  - 'AC130: factuurregels-CSV in Excel-NL: ; gescheiden, UTF'
+- break: factuurperiode zonder ondergrens
+  red: 3
+  tests:
+  - 'AC132: anon 401; P1 en P2 200 op alle drie; export van '
+  - 'AC129: periode max 7 jaar, beide grenzen inclusief: 202'
+  - 'AC130: factuurregels-CSV in Excel-NL: ; gescheiden, UTF'
+- break: bewegingen zonder tenantfilter
+  red: 0
+  tests: []
+- break: geen audit bewegingen
+  red: 1
+  tests:
+  - 'AC132: anon 401; P1 en P2 200 op alle drie; export van '
+- break: audit vóór validatie
+  red: 2
+  tests:
+  - 'AC132: anon 401; P1 en P2 200 op alle drie; export van '
+  - 'AC129: periode max 7 jaar, beide grenzen inclusief: 202'
+- break: status niet vertaald
+  red: 1
+  tests:
+  - 'AC132: voorraad-CSV = A11-kolommen (stand nu) met verwa'
+- break: bron reden verwisseld
+  red: 1
+  tests:
+  - 'AC131 (TH16): tekstcellen die met = + - @ tab of CR beg'
+- break: route A29 alleen R1
+  red: 2
+  tests:
+  - 'AC132: anon 401; P1 en P2 200 op alle drie; export van '
+  - 'AC132: voorraad-CSV = A11-kolommen (stand nu) met verwa'
+- break: stockout-datum leeg
+  red: 1
+  tests:
+  - 'AC132: voorraad-CSV = A11-kolommen (stand nu) met verwa'
+- break: ontbrekende datum toegestaan
+  red: 1
+  tests:
+  - 'AC129: periode max 7 jaar, beide grenzen inclusief: 202'

@@ -1,0 +1,99 @@
+# T39 breuken S7 blok Exporteren: 16 gevangen, 0 overleefd, 0 niet geteld
+- break: ZIP-knop ook voor P2
+  red: 2
+  tests:
+  - 'AC136: P2 ziet 3 CSV-knoppen met periodekiezer en geen ZIP-knop; P1 ziet ook "Vo'
+  - '|frontend| src/app/admin/export.section.spec.ts > S7 blok Exporteren > AC136: P2'
+- break: geen periodecheck
+  red: 2
+  tests:
+  - 'AC136: periode > 7 jaar toont de foutmelding vóór een aanroep; voorraad-CSV werk'
+  - '|frontend| src/app/admin/export.section.spec.ts > S7 blok Exporteren > AC136: pe'
+- break: periodecheck ook bij voorraad
+  red: 2
+  tests:
+  - 'AC136: periode > 7 jaar toont de foutmelding vóór een aanroep; voorraad-CSV werk'
+  - '|frontend| src/app/admin/export.section.spec.ts > S7 blok Exporteren > AC136: pe'
+- break: aria-invalid niet gezet
+  red: 2
+  tests:
+  - 'AC136: periode > 7 jaar toont de foutmelding vóór een aanroep; voorraad-CSV werk'
+  - '|frontend| src/app/admin/export.section.spec.ts > S7 blok Exporteren > AC136: pe'
+- break: geen blob
+  red: 6
+  tests:
+  - 'AC136: ZIP-export (P1) en serverfout 429 wordt als melding getoond'
+  - 'AC136: bewegingen en factuurregels gaan met from/to; bestandsnaam uit de server;'
+  - 'AC136: periode > 7 jaar toont de foutmelding vóór een aanroep; voorraad-CSV werk'
+  - '|frontend| src/app/admin/export.section.spec.ts > S7 blok Exporteren > AC136: ZI'
+  - '|frontend| src/app/admin/export.section.spec.ts > S7 blok Exporteren > AC136: be'
+  - '|frontend| src/app/admin/export.section.spec.ts > S7 blok Exporteren > AC136: pe'
+- break: bestandsnaam uit fallback
+  red: 4
+  tests:
+  - 'AC136: ZIP-export (P1) en serverfout 429 wordt als melding getoond'
+  - 'AC136: periode > 7 jaar toont de foutmelding vóór een aanroep; voorraad-CSV werk'
+  - '|frontend| src/app/admin/export.section.spec.ts > S7 blok Exporteren > AC136: ZI'
+  - '|frontend| src/app/admin/export.section.spec.ts > S7 blok Exporteren > AC136: pe'
+- break: knoppen niet uit tijdens download
+  red: 6
+  tests:
+  - 'AC136: ZIP-export (P1) en serverfout 429 wordt als melding getoond'
+  - 'AC136: bewegingen en factuurregels gaan met from/to; bestandsnaam uit de server;'
+  - 'AC66: P2 ziet geen gebruikersbeheer, geen activiteit en geen opslaan bij instell'
+  - '|frontend| src/app/admin/export.section.spec.ts > S7 blok Exporteren > AC136: ZI'
+  - '|frontend| src/app/admin/export.section.spec.ts > S7 blok Exporteren > AC136: be'
+  - '|frontend| src/app/admin/settings.page.spec.ts > S7 instellingen en gebruikers >'
+- break: fout-blob niet gelezen
+  red: 2
+  tests:
+  - 'AC136: ZIP-export (P1) en serverfout 429 wordt als melding getoond'
+  - '|frontend| src/app/admin/export.section.spec.ts > S7 blok Exporteren > AC136: ZI'
+- break: standaard van = vandaag
+  red: 2
+  tests:
+  - 'AC136: P2 ziet 3 CSV-knoppen met periodekiezer en geen ZIP-knop; P1 ziet ook "Vo'
+  - '|frontend| src/app/admin/export.section.spec.ts > S7 blok Exporteren > AC136: P2'
+- break: 7 jaar -> 8 jaar
+  red: 4
+  tests:
+  - 'AC136: 01-01-2020 t/m 31-12-2026 ok (7 jaar), t/m 01-01-2027 fout; begin = eind '
+  - 'AC136: periode > 7 jaar toont de foutmelding vóór een aanroep; voorraad-CSV werk'
+  - '|frontend| src/app/admin/export-model.spec.ts > export-model > AC136: 01-01-2020'
+  - '|frontend| src/app/admin/export.section.spec.ts > S7 blok Exporteren > AC136: pe'
+- break: grens inclusief
+  red: 4
+  tests:
+  - 'AC136: 01-01-2020 t/m 31-12-2026 ok (7 jaar), t/m 01-01-2027 fout; begin = eind '
+  - 'AC136: periode > 7 jaar toont de foutmelding vóór een aanroep; voorraad-CSV werk'
+  - '|frontend| src/app/admin/export-model.spec.ts > export-model > AC136: 01-01-2020'
+  - '|frontend| src/app/admin/export.section.spec.ts > S7 blok Exporteren > AC136: pe'
+- break: begin na eind toegestaan
+  red: 2
+  tests:
+  - 'AC136: 01-01-2020 t/m 31-12-2026 ok (7 jaar), t/m 01-01-2027 fout; begin = eind '
+  - '|frontend| src/app/admin/export-model.spec.ts > export-model > AC136: 01-01-2020'
+- break: begin = eind geweigerd
+  red: 2
+  tests:
+  - 'AC136: 01-01-2020 t/m 31-12-2026 ok (7 jaar), t/m 01-01-2027 fout; begin = eind '
+  - '|frontend| src/app/admin/export-model.spec.ts > export-model > AC136: 01-01-2020'
+- break: schrikkeldag niet afgekapt
+  red: 2
+  tests:
+  - 'AC136: 01-01-2020 t/m 31-12-2026 ok (7 jaar), t/m 01-01-2027 fout; begin = eind '
+  - '|frontend| src/app/admin/export-model.spec.ts > export-model > AC136: 01-01-2020'
+- break: url zonder to
+  red: 6
+  tests:
+  - 'AC136: ZIP-export (P1) en serverfout 429 wordt als melding getoond'
+  - 'AC136: bewegingen en factuurregels gaan met from/to; bestandsnaam uit de server;'
+  - 'AC136: url per export; voorraad zonder periode, bewegingen en factuurregels met '
+  - '|frontend| src/app/admin/export-model.spec.ts > export-model > AC136: url per ex'
+  - '|frontend| src/app/admin/export.section.spec.ts > S7 blok Exporteren > AC136: ZI'
+  - '|frontend| src/app/admin/export.section.spec.ts > S7 blok Exporteren > AC136: be'
+- break: leeg toegestaan
+  red: 2
+  tests:
+  - 'AC136: 01-01-2020 t/m 31-12-2026 ok (7 jaar), t/m 01-01-2027 fout; begin = eind '
+  - '|frontend| src/app/admin/export-model.spec.ts > export-model > AC136: 01-01-2020'

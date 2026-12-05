@@ -1,4 +1,4 @@
-// implements: [A12, A13, A14, E9, E10, W3, W8, AS26, AC84-AC89, T29] — tellen (alles-of-niets), handmatig bijstellen en historie per product
+// implements: [A12, A13, A14, A27, E9, E10, W3, W8, W12, AS26, AS30, AS37, AC84-AC89, AC137-AC141, T29, T40] — tellen (alles-of-niets), handmatig bijstellen en historie per product
 package nl.voorraad.stock
 
 import com.fasterxml.jackson.annotation.JsonInclude
@@ -45,7 +45,16 @@ data class MovementView(
     val reason: String?, val userName: String?, val createdAt: String,
 )
 
-data class CountView(val id: UUID, val kind: String, val countedQty: BigDecimal, val countedOn: LocalDate, val expectedQtyAtCount: BigDecimal, val userName: String?)
+@JsonInclude(JsonInclude.Include.NON_NULL)
+data class CountView(
+    val id: UUID, val kind: String, val countedQty: BigDecimal, val countedOn: LocalDate, val expectedQtyAtCount: BigDecimal, val userName: String?,
+    val source: String, val voidedAt: String?, val voidedByName: String?, val voidReason: String?,
+)
+
+data class VoidRequest(val reason: String? = null, val newCountedQty: BigDecimal? = null)
+
+@JsonInclude(JsonInclude.Include.NON_NULL)
+data class VoidResult(val voidedCountId: UUID, val productId: UUID, val newCountId: UUID?, val expectedQty: BigDecimal, val status: String)
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 data class ReceiptView(val occurredOn: LocalDate, val orderQty: BigDecimal?, val qty: BigDecimal, val unitPriceCents: Long?, val supplierName: String?, val invoiceId: UUID?)
@@ -54,7 +63,7 @@ data class UsageView(val perDay: BigDecimal?, val method: String, val dataPoints
 data class SeriesPoint(val date: LocalDate, val expectedQty: BigDecimal)
 data class ProductHistory(val movements: List<MovementView>, val counts: List<CountView>, val receipts: List<ReceiptView>, val usage: UsageView, val series: List<SeriesPoint>, val truncated: Boolean)
 
-private data class Staged(val productId: UUID, val countId: UUID, val on: LocalDate, val counted: BigDecimal, val expected: BigDecimal, val correction: BigDecimal)
+internal data class Staged(val productId: UUID, val countId: UUID, val on: LocalDate, val counted: BigDecimal, val expected: BigDecimal, val correction: BigDecimal)
 
 private const val MAX_LINES = 500
 private const val HISTORY_LIMIT = 200
@@ -94,35 +103,98 @@ class StockService(private val jdbc: JdbcTemplate, private val audit: AuditServi
             if (status == "merged") throw unprocessable("Regel $n: product is samengevoegd")
             if (!seen.add(l.productId)) throw unprocessable("Regel $n: product staat dubbel")
         }
-        val now = clock.instant()
         val staged = lines.map { l ->
-            val on = l.countedOn ?: today
-            val counted = l.countedQty!!.setScale(3, RoundingMode.HALF_UP)
-            val expected = estimate.expectedOn(l.productId!!, on)
-            val correction = counted - expected
-            val countId = UuidV7.next(now.toEpochMilli())
-            jdbc.update(
-                "INSERT INTO stock_count (id, practice_id, product_id, kind, counted_qty, counted_on, user_id, expected_qty_at_count, created_at) VALUES (?, ?, ?, 'physical', ?, ?, ?, ?, ?)",
-                countId, practiceId, l.productId, counted, Date.valueOf(on), userId, expected, Timestamp.from(now),
-            )
-            if (correction.signum() != 0) {
-                jdbc.update(
-                    "INSERT INTO stock_movement (id, practice_id, product_id, type, qty_delta, occurred_on, stock_count_id, user_id, created_at) VALUES (?, ?, ?, 'count_correction', ?, ?, ?, ?, ?)",
-                    UuidV7.next(now.toEpochMilli()), practiceId, l.productId, correction, Date.valueOf(on), countId, userId, Timestamp.from(now),
-                )
-            }
+            val s = insertCount(practiceId, userId, l.productId!!, l.countedQty!!, l.countedOn ?: today, "manual")
             audit.record(
-                userId, AuditAction.STOCK_COUNT, "stock_count", countId,
-                before = json.writeValueAsString(mapOf("expectedQty" to expected.toPlainString())),
-                after = json.writeValueAsString(mapOf("productId" to l.productId.toString(), "countedQty" to counted.toPlainString(), "countedOn" to on.toString(), "correction" to correction.toPlainString())),
+                userId, AuditAction.STOCK_COUNT, "stock_count", s.countId,
+                before = json.writeValueAsString(mapOf("expectedQty" to s.expected.toPlainString())),
+                after = json.writeValueAsString(mapOf("productId" to s.productId.toString(), "countedQty" to s.counted.toPlainString(), "countedOn" to s.on.toString(), "correction" to s.correction.toPlainString())),
             )
-            Staged(l.productId, countId, on, counted, expected, correction)
+            s
         }
         estimate.recompute(lines.map { it.productId!! })
         return staged.map {
             val after = estimateRow(it.productId)
             CountResult(it.productId, it.countId, it.on, it.counted, it.expected, it.correction, after?.first ?: it.counted, after?.second ?: "unknown")
         }
+    }
+
+    /** Fysieke telling + count_correction (verschil met DR1 op de telldag); gedeeld door A12, A27 (corrigeren) en A28 (import). */
+    internal fun insertCount(practiceId: UUID, userId: UUID, productId: UUID, qty: BigDecimal, on: LocalDate, source: String): Staged {
+        // A27/E9: zelfde slot als intrekken, zodat een telling nooit tegelijk met het intrekken van de vorige wordt vastgelegd
+        jdbc.query("SELECT 1 FROM product WHERE id = ? AND practice_id = ? FOR UPDATE", { _, _ -> 1 }, productId, practiceId)
+        val now = clock.instant()
+        val counted = qty.setScale(3, RoundingMode.HALF_UP)
+        val expected = estimate.expectedOn(productId, on)
+        val correction = counted - expected
+        val countId = UuidV7.next(now.toEpochMilli())
+        jdbc.update(
+            "INSERT INTO stock_count (id, practice_id, product_id, kind, counted_qty, counted_on, user_id, expected_qty_at_count, created_at, source) VALUES (?, ?, ?, 'physical', ?, ?, ?, ?, ?, ?)",
+            countId, practiceId, productId, counted, Date.valueOf(on), userId, expected, Timestamp.from(now), source,
+        )
+        if (correction.signum() != 0) {
+            jdbc.update(
+                "INSERT INTO stock_movement (id, practice_id, product_id, type, qty_delta, occurred_on, stock_count_id, user_id, created_at) VALUES (?, ?, ?, 'count_correction', ?, ?, ?, ?, ?)",
+                UuidV7.next(now.toEpochMilli()), practiceId, productId, correction, Date.valueOf(on), countId, userId, Timestamp.from(now),
+            )
+        }
+        return Staged(productId, countId, on, counted, expected, correction)
+    }
+
+    /**
+     * A27 (PA4): de laatste niet-ingetrokken telling van een product intrekken, met reden; met [VoidRequest.newCountedQty] meteen een
+     * nieuwe telling op dezelfde datum (corrigeren). Het grootboek krijgt count_void = -(count_correction van die telling).
+     */
+    @TenantTx
+    fun void(userId: UUID, countId: UUID, req: VoidRequest): VoidResult {
+        val reason = req.reason?.trim()
+        if (reason == null || reason.length !in 3..200) throw invalid("Geef een reden van 3 tot 200 tekens", "reason")
+        val newQty = req.newCountedQty
+        if (newQty != null) {
+            if (newQty.signum() < 0) throw invalid("Aantal moet 0 of meer zijn", "newCountedQty")
+            if (newQty.stripTrailingZeros().scale() > 3 || newQty > MAX_QTY) throw invalid("Aantal is ongeldig (maximaal 3 decimalen)", "newCountedQty")
+        }
+        val practiceId = TenantContext.current()
+        data class C(val productId: UUID, val kind: String, val qty: BigDecimal, val on: LocalDate, val voided: Boolean)
+        val c = jdbc.query(
+            "SELECT product_id, kind, counted_qty, counted_on, voided_at IS NOT NULL FROM stock_count WHERE id = ? AND practice_id = ? FOR UPDATE",
+            { rs, _ -> C(rs.getObject(1, UUID::class.java), rs.getString(2), rs.getBigDecimal(3), rs.getDate(4).toLocalDate(), rs.getBoolean(5)) }, countId, practiceId,
+        ).firstOrNull() ?: throw NotFoundException()
+        // gelijktijdige intrekkingen of tellingen op hetzelfde product na elkaar
+        jdbc.queryForObject("SELECT 1 FROM product WHERE id = ? AND practice_id = ? FOR UPDATE", Int::class.java, c.productId, practiceId)
+        if (c.voided) throw unprocessable("Deze telling is al ingetrokken")
+        if (c.kind == "merge") throw unprocessable("Een startpunt van samenvoegen kun je niet intrekken")
+        if (productStatus(practiceId, c.productId) == "merged") throw unprocessable("Product is samengevoegd")
+        val latest = jdbc.queryForObject(
+            "SELECT id FROM stock_count WHERE product_id = ? AND practice_id = ? AND voided_at IS NULL ORDER BY counted_on DESC, created_at DESC, id DESC LIMIT 1",
+            UUID::class.java, c.productId, practiceId,
+        )
+        if (latest != countId) throw unprocessable("Alleen de laatste telling kan worden ingetrokken of gecorrigeerd")
+        val now = clock.instant()
+        jdbc.update("UPDATE stock_count SET voided_at = ?, voided_by = ?, void_reason = ? WHERE id = ? AND practice_id = ?", Timestamp.from(now), userId, reason, countId, practiceId)
+        val booked = jdbc.queryForObject(
+            "SELECT coalesce(sum(qty_delta), 0) FROM stock_movement WHERE stock_count_id = ? AND practice_id = ? AND type = 'count_correction'", BigDecimal::class.java, countId, practiceId,
+        )!!
+        if (booked.signum() != 0) {
+            jdbc.update(
+                "INSERT INTO stock_movement (id, practice_id, product_id, type, qty_delta, occurred_on, stock_count_id, user_id, reason, created_at) VALUES (?, ?, ?, 'count_void', ?, ?, ?, ?, ?, ?)",
+                UuidV7.next(now.toEpochMilli()), practiceId, c.productId, booked.negate(), Date.valueOf(c.on), countId, userId, reason, Timestamp.from(now),
+            )
+        }
+        val fresh = newQty?.let { insertCount(practiceId, userId, c.productId, it, c.on, "manual") }
+        audit.record(
+            userId, AuditAction.STOCK_COUNT_VOID, "stock_count", countId,
+            before = json.writeValueAsString(mapOf("productId" to c.productId.toString(), "countedQty" to c.qty.toPlainString(), "countedOn" to c.on.toString())),
+            after = json.writeValueAsString(
+                listOfNotNull(
+                    "reason" to reason, "voidCorrection" to booked.negate().toPlainString(),
+                    fresh?.let { "newCountId" to it.countId.toString() }, fresh?.let { "newCountedQty" to it.counted.toPlainString() },
+                ).toMap(),
+            ),
+        )
+        estimate.recompute(listOf(c.productId))
+        val after = estimateRow(c.productId)
+        return VoidResult(countId, c.productId, fresh?.countId, after?.first ?: BigDecimal.ZERO.setScale(3), after?.second ?: "unknown")
     }
 
     /** A13: handmatige bijstelling (breuk, verlopen, uitgeleend) met verplichte reden. */
@@ -168,8 +240,15 @@ class StockService(private val jdbc: JdbcTemplate, private val audit: AuditServi
             productId, practiceId,
         )
         val counts = jdbc.query(
-            "SELECT c.id, c.kind, c.counted_qty, c.counted_on, c.expected_qty_at_count, u.name FROM stock_count c LEFT JOIN app_user u ON u.id = c.user_id WHERE c.product_id = ? AND c.practice_id = ? ORDER BY c.counted_on DESC, c.created_at DESC",
-            { rs, _ -> CountView(rs.getObject(1, UUID::class.java), rs.getString(2), rs.getBigDecimal(3), rs.getDate(4).toLocalDate(), rs.getBigDecimal(5), rs.getString(6)) },
+            """SELECT c.id, c.kind, c.counted_qty, c.counted_on, c.expected_qty_at_count, u.name, c.source, c.voided_at, v.name, c.void_reason
+               FROM stock_count c LEFT JOIN app_user u ON u.id = c.user_id LEFT JOIN app_user v ON v.id = c.voided_by
+               WHERE c.product_id = ? AND c.practice_id = ? ORDER BY c.counted_on DESC, c.created_at DESC, c.id DESC""",
+            { rs, _ ->
+                CountView(
+                    rs.getObject(1, UUID::class.java), rs.getString(2), rs.getBigDecimal(3), rs.getDate(4).toLocalDate(), rs.getBigDecimal(5), rs.getString(6),
+                    rs.getString(7), rs.getTimestamp(8)?.toInstant()?.toString(), rs.getString(9), rs.getString(10),
+                )
+            },
             productId, practiceId,
         )
         val receipts = jdbc.query(
@@ -193,6 +272,9 @@ class StockController(private val service: StockService) {
     @PostMapping("/api/stock-counts")
     @ResponseStatus(HttpStatus.CREATED)
     fun count(@RequestBody lines: List<CountLine>): List<CountResult> = service.count(currentSessionUser().userId, lines)
+
+    @PostMapping("/api/stock-counts/{id}/void")
+    fun void(@PathVariable id: UUID, @RequestBody req: VoidRequest): VoidResult = service.void(currentSessionUser().userId, id, req)
 
     @PostMapping("/api/stock-adjustments")
     @ResponseStatus(HttpStatus.CREATED)

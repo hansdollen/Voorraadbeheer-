@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="nl.voorraad.db.CountVoidMigrationTest" tests="1" skipped="0" failures="1" errors="0" timestamp="2026-12-05T12:13:41.724Z" hostname="vm" time="2.93">
+  <properties/>
+  <testcase name="AC142: V12 op echte PostgreSQL — UPDATE counted_qty, DELETE en voided_at terug naar null geweigerd; voided_* van null naar gevuld ok; count_void-insert ok; ander type geweigerd; void_reason 3-200 tekens" classname="nl.voorraad.db.CountVoidMigrationTest" time="2.917">
+    <failure message="org.opentest4j.AssertionFailedError: UPDATE stock_count SET counted_qty = 8 WHERE id = '0c5d01c1-e4f5-4eb0-84d3-5fd5c295c3d0' ==&gt; Expected java.sql.SQLException to be thrown, but nothing was thrown." type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: UPDATE stock_count SET counted_qty = 8 WHERE id = '0c5d01c1-e4f5-4eb0-84d3-5fd5c295c3d0' ==&gt; Expected java.sql.SQLException to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3287)
+	at nl.voorraad.db.CountVoidMigrationTest.triggersAndChecks$lambda$0$refused(CountVoidMigrationTest.kt:90)
+	at nl.voorraad.db.CountVoidMigrationTest.triggersAndChecks$lambda$0$refused$default(CountVoidMigrationTest.kt:25)
+	at nl.voorraad.db.CountVoidMigrationTest.triggersAndChecks(CountVoidMigrationTest.kt:30)
+</failure>
+  </testcase>
+  <system-out><![CDATA[12:13:41.782 [Test worker] INFO org.testcontainers.images.PullPolicy -- Image pull policy will be performed by: DefaultPullPolicy()
+12:13:41.790 [Test worker] INFO org.testcontainers.utility.ImageNameSubstitutor -- Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+12:13:41.799 [Test worker] INFO org.testcontainers.DockerClientFactory -- Testcontainers version: 2.0.5
+12:13:42.015 [Test worker] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Loaded org.testcontainers.dockerclient.UnixSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
+12:13:42.478 [Test worker] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Found Docker environment with local Unix socket (unix:///var/run/docker.sock)
+12:13:42.480 [Test worker] INFO org.testcontainers.DockerClientFactory -- Docker host IP address is localhost
+12:13:42.496 [Test worker] INFO org.testcontainers.DockerClientFactory -- Connected to docker: 
+  Server Version: 29.9.3
+  API Version: 1.56
+  Operating System: Ubuntu 24.04.5 LTS
+  Total Memory: 16087 MB
+12:13:42.499 [Test worker] WARN org.testcontainers.utility.ResourceReaper -- 
+********************************************************************************
+Ryuk has been disabled. This can cause unexpected behavior in your environment.
+********************************************************************************
+12:13:42.502 [Test worker] INFO org.testcontainers.DockerClientFactory -- Checking the system...
+12:13:42.503 [Test worker] INFO org.testcontainers.DockerClientFactory -- ✔︎ Docker server version should be at least 1.6.0
+12:13:42.561 [Test worker] INFO tc.mirror.gcr.io/library/postgres:17-alpine -- Creating container for image: mirror.gcr.io/library/postgres:17-alpine
+12:13:42.567 [Test worker] INFO org.testcontainers.utility.RegistryAuthLocator -- Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: mirror.gcr.io/library/postgres:17-alpine, configFile: /root/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /root/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+12:13:42.668 [Test worker] INFO tc.mirror.gcr.io/library/postgres:17-alpine -- Container mirror.gcr.io/library/postgres:17-alpine is starting: 9cac289639f76ed8f0eb4f8206aac2af6671ed80412bebc7adff396ff50b3286
+12:13:43.686 [Test worker] INFO tc.mirror.gcr.io/library/postgres:17-alpine -- Container mirror.gcr.io/library/postgres:17-alpine started in PT1.124828528S
+12:13:43.687 [Test worker] INFO tc.mirror.gcr.io/library/postgres:17-alpine -- Container is started (JDBC URL: jdbc:postgresql://localhost:32837/voorraad?loggerLevel=OFF)
+12:13:44.261 [Test worker] INFO org.flywaydb.core.FlywayExecutor -- Database: jdbc:postgresql://localhost:32837/voorraad?loggerLevel=OFF (PostgreSQL 17.12)
+12:13:44.327 [Test worker] INFO org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory -- Schema history table "public"."flyway_schema_history" does not exist yet
+12:13:44.331 [Test worker] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 11 migrations (execution time 00:00.028s)
+12:13:44.342 [Test worker] INFO org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory -- Creating Schema History table "public"."flyway_schema_history" ...
+12:13:44.378 [Test worker] INFO org.flywaydb.core.internal.command.DbMigrate -- Current version of schema "public": << Empty Schema >>
+12:13:44.387 [Test worker] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "1 - practice user category supplier"
+12:13:44.428 [Test worker] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "2 - product article"
+12:13:44.450 [Test worker] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "3 - invoice"
+12:13:44.474 [Test worker] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "4 - ledger counts estimate alert"
+12:13:44.519 [Test worker] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "5 - audit joblock roles"
+12:13:44.539 [Test worker] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "6 - rls"
+12:13:44.563 [Test worker] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "7 - auth lookup"
+12:13:44.571 [Test worker] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "8 - auth token"
+12:13:44.583 [Test worker] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "9 - j2 queue"
+12:13:44.589 [Test worker] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "10 - estimate count flag"
+12:13:44.595 [Test worker] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "11 - j1 job"
+12:13:44.603 [Test worker] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 11 migrations to schema "public", now at version v11 (execution time 00:00.136s)
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

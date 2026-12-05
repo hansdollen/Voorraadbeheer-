@@ -101,7 +101,7 @@ class UploadTest : SpringIT() {
     fun typeAndPages() {
         val (_, s) = assistant()
         upload(s, TestFiles.docx(), "factuur.docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document").andExpect(status().isUnsupportedMediaType)
-            .andExpect(jsonPath("$.message").value("Bestandstype niet ondersteund: alleen PDF, JPEG, PNG of HEIC"))
+            .andExpect(jsonPath("$.message").value("Alleen PDF, JPG, PNG, HEIC of XML (e-factuur)"))
         upload(s, TestFiles.pdf(10)).andExpect(status().isAccepted)
         upload(s, TestFiles.pdf(11)).andExpect(status().isUnsupportedMediaType).andExpect(jsonPath("$.message").value("PDF heeft 11 pagina's; maximaal 10"))
     }

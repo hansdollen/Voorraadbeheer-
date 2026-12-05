@@ -1,4 +1,4 @@
-// implements: [S7, A17, A18, A19, A20, A21, A26, AC66, ux.error_ux.P2, ux.error_ux.P1, ux.a11y, T23] — instellingen en gebruikers
+// implements: [S7, A17, A18, A19, A20, A21, A26, A29, A30, AC66, AC136, ux.error_ux.P2, ux.error_ux.P1, ux.a11y, T23, T39] — instellingen en gebruikers
 import { Component, ElementRef, OnInit, computed, effect, inject, signal, viewChild } from '@angular/core';
 import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
@@ -8,6 +8,7 @@ import { errorMessage } from '../api/http-errors';
 import { formatDateOnly, formatDateTime } from '../shared/datetime';
 import { AUDIT_LABELS, auditLabel } from './audit-labels';
 import { parseAliases, validateInvite, validateSettings } from './admin-model';
+import { ExportSection } from './export.section';
 
 type S = components['schemas'];
 type UserView = S['UserView'];
@@ -135,6 +136,8 @@ const msg = (e: unknown) => (e instanceof HttpErrorResponse ? errorMessage(e) : 
         </form>
       </section>
 
+      <app-export-section [owner]="isOwner()" />
+
       @if (isOwner()) {
         <section aria-labelledby="h-act">
           <h2 id="h-act">Activiteit</h2>
@@ -181,6 +184,7 @@ const msg = (e: unknown) => (e instanceof HttpErrorResponse ? errorMessage(e) : 
       }
     </main>
   `,
+  imports: [ExportSection],
 })
 export class SettingsPage implements OnInit {
   private readonly http = inject(HttpClient);

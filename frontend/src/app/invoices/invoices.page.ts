@@ -31,7 +31,7 @@ interface UploadRow { name: string; state: 'bezig' | 'klaar' | 'fout'; percent: 
         <p>Sleep PDF's of foto's hierheen (max. 20 MB per bestand), of:</p>
         <div class="actions">
           <label for="bestand" class="button">Bestand kiezen</label>
-          <input id="bestand" class="visually-hidden" type="file" multiple accept="application/pdf,image/jpeg,image/png,image/heic,image/heif,.heic,.heif" (change)="onPick($event)" />
+          <input id="bestand" class="visually-hidden" type="file" multiple accept="application/pdf,image/jpeg,image/png,image/heic,image/heif,.heic,.heif,.xml,application/xml,text/xml" (change)="onPick($event)" />
           <label for="camera" class="button secondary">📷 Foto maken</label>
           <input id="camera" class="visually-hidden" type="file" accept="image/*" capture="environment" (change)="onPick($event)" />
         </div>

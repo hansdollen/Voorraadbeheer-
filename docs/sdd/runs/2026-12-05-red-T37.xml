@@ -1,0 +1,496 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="nl.voorraad.export.ExportCsvTest" tests="6" skipped="0" failures="6" errors="0" timestamp="2026-12-05T11:44:41.662Z" hostname="vm" time="17.354">
+  <properties/>
+  <testcase name="AC155 (N10): bewegingen-export van 20.000 regels (1 jaar) binnen 5 s" classname="nl.voorraad.export.ExportCsvTest" time="1.458">
+    <failure message="org.opentest4j.AssertionFailedError: expected: &lt;200&gt; but was: &lt;404&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: expected: &lt;200&gt; but was: &lt;404&gt;
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:569)
+	at nl.voorraad.export.ExportCsvTest.performance(ExportCsvTest.kt:222)
+</failure>
+  </testcase>
+  <testcase name="AC132: anon 401; P1 en P2 200 op alle drie; export van A bevat 0 rijen van B; elke export schrijft audit export.csv met type en periode" classname="nl.voorraad.export.ExportCsvTest" time="0.295">
+    <failure message="org.opentest4j.AssertionFailedError: /api/exports/stock.csv ==&gt; expected: &lt;200&gt; but was: &lt;404&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: /api/exports/stock.csv ==&gt; expected: &lt;200&gt; but was: &lt;404&gt;
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:601)
+	at nl.voorraad.export.ExportCsvTest.accessAndAudit(ExportCsvTest.kt:173)
+</failure>
+  </testcase>
+  <testcase name="AC129: periode max 7 jaar, beide grenzen inclusief: 2020-01-01..2026-12-31 ok, ..2027-01-01 400, from = to ok, from na to 400, ontbrekend of ongeldig 400" classname="nl.voorraad.export.ExportCsvTest" time="0.065">
+    <failure message="org.opentest4j.AssertionFailedError: expected: &lt;200&gt; but was: &lt;404&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: expected: &lt;200&gt; but was: &lt;404&gt;
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:569)
+	at nl.voorraad.export.ExportCsvTest.period(ExportCsvTest.kt:97)
+</failure>
+  </testcase>
+  <testcase name="AC130: factuurregels-CSV in Excel-NL: ; gescheiden, UTF-8 met BOM, bedrag 6,95, datum 15-03-2026, aantal 2,5, Nederlandse kopregel; alleen geboekte facturen binnen de periode" classname="nl.voorraad.export.ExportCsvTest" time="0.168">
+    <failure message="org.opentest4j.AssertionFailedError: expected: &lt;200&gt; but was: &lt;404&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: expected: &lt;200&gt; but was: &lt;404&gt;
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:569)
+	at nl.voorraad.export.ExportCsvTest.invoiceLines(ExportCsvTest.kt:124)
+</failure>
+  </testcase>
+  <testcase name="AC132: voorraad-CSV = A11-kolommen (stand nu) met verwacht, verbruik, bestelpunt en status in Nederlands formaat" classname="nl.voorraad.export.ExportCsvTest" time="0.312">
+    <failure message="org.opentest4j.AssertionFailedError: expected: &lt;attachment; filename=&quot;voorraad-2026-12-04.csv&quot;&gt; but was: &lt;null&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: expected: &lt;attachment; filename=&quot;voorraad-2026-12-04.csv&quot;&gt; but was: &lt;null&gt;
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1199)
+	at nl.voorraad.export.ExportCsvTest.stock(ExportCsvTest.kt:199)
+</failure>
+  </testcase>
+  <testcase name="AC131 (TH16): tekstcellen die met = + - @ tab of CR beginnen krijgen een '; getalkolom -3,6 blijft het getal -3,6; ; en &quot; worden aangehaald" classname="nl.voorraad.export.ExportCsvTest" time="0.22">
+    <failure message="org.opentest4j.AssertionFailedError: UTF-8 met BOM ==&gt; expected: &lt;[-17, -69, -65]&gt; but was: &lt;[123, 34, 115]&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: UTF-8 met BOM ==&gt; expected: &lt;[-17, -69, -65]&gt; but was: &lt;[123, 34, 115]&gt;
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1210)
+	at nl.voorraad.export.ExportCsvTest.lines(ExportCsvTest.kt:81)
+	at nl.voorraad.export.ExportCsvTest.injection(ExportCsvTest.kt:142)
+</failure>
+  </testcase>
+  <system-out><![CDATA[11:44:41.871 [Test worker] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [nl.voorraad.export.ExportCsvTest]: ExportCsvTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+11:44:41.878 [Test worker] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [nl.voorraad.support.SpringIT]: SpringIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+11:44:42.566 [Test worker] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration nl.voorraad.VoorraadApplication for test class nl.voorraad.export.ExportCsvTest
+{"@timestamp":"2026-12-05T11:44:43.116717619Z","log":{"level":"INFO","logger":"org.testcontainers.images.PullPolicy"},"process":{"pid":1256,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Image pull policy will be performed by: DefaultPullPolicy()","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:43.129716864Z","log":{"level":"INFO","logger":"org.testcontainers.utility.ImageNameSubstitutor"},"process":{"pid":1256,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:43.142408443Z","log":{"level":"INFO","logger":"org.testcontainers.DockerClientFactory"},"process":{"pid":1256,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Testcontainers version: 2.0.5","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:43.996088889Z","log":{"level":"INFO","logger":"org.testcontainers.dockerclient.DockerClientProviderStrategy"},"process":{"pid":1256,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Found Docker environment with local Unix socket (unix:///var/run/docker.sock)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:44.000023714Z","log":{"level":"INFO","logger":"org.testcontainers.DockerClientFactory"},"process":{"pid":1256,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Docker host IP address is localhost","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:44.022761100Z","log":{"level":"INFO","logger":"org.testcontainers.DockerClientFactory"},"process":{"pid":1256,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Connected to docker: \n  Server Version: 29.9.3\n  API Version: 1.56\n  Operating System: Ubuntu 24.04.5 LTS\n  Total Memory: 16087 MB","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:44.028207111Z","log":{"level":"WARN","logger":"org.testcontainers.utility.ResourceReaper"},"process":{"pid":1256,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"\n********************************************************************************\nRyuk has been disabled. This can cause unexpected behavior in your environment.\n********************************************************************************","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:44.032647366Z","log":{"level":"INFO","logger":"org.testcontainers.DockerClientFactory"},"process":{"pid":1256,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Checking the system...","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:44.035690041Z","log":{"level":"INFO","logger":"org.testcontainers.DockerClientFactory"},"process":{"pid":1256,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"✔︎ Docker server version should be at least 1.6.0","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:44.095219283Z","log":{"level":"INFO","logger":"tc.mirror.gcr.io/library/postgres:17-alpine"},"process":{"pid":1256,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Pulling docker image: mirror.gcr.io/library/postgres:17-alpine. Please be patient; this may take some time but only needs to be done once.","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:44.101108021Z","log":{"level":"INFO","logger":"org.testcontainers.utility.RegistryAuthLocator"},"process":{"pid":1256,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: mirror.gcr.io/library/postgres:latest, configFile: /root/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /root/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:44.525215762Z","log":{"level":"INFO","logger":"tc.mirror.gcr.io/library/postgres:17-alpine"},"process":{"pid":1256,"thread":{"name":"docker-java-stream-271191490"}},"service":{"name":"voorraad"},"message":"Starting to pull image","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:44.547448360Z","log":{"level":"INFO","logger":"tc.mirror.gcr.io/library/postgres:17-alpine"},"process":{"pid":1256,"thread":{"name":"docker-java-stream-271191490"}},"service":{"name":"voorraad"},"message":"Pulling image layers:  0 pending,  0 downloaded,  0 extracted, (0 bytes/0 bytes)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:45.025507595Z","log":{"level":"INFO","logger":"tc.mirror.gcr.io/library/postgres:17-alpine"},"process":{"pid":1256,"thread":{"name":"docker-java-stream-271191490"}},"service":{"name":"voorraad"},"message":"Pulling image layers:  8 pending,  1 downloaded,  0 extracted, (0 bytes/? MB)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:45.027879643Z","log":{"level":"INFO","logger":"tc.mirror.gcr.io/library/postgres:17-alpine"},"process":{"pid":1256,"thread":{"name":"docker-java-stream-271191490"}},"service":{"name":"voorraad"},"message":"Pulling image layers:  7 pending,  2 downloaded,  0 extracted, (2 MB/? MB)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:45.126388910Z","log":{"level":"INFO","logger":"tc.mirror.gcr.io/library/postgres:17-alpine"},"process":{"pid":1256,"thread":{"name":"docker-java-stream-271191490"}},"service":{"name":"voorraad"},"message":"Pulling image layers:  6 pending,  3 downloaded,  0 extracted, (2 MB/? MB)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:45.127741107Z","log":{"level":"INFO","logger":"tc.mirror.gcr.io/library/postgres:17-alpine"},"process":{"pid":1256,"thread":{"name":"docker-java-stream-271191490"}},"service":{"name":"voorraad"},"message":"Pulling image layers:  5 pending,  4 downloaded,  0 extracted, (2 MB/? MB)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:45.225190504Z","log":{"level":"INFO","logger":"tc.mirror.gcr.io/library/postgres:17-alpine"},"process":{"pid":1256,"thread":{"name":"docker-java-stream-271191490"}},"service":{"name":"voorraad"},"message":"Pulling image layers:  4 pending,  5 downloaded,  0 extracted, (2 MB/? MB)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:45.226510660Z","log":{"level":"INFO","logger":"tc.mirror.gcr.io/library/postgres:17-alpine"},"process":{"pid":1256,"thread":{"name":"docker-java-stream-271191490"}},"service":{"name":"voorraad"},"message":"Pulling image layers:  3 pending,  6 downloaded,  0 extracted, (2 MB/? MB)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:45.228240321Z","log":{"level":"INFO","logger":"tc.mirror.gcr.io/library/postgres:17-alpine"},"process":{"pid":1256,"thread":{"name":"docker-java-stream-271191490"}},"service":{"name":"voorraad"},"message":"Pulling image layers:  2 pending,  7 downloaded,  0 extracted, (6 MB/? MB)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:45.325457987Z","log":{"level":"INFO","logger":"tc.mirror.gcr.io/library/postgres:17-alpine"},"process":{"pid":1256,"thread":{"name":"docker-java-stream-271191490"}},"service":{"name":"voorraad"},"message":"Pulling image layers:  1 pending,  8 downloaded,  0 extracted, (13 MB/? MB)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:45.329023748Z","log":{"level":"INFO","logger":"tc.mirror.gcr.io/library/postgres:17-alpine"},"process":{"pid":1256,"thread":{"name":"docker-java-stream-271191490"}},"service":{"name":"voorraad"},"message":"Pulling image layers:  1 pending,  8 downloaded,  1 extracted, (13 MB/? MB)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:45.333561301Z","log":{"level":"INFO","logger":"tc.mirror.gcr.io/library/postgres:17-alpine"},"process":{"pid":1256,"thread":{"name":"docker-java-stream-271191490"}},"service":{"name":"voorraad"},"message":"Pulling image layers:  1 pending,  8 downloaded,  2 extracted, (13 MB/? MB)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:45.426192687Z","log":{"level":"INFO","logger":"tc.mirror.gcr.io/library/postgres:17-alpine"},"process":{"pid":1256,"thread":{"name":"docker-java-stream-271191490"}},"service":{"name":"voorraad"},"message":"Pulling image layers:  1 pending,  9 downloaded,  2 extracted, (13 MB/? MB)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:45.429895017Z","log":{"level":"INFO","logger":"tc.mirror.gcr.io/library/postgres:17-alpine"},"process":{"pid":1256,"thread":{"name":"docker-java-stream-271191490"}},"service":{"name":"voorraad"},"message":"Pulling image layers:  1 pending,  9 downloaded,  3 extracted, (32 MB/? MB)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:45.432160389Z","log":{"level":"INFO","logger":"tc.mirror.gcr.io/library/postgres:17-alpine"},"process":{"pid":1256,"thread":{"name":"docker-java-stream-271191490"}},"service":{"name":"voorraad"},"message":"Pulling image layers:  1 pending,  9 downloaded,  4 extracted, (32 MB/? MB)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:45.525675845Z","log":{"level":"INFO","logger":"tc.mirror.gcr.io/library/postgres:17-alpine"},"process":{"pid":1256,"thread":{"name":"docker-java-stream-271191490"}},"service":{"name":"voorraad"},"message":"Pulling image layers:  1 pending, 10 downloaded,  4 extracted, (32 MB/? MB)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:46.025136656Z","log":{"level":"INFO","logger":"tc.mirror.gcr.io/library/postgres:17-alpine"},"process":{"pid":1256,"thread":{"name":"docker-java-stream-271191490"}},"service":{"name":"voorraad"},"message":"Pulling image layers:  0 pending, 11 downloaded,  4 extracted, (108 MB/111 MB)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:47.525451528Z","log":{"level":"INFO","logger":"tc.mirror.gcr.io/library/postgres:17-alpine"},"process":{"pid":1256,"thread":{"name":"docker-java-stream-271191490"}},"service":{"name":"voorraad"},"message":"Pulling image layers:  0 pending, 11 downloaded,  5 extracted, (108 MB/111 MB)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:47.527207039Z","log":{"level":"INFO","logger":"tc.mirror.gcr.io/library/postgres:17-alpine"},"process":{"pid":1256,"thread":{"name":"docker-java-stream-271191490"}},"service":{"name":"voorraad"},"message":"Pulling image layers:  0 pending, 11 downloaded,  6 extracted, (108 MB/111 MB)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:47.528094661Z","log":{"level":"INFO","logger":"tc.mirror.gcr.io/library/postgres:17-alpine"},"process":{"pid":1256,"thread":{"name":"docker-java-stream-271191490"}},"service":{"name":"voorraad"},"message":"Pulling image layers:  0 pending, 11 downloaded,  7 extracted, (108 MB/111 MB)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:47.528595926Z","log":{"level":"INFO","logger":"tc.mirror.gcr.io/library/postgres:17-alpine"},"process":{"pid":1256,"thread":{"name":"docker-java-stream-271191490"}},"service":{"name":"voorraad"},"message":"Pulling image layers:  0 pending, 11 downloaded,  8 extracted, (108 MB/111 MB)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:47.549470026Z","log":{"level":"INFO","logger":"tc.mirror.gcr.io/library/postgres:17-alpine"},"process":{"pid":1256,"thread":{"name":"docker-java-stream-271191490"}},"service":{"name":"voorraad"},"message":"Pulling image layers:  0 pending, 11 downloaded,  9 extracted, (108 MB/111 MB)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:47.550755549Z","log":{"level":"INFO","logger":"tc.mirror.gcr.io/library/postgres:17-alpine"},"process":{"pid":1256,"thread":{"name":"docker-java-stream-271191490"}},"service":{"name":"voorraad"},"message":"Pull complete. 11 layers, pulled in 3s (downloaded 108 MB at 36 MB/s)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:47.551114949Z","log":{"level":"INFO","logger":"tc.mirror.gcr.io/library/postgres:17-alpine"},"process":{"pid":1256,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Image mirror.gcr.io/library/postgres:17-alpine pull took PT3.455197367S","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:47.648209655Z","log":{"level":"INFO","logger":"tc.mirror.gcr.io/library/postgres:17-alpine"},"process":{"pid":1256,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Creating container for image: mirror.gcr.io/library/postgres:17-alpine","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:48.082039109Z","log":{"level":"INFO","logger":"tc.mirror.gcr.io/library/postgres:17-alpine"},"process":{"pid":1256,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Container mirror.gcr.io/library/postgres:17-alpine is starting: b6d5641fe4bd1da0279acd23e136ee047d66e7e3046c2d044818c5aa520e8b96","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:49.092810816Z","log":{"level":"INFO","logger":"tc.mirror.gcr.io/library/postgres:17-alpine"},"process":{"pid":1256,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Container mirror.gcr.io/library/postgres:17-alpine started in PT1.444565943S","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:49.093638877Z","log":{"level":"INFO","logger":"tc.mirror.gcr.io/library/postgres:17-alpine"},"process":{"pid":1256,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Container is started (JDBC URL: jdbc:postgresql://localhost:32768/voorraad?loggerLevel=OFF)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:49.552084843Z","log":{"level":"INFO","logger":"org.flywaydb.core.FlywayExecutor"},"process":{"pid":1256,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Database: jdbc:postgresql://localhost:32768/voorraad?loggerLevel=OFF (PostgreSQL 17.12)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:49.623045255Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory"},"process":{"pid":1256,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Schema history table \"public\".\"flyway_schema_history\" does not exist yet","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:49.627767037Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbValidate"},"process":{"pid":1256,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Successfully validated 11 migrations (execution time 00:00.024s)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:49.642003953Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory"},"process":{"pid":1256,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Creating Schema History table \"public\".\"flyway_schema_history\" ...","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:49.688890206Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbMigrate"},"process":{"pid":1256,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Current version of schema \"public\": << Empty Schema >>","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:49.700429968Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbMigrate"},"process":{"pid":1256,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Migrating schema \"public\" to version \"1 - practice user category supplier\"","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:49.751498874Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbMigrate"},"process":{"pid":1256,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Migrating schema \"public\" to version \"2 - product article\"","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:49.777168657Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbMigrate"},"process":{"pid":1256,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Migrating schema \"public\" to version \"3 - invoice\"","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:49.804009321Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbMigrate"},"process":{"pid":1256,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Migrating schema \"public\" to version \"4 - ledger counts estimate alert\"","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:49.835723477Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbMigrate"},"process":{"pid":1256,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Migrating schema \"public\" to version \"5 - audit joblock roles\"","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:49.856612793Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbMigrate"},"process":{"pid":1256,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Migrating schema \"public\" to version \"6 - rls\"","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:49.874483318Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbMigrate"},"process":{"pid":1256,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Migrating schema \"public\" to version \"7 - auth lookup\"","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:49.885415479Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbMigrate"},"process":{"pid":1256,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Migrating schema \"public\" to version \"8 - auth token\"","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:49.902586064Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbMigrate"},"process":{"pid":1256,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Migrating schema \"public\" to version \"9 - j2 queue\"","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:49.917945294Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbMigrate"},"process":{"pid":1256,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Migrating schema \"public\" to version \"10 - estimate count flag\"","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:49.926946996Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbMigrate"},"process":{"pid":1256,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Migrating schema \"public\" to version \"11 - j1 job\"","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:49.938247320Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbMigrate"},"process":{"pid":1256,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Successfully applied 11 migrations to schema \"public\", now at version v11 (execution time 00:00.140s)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:49.961750652Z","log":{"level":"INFO","logger":"nl.voorraad.export.ExportCsvTest"},"process":{"pid":1256,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Starting ExportCsvTest using Java 25.0.5.1 with PID 1256 (started by root in /home/user/voorraad/backend)","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:49.963477589Z","log":{"level":"INFO","logger":"nl.voorraad.export.ExportCsvTest"},"process":{"pid":1256,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"No active profile set, falling back to 1 default profile: \"default\"","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:50.908846539Z","log":{"level":"INFO","logger":"org.springframework.data.repository.config.RepositoryConfigurationDelegate"},"process":{"pid":1256,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Bootstrapping Spring Data JPA repositories in DEFAULT mode.","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:50.980947862Z","log":{"level":"INFO","logger":"org.springframework.data.repository.config.RepositoryConfigurationDelegate"},"process":{"pid":1256,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Finished Spring Data repository scanning in 57 ms. Found 13 JPA repository interfaces.","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:51.370252938Z","log":{"level":"INFO","logger":"org.flywaydb.core.FlywayExecutor"},"process":{"pid":1256,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Database: jdbc:postgresql://localhost:32768/voorraad?loggerLevel=OFF (PostgreSQL 17.12)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:51.382185191Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbValidate"},"process":{"pid":1256,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Successfully validated 11 migrations (execution time 00:00.005s)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:51.394402257Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbMigrate"},"process":{"pid":1256,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Current version of schema \"public\": 11","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:51.395989399Z","log":{"level":"INFO","logger":"org.flywaydb.core.internal.command.DbMigrate"},"process":{"pid":1256,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Schema \"public\" is up to date. No migration necessary.","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:51.493759069Z","log":{"level":"INFO","logger":"org.hibernate.orm.jpa"},"process":{"pid":1256,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"HHH008540: Processing PersistenceUnitInfo [name: default]","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:51.556348906Z","log":{"level":"INFO","logger":"org.hibernate.orm.core"},"process":{"pid":1256,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"HHH000001: Hibernate ORM core version 7.4.15.Final","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:51.932664646Z","log":{"level":"INFO","logger":"org.springframework.orm.jpa.persistenceunit.SpringPersistenceUnitInfo"},"process":{"pid":1256,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"No LoadTimeWeaver setup: ignoring JPA class transformer","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:51.964299580Z","log":{"level":"INFO","logger":"com.zaxxer.hikari.HikariDataSource"},"process":{"pid":1256,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"HikariPool-1 - Starting...","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:51.979465375Z","log":{"level":"INFO","logger":"com.zaxxer.hikari.pool.HikariPool"},"process":{"pid":1256,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@4e096b5f","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:51.980883606Z","log":{"level":"INFO","logger":"com.zaxxer.hikari.HikariDataSource"},"process":{"pid":1256,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"HikariPool-1 - Start completed.","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:52.080898453Z","log":{"level":"INFO","logger":"org.hibernate.orm.connections.pooling"},"process":{"pid":1256,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"HHH10001005: Database info:\n\tDatabase JDBC URL [jdbc:postgresql://localhost:32768/voorraad?loggerLevel=OFF]\n\tDatabase driver: PostgreSQL JDBC Driver\n\tDatabase dialect: PostgreSQLDialect\n\tDatabase version: 17.12\n\tDefault catalog/schema: voorraad/public\n\tAutocommit mode: undefined/unknown\n\tIsolation level: READ_COMMITTED [default READ_COMMITTED]\n\tJDBC fetch size: none\n\tPool: DataSourceConnectionProvider\n\tMinimum pool size: undefined/unknown\n\tMaximum pool size: undefined/unknown","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:53.677744898Z","log":{"level":"INFO","logger":"org.hibernate.orm.core"},"process":{"pid":1256,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)","ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:53.726719873Z","log":{"level":"INFO","logger":"org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean"},"process":{"pid":1256,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Initialized JPA EntityManagerFactory for persistence unit 'default'","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:53.892752293Z","log":{"level":"INFO","logger":"org.springframework.data.jpa.repository.query.QueryEnhancerFactories"},"process":{"pid":1256,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Hibernate is in classpath; If applicable, HQL parser will be used.","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:55.059886992Z","log":{"level":"WARN","logger":"org.springframework.boot.security.autoconfigure.UserDetailsServiceAutoConfiguration"},"process":{"pid":1256,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"\n\nUsing generated security password: 94965991-a94d-48d2-b037-4a8fb9f4185b\n\nThis generated password is for development use only. Your security configuration must be updated before running your application in production.\n","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:55.068041594Z","log":{"level":"INFO","logger":"org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer"},"process":{"pid":1256,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:55.399572055Z","log":{"level":"INFO","logger":"org.springframework.boot.webmvc.autoconfigure.WelcomePageHandlerMapping"},"process":{"pid":1256,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Adding welcome page: class path resource [static/index.html]","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:56.189603818Z","log":{"level":"INFO","logger":"org.springframework.boot.test.mock.web.SpringBootMockServletContext"},"process":{"pid":1256,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Initializing Spring TestDispatcherServlet ''","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:56.190208140Z","log":{"level":"INFO","logger":"org.springframework.test.web.servlet.TestDispatcherServlet"},"process":{"pid":1256,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Initializing Servlet ''","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:56.203569778Z","log":{"level":"INFO","logger":"org.springframework.boot.actuate.endpoint.web.EndpointLinksResolver"},"process":{"pid":1256,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Exposing 1 endpoint beneath base path '/actuator'","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:56.209275178Z","log":{"level":"INFO","logger":"org.springframework.test.web.servlet.TestDispatcherServlet"},"process":{"pid":1256,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Completed initialization in 19 ms","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:56.410238619Z","log":{"level":"INFO","logger":"nl.voorraad.export.ExportCsvTest"},"process":{"pid":1256,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"Started ExportCsvTest in 13.691 seconds (process running for 16.184)","tags":["COMMONS-LOGGING"],"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-05T11:44:56.475766868Z","log":{"level":"WARN","logger":"org.springdoc.core.events.SpringDocAppInitializer"},"process":{"pid":1256,"thread":{"name":"Test worker"}},"service":{"name":"voorraad"},"message":"SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'","ecs":{"version":"8.11"}}
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /api/exports/movements.csv
+       Parameters = {from=[2026-01-01], to=[2026-12-31]}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=SessionAuthentication [Principal=SessionUser(userId=661fa52c-ad76-41ea-9fe7-6e930c36549a, practiceId=e939182f-6306-45ad-9785-9c5cc7048a4b, role=R2, mfaPending=false, authenticatedAt=2026-12-04T09:00:00Z, mfaSetupRequired=false), Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_R2]]]}
+
+Handler:
+             Type = org.springframework.web.servlet.resource.ResourceHttpRequestHandler
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.servlet.resource.NoResourceFoundException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 404
+    Error message = null
+          Headers = [X-Correlation-Id:"03feb7dd-5f21-42d2-9464-5b16c4f41eca", Set-Cookie:"XSRF-TOKEN=7f838a3b-377d-427b-a8e9-3636b849d867; Path=/", Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; img-src 'self' https://files.voorraad.test; frame-src https://files.voorraad.test; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'", Referrer-Policy:"no-referrer"]
+     Content type = application/json
+             Body = {"status":404,"code":"niet_gevonden","message":"Niet gevonden","field":null,"correlationId":"03feb7dd-5f21-42d2-9464-5b16c4f41eca"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = [[Cookie@31ea6273 name = 'XSRF-TOKEN', value = '7f838a3b-377d-427b-a8e9-3636b849d867', comment = [null], domain = [null], maxAge = -1, path = '/', secure = false, version = 0, httpOnly = false]]
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /api/exports/movements.csv
+       Parameters = {from=[2026-01-01], to=[2026-12-31]}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=SessionAuthentication [Principal=SessionUser(userId=661fa52c-ad76-41ea-9fe7-6e930c36549a, practiceId=e939182f-6306-45ad-9785-9c5cc7048a4b, role=R2, mfaPending=false, authenticatedAt=2026-12-04T09:00:00Z, mfaSetupRequired=false), Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_R2]]]}
+
+Handler:
+             Type = org.springframework.web.servlet.resource.ResourceHttpRequestHandler
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.servlet.resource.NoResourceFoundException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 404
+    Error message = null
+          Headers = [X-Correlation-Id:"c3b1c959-6746-426d-90b6-d5fff0e3276b", Set-Cookie:"XSRF-TOKEN=34b2fbb7-f97f-4011-bad4-aa43a1ff03bb; Path=/", Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; img-src 'self' https://files.voorraad.test; frame-src https://files.voorraad.test; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'", Referrer-Policy:"no-referrer"]
+     Content type = application/json
+             Body = {"status":404,"code":"niet_gevonden","message":"Niet gevonden","field":null,"correlationId":"c3b1c959-6746-426d-90b6-d5fff0e3276b"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = [[Cookie@5022d0f4 name = 'XSRF-TOKEN', value = '34b2fbb7-f97f-4011-bad4-aa43a1ff03bb', comment = [null], domain = [null], maxAge = -1, path = '/', secure = false, version = 0, httpOnly = false]]
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /api/exports/stock.csv
+       Parameters = {}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_SAVED_REQUEST=DefaultSavedRequest [http://localhost/api/exports/stock.csv?continue]}
+
+Handler:
+             Type = null
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 401
+    Error message = null
+          Headers = [X-Correlation-Id:"c69af779-aac8-4f99-a923-0e5d58fd8613", Set-Cookie:"XSRF-TOKEN=3ef2a2a7-ca2c-4212-ae3d-5bed47459fdd; Path=/", Content-Type:"application/json;charset=UTF-8", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; img-src 'self' https://files.voorraad.test; frame-src https://files.voorraad.test; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'", Referrer-Policy:"no-referrer"]
+     Content type = application/json;charset=UTF-8
+             Body = {"status":401,"code":"niet_ingelogd","message":"Niet ingelogd","field":null,"correlationId":"c69af779-aac8-4f99-a923-0e5d58fd8613"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = [[Cookie@68e025e8 name = 'XSRF-TOKEN', value = '3ef2a2a7-ca2c-4212-ae3d-5bed47459fdd', comment = [null], domain = [null], maxAge = -1, path = '/', secure = false, version = 0, httpOnly = false]]
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /api/exports/stock.csv
+       Parameters = {}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=SessionAuthentication [Principal=SessionUser(userId=0976bd39-f80d-40f0-bad8-aa7bce511552, practiceId=91cfc74b-716e-46e1-b70b-3efcf06f8291, role=R1, mfaPending=false, authenticatedAt=2026-12-04T09:00:00Z, mfaSetupRequired=false), Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_R1]]]}
+
+Handler:
+             Type = org.springframework.web.servlet.resource.ResourceHttpRequestHandler
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.servlet.resource.NoResourceFoundException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 404
+    Error message = null
+          Headers = [X-Correlation-Id:"f964804e-9664-41b1-bb1e-380076fafab1", Set-Cookie:"XSRF-TOKEN=70be7a92-d7e5-41f0-a9eb-6fdca123b67c; Path=/", Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; img-src 'self' https://files.voorraad.test; frame-src https://files.voorraad.test; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'", Referrer-Policy:"no-referrer"]
+     Content type = application/json
+             Body = {"status":404,"code":"niet_gevonden","message":"Niet gevonden","field":null,"correlationId":"f964804e-9664-41b1-bb1e-380076fafab1"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = [[Cookie@36d6536b name = 'XSRF-TOKEN', value = '70be7a92-d7e5-41f0-a9eb-6fdca123b67c', comment = [null], domain = [null], maxAge = -1, path = '/', secure = false, version = 0, httpOnly = false]]
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /api/exports/movements.csv
+       Parameters = {from=[2020-01-01], to=[2026-12-31]}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=SessionAuthentication [Principal=SessionUser(userId=6635bfb3-c878-4c23-b9f3-76965f5aad9a, practiceId=c0d25d27-1aa5-40e1-bc46-a5511d6514b8, role=R2, mfaPending=false, authenticatedAt=2026-12-04T09:00:00Z, mfaSetupRequired=false), Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_R2]]]}
+
+Handler:
+             Type = org.springframework.web.servlet.resource.ResourceHttpRequestHandler
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.servlet.resource.NoResourceFoundException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 404
+    Error message = null
+          Headers = [X-Correlation-Id:"c61c0b13-444d-426b-bf25-14c7827e648f", Set-Cookie:"XSRF-TOKEN=09ec2f2d-ec34-4691-9f89-8ed9e833c6ce; Path=/", Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; img-src 'self' https://files.voorraad.test; frame-src https://files.voorraad.test; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'", Referrer-Policy:"no-referrer"]
+     Content type = application/json
+             Body = {"status":404,"code":"niet_gevonden","message":"Niet gevonden","field":null,"correlationId":"c61c0b13-444d-426b-bf25-14c7827e648f"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = [[Cookie@7713b8b1 name = 'XSRF-TOKEN', value = '09ec2f2d-ec34-4691-9f89-8ed9e833c6ce', comment = [null], domain = [null], maxAge = -1, path = '/', secure = false, version = 0, httpOnly = false]]
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /api/exports/invoice-lines.csv
+       Parameters = {from=[2026-03-15], to=[2026-03-31]}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=SessionAuthentication [Principal=SessionUser(userId=ca975b9f-3a41-4d66-af4e-f9f44c1ed919, practiceId=d636cdd6-b6ba-4406-9efe-e7dfb24c6c45, role=R2, mfaPending=false, authenticatedAt=2026-12-04T09:00:00Z, mfaSetupRequired=false), Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_R2]]]}
+
+Handler:
+             Type = org.springframework.web.servlet.resource.ResourceHttpRequestHandler
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.servlet.resource.NoResourceFoundException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 404
+    Error message = null
+          Headers = [X-Correlation-Id:"f0a069cb-3912-491f-9564-2f50cb1e1899", Set-Cookie:"XSRF-TOKEN=be5af83d-f752-4fa9-8520-524aa3b27928; Path=/", Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; img-src 'self' https://files.voorraad.test; frame-src https://files.voorraad.test; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'", Referrer-Policy:"no-referrer"]
+     Content type = application/json
+             Body = {"status":404,"code":"niet_gevonden","message":"Niet gevonden","field":null,"correlationId":"f0a069cb-3912-491f-9564-2f50cb1e1899"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = [[Cookie@2c106b04 name = 'XSRF-TOKEN', value = 'be5af83d-f752-4fa9-8520-524aa3b27928', comment = [null], domain = [null], maxAge = -1, path = '/', secure = false, version = 0, httpOnly = false]]
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /api/auth/csrf
+       Parameters = {}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=SessionAuthentication [Principal=SessionUser(userId=b8cfaa0e-0e70-470a-877e-80d786f00195, practiceId=73b1e4f3-8e11-48a9-9d25-9be412ba2e0d, role=R2, mfaPending=false, authenticatedAt=2026-12-04T09:00:00Z, mfaSetupRequired=false), Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_R2]]]}
+
+Handler:
+             Type = nl.voorraad.auth.AuthController
+           Method = nl.voorraad.auth.AuthController#csrf(CsrfToken)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [X-Correlation-Id:"273618a2-67f0-4654-b607-cd34f301cac0", Set-Cookie:"XSRF-TOKEN=d483ad8f-b5b0-4a52-b0df-ef1c3b297810; Path=/", Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; img-src 'self' https://files.voorraad.test; frame-src https://files.voorraad.test; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'", Referrer-Policy:"no-referrer"]
+     Content type = application/json
+             Body = {"headerName":"X-XSRF-TOKEN"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = [[Cookie@173013d4 name = 'XSRF-TOKEN', value = 'd483ad8f-b5b0-4a52-b0df-ef1c3b297810', comment = [null], domain = [null], maxAge = -1, path = '/', secure = false, version = 0, httpOnly = false]]
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/stock-counts
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", X-XSRF-TOKEN:"d483ad8f-b5b0-4a52-b0df-ef1c3b297810", Content-Length:"72", Cookie:"XSRF-TOKEN=d483ad8f-b5b0-4a52-b0df-ef1c3b297810"]
+             Body = [{"productId":"b5d9b452-25ec-4e50-9c53-0f8c6e71b1a1","countedQty":4.25}]
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=SessionAuthentication [Principal=SessionUser(userId=b8cfaa0e-0e70-470a-877e-80d786f00195, practiceId=73b1e4f3-8e11-48a9-9d25-9be412ba2e0d, role=R2, mfaPending=false, authenticatedAt=2026-12-04T09:00:00Z, mfaSetupRequired=false), Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_R2]]]}
+
+Handler:
+             Type = nl.voorraad.stock.StockController
+           Method = nl.voorraad.stock.StockController#count(List)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 201
+    Error message = null
+          Headers = [X-Correlation-Id:"1ec27d31-5e0f-4804-93ed-5857089a33d8", Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; img-src 'self' https://files.voorraad.test; frame-src https://files.voorraad.test; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'", Referrer-Policy:"no-referrer"]
+     Content type = application/json
+             Body = [{"productId":"b5d9b452-25ec-4e50-9c53-0f8c6e71b1a1","countId":"01a24048-2680-7861-a08d-3e5540d70295","countedOn":"2026-12-04","countedQty":"4.250","expectedBefore":"0.000","correction":"4.250","expectedAfter":"4.250","status":"reorder_now"}]
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /api/exports/stock.csv
+       Parameters = {}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=SessionAuthentication [Principal=SessionUser(userId=b8cfaa0e-0e70-470a-877e-80d786f00195, practiceId=73b1e4f3-8e11-48a9-9d25-9be412ba2e0d, role=R2, mfaPending=false, authenticatedAt=2026-12-04T09:00:00Z, mfaSetupRequired=false), Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_R2]]]}
+
+Handler:
+             Type = org.springframework.web.servlet.resource.ResourceHttpRequestHandler
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.servlet.resource.NoResourceFoundException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 404
+    Error message = null
+          Headers = [X-Correlation-Id:"7b44d3a0-b867-40cf-ae2c-6e966e376e80", Set-Cookie:"XSRF-TOKEN=5f4bb901-b2ce-4d05-b58b-089cb5ef70f8; Path=/", Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; img-src 'self' https://files.voorraad.test; frame-src https://files.voorraad.test; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'", Referrer-Policy:"no-referrer"]
+     Content type = application/json
+             Body = {"status":404,"code":"niet_gevonden","message":"Niet gevonden","field":null,"correlationId":"7b44d3a0-b867-40cf-ae2c-6e966e376e80"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = [[Cookie@6ae375bf name = 'XSRF-TOKEN', value = '5f4bb901-b2ce-4d05-b58b-089cb5ef70f8', comment = [null], domain = [null], maxAge = -1, path = '/', secure = false, version = 0, httpOnly = false]]
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /api/exports/movements.csv
+       Parameters = {from=[2026-12-04], to=[2026-12-04]}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=SessionAuthentication [Principal=SessionUser(userId=dbcc0064-6c0f-41cf-8027-0d44a44b2c37, practiceId=6569f33a-99c3-479c-b5a3-d63a863ed560, role=R2, mfaPending=false, authenticatedAt=2026-12-04T09:00:00Z, mfaSetupRequired=false), Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_R2]]]}
+
+Handler:
+             Type = org.springframework.web.servlet.resource.ResourceHttpRequestHandler
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.servlet.resource.NoResourceFoundException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 404
+    Error message = null
+          Headers = [X-Correlation-Id:"25821c95-2158-43a4-b9db-536f1857cebe", Set-Cookie:"XSRF-TOKEN=453e6add-f5b6-4052-b0f6-d5932d62cb97; Path=/", Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; img-src 'self' https://files.voorraad.test; frame-src https://files.voorraad.test; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'", Referrer-Policy:"no-referrer"]
+     Content type = application/json
+             Body = {"status":404,"code":"niet_gevonden","message":"Niet gevonden","field":null,"correlationId":"25821c95-2158-43a4-b9db-536f1857cebe"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = [[Cookie@1963f144 name = 'XSRF-TOKEN', value = '453e6add-f5b6-4052-b0f6-d5932d62cb97', comment = [null], domain = [null], maxAge = -1, path = '/', secure = false, version = 0, httpOnly = false]]
+]]></system-out>
+  <system-err><![CDATA[Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (/root/.gradle/caches/modules-2/files-2.1/net.bytebuddy/byte-buddy-agent/1.18.17/16c2b8827ef3d3bd0009885203ab81498b04b0a8/byte-buddy-agent-1.18.17.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+]]></system-err>
+</testsuite>

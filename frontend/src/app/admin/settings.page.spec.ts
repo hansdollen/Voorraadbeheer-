@@ -57,7 +57,7 @@ describe('S7 instellingen en gebruikers', () => {
   it('AC66: P2 ziet geen gebruikersbeheer, geen activiteit en geen opslaan bij instellingen; er gaan geen calls naar /api/users en /api/audit', async () => {
     const { el } = await open('R2');
     const headings = [...el.querySelectorAll('h2')].map((h) => h.textContent?.trim());
-    expect(headings).toEqual(['Mijn gegevens', 'Praktijkinstellingen', 'Leveranciers', 'Categorieën']);
+    expect(headings).toEqual(['Mijn gegevens', 'Praktijkinstellingen', 'Leveranciers', 'Categorieën', 'Exporteren']);
     expect(btn(el, 'Opslaan')).toBeUndefined();
     expect(btn(el, 'Uitnodigen')).toBeUndefined();
     expect((el.querySelector('#lead') as HTMLInputElement).disabled).toBe(true);
@@ -68,7 +68,7 @@ describe('S7 instellingen en gebruikers', () => {
   it('AC66: P1 ziet alle onderdelen', async () => {
     const { el } = await open('R1');
     const headings = [...el.querySelectorAll('h2')].map((h) => h.textContent?.trim());
-    expect(headings).toEqual(['Mijn gegevens', 'Praktijkinstellingen', 'Gebruikers', 'Leveranciers', 'Categorieën', 'Activiteit']);
+    expect(headings).toEqual(['Mijn gegevens', 'Praktijkinstellingen', 'Gebruikers', 'Leveranciers', 'Categorieën', 'Exporteren', 'Activiteit']);
     expect(btn(el, 'Opslaan')).toBeDefined();
     expect((el.querySelector('#lead') as HTMLInputElement).value).toBe('7');
     expect((el.querySelector('#time') as HTMLInputElement).value).toBe('07:30');

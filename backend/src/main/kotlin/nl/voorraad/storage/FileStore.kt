@@ -27,6 +27,7 @@ import java.util.concurrent.ConcurrentHashMap
 
 interface FileStore {
     fun put(key: String, bytes: ByteArray, contentType: String)
+    /** Gooit NoSuchElementException als het object niet (meer) bestaat (contract voor alle adapters; A30 meldt het als missingFiles). */
     fun get(key: String): ByteArray
     fun delete(key: String)
 
@@ -40,6 +41,10 @@ val SIGNED_URL_TTL: Duration = Duration.ofMinutes(5)
 
 private val KEY = Regex("^[0-9a-f-]{36}$")
 
+/** TH4: alleen pdf en afbeeldingen inline met hun eigen type; al het andere (e-factuur-XML) als platte tekst en download, zodat SVG/XHTML nooit actief wordt. */
+internal fun inline(contentType: String) = contentType in setOf("application/pdf", "image/jpeg", "image/png", "image/heic")
+internal fun servedType(contentType: String) = if (inline(contentType)) contentType else "text/plain; charset=utf-8"
+
 class S3FileStore(private val props: S3Properties, private val clock: Clock) : FileStore {
     private val client = client(props)
     private val signer = AwsV4HttpSigner.create()
@@ -47,10 +52,14 @@ class S3FileStore(private val props: S3Properties, private val clock: Clock) : F
 
     override fun put(key: String, bytes: ByteArray, contentType: String) {
         require(KEY.matches(key))
-        client.putObject({ it.bucket(props.bucket).key(key).contentType(contentType).contentDisposition("inline") }, RequestBody.fromBytes(bytes))
+        client.putObject({ it.bucket(props.bucket).key(key).contentType(servedType(contentType)).contentDisposition(if (inline(contentType)) "inline" else "attachment") }, RequestBody.fromBytes(bytes))
     }
 
-    override fun get(key: String): ByteArray = client.getObjectAsBytes { it.bucket(props.bucket).key(key) }.asByteArray()
+    override fun get(key: String): ByteArray = try {
+        client.getObjectAsBytes { it.bucket(props.bucket).key(key) }.asByteArray()
+    } catch (e: software.amazon.awssdk.services.s3.model.NoSuchKeyException) {
+        throw NoSuchElementException("bestand ontbreekt: $key")
+    }
 
     override fun delete(key: String) {
         client.deleteObject { it.bucket(props.bucket).key(key) }
@@ -60,8 +69,8 @@ class S3FileStore(private val props: S3Properties, private val clock: Clock) : F
         require(KEY.matches(key))
         val request = SdkHttpRequest.builder().method(SdkHttpMethod.GET)
             .uri(URI.create("${props.endpoint.trimEnd('/')}/${props.bucket}/$key"))
-            .appendRawQueryParameter("response-content-type", contentType)
-            .appendRawQueryParameter("response-content-disposition", "inline")
+            .appendRawQueryParameter("response-content-type", servedType(contentType))
+            .appendRawQueryParameter("response-content-disposition", if (inline(contentType)) "inline" else "attachment")
             .build()
         val signed = signer.sign { r ->
             r.request(request).identity(identity)

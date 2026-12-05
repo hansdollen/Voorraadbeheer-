@@ -73,7 +73,7 @@ class MergeService(
         """SELECT md5(concat_ws('|',
              (SELECT version::text || status FROM product WHERE id = ?), (SELECT version::text || status FROM product WHERE id = ?),
              (SELECT count(*)::text || coalesce(max(created_at)::text, '') FROM stock_movement WHERE product_id IN (?, ?)),
-             (SELECT count(*)::text FROM stock_count WHERE product_id IN (?, ?)),
+             (SELECT count(*)::text || '/' || count(voided_at)::text FROM stock_count WHERE product_id IN (?, ?)),
              (SELECT count(*)::text || coalesce(sum(version), 0)::text FROM supplier_article WHERE product_id = ?),
              (SELECT count(*)::text FROM invoice_line WHERE product_id = ?),
              (SELECT count(*)::text FROM alert WHERE product_id = ? AND status IN $OPEN_ALERTS),

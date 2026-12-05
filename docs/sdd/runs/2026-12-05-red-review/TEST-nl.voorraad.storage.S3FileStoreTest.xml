@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="nl.voorraad.storage.S3FileStoreTest" tests="4" skipped="0" failures="2" errors="0" timestamp="2026-12-05T13:36:57.662Z" hostname="vm" time="26.284">
+  <properties/>
+  <testcase name="A30/AC133 (DV56): get van een ontbrekend object -&gt; NoSuchElementException (zelfde contract als de in-memory store), zodat de ZIP het als missingFiles meldt" classname="nl.voorraad.storage.S3FileStoreTest" time="0.063">
+    <failure message="org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: &lt;java.util.NoSuchElementException&gt; but was: &lt;software.amazon.awssdk.services.s3.model.NoSuchKeyException&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: &lt;java.util.NoSuchElementException&gt; but was: &lt;software.amazon.awssdk.services.s3.model.NoSuchKeyException&gt;
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3234)
+	at nl.voorraad.storage.S3FileStoreTest.missingObject(S3FileStoreTest.kt:85)
+Caused by: software.amazon.awssdk.services.s3.model.NoSuchKeyException: The specified key does not exist. (Service: S3, Status Code: 404, Request ID: 1796477843433373562) (SDK Attempt Count: 1)
+	at software.amazon.awssdk.services.s3.model.NoSuchKeyException$BuilderImpl.build(NoSuchKeyException.java:150)
+	at software.amazon.awssdk.services.s3.model.NoSuchKeyException$BuilderImpl.build(NoSuchKeyException.java:98)
+	at software.amazon.awssdk.core.internal.http.pipeline.stages.utils.RetryableStageHelper.retryPolicyDisallowedRetryException(RetryableStageHelper.java:272)
+	at software.amazon.awssdk.core.internal.http.pipeline.stages.RetryableStage.execute(RetryableStage.java:85)
+	at software.amazon.awssdk.core.internal.http.pipeline.stages.RetryableStage.execute(RetryableStage.java:38)
+	at software.amazon.awssdk.core.internal.http.pipeline.RequestPipelineBuilder$ComposingRequestPipelineStage.execute(RequestPipelineBuilder.java:206)
+	at software.amazon.awssdk.core.internal.http.StreamManagingStage.execute(StreamManagingStage.java:53)
+	at software.amazon.awssdk.core.internal.http.StreamManagingStage.execute(StreamManagingStage.java:35)
+	at software.amazon.awssdk.core.internal.http.pipeline.stages.ApiCallTimeoutTrackingStage.executeWithTimer(ApiCallTimeoutTrackingStage.java:82)
+	at software.amazon.awssdk.core.internal.http.pipeline.stages.ApiCallTimeoutTrackingStage.execute(ApiCallTimeoutTrackingStage.java:62)
+	at software.amazon.awssdk.core.internal.http.pipeline.stages.ApiCallTimeoutTrackingStage.execute(ApiCallTimeoutTrackingStage.java:43)
+	at software.amazon.awssdk.core.internal.http.pipeline.RequestPipelineBuilder$ComposingRequestPipelineStage.execute(RequestPipelineBuilder.java:206)
+	at software.amazon.awssdk.core.internal.http.pipeline.RequestPipelineBuilder$ComposingRequestPipelineStage.execute(RequestPipelineBuilder.java:206)
+	at software.amazon.awssdk.core.internal.http.pipeline.stages.ExecutionFailureExceptionReportingStage.execute(ExecutionFailureExceptionReportingStage.java:37)
+	at software.amazon.awssdk.core.internal.http.pipeline.stages.ExecutionFailureExceptionReportingStage.execute(ExecutionFailureExceptionReportingStage.java:26)
+	at software.amazon.awssdk.core.internal.http.AmazonSyncHttpClient$RequestExecutionBuilderImpl.execute(AmazonSyncHttpClient.java:215)
+	at software.amazon.awssdk.core.internal.handler.BaseSyncClientHandler.invoke(BaseSyncClientHandler.java:105)
+	at software.amazon.awssdk.core.internal.handler.BaseSyncClientHandler.doExecute(BaseSyncClientHandler.java:176)
+	at software.amazon.awssdk.core.internal.handler.BaseSyncClientHandler.lambda$execute$0(BaseSyncClientHandler.java:68)
+	at software.amazon.awssdk.core.internal.handler.BaseSyncClientHandler.measureApiCall(BaseSyncClientHandler.java:200)
+	at software.amazon.awssdk.core.internal.handler.BaseSyncClientHandler.execute(BaseSyncClientHandler.java:62)
+	at software.amazon.awssdk.core.client.handler.SdkSyncClientHandler.execute(SdkSyncClientHandler.java:52)
+	at software.amazon.awssdk.awscore.client.handler.AwsSyncClientHandler.execute(AwsSyncClientHandler.java:60)
+	at software.amazon.awssdk.services.s3.DefaultS3Client.getObject(DefaultS3Client.java:7349)
+	at software.amazon.awssdk.services.s3.S3Client.getObjectAsBytes(S3Client.java:13240)
+	at software.amazon.awssdk.services.s3.S3Client.getObjectAsBytes(S3Client.java:13505)
+	at nl.voorraad.storage.S3FileStore.get(FileStore.kt:53)
+	at nl.voorraad.storage.S3FileStoreTest.missingObject$lambda$0(S3FileStoreTest.kt:85)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:54)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	... 2 more
+</failure>
+  </testcase>
+  <testcase name="AC26: signed URL is 5:00 min geldig; daarna 403 (klok van de ondertekening 5 min terug)" classname="nl.voorraad.storage.S3FileStoreTest" time="0.377"/>
+  <testcase name="TH4 (DV56): e-factuur-XML (en elk ander niet-pdf/afbeelding-type) via signed URL als text/plain en attachment, nooit inline als XML/SVG" classname="nl.voorraad.storage.S3FileStoreTest" time="0.021">
+    <failure message="org.opentest4j.AssertionFailedError: expected: &lt;text/plain; charset=utf-8&gt; but was: &lt;application/xml&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: expected: &lt;text/plain; charset=utf-8&gt; but was: &lt;application/xml&gt;
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1199)
+	at nl.voorraad.storage.S3FileStoreTest.xmlNotInline(S3FileStoreTest.kt:74)
+</failure>
+  </testcase>
+  <testcase name="AC26: put/get/delete via S3; signed URL geeft het bestand met geforceerd content-type en inline" classname="nl.voorraad.storage.S3FileStoreTest" time="0.088"/>
+  <system-out><![CDATA[13:36:57.707 [Test worker] INFO org.testcontainers.images.PullPolicy -- Image pull policy will be performed by: DefaultPullPolicy()
+13:36:57.714 [Test worker] INFO org.testcontainers.utility.ImageNameSubstitutor -- Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+13:36:57.912 [Test worker] INFO org.testcontainers.DockerClientFactory -- Testcontainers version: 2.0.5
+13:36:58.134 [Test worker] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Loaded org.testcontainers.dockerclient.UnixSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
+13:36:58.695 [Test worker] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Found Docker environment with local Unix socket (unix:///var/run/docker.sock)
+13:36:58.698 [Test worker] INFO org.testcontainers.DockerClientFactory -- Docker host IP address is localhost
+13:36:58.732 [Test worker] INFO org.testcontainers.DockerClientFactory -- Connected to docker: 
+  Server Version: 29.9.3
+  API Version: 1.56
+  Operating System: Ubuntu 24.04.5 LTS
+  Total Memory: 16087 MB
+13:36:58.736 [Test worker] WARN org.testcontainers.utility.ResourceReaper -- 
+********************************************************************************
+Ryuk has been disabled. This can cause unexpected behavior in your environment.
+********************************************************************************
+13:36:58.741 [Test worker] INFO org.testcontainers.DockerClientFactory -- Checking the system...
+13:36:58.742 [Test worker] INFO org.testcontainers.DockerClientFactory -- ✔︎ Docker server version should be at least 1.6.0
+13:36:58.848 [Test worker] INFO tc.chrislusf/seaweedfs:3.97 -- Creating container for image: chrislusf/seaweedfs:3.97
+13:36:58.854 [Test worker] INFO org.testcontainers.utility.RegistryAuthLocator -- Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: chrislusf/seaweedfs:3.97, configFile: /root/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /root/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+13:36:59.039 [Test worker] INFO tc.chrislusf/seaweedfs:3.97 -- Container chrislusf/seaweedfs:3.97 is starting: 4be8bdd41b9f5b91ae07e6b1ac6f538827729a9a2c81784402cc2f58718fe119
+13:37:22.448 [Test worker] INFO tc.chrislusf/seaweedfs:3.97 -- Container chrislusf/seaweedfs:3.97 started in PT23.600143621S
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

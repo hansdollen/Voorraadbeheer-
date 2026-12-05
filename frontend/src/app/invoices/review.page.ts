@@ -1,4 +1,4 @@
-// implements: [S3, A3, A4, A5, A6, A7, AC40, AC42, DR4, DR6, DR8, ux.error_ux, ux.a11y, T22] — factuur controleren
+// implements: [S3, A3, A4, A5, A6, A7, AC40, AC42, DR4, DR6, DR8, ux.error_ux, ux.a11y, T22, PA6, AC153, T44] — factuur controleren
 import { Component, ElementRef, computed, effect, inject, input, signal, viewChild } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { RouterLink } from '@angular/router';
@@ -6,7 +6,7 @@ import { firstValueFrom } from 'rxjs';
 import type { components } from '../api/schema';
 import { AuthService } from '../auth/auth.service';
 import { errorMessage } from '../api/http-errors';
-import { formatCents, formatIsoDate } from '../shared/money';
+import { formatCents, formatDecimalNl, formatIsoDate } from '../shared/money';
 import { formatDecimal, parseDecimal } from '../shared/decimal-input';
 import { centsToEuroInput, eurosToCents } from '../shared/decimal-math';
 import { InvoiceService } from './invoice.service';
@@ -58,6 +58,26 @@ export function safeFileUrl(url: string): string | null {
           <section class="viewer" aria-label="Factuurbestand" [attr.data-zoom]="zoom()">
             @if (isPdf()) {
               <iframe #pdf title="Factuur (PDF)" referrerpolicy="no-referrer"></iframe>
+            } @else if (isXml()) {
+              <h2 class="einvoice-title">E-factuur (XML)</h2>
+              <p class="hint">Gelezen uit de e-factuur van de leverancier; er is geen pdf of foto.</p>
+              <dl class="einvoice-head">
+                <dt>Leverancier</dt><dd>{{ d.supplierName ?? '—' }}</dd>
+                <dt>Factuurnummer</dt><dd>{{ d.invoiceNumber ?? '—' }}</dd>
+                <dt>Datum</dt><dd>{{ dmy(d.invoiceDate) }}</dd>
+                <dt>Totaal excl. btw</dt><dd>{{ money(d.totalExclCents) }}</dd>
+                <dt>Btw</dt><dd>{{ money(d.vatCents) }}</dd>
+                <dt>Totaal incl. btw</dt><dd>{{ money(d.totalInclCents) }}</dd>
+              </dl>
+              <table class="einvoice-lines">
+                <caption>Regels uit de e-factuur</caption>
+                <thead><tr><th scope="col">#</th><th scope="col">Omschrijving</th><th scope="col">Artikelnr.</th><th scope="col">Aantal</th><th scope="col">Eenheid</th><th scope="col">Stukprijs</th><th scope="col">Regeltotaal</th></tr></thead>
+                <tbody>
+                  @for (l of d.lines; track l.id) {
+                    <tr><td>{{ l.lineNo }}</td><td>{{ l.rawDescription }}</td><td>{{ l.supplierSku ?? '—' }}</td><td>{{ decimal(l.quantity) }}</td><td>{{ l.unitRaw ?? '—' }}</td><td>{{ money(l.unitPriceCents) }}</td><td>{{ money(l.lineTotalCents) }}</td></tr>
+                  }
+                </tbody>
+              </table>
             } @else if (fileUrl()) {
               <div class="zoom-buttons">
                 <button type="button" (click)="setZoom(zoom() + 0.25)" [disabled]="zoom() >= 3">Inzoomen</button>
@@ -257,6 +277,7 @@ export class ReviewPage {
   readonly lineTypes = LINE_TYPES;
   readonly info = statusInfo;
   readonly money = formatCents;
+  readonly decimal = formatDecimalNl;
   readonly date = formatIsoDate;
   readonly euro = centsToEuroInput;
   readonly badge = badge;
@@ -269,6 +290,9 @@ export class ReviewPage {
   readonly isOwner = computed(() => this.auth.session()?.role === 'R1');
   readonly fileUrl = computed(() => { const d = this.detail(); return d ? safeFileUrl(d.file.url) : null; });
   readonly isPdf = computed(() => this.detail()?.file.mime === 'application/pdf');
+  /** PA6: los e-factuur-XML heeft geen beeld; de viewer toont kop en regels als tabel (AC153). */
+  readonly isXml = computed(() => this.detail()?.file.mime === 'application/xml');
+  readonly dmy = (iso: string | null | undefined) => { const m = iso?.match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? `${m[3]}-${m[2]}-${m[1]}` : '—'; };
   readonly sum = computed(() => { const d = this.draft(); return d ? sumState(d) : { state: 'unknown' as const, diffCents: 0 }; });
   readonly problems = computed(() => { const d = this.draft(); return d ? blockers(d) : []; });
   readonly canBook = computed(() => this.editable() && !this.busy() && this.problems().length === 0 && Object.keys(this.errors()).length === 0);

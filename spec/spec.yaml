@@ -12,17 +12,17 @@ meta:
   effort: "sessie-standaard (framework vraagt high; fase 2 op high draaien)"
   language: nl
   lane: "zwaar — geldbedragen (factuurprijzen), AI-extractieprompt (G3), 2 rollen"
-  status: G1 2026-12-04  # PA2 G1 2026-12-04
+  status: G1 2026-12-05  # PA2 G1 2026-12-04; PA4-PA6 G1 2026-12-05 (Hans Go 11:32 UTC op delta-2026-12-05.md); PA7 geparkeerd
   phase: 3
   patches:
     - {id: PA1, date: 2026-12-04, what: "G1-akkoord Hans incl. AS24-AS27 na spec-check", approved: Hans}
     - {id: PA2, date: 2026-12-04, what: "Zelfde product van verschillende merken/verpakkingen: voorraadeenheid per product + units_per_pack per leveranciersartikel (DR8); producten samenvoegen met omrekenfactor (DR9, A10, A24, W9, W10)", approved: "Hans, G1 op delta 2026-12-04", lane: "zwaar (datamodel + domeinregel)"}
     - {id: PA3, date: 2026-12-04, what: "A26 GET /api/audit voor S7 Activiteit (DV6); A24 expliciet in P1_only (was al P1 in api)", approved: "Hans 'Go' 2026-12-04, gelezen als G1 op deze delta — bevestiging gevraagd", lane: zwaar}
     # Ideeën Hans 2026-12-05 (docs/sdd/change/2026-12-05-vijf-ideeen.md); keuze SaaS houden (Hans 'Go' 11:16 UTC); idee 3+4 -> deferred
-    - {id: PA4, date: 2026-12-05, what: "Idee 1 voorraad invullen/wijzigen: telling intrekken (A27, E10 voided_*, E9 count_void, DR1/DR2 negeren ingetrokken tellingen); beginvoorraad importeren uit CSV (A28, W11); S4 knop Tellen", approved: "wacht op G1", lane: "zwaar (DR1/DR2, grootboek)"}
-    - {id: PA5, date: 2026-12-05, what: "Idee 5 export: CSV voorraad/bewegingen/factuurregels (A29, P1+P2) en volledige ZIP-export (A30, alleen P1); TH16 CSV-injectie", approved: "wacht op G1", lane: "zwaar (RBAC, alle praktijkdata in A30)"}
-    - {id: PA6, date: 2026-12-05, what: "Idee 2a: e-factuur-XML (Factur-X/ZUGFeRD in pdf, UBL 2.1 als .xml-upload) uitlezen zonder AI vóór ClaudeExtractor; TH17 XXE", approved: "wacht op G1", lane: "zwaar (extractie, bestandsinvoer)"}
-    - {id: PA7, date: 2026-12-05, what: "Idee 2b: LocalLlmExtractor als proef — GEPARKEERD tot golden set met echte facturen (T19); nu alleen de poort N9 en de host-keuze (AS35) vastgelegd", approved: "wacht op G1", lane: "zwaar (AI-extractie G3)"}
+    - {id: PA4, date: 2026-12-05, what: "Idee 1 voorraad invullen/wijzigen: telling intrekken (A27, E10 voided_*, E9 count_void, DR1/DR2 negeren ingetrokken tellingen); beginvoorraad importeren uit CSV (A28, W11); S4 knop Tellen", approved: "Hans Go 2026-12-05 11:32 UTC, gelezen als G1 op docs/spec-leesbaar/delta-2026-12-05.md", lane: "zwaar (DR1/DR2, grootboek)"}
+    - {id: PA5, date: 2026-12-05, what: "Idee 5 export: CSV voorraad/bewegingen/factuurregels (A29, P1+P2) en volledige ZIP-export (A30, alleen P1); TH16 CSV-injectie", approved: "Hans Go 2026-12-05 11:32 UTC, gelezen als G1 op docs/spec-leesbaar/delta-2026-12-05.md", lane: "zwaar (RBAC, alle praktijkdata in A30)"}
+    - {id: PA6, date: 2026-12-05, what: "Idee 2a: e-factuur-XML (Factur-X/ZUGFeRD in pdf, UBL 2.1 als .xml-upload) uitlezen zonder AI vóór ClaudeExtractor; TH17 XXE", approved: "Hans Go 2026-12-05 11:32 UTC, gelezen als G1 op docs/spec-leesbaar/delta-2026-12-05.md", lane: "zwaar (extractie, bestandsinvoer)"}
+    - {id: PA7, date: 2026-12-05, what: "Idee 2b: LocalLlmExtractor als proef — GEPARKEERD tot golden set met echte facturen (T19); nu alleen de poort N9 en de host-keuze (AS35) vastgelegd", approved: "Hans Go 2026-12-05 11:32 UTC, gelezen als G1 op docs/spec-leesbaar/delta-2026-12-05.md", lane: "zwaar (AI-extractie G3)"}
 
 assumptions:
   - {id: AS1, what: "Eén praktijk per account (tenant); datamodel draagt practice_id overal zodat meerdere praktijken later kunnen", impact: high, in_table: true}

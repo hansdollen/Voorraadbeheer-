@@ -1,0 +1,77 @@
+Running 11 tests using 1 worker
+  ✘   1 [chromium] › e2e/01-w6-uitnodigen.spec.ts:7:5 › AC58 W6: uitnodigen als R1, link uit de mail, wachtwoord + MFA, inloggen als R2 (16.5s)
+  ✘   2 [chromium] › e2e/02-w2-nieuw-product.spec.ts:20:5 › AC58 W2: nieuwe producten vanuit factuurregels; mismatch bevestigen; boeken; voorraad in S4 (6ms)
+  ✘   3 [chromium] › e2e/03-w1-bekende-regels.spec.ts:8:5 › AC58 W1: bekende artikelen worden vanzelf gekoppeld en omgerekend; boeken verhoogt de voorraad (5ms)
+  ✘   4 [chromium] › e2e/04-w10-ander-merk.spec.ts:8:5 › AC58 W10: AI-voorstel bevestigen, verpakkingsgrootte invullen, boeken op het bestaande product (4ms)
+  ✘   5 [chromium] › e2e/05-w7-terugdraaien.spec.ts:5:5 › AC58 W7: alleen de praktijkhouder kan terugdraaien; tegenboeking haalt de voorraad terug (4ms)
+  ✓   6 [chromium] › e2e/06-a11y.spec.ts:13:9 › S8 zonder sessie › AC58 axe inloggen (443ms)
+  ✓   7 [chromium] › e2e/06-a11y.spec.ts:13:9 › S8 zonder sessie › AC58 axe wachtwoord vergeten (389ms)
+  ✓   8 [chromium] › e2e/06-a11y.spec.ts:13:9 › S8 zonder sessie › AC58 axe uitnodiging (374ms)
+  ✓   9 [chromium] › e2e/06-a11y.spec.ts:13:9 › S8 zonder sessie › AC58 axe reset (357ms)
+  ✘  10 [chromium] › e2e/06-a11y.spec.ts:24:7 › ingelogd als P1 › AC58 axe S2 facturen, S3 controleren, S4 producten en detail, S7 instellingen (15.1s)
+  ✓  11 [chromium] › e2e/06-a11y.spec.ts:49:7 › ingelogd als P1 › AC58 axe S3 met openstaande regels en dialoog (7.2s)
+  1) [chromium] › e2e/01-w6-uitnodigen.spec.ts:7:5 › AC58 W6: uitnodigen als R1, link uit de mail, wachtwoord + MFA, inloggen als R2 
+    Error: expect(page).toHaveURL(expected) failed
+    Expected pattern: /\/(mfa|facturen)/
+    Received string:  "http://localhost:4300/voorraad"
+    Timeout: 15000ms
+    Call log:
+      - Expect "toHaveURL" with timeout 15000ms
+        3 × locator resolved to <html lang="nl">…</html>
+          - unexpected value "http://localhost:4300/inloggen"
+        31 × locator resolved to <html lang="nl">…</html>
+           - unexpected value "http://localhost:4300/voorraad"
+       at support.ts:23
+      21 |   await page.getByLabel('Wachtwoord', { exact: true }).fill(password);
+      22 |   await page.getByRole('button', { name: 'Inloggen' }).click();
+    > 23 |   await expect(page).toHaveURL(/\/(mfa|facturen)/);
+         |                      ^
+      24 | }
+      25 |
+      26 | /** Na login: sleutel uit het scherm lezen (eerste keer) of met bekende sleutel bevestigen. Geeft de sleutel terug. */
+        at login (/home/runner/work/Voorraadbeheer-/Voorraadbeheer-/frontend/e2e/support.ts:23:22)
+        at /home/runner/work/Voorraadbeheer-/Voorraadbeheer-/frontend/e2e/01-w6-uitnodigen.spec.ts:35:3
+    Error Context: test-results/01-w6-uitnodigen-AC58-W6-u-c4553-htwoord-MFA-inloggen-als-R2-chromium/error-context.md
+  2) [chromium] › e2e/02-w2-nieuw-product.spec.ts:20:5 › AC58 W2: nieuwe producten vanuit factuurregels; mismatch bevestigen; boeken; voorraad in S4 
+    Error: Error reading storage state from /home/runner/work/Voorraadbeheer-/Voorraadbeheer-/frontend/build/e2e-state/assistant.json:
+    ENOENT: no such file or directory, open '/home/runner/work/Voorraadbeheer-/Voorraadbeheer-/frontend/build/e2e-state/assistant.json'
+    Error Context: test-results/02-w2-nieuw-product-AC58-W-219e1-tigen-boeken-voorraad-in-S4-chromium/error-context.md
+  3) [chromium] › e2e/03-w1-bekende-regels.spec.ts:8:5 › AC58 W1: bekende artikelen worden vanzelf gekoppeld en omgerekend; boeken verhoogt de voorraad 
+    Error: Error reading storage state from /home/runner/work/Voorraadbeheer-/Voorraadbeheer-/frontend/build/e2e-state/assistant.json:
+    ENOENT: no such file or directory, open '/home/runner/work/Voorraadbeheer-/Voorraadbeheer-/frontend/build/e2e-state/assistant.json'
+    Error Context: test-results/03-w1-bekende-regels-AC58--1cc76-boeken-verhoogt-de-voorraad-chromium/error-context.md
+  4) [chromium] › e2e/04-w10-ander-merk.spec.ts:8:5 › AC58 W10: AI-voorstel bevestigen, verpakkingsgrootte invullen, boeken op het bestaande product 
+    Error: Error reading storage state from /home/runner/work/Voorraadbeheer-/Voorraadbeheer-/frontend/build/e2e-state/assistant.json:
+    ENOENT: no such file or directory, open '/home/runner/work/Voorraadbeheer-/Voorraadbeheer-/frontend/build/e2e-state/assistant.json'
+    Error Context: test-results/04-w10-ander-merk-AC58-W10-63dd2-en-op-het-bestaande-product-chromium/error-context.md
+  5) [chromium] › e2e/05-w7-terugdraaien.spec.ts:5:5 › AC58 W7: alleen de praktijkhouder kan terugdraaien; tegenboeking haalt de voorraad terug 
+    Error: Error reading storage state from /home/runner/work/Voorraadbeheer-/Voorraadbeheer-/frontend/build/e2e-state/assistant.json:
+    ENOENT: no such file or directory, open '/home/runner/work/Voorraadbeheer-/Voorraadbeheer-/frontend/build/e2e-state/assistant.json'
+       5 | test('AC58 W7: alleen de praktijkhouder kan terugdraaien; tegenboeking haalt de voorraad terug', async ({ browser }) => {
+       6 |   // P2 ziet de knop niet
+    >  7 |   const a = await browser.newContext({ storageState: assistantStatePath });
+         |             ^
+       8 |   const ap = await a.newPage();
+       9 |   await ap.goto('/facturen');
+      10 |   await ap.locator('table tbody tr', { hasText: '2026-140' }).getByRole('link').first().click();
+        at /home/runner/work/Voorraadbeheer-/Voorraadbeheer-/frontend/e2e/05-w7-terugdraaien.spec.ts:7:13
+    Error Context: test-results/05-w7-terugdraaien-AC58-W7-8f26d-ing-haalt-de-voorraad-terug-chromium/error-context.md
+  6) [chromium] › e2e/06-a11y.spec.ts:24:7 › ingelogd als P1 › AC58 axe S2 facturen, S3 controleren, S4 producten en detail, S7 instellingen 
+    Error: expect(locator).toBeVisible() failed
+    Locator: locator('table tbody tr').first()
+    Expected: visible
+    Timeout: 15000ms
+    Error: element(s) not found
+    Call log:
+      - Expect "toBeVisible" locator('table tbody tr').first() with timeout 15000ms
+      - waiting for locator('table tbody tr').first()
+      24 |   test('AC58 axe S2 facturen, S3 controleren, S4 producten en detail, S7 instellingen', async ({ page }) => {
+      25 |     await page.goto('/facturen');
+    > 26 |     await expect(page.locator('table tbody tr').first()).toBeVisible();
+         |                                                          ^
+      27 |     expect.soft(await serious(page), 'S2 facturen').toEqual([]);
+      28 |
+      29 |     await page.locator('table tbody tr', { hasText: '2026-130' }).getByRole('link').first().click();
+        at /home/runner/work/Voorraadbeheer-/Voorraadbeheer-/frontend/e2e/06-a11y.spec.ts:26:58
+    Error Context: test-results/06-a11y-ingelogd-als-P1-AC-bd290-n-en-detail-S7-instellingen-chromium/error-context.md
+  6 failed

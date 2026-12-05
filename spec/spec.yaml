@@ -7,17 +7,22 @@ meta:
   skill_version: 9
   contracts: []
   team: "1-2 devs"
-  timeline: "MVP in 2 sprints"
+  timeline: "MVP in 2 sprints; sprint 3 voor PA4-PA6 (2026-12-05)"
   model: claude-opus-5-5
   effort: "sessie-standaard (framework vraagt high; fase 2 op high draaien)"
   language: nl
   lane: "zwaar — geldbedragen (factuurprijzen), AI-extractieprompt (G3), 2 rollen"
-  status: G1 2026-12-04  # PA2 G1 2026-12-04
+  status: G1 2026-12-05  # PA2 G1 2026-12-04; PA4-PA6 G1 2026-12-05 (Hans Go 11:32 UTC op delta-2026-12-05.md); PA7 geparkeerd
   phase: 3
   patches:
     - {id: PA1, date: 2026-12-04, what: "G1-akkoord Hans incl. AS24-AS27 na spec-check", approved: Hans}
     - {id: PA2, date: 2026-12-04, what: "Zelfde product van verschillende merken/verpakkingen: voorraadeenheid per product + units_per_pack per leveranciersartikel (DR8); producten samenvoegen met omrekenfactor (DR9, A10, A24, W9, W10)", approved: "Hans, G1 op delta 2026-12-04", lane: "zwaar (datamodel + domeinregel)"}
     - {id: PA3, date: 2026-12-04, what: "A26 GET /api/audit voor S7 Activiteit (DV6); A24 expliciet in P1_only (was al P1 in api)", approved: "Hans 'Go' 2026-12-04, gelezen als G1 op deze delta — bevestiging gevraagd", lane: zwaar}
+    # Ideeën Hans 2026-12-05 (docs/sdd/change/2026-12-05-vijf-ideeen.md); keuze SaaS houden (Hans 'Go' 11:16 UTC); idee 3+4 -> deferred
+    - {id: PA4, date: 2026-12-05, what: "Idee 1 voorraad invullen/wijzigen: telling intrekken (A27, E10 voided_*, E9 count_void, DR1/DR2 negeren ingetrokken tellingen); beginvoorraad importeren uit CSV (A28, W11); S4 knop Tellen", approved: "Hans Go 2026-12-05 11:32 UTC, gelezen als G1 op docs/spec-leesbaar/delta-2026-12-05.md", lane: "zwaar (DR1/DR2, grootboek)"}
+    - {id: PA5, date: 2026-12-05, what: "Idee 5 export: CSV voorraad/bewegingen/factuurregels (A29, P1+P2) en volledige ZIP-export (A30, alleen P1); TH16 CSV-injectie", approved: "Hans Go 2026-12-05 11:32 UTC, gelezen als G1 op docs/spec-leesbaar/delta-2026-12-05.md", lane: "zwaar (RBAC, alle praktijkdata in A30)"}
+    - {id: PA6, date: 2026-12-05, what: "Idee 2a: e-factuur-XML (Factur-X/ZUGFeRD in pdf, UBL 2.1 als .xml-upload) uitlezen zonder AI vóór ClaudeExtractor; TH17 XXE", approved: "Hans Go 2026-12-05 11:32 UTC, gelezen als G1 op docs/spec-leesbaar/delta-2026-12-05.md", lane: "zwaar (extractie, bestandsinvoer)"}
+    - {id: PA7, date: 2026-12-05, what: "Idee 2b: LocalLlmExtractor als proef — GEPARKEERD tot golden set met echte facturen (T19); nu alleen de poort N9 en de host-keuze (AS35) vastgelegd", approved: "Hans Go 2026-12-05 11:32 UTC, gelezen als G1 op docs/spec-leesbaar/delta-2026-12-05.md", lane: "zwaar (AI-extractie G3)"}
 
 assumptions:
   - {id: AS1, what: "Eén praktijk per account (tenant); datamodel draagt practice_id overal zodat meerdere praktijken later kunnen", impact: high, in_table: true}
@@ -49,6 +54,15 @@ assumptions:
   - {id: AS26, what: "Een telling is de stand inclusief alle ontvangsten met datum <= telldatum", impact: med}
   - {id: AS27, what: "Product zonder telling krijgt label 'ongeteld'; meldingen staan wel aan (aanname: stabiel bestelpatroon maakt 0-start redelijk)", impact: high}
   - {id: AS22, what: "Assistentes zien inkoopprijzen (Hans: default akkoord 2026-12-04)", impact: low}
+  - {id: AS30, what: "PA4: een fysieke telling kan worden ingetrokken door P1 en P2 (zelfde rechten als tellen), met reden; merge-startpunten niet; intrekken is definitief (opnieuw tellen = nieuwe telling)", impact: med, in_table: true}
+  - {id: AS31, what: "PA4: import beginvoorraad koppelt op artikelnummer (sku) of exacte productnaam; onbekende producten worden NIET automatisch aangemaakt maar als fout getoond", impact: med, in_table: true}
+  - {id: AS37, what: "PA4: 'wijzigen' = een telling corrigeren (intrekken + nieuwe telling in één stap) of een correctie met reden; GEEN direct overschrijfbaar voorraadgetal, want het grootboek (E9) is de bron", impact: high, in_table: true}
+  - {id: AS38, what: "Licentie in SaaS = abonnementsstatus per praktijk; hoort bij self-signup/billing (deferred); geen licentiefile", impact: med, in_table: true}
+  - {id: AS32, what: "PA5: A29-CSV in Excel-NL-formaat: puntkomma, decimale komma, datum dd-mm-jjjj, bedragen in euro met komma, UTF-8 met BOM", impact: low}
+  - {id: AS33, what: "PA5: volledige export (ZIP met alle tabellen + originele factuurbestanden) alleen voor P1; P2 mag de drie CSV-exports", impact: med, in_table: true}
+  - {id: AS34, what: "PA6: een factuur met geldige e-factuur-XML wordt uit de XML gelezen (geen AI-kosten); de menselijke controle vóór boeken (AS4) blijft", impact: med}
+  - {id: AS35, what: "PA7: geparkeerd tot de golden set met echte facturen er is; dan draait een lokaal model op een eigen EU-GPU-server naast de SaaS (niet op de praktijk-pc), via OpenAI-compatibel endpoint; bij fout of timeout terugval naar Claude", impact: med}
+  - {id: AS36, what: "Product blijft SaaS (AS20/AS23); licentiefile en één executable (ideeën 3, 4) zijn deferred (Hans 'Go' op advies 2026-12-05)", impact: high, in_table: true}
 
 assumption_table:
   - id: AT1
@@ -120,6 +134,37 @@ assumption_table:
         cons: "+2-3 dagen; afzenderverificatie nodig; spam/phishing-PDF's landen in de wachtrij"
         example: "facturen+abc123@<domein> -> factuur in status 'te controleren'"
 
+  # PA4-PA6 (2026-12-05)
+  - id: AT6
+    ref: AS30
+    question: "Wie mag een telling intrekken of corrigeren?"
+    options:
+      - {label: "Praktijkhouder en assistente ✓", pros: "wie telt, herstelt zelf direct", cons: "assistente kan telling van een ander intrekken (wel gelogd)", example: "P2 trekt telling 80 van P1 in -> toegestaan, voided_by P2"}
+      - {label: "Alleen praktijkhouder", pros: "meer controle", cons: "typfout blijft staan tot P1 kijkt", example: "P2 -> 403"}
+  - id: AT7
+    ref: AS31
+    question: "Wat doet de import met een onbekend product?"
+    options:
+      - {label: "Fout tonen, niets aanmaken ✓", pros: "geen dubbele of verkeerd gespelde producten", cons: "eerst producten aanmaken of facturen uploaden", example: "regel 'XYZ-99;3' rood: product niet gevonden"}
+      - {label: "Automatisch nieuw product", pros: "sneller bij lege start", cons: "dubbelen en onbekende eenheid; later samenvoegen", example: "product 'XYZ-99' eenheid stuk, telling 3"}
+  - id: AT8
+    ref: AS33
+    question: "Wie mag welke export?"
+    options:
+      - {label: "CSV's P1+P2, volledige ZIP alleen P1, alles gelogd ✓", pros: "assistente kan boekhouder helpen; ZIP met alle data blijft bij eigenaar", cons: "P2 kan 7 jaar prijzen downloaden (wel in audit)", example: "P2 vraagt ZIP -> 403"}
+      - {label: "Alles alleen P1", pros: "maximale controle", cons: "praktijkhouder moet elke export zelf doen", example: "P2 vraagt factuurregels-CSV -> 403"}
+  - id: AT9
+    ref: AS37
+    question: "Wat betekent 'actuele voorraad wijzigen'?"
+    options:
+      - {label: "Telling corrigeren in één stap (intrekken + nieuwe telling) ✓", pros: "historie en verbruik blijven kloppen; grootboek blijft bron", cons: "alleen de laatste telling is te corrigeren", example: "80 -> corrigeren naar 8: 80 doorgestreept, 8 is anker"}
+      - {label: "Getal direct overschrijven", pros: "voelt als Excel", cons: "geen spoor van wat fout was; verbruik raakt scheef", example: "cel 80 wordt 8, geen historie"}
+  - id: AT10
+    ref: AS36
+    question: "SaaS of lokale installatie?"
+    options:
+      - {label: "SaaS houden ✓ (Hans 'Go' 2026-12-05)", pros: "geen IT bij praktijk, telefoon overal, licentie = abonnement", cons: "geen 'data blijft in de praktijk'-argument", example: "praktijk logt in op app.voorbeeld.nl"}
+      - {label: "Lokaal (exe + licentiefile)", pros: "data lokaal", cons: "8-12 dagen extra, updates/back-ups per praktijk, licentie te omzeilen", example: "installer op praktijk-pc, telefoons via wifi"}
 functional:
   entities:
     E1:
@@ -140,7 +185,7 @@ functional:
       sensitivity: int
     E4:
       name: Invoice
-      fields: {id: uuid, practice_id: E1, supplier_id: "E3?", invoice_number: "string?", invoice_date: "date?", is_credit_note: bool, total_excl_cents: "long?", vat_cents: "long?", total_incl_cents: "long?", currency: "EUR", file_key: "object storage key", file_sha256: "char(64)", mime: "pdf|jpeg|png|heic", source: "upload (email deferred)", status: enum, uploaded_by: E2, booked_by: "E2?", booked_at: "ts?", extraction_model: string, extraction_error: "string?", sum_check: "ok|mismatch|unknown"}
+      fields: {id: uuid, practice_id: E1, supplier_id: "E3?", invoice_number: "string?", invoice_date: "date?", is_credit_note: bool, total_excl_cents: "long?", vat_cents: "long?", total_incl_cents: "long?", currency: "EUR", file_key: "object storage key", file_sha256: "char(64)", mime: "pdf|jpeg|png|heic|xml (PA6)", source: "upload (email deferred)", status: enum, uploaded_by: E2, booked_by: "E2?", booked_at: "ts?", extraction_model: string, extraction_error: "string?", sum_check: "ok|mismatch|unknown"}
       sensitivity: int
       unique: ["(practice_id, file_sha256)", "(practice_id, supplier_id, invoice_number) waar beide niet null"]
       transitions:
@@ -177,12 +222,12 @@ functional:
     E9:
       name: StockMovement
       purpose: "append-only grootboek; voorraad = som"
-      fields: {id: uuid, practice_id: E1, product_id: E6, type: "receipt|count_correction|manual_adjustment|reversal", qty_delta: "decimal(12,3) in voorraadeenheid van het product", order_qty: "decimal(10,3)? (aantal zoals op factuur)", units_per_pack_used: "decimal(12,6)? (snapshot DR8)", occurred_on: date, invoice_line_id: "E5?", stock_count_id: "E10?", user_id: "E2?", reason: "string? (verplicht bij manual_adjustment)", created_at: ts}
+      fields: {id: uuid, practice_id: E1, product_id: E6, type: "receipt|count_correction|count_void|manual_adjustment|reversal (count_void: PA4, keert de count_correction van een ingetrokken telling om)", qty_delta: "decimal(12,3) in voorraadeenheid van het product", order_qty: "decimal(10,3)? (aantal zoals op factuur)", units_per_pack_used: "decimal(12,6)? (snapshot DR8)", occurred_on: date, invoice_line_id: "E5?", stock_count_id: "E10?", user_id: "E2?", reason: "string? (verplicht bij manual_adjustment)", created_at: ts}
       sensitivity: int
       rule: "nooit update/delete; correctie = nieuwe beweging"
     E10:
       name: StockCount
-      fields: {id: uuid, practice_id: E1, product_id: E6, kind: "physical|merge (merge = berekend startpunt bij samenvoegen, telt niet mee voor DR2-tellingmethode)", counted_qty: "decimal(12,3) >= 0", counted_on: date, user_id: E2, expected_qty_at_count: "decimal (snapshot)"}
+      fields: {id: uuid, practice_id: E1, product_id: E6, kind: "physical|merge (merge = berekend startpunt bij samenvoegen, telt niet mee voor DR2-tellingmethode)", counted_qty: "decimal(12,3) >= 0", counted_on: date, user_id: E2, expected_qty_at_count: "decimal (snapshot)", source: "manual|import (PA4)", voided_at: "ts? (PA4)", voided_by: "E2?", void_reason: "string? (3-200 tekens, verplicht bij intrekken)"}
       sensitivity: int
     E11:
       name: ConsumptionEstimate
@@ -210,7 +255,7 @@ functional:
     DR1:
       what: "Verwachte voorraad"
       formula: "expected_qty(t) = anchor_qty + som(qty_delta van receipt/reversal/manual_adjustment na anchor) - daily_usage x dagen(anchor_date..t); ondergrens 0"
-      anchor: "laatste StockCount (physical of merge, DR9); zonder telling: 0 op dag vóór eerste ontvangst (AS9)"
+      anchor: "laatste niet-ingetrokken StockCount (physical of merge, DR9; PA4: voided_at is null); zonder telling: 0 op dag vóór eerste ontvangst (AS9)"
       same_day: "ontvangsten met occurred_on <= counted_on zitten in de telling (AS26): telling 8 op 10 mrt + factuur +5 van 10 mrt -> verwacht 8; factuur van 11 mrt -> 13"
       source: "eigen ontwerp (AANNAME), te valideren met Hans' historie"
     DR2:
@@ -220,6 +265,7 @@ functional:
         - "1 ontvangst, geen override -> insufficient_data, status unknown, geen alert"
         - "2 ontvangsten op dezelfde dag -> dagen=0 -> insufficient_data (deling door 0 voorkomen)"
         - "telling-methode levert negatief verbruik -> val terug op orders + markeer 'telling onlogisch'"
+        - "PA4: ingetrokken tellingen tellen niet mee; 2 tellingen waarvan 1 ingetrokken -> geen counts-methode (val terug op orders)"
         - "ontvangst van precies 365 dagen geleden telt mee, 366 niet"
       source: "eigen ontwerp (AANNAME)"
     DR3:
@@ -278,7 +324,7 @@ functional:
       source: "eigen ontwerp (AANNAME)"
 
   api:
-    A1: {method: POST, path: /api/invoices, persona: "P1,P2", perms: "E4 C", schema: "multipart file <= 20 MB; pdf|jpeg|png|heic; max 10 pagina's", returns: "202 {id, status: uploaded}"}
+    A1: {method: POST, path: /api/invoices, persona: "P1,P2", perms: "E4 C", schema: "multipart file <= 20 MB; pdf|jpeg|png|heic|xml (xml: PA6, UBL 2.1, max 5 MB); max 10 pagina's", returns: "202 {id, status: uploaded}"}
     A2: {method: GET, path: /api/invoices, persona: "P1,P2", perms: "E4 R:all", filters: "status, supplier_id, datum van/tot; sort invoice_date desc; paginering 25"}
     A3: {method: GET, path: "/api/invoices/{id}", persona: "P1,P2", perms: "E4,E5 R:all", returns: "factuur + regels + kort geldige bestand-URL + duplicaat-hints + sum_check"}
     A4: {method: PUT, path: "/api/invoices/{id}/lines", persona: "P1,P2", perms: "E5 U:all", precondition: "status needs_review", body: "regels (qty, prijs, type, product_id + units_per_pack bij nieuw artikel, of new_product{name, category_id, stock_unit} — units_per_pack dan default 1)"}
@@ -304,6 +350,10 @@ functional:
     A21: {method: PATCH, path: /api/me, persona: "P1,P2", perms: "E2 U:own", fields: "name, notify_email"}
     A22: {method: POST, path: "/api/auth/login|logout|accept-invite|reset-request|reset|mfa/setup|mfa/verify", persona: "anon/P1/P2", note: "zie security.auth"}
     A23: {method: GET, path: /api/order-list, persona: "P1,P2", perms: "E11 R:all", returns: "producten reorder_now|out gegroepeerd per laatste leverancier, met DR7-voorstel, laatste prijs, sku; export CSV/print"}
+    A27: {method: POST, path: "/api/stock-counts/{id}/void", persona: "P1,P2", perms: "E10 U (alleen voided_*), E9 C", body: "{reason (3-200 tekens), new_counted_qty? (>= 0; gezet = 'telling corrigeren': intrekken + nieuwe telling met dezelfde counted_on in één transactie)}", effect: "PA4: alleen de laatste niet-ingetrokken fysieke telling van het product; voided_at/by/reason gezet; E9 count_void met qty_delta = -count_correction van die telling; E11 + meldingen herberekenen (E12-overgangen zoals na een telling); geen telling meer over -> label 'ongeteld' (AS27); audit stock.count_void", boundaries: "oudere telling terwijl nieuwere niet-ingetrokken bestaat -> 422; kind=merge -> 422; al ingetrokken -> 422; telling van andere praktijk -> 404; reden 2 tekens -> 400, 3 ok, 200 ok, 201 -> 400; P2 trekt telling van P1 in -> toegestaan, gelogd met P2 als voided_by; new_counted_qty -1 -> 400, 0 ok"}
+    A28: {method: POST, path: /api/stock-counts/import, persona: "P1,P2", perms: "E10 C, E9 C", body: "multipart CSV, scheiding ; of , (eerste regel kopregel: product|sku, aantal, datum?), max 1.000 regels, max 1 MB; ?dry_run=true", matching: "sku = supplier_sku van een actief E7-artikel (hoofdletterongevoelig); sku bij > 1 product -> fout 'sku dubbelzinnig, gebruik productnaam'; anders productnaam exact na trim, hoofdletterongevoelig, actief product; dubbel = zelfde product_id (ook via sku + naam)", values: "aantal >= 0, komma of punt als decimaalteken, max 3 decimalen; datum dd-mm-jjjj of jjjj-mm-dd, leeg = vandaag, niet in de toekomst, niet vóór de laatste niet-ingetrokken telling van dat product", returns: "dry_run: per regel {regel, product_id?, gevonden_via sku|naam, aantal, verwacht_nu, laatste_telling?, waarschuwing 'heeft al telling van <datum>'?, fout?} + import_token (10 min); zonder dry_run: import_token verplicht, alles-of-niets via A12-logica, source=import", note: "PA4; audit stock.count_import met aantal regels", boundaries: "1.000 regels ok, 1.001 -> 400; 1 MB ok, 1 MB + 1 byte -> 400; regel 1 '6033A2;4' en regel 2 'Filtek Supreme XTE A2;5' (zelfde product) -> fout op regel 2; '0,5' en '0.5' beide 0,5; datum gelijk aan laatste telling ok, 1 dag eerder -> fout; token op 9:59 min geldig, op 10:00 verlopen -> 409; bestand gewijzigd -> 409"}
+    A29: {method: GET, path: "/api/exports/{stock|movements|invoice-lines}.csv", persona: "P1,P2", perms: "E11 R / E9 R / E5 R", query: "stock: geen periode (stand nu); movements en invoice-lines: from en to verplicht, beide inclusief, max 7 jaar; from > to -> 400", returns: "CSV AS32; stock = A11-kolommen; movements = datum, product, type, aantal, eenheid, bron, reden, gebruiker; invoice-lines = leverancier, factuurnr, datum, regel, omschrijving, sku, aantal, stukprijs, korting, regeltotaal, btw, product", note: "PA5; TH16; audit export.csv met type en periode", boundaries: "01-01-2020 t/m 31-12-2026 ok (7 jaar); 01-01-2020 t/m 01-01-2027 -> 400; from = to ok (1 dag)"}
+    A30: {method: GET, path: /api/exports/full.zip, persona: P1, perms: "alle E R", returns: "ZIP: één CSV per tabel in machineformaat (komma-gescheiden, decimale punt, ISO-datums, UTF-8) zonder wachtwoordhashes, TOTP-secrets en tokens; gebruikers met naam en e-mail (AVG-inzage); map facturen/ met originele bestanden; manifest.json met export-tijd en aantallen", note: "PA5; audit export.full; max 1 per 10 min per praktijk (429); P2 -> 403", boundaries: "export 09:00:00 -> volgende om 09:09:59 -> 429, om 09:10:00 ok"}
     J1: {kind: job, schedule: "dagelijks 06:30 Europe/Amsterdam per praktijk", does: "E11 herberekenen alle producten, E12 openen/resolven, digest-mail om notify_time"}
     J2: {kind: job, trigger: "nieuwe E4 uploaded", does: "AI-extractie -> E5 regels, leverancier herkennen, DR4, DR6; 3 pogingen met backoff"}
 
@@ -378,6 +428,30 @@ functional:
       steps: [A9, A12]
       end_state: "kernproducten hebben een anchor; verwachte voorraad klopt vanaf dag 1"
       example: {input: "P1 uploadt eerst 6 maanden historische facturen, daarna telling 20 producten", outcome: "verbruik direct geschat uit historie; anchors gezet"}
+    W11:
+      name: "Beginvoorraad importeren (PA4)"
+      persona: "P1|P2"
+      steps: [A28 dry_run, A28]
+      end_state: "elk product uit het bestand heeft een telling met source=import; verwachte voorraad en meldingen herberekend; bij één foute regel is niets geïmporteerd"
+      example: {input: "CSV 120 regels sku;aantal, regel 37 onbekende sku", outcome: "voorbeeld toont regel 37 rood; na correctie 120 tellingen, vandaag"}
+    W12:
+      name: "Telling corrigeren (PA4)"
+      persona: "P1|P2"
+      steps: [A14, A27]
+      end_state: "foute telling ingetrokken (doorgestreept, telt niet in DR1/DR2); optioneel nieuwe telling als anker"
+      example: {input: "telling 80 (typfout) op 15 mrt, telling 12 op 1 mrt", outcome: "corrigeren naar 8: 80 ingetrokken, nieuwe telling 8 op 15 mrt; verbruik (12-8)/14 = 0,29/dag"}
+    W13:
+      name: "Exporteren (PA5)"
+      persona: "P1|P2 (ZIP alleen P1)"
+      steps: [A29, A30]
+      end_state: "bestand gedownload; export in audit"
+      example: {input: "factuurregels 01-01-2026 t/m 31-12-2026", outcome: "CSV met één regel per factuurregel, opent in Excel-NL"}
+    W14:
+      name: "E-factuur uitlezen (PA6)"
+      persona: P2
+      steps: [A1, J2, A3, A5]
+      end_state: "regels uit XML staan klaar ter controle (zelfde S3 en boeken als W1), zonder AI-aanroep"
+      example: {input: "pdf met ingesloten ZUGFeRD-XML, 4 regels", outcome: "4 regels exact, extraction_model einvoice-xml, kosten 0"}
   error_scenarios:
     - {id: X1, when: "zelfde bestand opnieuw geüpload", then: "409, link naar bestaande factuur (DR5)"}
     - {id: X2, when: "foto onleesbaar / geen factuur", then: "extraction_failed + alert; handmatige invoer of afwijzen"}
@@ -392,13 +466,13 @@ personas:
     tier: "praktijkhouder / eigenaar (R1)"
     line: "Wil nooit 'nee' hoeven verkopen aan de stoel omdat iets op is, zonder zelf voorraad te tellen"
     goals: ["tijdig gewaarschuwd", "inzicht wat waar heen gaat", "team kan het zonder hem"]
-    permissions: {E1: "R U", E2: "C R:all U:all D✗", E3: "C R U", E4: "C R:all U:all D✗", E5: "R U", E6: "C R U (merge)", E7: "R U", E8: "C R", E9: "C R D✗", E10: "C R", E11: "R", E12: "R U", E13: "R"}
+    permissions: {E1: "R U", E2: "C R:all U:all D✗", E3: "C R U", E4: "C R:all U:all D✗", E5: "R U", E6: "C R U (merge)", E7: "R U", E8: "C R", E9: "C R D✗", E10: "C R U (alleen intrekken, PA4)", E11: "R", E12: "R U", E13: "R"}
     limits: "laatste actieve R1 kan zichzelf niet deactiveren of degraderen"
   P2:
     tier: "assistent / voorraadbeheerder (R2)"
     line: "Doet de bestellingen; wil een factuur in 1 minuut verwerkt en weten wat besteld moet"
     goals: ["snel factuur verwerken", "duidelijke bestellijst", "weinig tellen"]
-    permissions: {E1: "R", E2: "R:own U:own", E3: "C R U", E4: "C R:all U:all (geen reverse)", E5: "R U", E6: "C R U (geen merge)", E7: "R U (units_per_pack)", E8: "C R", E9: "C R", E10: "C R", E11: "R", E12: "R U", E13: "✗"}
+    permissions: {E1: "R", E2: "R:own U:own", E3: "C R U", E4: "C R:all U:all (geen reverse)", E5: "R U", E6: "C R U (geen merge)", E7: "R U (units_per_pack)", E8: "C R", E9: "C R", E10: "C R U (alleen intrekken, PA4)", E11: "R", E12: "R U", E13: "✗"}
     field_visibility: "ziet prijzen (AS22, akkoord Hans)"
   P_sys:
     tier: system
@@ -421,23 +495,25 @@ ux:
       elements: ["dropzone + 'foto maken' (accept image/* capture op mobiel)", "lijst met status-chips: wordt gelezen, te controleren, mislukt, geboekt, afgewezen, teruggedraaid", "teller 'te controleren' in navigatie"]
     S3:
       name: "Factuur controleren"
+      note: "PA6: bij een los .xml-bestand toont de viewer de uitgelezen kop en regels als tabel in plaats van een pdf"
       data: [A3, A4, A5, A6, A7]
       elements: ["links: PDF/foto-viewer met zoom", "rechts: kop (leverancier, nummer, datum, totaal excl/btw/incl) + regels-tabel (omschrijving, sku, aantal, eenheid, stukprijs, korting, regeltotaal, type, product-koppeling met badge auto|AI 82%|nieuw)", "som-controle balk: groen ok / oranje verschil X cent / grijs onbekend", "duplicaat-waarschuwing bovenaan indien hint"]
       interactions: ["regel klikken markeert (indien bbox beschikbaar) het gebied in de viewer — nice, geen must", "product-koppeling: combobox zoeken in producten + 'nieuw product' (naam voorgevuld, categorie AI-voorstel)", "bij nieuw artikel: veld 'per verpakking = x <voorraadeenheid>' (AI-voorstel, verplicht te bevestigen) met live omrekening '5 doos = 10 doos à 100'", "Boeken-knop disabled tot elke productregel gekoppeld/genegeerd is; bij mismatch bevestigingsdialoog", "Terugdraaien alleen zichtbaar voor P1 bij status booked"]
     S4:
       name: "Product"
-      data: [A9, A10, A14]
-      elements: ["grafiek verwachte voorraad over tijd met ontvangsten (staaf) en tellingen (punt)", "tabel bewegingen met bron-link", "prijshistorie", "artikelen per leverancier/merk met units_per_pack (A25)", "samenvoegen (P1): kies doelproduct + factor -> preview (A24) -> bevestigen (A10)"]
+      data: [A9, A10, A14, A12, A13, A27]
+      elements: ["grafiek verwachte voorraad over tijd met ontvangsten (staaf) en tellingen (punt)", "tabel bewegingen met bron-link; bij een telling knop 'Intrekken' met reden (A27, PA4); ingetrokken tellingen doorgestreept", "knop 'Tellen' opent hetzelfde bijstellen-paneel als S1 (PA4); bij de laatste telling knop 'Corrigeren' (A27 met new_counted_qty)", "prijshistorie", "artikelen per leverancier/merk met units_per_pack (A25)", "samenvoegen (P1): kies doelproduct + factor -> preview (A24) -> bevestigen (A10)"]
     S5:
       name: "Tellen"
-      data: [A8, A12]
-      elements: ["mobiel-eerst lijst per categorie, groot numeriek invoerveld per product, verwacht als placeholder", "één knop 'Opslaan' -> batch A12"]
+      data: [A8, A12, A28]
+      elements: ["mobiel-eerst lijst per categorie, groot numeriek invoerveld per product, verwacht als placeholder", "één knop 'Opslaan' -> batch A12", "PA4: knop 'Importeren uit bestand' (A28): voorbeeld per regel met fouten rood en waarschuwing bij bestaande telling, daarna 'Importeren'; downloadbaar voorbeeldbestand (statisch, kopregel + 2 regels)"]
     S6:
       name: "Meldingen"
       data: [A15, A16]
     S7:
       name: "Instellingen en gebruikers"
-      data: [A17, A18, A19, A20, A21, A26]
+      data: [A17, A18, A19, A20, A21, A26, A29, A30]
+      elements: ["PA5: blok 'Exporteren': drie CSV-knoppen met periode (P1, P2) en 'Volledige export (ZIP)' (alleen P1)"]
     S8:
       name: "Inloggen, uitnodiging accepteren, wachtwoord vergeten, MFA"
       data: [A22]
@@ -474,6 +550,9 @@ nfr:
   N6: {what: "beschikbaarheid", target: "99,5% per maand ma-vr 07:00-19:00 Europe/Amsterdam; onderhoud buiten die tijden"}
   N7: {what: "extractie-nauwkeurigheid op golden set (>= 20 echte facturen)", target: ">= 95% regels exact goed (aantal, stukprijs, regeltotaal); >= 98% facturen met juiste leverancier + factuurnummer; 0 regels met verzonnen product", note: "AANNAME, kalibreren op eerste set"}
   N8: {what: "uitgelezen factuur -> geboekt door P2", target: "mediaan < 90 s bij 5 regels (handmatige controle inbegrepen)"}
+  N9: {what: "lokaal model (PA7) op golden set", target: ">= 95% van Claude's regelscore, 0 extra som-mismatches; p90 < 90 s per factuur zoals N3 op de EU-GPU-host", note: "AANNAME, poort vóór aanzetten; geparkeerd (AS35)"}
+  N11: {what: "e-factuur-XML (PA6)", target: "p95 < 5 s van upload tot to_review; 100% regels exact op de XML-facturen van de golden set (12 ZUGFeRD-voorbeelden + echte)"}
+  N10: {what: "exports A29/A30", target: "A29 < 5 s voor 1 jaar bewegingen (~20.000 regels); A30 gestreamd, geen volledige ZIP in geheugen"}
   concurrency: "twee gebruikers die dezelfde factuur reviewen: optimistic locking (version) -> tweede krijgt 409 met herladen; tellingen op hetzelfde product: laatste telling (counted_on, created_at) wint als anchor"
   capacity: "1 praktijk; 6 maanden: tot 20 praktijken (~800 facturen/maand, ~10.000 producten) op hetzelfde profiel"
   constraints: ["AS15 stack", "EU-hosting AS20", "bestanden max 20 MB, 10 pagina's"]
@@ -489,8 +568,8 @@ security:
     R1: {personas: [P1], perms: "= personas.P1.permissions"}
     R2: {personas: [P2], perms: "= personas.P2.permissions"}
     matrix_A_x_P:
-      allowed_both: [A1, A2, A3, A4, A5, A6, A8, A9, A11, A12, A13, A14, A15, A16, A17-GET, A18, A19, A21, A23]
-      P1_only: [A7, A10, A17-PUT, A20, A24, A26]
+      allowed_both: [A1, A2, A3, A4, A5, A6, A8, A9, A11, A12, A13, A14, A15, A16, A17-GET, A18, A19, A21, A23, A27, A28, A29]
+      P1_only: [A7, A10, A17-PUT, A20, A24, A26, A30]
       P2_on_P1_only: "403"
       anon: "401 op alles behalve A22"
       cross_tenant: "404 (niet 403: geen bestaan lekken)"
@@ -514,13 +593,15 @@ security:
     - {id: TH12, stride: T, asset: "alle muterende endpoints", threat: "CSRF", attack: "externe site post naar /api/stock-adjustments", mitigation: "SameSite=Lax + CSRF-token"}
     - {id: TH13, stride: I, asset: "digest-mail", threat: "mail naar vertrokken medewerker", attack: "gedeactiveerde gebruiker krijgt nog mails", mitigation: "alleen status active; test"}
     - {id: TH14, stride: R, asset: "voorraad en facturen", threat: "ontkenning van correctie", attack: "'ik heb die correctie niet gedaan'", mitigation: "audit op elke mutatie met user_id"}
+    - {id: TH16, stride: T, asset: "pc van wie de export opent", threat: "CSV-/formule-injectie (PA5)", attack: "factuurregel '=HYPERLINK(\"http://x\")' of '+cmd|...' komt in A29-export en wordt in Excel uitgevoerd", mitigation: "alleen tekstkolommen (omschrijving, product, reden, leverancier, sku, gebruiker): cel die begint met = + - @ tab of CR krijgt een ' ervoor; getalkolommen blijven getal; test: 6 tekens in tekstkolom geneutraliseerd en '-3,6' in aantal blijft getal"}
+    - {id: TH17, stride: I/D, asset: "server", threat: "XXE en XML-bom via e-factuur (PA6)", attack: "UBL-bestand met externe entity naar file:///etc/passwd of billion-laughs", mitigation: "parser met DOCTYPE uit, geen externe entities, max 5 MB XML (5 MB ok, + 1 byte -> geweigerd), max diepte 64; test met beide aanvallen: los .xml -> extraction_failed, ingesloten in pdf -> XML genegeerd en AI-pad; de XML-parser doet nooit een netwerk- of bestandsaanroep"}
     - {id: TH15, stride: D, asset: "AI-kosten", threat: "kostenexplosie door massa-upload", attack: "script uploadt 5.000 bestanden", mitigation: "rate limit uploads 60/u per praktijk, 500/maand soft cap met melding aan P1; kostenmetric + alert (fase 3)"}
   compliance:
     - "AVG: alleen medewerkersgegevens (naam, e-mail); verwerkersovereenkomsten met hosting en AI-provider; recht op inzage/verwijdering via P1 (deactiveren + anonimiseren na 30 dagen)"
     - "Fiscale bewaarplicht 7 jaar voor facturen (AS21; bron: ondernemersplein.overheid.nl 'administratie bijhouden en bewaren' — inhoud nog te lezen)"
     - "NEN 7510 / medisch: niet van toepassing zolang AS6 geldt (AANNAME)"
   audit:
-    actions: [invoice.upload, invoice.book, invoice.book_with_mismatch, invoice.reject, invoice.reverse, invoice.lines_edit, product.create, product.update, product.merge, product.usage_override, stock.count, stock.adjust, alert.ack, alert.snooze, user.invite, user.role_change, user.deactivate, settings.update, auth.login_failed, auth.mfa_reset]
+    actions: [invoice.upload, invoice.book, invoice.book_with_mismatch, invoice.reject, invoice.reverse, invoice.lines_edit, product.create, product.update, product.merge, product.usage_override, stock.count, stock.adjust, alert.ack, alert.snooze, user.invite, user.role_change, user.deactivate, settings.update, auth.login_failed, auth.mfa_reset, stock.count_void, stock.count_import, export.csv, export.full]
     details: "before/after JSON van gewijzigde velden; bij book: aantallen en bedragen per regel"
     retention: "7 jaar (gekoppeld aan factuurbewaarplicht); auth-events 1 jaar"
     visibility: "P1 leest (S7 'Activiteit'); niemand wijzigt of verwijdert"
@@ -537,8 +618,8 @@ database:
     product: {from: E6, constraints: ["check usage_override_per_day is null or >= 0", "check lead_time_days between 0 and 60", "check safety_days between 0 and 90"], indexes: ["(practice_id, status, category_id)", "trigram op lower(name) voor zoeken A8"]}
     supplier_article: {from: E7, constraints: ["partial uniques zoals E7"], indexes: ["(practice_id, supplier_id, supplier_sku)"]}
     category: {from: E8}
-    stock_movement: {from: E9, constraints: ["geen UPDATE/DELETE: trigger weigert + DB-rol app heeft alleen INSERT/SELECT", "check reason is not null when type='manual_adjustment'"], indexes: ["(practice_id, product_id, occurred_on) voor DR1/DR2"]}
-    stock_count: {from: E10, constraints: ["check counted_qty >= 0", "check counted_on <= current_date (in app, tz praktijk)"], indexes: ["(product_id, counted_on desc)"]}
+    stock_movement: {from: E9, constraints: ["geen UPDATE/DELETE: trigger weigert + DB-rol app heeft alleen INSERT/SELECT", "check reason is not null when type='manual_adjustment'", "PA4: check type in ('receipt','count_correction','count_void','manual_adjustment','reversal')"], indexes: ["(practice_id, product_id, occurred_on) voor DR1/DR2"]}
+    stock_count: {from: E10, constraints: ["check counted_qty >= 0", "check counted_on <= current_date (in app, tz praktijk)", "PA4: geen DELETE; UPDATE alleen van voided_at/voided_by/void_reason van null naar gevuld (trigger weigert al het andere)", "check void_reason length 3-200 when voided_at is not null", "check source in ('manual','import')"], indexes: ["(product_id, counted_on desc)", "PA4: (product_id, counted_on desc) where voided_at is null"]}
     consumption_estimate: {from: E11, pk: product_id, note: "afgeleide tabel, volledig herberekenbaar"}
     alert: {from: E12, constraints: ["unique (product_id, kind) where status in ('open','acknowledged','snoozed')"]}
     audit_event: {from: E13, indexes: ["(practice_id, at desc)"], note: "append-only zoals stock_movement"}
@@ -549,7 +630,8 @@ database:
 
 # ---------------- FASE 3 ----------------
 ai_extraction:
-  port: "InvoiceExtractor (interface) met adapter ClaudeExtractor + StubExtractor (tests) + contracttest op golden set"
+  port: "InvoiceExtractor (interface) met adapter ClaudeExtractor + StubExtractor (tests) + contracttest op golden set; PA6: EInvoiceExtractor gaat vóór de AI (pdf met ingesloten factur-x.xml/zugferd-invoice.xml/xrechnung.xml, of upload .xml UBL 2.1); geldig -> regels uit XML, extraction_model 'einvoice-xml', geen AI-aanroep, XML is leidend (DR4-somcontrole draait op de XML-totalen); ingesloten XML ongeldig, te groot of kwaadaardig in een pdf -> XML genegeerd + waarschuwing gelogd, AI leest de pdf; los .xml-bestand ongeldig -> extraction_failed; PA7: LocalLlmExtractor (OpenAI-compatibel /v1/chat/completions met JSON-schema, URL + model in config, timeout 10 min/pagina) gekozen via extraction.provider=claude|local (default claude)"
+  local_llm_gate: "PA7/N9 (geparkeerd): local mag pas aan als op de golden set met echte facturen regelscore_local / regelscore_claude >= 0,95 (regel goed = product, aantal en stukprijs exact) en het aantal facturen met DR4-som-mismatch niet hoger is dan bij Claude; voorbeeld: Claude 90,0% -> grens 85,5%: 85,5 ok, 85,4 niet; meting + modelnaam + GPU-host in docs/sdd/runs; eigenaar Hans"
   model: "claude-opus-5-5 (AS8); thinking adaptive (kan niet uit), output_config.effort medium, server-side fallbacks 'default' (beta server-side-fallback-2026-07-01); stop_reason refusal/max_tokens -> extraction_failed"
   input: "PDF als document-blok (base64) of afbeelding (na EXIF-rotatie, max 40 MP, verkleind tot lange zijde 2.000 px); max 10 pagina's"
   output_schema: "{supplier_name, supplier_vat?, invoice_number?, invoice_date? (ISO), is_credit_note, currency, total_excl_cents?, vat_cents?, total_incl_cents?, lines:[{line_no, description, supplier_sku?, quantity, unit?, unit_price_cents?, discount_cents?, line_total_cents?, vat_rate?, line_type, category_suggestion?, product_match:{product_id?, confidence}}], warnings:[string]}"
@@ -560,7 +642,7 @@ ai_extraction:
 errors:
   status_map: {400: "validatie (veld + reden, nl)", 401: "niet ingelogd", 403: "geen recht voor rol", 404: "niet gevonden of andere praktijk", 409: "duplicaat of versieconflict", 413: "bestand te groot", 415: "bestandstype niet ondersteund", 422: "bedrijfsregel geschonden", 429: "te veel verzoeken (Retry-After)", 500: "onverwacht (correlation-id tonen)", 503: "AI of opslag tijdelijk onbereikbaar"}
   scenarios:
-    A1: [{code: 413, retryable: false, msg: "Bestand is groter dan 20 MB"}, {code: 415, retryable: false, msg: "Alleen PDF, JPG, PNG of HEIC"}, {code: 409, retryable: false, msg: "Deze factuur is al geüpload op <datum> (link)"}, {code: 429, retryable: true, msg: "Uploadlimiet bereikt, probeer over <n> min"}]
+    A1: [{code: 413, retryable: false, msg: "Bestand is groter dan 20 MB"}, {code: 415, retryable: false, msg: "Alleen PDF, JPG, PNG, HEIC of XML (e-factuur)"}, {code: 409, retryable: false, msg: "Deze factuur is al geüpload op <datum> (link)"}, {code: 429, retryable: true, msg: "Uploadlimiet bereikt, probeer over <n> min"}]
     A4: [{code: 409, retryable: true, msg: "Iemand anders heeft deze factuur gewijzigd — herladen"}, {code: 422, retryable: false, msg: "Factuur is niet meer te bewerken (status <x>)"}]
     A5: [{code: 422, retryable: false, msg: "Regel <n> heeft nog geen product"}, {code: 422, retryable: false, msg: "Totaal wijkt <x> af — bevestig om toch te boeken", note: "confirm_mismatch"}, {code: 409, retryable: false, msg: "Factuur <nr> van <leverancier> is al geboekt (link)"}]
     A7: [{code: 403, P2: "Alleen de praktijkhouder kan terugdraaien"}, {code: 422, msg: "Alleen geboekte facturen kunnen terug"}]
@@ -568,6 +650,10 @@ errors:
     A25: [{code: 400, msg: "Aantal per verpakking moet tussen 0 en 10.000 liggen"}]
     A12: [{code: 422, msg: "Regel <n>: aantal moet 0 of meer zijn / datum niet in de toekomst", note: "alles-of-niets"}]
     A16: [{code: 400, msg: "Snooze maximaal 30 dagen"}]
+    A27: [{code: 422, msg: "Deze telling is al ingetrokken"}, {code: 422, msg: "Een startpunt van samenvoegen kun je niet intrekken"}, {code: 400, msg: "Geef een reden van 3 tot 200 tekens"}]
+    A28: [{code: 400, msg: "Bestand te groot of meer dan 1.000 regels"}, {code: 422, msg: "Regel <n>: product niet gevonden / aantal ongeldig / datum in de toekomst", note: "alles-of-niets"}, {code: 409, msg: "Voorbeeld verlopen of bestand gewijzigd — controleer opnieuw"}]
+    A29: [{code: 400, msg: "Kies een periode van maximaal 7 jaar"}]
+    A30: [{code: 429, msg: "Er is net een volledige export gemaakt — probeer het over 10 minuten opnieuw"}]
     A20: [{code: 422, msg: "Er moet minstens één actieve praktijkhouder blijven"}]
     J2: [{code: "n/a", retryable: true, msg: "3 pogingen 1/5/15 min; daarna extraction_failed + alert"}]
   rate_limits: {P1: "300 req/min", P2: "300 req/min", uploads: "60/uur en soft cap 500/maand per praktijk", login: "5/min per account+IP, 15 min blokkade"}
@@ -609,7 +695,7 @@ testing:
     extraction: "golden set >= 20 echte facturen met handmatig vastgestelde verwachte JSON; meet N7; CI alleen bij promptwijziging"
   e2e: ["W1 upload->review->boeken (S2,S3) met StubExtractor", "W3 telling vanaf dashboard (S1)", "W5 melding -> besteld -> boeken -> resolved", "W6 uitnodigen + inloggen met MFA", "W7 terugdraaien (P1) en weigering (P2)"]
   perf: ["N1 dashboard 2.000 producten p95 < 800 ms (k6, staging)", "N4 J1 2.000 producten < 60 s", "N5 herberekening < 1 s", "login p95 < 500 ms met argon2id-parameters"]
-  security: ["rol x endpoint matrix A1-A23 x {anon,P1,P2}", "tenant-lek: 2 praktijken, elk endpoint met ID van de ander -> 404; J1-digest 0 items van andere praktijk (TH6)", "RLS: query zonder app.practice_id -> 0 rijen", "OWASP ASVS L1 subset: auth, sessie, toegang, invoer, bestanden", "prompt-injectie-factuur in golden set (TH3)", "kwaadaardige bestanden (TH4) -> geweigerd"]
+  security: ["rol x endpoint matrix A1-A30 x {anon,P1,P2}", "tenant-lek: 2 praktijken, elk endpoint met ID van de ander -> 404; J1-digest 0 items van andere praktijk (TH6)", "RLS: query zonder app.practice_id -> 0 rijen", "OWASP ASVS L1 subset: auth, sessie, toegang, invoer, bestanden", "prompt-injectie-factuur in golden set (TH3)", "kwaadaardige bestanden (TH4) -> geweigerd"]
   scanners: {gitleaks: block_any, sca: block_high, trivy_image: block_critical, semgrep: block_high}
   smoke: ["GET /actuator/health/readiness 200", "login testaccount staging", "upload voorbeeld-PDF -> needs_review binnen 120 s", "GET /api/dashboard/stock 200"]
 
@@ -632,6 +718,12 @@ roadmap:
     effort_days: 18
     top_risk: "verbruiksschatting klopt niet met de praktijk"
     mitigation: "6-12 maanden historische facturen; DR2 kalibreren vóór G4; methode-label toont onzekerheid"
+  sprint3:
+    goal: "Wijzigingen 2026-12-05 (PA4-PA6)"
+    must_haves: ["PA5 export A29/A30 + TH16", "PA4 telling corrigeren A27 + import A28 + S4/S5", "PA6 e-factuur-XML + TH17 + N11"]
+    effort_days: 8  # GOK 7-9; PA7 geparkeerd
+    top_risk: "XML-varianten per leverancier (Factur-X profielen, UBL-extensies)"
+    mitigation: "begin met de 12 ZUGFeRD-voorbeelden; onbekend profiel -> AI-pad"
   blocking_dependencies: ["10-20 echte facturen (golden set) — Hans, vóór sprint 1 dag 3", "6-12 maanden historische facturen — Hans, vóór sprint 2", "Anthropic API-account + verwerkersovereenkomst", "EU-hostingaccount", "domein + mailprovider"]
   team_split: "dev A: backend (auth, extractie, domeinregels, jobs); dev B: frontend S1-S9 + e2e; samen: P0 en securitytests"
 
@@ -644,8 +736,9 @@ deferred:
   - "Houdbaarheid en lotnummers"
   - "Automatisch bestellen / bestellijst naar leverancier sturen"
   - "Prijsalerts en uitgaven per categorie"
-  - "Meerdere locaties per praktijk; self-signup/billing"
+  - "Meerdere locaties per praktijk; self-signup/billing (incl. licentie = abonnementsstatus per praktijk, AS38)"
   - "Push/SMS/Teams-notificaties"
+  - "Lokale installatie (idee 3+4, 2026-12-05): jpackage-installer + embedded PostgreSQL (RLS blijft) + lokale FileStore + Ed25519-ondertekende licentiefile met offline controle, klokterugzet-detectie en alleen-lezen (wel export) na verlopen; heroverwegen bij een klant die lokaal eist"
 
 validation:
   phase1_V1:

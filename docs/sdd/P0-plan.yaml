@@ -8,6 +8,7 @@ meta:
   batches:
     B1: "sprint 1 — Factuur erin, voorraad geboekt (roadmap.sprint1)"
     B2: "sprint 2 — Weten wat op raakt (roadmap.sprint2)"
+    B3: "sprint 3 — wijzigingen 2026-12-05 PA4-PA6 (roadmap.sprint3); PA7 geparkeerd"
   package: "nl.voorraad (AANNAME)"
 
 stack:
@@ -74,6 +75,10 @@ features:
   F12: {title: "Bestellijst", refs: [DR7, A23, S9], must: true, batch: B2}
   F13: {title: "Kwaliteit en release", refs: [N6, N1, N4, N5, testing.perf, testing.smoke, G4], must: true, batch: B2}
 
+  F14: {title: "Exporteren (CSV's en volledige ZIP)", refs: [A29, A30, W13, TH16, N10, AS32, AS33], must: true, batch: B3, note: "PA5"}
+  F15: {title: "Telling corrigeren en beginvoorraad importeren", refs: [A27, A28, W11, W12, E10, E9, DR1, DR2, AS30, AS31, AS37], must: true, batch: B3, note: "PA4"}
+  F16: {title: "E-factuur-XML uitlezen zonder AI", refs: [A1, W14, TH17, N11, AS34], must: true, batch: B3, note: "PA6"}
+  F17: {title: "Lokaal model als extractor (geparkeerd)", refs: [N9, AS35], must: false, batch: B3, note: "PA7: wacht op golden set met echte facturen (T19)"}
 # ---------------- TASKS B1 (≤ 1 dev-dag, 25 taken ~ 21-23 dagen) ----------------
 tasks:
   T1:  {feature: F7, title: "Repo-skelet: Gradle multi-project, Angular-workspace, compose (postgres, minio, mailpit, claude-stub), CI-skelet met gitleaks/Trivy/Semgrep/trace-gate, Renovate", status: todo}
@@ -114,6 +119,16 @@ tasks:
   T34: {feature: F9,  title: "Frontend S1 dashboard + bijstellen-paneel", status: done, batch: B2}
   T35: {feature: F10, title: "Frontend S5, S6, S9, S4-samenvoegen", status: done, batch: B2}
   T36: {feature: F13, title: "Perf (k6), security-suite, observability-bestanden, smoke staging, G4-pakket", status: todo, batch: B2}
+  # B3 (PA4-PA6), volgorde: export -> corrigeren/import -> e-factuur
+  T37: {feature: F14, title: "A29 CSV-export (stock, movements, invoice-lines): nl-NL-formaat, CSV-injectie-schrijver, periode-regels, RBAC + audit export.csv, OpenAPI", status: todo, batch: B3}
+  T38: {feature: F14, title: "A30 volledige ZIP-export (gestreamd, zonder secrets, machineformaat, facturen/ + manifest, 1 per 10 min), audit export.full", status: todo, batch: B3}
+  T39: {feature: F14, title: "Frontend S7 blok Exporteren (3 CSV-knoppen met periode, ZIP-knop alleen P1)", status: todo, batch: B3}
+  T40: {feature: F15, title: "Migratie V12 (E10 voided_*/source, E9 count_void, triggers) + DR1/DR2 negeren ingetrokken tellingen + A27 corrigeren/intrekken (laatste telling, new_counted_qty), audit stock.count_void", status: todo, batch: B3}
+  T41: {feature: F15, title: "A28 CSV-import beginvoorraad: dry-run + import_token, matching sku/naam, waarden, alles-of-niets via A12-logica, audit stock.count_import", status: todo, batch: B3}
+  T42: {feature: F15, title: "Frontend S4 Corrigeren/Intrekken + doorgestreepte tellingen, S5 Importeren met voorbeeld en voorbeeldbestand", status: todo, batch: B3}
+  T43: {feature: F16, title: "EInvoiceExtractor: Factur-X/ZUGFeRD-XML uit pdf + UBL 2.1, XXE-veilige parser (limieten 5 MB/diepte 64), A1 accepteert .xml, FileValidation + E4.mime", status: todo, batch: B3}
+  T44: {feature: F16, title: "J2: e-factuurpad vóór AI (XML leidend, DR4 op XML-totalen, fallback bij ongeldige ingesloten XML), S3-tabel voor los .xml, golden-run 12 ZUGFeRD (N11)", status: todo, batch: B3}
+  T45: {feature: F17, title: "GEPARKEERD: LocalLlmExtractor + extraction.provider + N9-poort; start pas na T19 (echte golden set)", status: deferred, batch: B3}
 
 # ---------------- ACCEPTANCE B1 ----------------
 # risk: high = geld, privacy, security, domeinregels, G3; technique past bij risk (trace.md)
@@ -251,12 +266,42 @@ acceptance:
   AC60: {of: T1, given: "PR", when: "CI", then: "gitleaks block_any, SCA block_high, Trivy image block_critical, Semgrep block_high, trace-gate; elk high-risk check eigen stap (tenant, rolmatrix, domeinregels)", persona: P_sys, risk: high, technique: decision-table}
   AC61: {of: T2, given: "trace met bekende defecten (AC zonder test, T done met AC pending, test zonder covers)", when: "trace_check.py --strict", then: "elk defect gemeld; self-test vangt 100% van de ingebouwde fouten", persona: P_sys, risk: mid, technique: equivalence}
 
+  # ---- B3: PA5 export (F14) ----
+  AC129: {of: T37, given: "movements-export met from=01-01-2020", when: "to=31-12-2026 (7 jaar), to=01-01-2027, from=to, from na to", then: "200, 400 'Kies een periode van maximaal 7 jaar', 200 (1 dag), 400", persona: P2, risk: high, technique: boundary}
+  AC130: {of: T37, given: "factuurregel 695 cent, datum 2026-03-15, aantal 2,5", when: "invoice-lines.csv wordt gemaakt", then: "puntkomma-gescheiden, UTF-8 met BOM, bedrag '6,95', datum '15-03-2026', aantal '2,5'; kopregel nl", persona: P2, risk: high, technique: decision-table}
+  AC131: {of: T37, given: "productnaam '=HYPERLINK(\"x\")' en variaties met + - @ tab CR, aantal -3,6", when: "export", then: "elke tekstcel die met = + - @ tab of CR begint krijgt een ' ervoor; getalkolom -3,6 blijft het getal -3,6 (TH16)", persona: P2, risk: high, technique: decision-table}
+  AC132: {of: T37, given: "praktijken A en B, rollen anon/P1/P2", when: "elk van de drie A29-exports", then: "anon 401; P1 en P2 200; export van A bevat 0 rijen van B; elke export schrijft audit export.csv met type en periode", persona: P2, risk: high, technique: decision-table}
+  AC133: {of: T38, given: "rollen anon/P1/P2", when: "GET /api/exports/full.zip", then: "anon 401; P2 403 'Alleen de praktijkhouder kan dit'; P1 200 ZIP met één CSV per tabel (komma, decimale punt, ISO-datum), map facturen/ met originelen en manifest.json met aantallen", persona: P1, risk: high, technique: decision-table}
+  AC134: {of: T38, given: "ZIP-export", when: "inhoud wordt gelezen", then: "geen kolommen password_hash, totp_secret of token-hashes; gebruikers wel met naam en e-mail; andere praktijk 0 rijen", persona: P1, risk: high, technique: decision-table}
+  AC135: {of: T38, given: "P1 exporteert om 09:00:00", when: "opnieuw om 09:09:59 en om 09:10:00", then: "429 'probeer het over 10 minuten opnieuw'; daarna 200; audit export.full per geslaagde export", persona: P1, risk: high, technique: boundary}
+  AC136: {of: T39, given: "S7 als P2 en als P1", when: "pagina openen", then: "P2 ziet 3 CSV-knoppen met periodekiezer en geen ZIP-knop; P1 ziet ook 'Volledige export (ZIP)'; periode > 7 jaar toont foutmelding vóór aanroep", persona: P2, risk: mid, technique: equivalence}
+  # ---- B3: PA4 telling corrigeren (F15) ----
+  AC137: {of: T40, given: "telling 12 op 01-03, telling 80 op 15-03, geen ontvangsten", when: "P2 corrigeert de laatste telling naar 8 met reden 'typfout'", then: "80 voided, E9 count_void = -(count_correction van die telling), nieuwe telling 8 op 15-03 als anker, dagverbruik (12-8)/14 = 0,29, E11 en meldingen herberekend, audit stock.count_void", persona: P2, risk: high, technique: state-transition}
+  AC138: {of: T40, given: "intrekken met reden en new_counted_qty", when: "reden 2, 3, 200, 201 tekens; new_counted_qty -1 en 0", then: "400, ok, ok, 400; 400, ok", persona: P2, risk: high, technique: boundary}
+  AC139: {of: T40, given: "product met 2 tellingen, een kind=merge-startpunt, telling van praktijk B", when: "A27 op oudere telling, op merge-startpunt, op al ingetrokken telling, op telling van B", then: "422 (alleen laatste), 422, 422, 404", persona: P2, risk: high, technique: state-transition}
+  AC140: {of: T40, given: "2 tellingen in 365 dagen waarvan 1 ingetrokken; en product met enige telling ingetrokken", when: "DR2 en DR1 rekenen", then: "geen counts-methode, terugval op orders; enige telling ingetrokken -> label 'ongeteld', anker = 0 op dag vóór eerste ontvangst, E12-overgangen zoals na een telling", persona: P_sys, risk: high, technique: decision-table}
+  AC141: {of: T40, given: "rollen anon/P1/P2", when: "P2 trekt telling van P1 in", then: "anon 401; P1 en P2 200; voided_by = P2; audit toont P2 met before/after", persona: P2, risk: high, technique: decision-table}
+  AC142: {of: T40, given: "migratie V12 op echte PostgreSQL", when: "UPDATE counted_qty, DELETE, en voided_at van gevuld terug naar null; en E9 type count_void insert", then: "alle drie geweigerd door trigger; voided_* van null naar gevuld ok; count_void-insert ok; ander type buiten check geweigerd; check void_reason lengte 3-200", persona: P_sys, risk: high, technique: boundary}
+  AC143: {of: T41, given: "import-CSV", when: "1.000 en 1.001 regels; 1 MB en 1 MB + 1 byte; token op 9:59 en 10:00 min; bestand gewijzigd tussen dry-run en import", then: "ok en 400; ok en 400; ok en 409; 409", persona: P2, risk: high, technique: boundary}
+  AC144: {of: T41, given: "sku bij 2 producten; naam in andere hoofdletters; regel 1 sku 6033A2 en regel 2 naam van hetzelfde product; onbekende sku", when: "dry-run", then: "fout 'sku dubbelzinnig, gebruik productnaam'; gevonden via naam; fout op regel 2; fout 'product niet gevonden' op die regel; geen enkele telling aangemaakt bij één foutregel", persona: P2, risk: high, technique: decision-table}
+  AC145: {of: T41, given: "aantal '0,5' en '0.5', '-1', '1,0005'; datums 15-03-2026, 2026-03-15, leeg, morgen, dag vóór en gelijk aan laatste telling", when: "dry-run", then: "0,5 en 0,5; fout; fout (max 3 decimalen); datum geparsed, vandaag, fout, fout, ok; waarschuwing 'heeft al telling van <datum>'", persona: P2, risk: mid, technique: boundary}
+  AC146: {of: T41, given: "120 geldige regels", when: "import met geldig import_token", then: "120 tellingen source=import, E9 count_correction per product, E11 herberekend < 1 s per product, audit stock.count_import met 120; rollen: anon 401, P1 en P2 ok", persona: P2, risk: high, technique: decision-table}
+  AC147: {of: T42, given: "S4 en S5", when: "pagina's openen en importeren", then: "Corrigeren alleen bij de laatste niet-ingetrokken telling; ingetrokken doorgestreept; S5 voorbeeld toont foute regels rood, Importeren uit tot alles groen; voorbeeldbestand downloadbaar", persona: P2, risk: mid, technique: equivalence}
+  # ---- B3: PA6 e-factuur (F16) ----
+  AC148: {of: T43, given: "pdf met ingesloten ZUGFeRD-XML (4 regels) en los UBL 2.1-bestand", when: "upload A1", then: "regels exact uit XML, extraction_model 'einvoice-xml', AI-adapter niet aangeroepen (mock telt 0), ai_confidence 1.0", persona: P2, risk: high, technique: decision-table}
+  AC149: {of: T43, given: "los .xml met externe entity (file:///etc/passwd) en met billion-laughs; pdf met dezelfde XML ingesloten", when: "verwerking", then: "los .xml -> extraction_failed, geen bestands- of netwerkaanroep (canary); pdf -> XML genegeerd, waarschuwing gelogd, AI-pad (TH17)", persona: P_sys, risk: high, technique: decision-table}
+  AC150: {of: T43, given: "XML van 5 MB en 5 MB + 1 byte; nesting diepte 64 en 65", when: "upload", then: "ok; geweigerd; ok; geweigerd", persona: P_sys, risk: high, technique: boundary}
+  AC151: {of: T43, given: "upload .xml, .exe, .txt", when: "A1", then: "xml geaccepteerd, andere 415 'Alleen PDF, JPG, PNG, HEIC of XML (e-factuur)'; E4.mime kent xml", persona: P2, risk: mid, technique: equivalence}
+  AC152: {of: T44, given: "XML-totaal 101,00 en regelsom 102,00", when: "J2 en review", then: "XML leidend: DR4 meldt verschil 100 cent, boeken alleen met confirm_mismatch (X4); correcte totalen -> geen waarschuwing", persona: P2, risk: high, technique: state-transition}
+  AC153: {of: T44, given: "los .xml in S3", when: "factuur controleren", then: "viewer toont kop en regels als tabel i.p.v. pdf; boeken werkt als bij W1 (end_state W14)", persona: P2, risk: low, technique: scenario}
 acceptance_nfr:   # B1-relevant; rest in B2
   AC62: {of: N2, threshold: "p95 < 2 s voor 20 MB upload (server-side)", status: pending, env: "compose op hardware_profile-equivalent; anders unverified"}
   AC63: {of: N3, threshold: "p90 < 90 s (<= 5 p), p99 < 5 min", status: pending, env: "staging met echte API (geblokkeerd: API-key + hosting)"}
   AC64: {of: N7, threshold: ">= 95% regels, >= 98% kop, 0 verzonnen", status: pending, env: "golden set (geblokkeerd: facturen Hans)"}
   AC65: {of: N8, threshold: "mediaan < 90 s bij 5 regels", status: pending, env: "handmatige meting met Hans' assistente; unverified tot G4"}
-
+  AC154: {of: N9, threshold: "regelscore_local / regelscore_claude >= 0,95 (Claude 90,0% -> grens 85,5%: 85,5 ok, 85,4 niet); som-mismatch-facturen niet hoger dan Claude", status: deferred, env: "PA7 geparkeerd tot golden set met echte facturen en EU-GPU-host"}
+  AC155: {of: N10, threshold: "A29 < 5 s voor 20.000 regels; A30 gestreamd (heap-piek < 256 MB bij 500 facturen van 1 MB)", status: pending, env: "Testcontainers + compose; zelfde hardware_profile"}
+  AC156: {of: N11, threshold: "e-factuur p95 < 5 s upload->to_review; 100% regels exact op de 12 ZUGFeRD-voorbeelden", status: pending, env: "golden samples in repo (DV45)"}
 # ---------------- FILES per task (phase, purpose, implements) ----------------
 files:
   # P0 / T1-T2
@@ -371,6 +416,11 @@ spec_id_coverage:   # elk spec-ID -> T# (orphan = buildfout)
   nfr: {N1: T28, N2: T11, N3: T14, N4: T31, N5: T28, N6: T36, N7: T19, N8: T36}
   errors: {X1: T11, X2: T14, X3: T16, X4: T16, X5: T16, X6: T16, X7: T14}
   personas_roles: {P1: T10, P2: T10, P_sys: T4, R1: T10, R2: T10}
+  b3: {api: {A27: T40, A28: T41, A29: T37, A30: T38}, workflows: {W11: "T41,T42", W12: "T40,T42", W13: "T37,T38,T39", W14: "T43,T44"}, threats: {TH16: T37, TH17: T43}, nfr: {N9: T45, N10: "T37,T38", N11: T44}, screens: {S3: T44, S4: T42, S5: T42, S7: T39}}
+
+approved_at_go_b3:   # Hans "Go" 2026-12-05 11:32 UTC op leesbare delta (docs/spec-leesbaar/delta-2026-12-05.md), gelezen als G1 voor PA4-PA6; PA7 geparkeerd
+  - "volgorde PA5 -> PA4 -> PA6; 8 dev-dagen (GOK)"
+  - "lane zwaar: migratie V12, grootboek, RBAC, alle praktijkdata in A30, XML-parser (XXE)"
 
 approved_at_go:   # Hans "Go" 2026-12-04 10:05 UTC, gelezen als akkoord op 1-3
   - "stack gepind (constraints.stack)"

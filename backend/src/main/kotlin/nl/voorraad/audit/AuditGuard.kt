@@ -23,6 +23,7 @@ enum class AuditAction(val code: String, val extra: Boolean = false, val outside
     PRODUCT_USAGE_OVERRIDE("product.usage_override"),
     STOCK_COUNT("stock.count"),
     STOCK_ADJUST("stock.adjust"),
+    STOCK_COUNT_VOID("stock.count_void"),
     ALERT_ACK("alert.ack"),
     ALERT_SNOOZE("alert.snooze"),
     USER_INVITE("user.invite"),

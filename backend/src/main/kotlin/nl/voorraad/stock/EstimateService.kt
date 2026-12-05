@@ -1,4 +1,4 @@
-// implements: [T28, E11, DR1, DR2, DR3, N5, AC78, AC79, AC80, AC83] — E11 herberekenen per product, synchroon in de transactie van de aanroeper
+// implements: [T28, T40, E11, DR1, DR2, DR3, N5, PA4, AC78, AC79, AC80, AC83] — E11 herberekenen per product, synchroon in de transactie van de aanroeper
 package nl.voorraad.stock
 
 import nl.voorraad.common.PracticeTime
@@ -110,7 +110,7 @@ class EstimateService(private val jdbc: JdbcTemplate, private val clock: Clock) 
 
     private fun load(practiceId: UUID, productId: UUID): Loaded {
         val counts = jdbc.query(
-            "SELECT kind, counted_qty, counted_on FROM stock_count WHERE product_id = ? AND practice_id = ? ORDER BY counted_on, created_at",
+            "SELECT kind, counted_qty, counted_on FROM stock_count WHERE product_id = ? AND practice_id = ? AND voided_at IS NULL ORDER BY counted_on, created_at, id",
             { rs, i -> Count(if (rs.getString(1) == "merge") CountKind.MERGE else CountKind.PHYSICAL, rs.getBigDecimal(2), rs.getDate(3).toLocalDate(), i.toLong()) },
             productId, practiceId,
         )

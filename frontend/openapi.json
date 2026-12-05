@@ -268,11 +268,23 @@
           "kind" : {
             "type" : "string"
           },
+          "source" : {
+            "type" : "string"
+          },
           "userName" : {
+            "type" : [ "string", "null" ]
+          },
+          "voidReason" : {
+            "type" : [ "string", "null" ]
+          },
+          "voidedAt" : {
+            "type" : [ "string", "null" ]
+          },
+          "voidedByName" : {
             "type" : [ "string", "null" ]
           }
         },
-        "required" : [ "countedOn", "countedQty", "expectedQtyAtCount", "id", "kind" ],
+        "required" : [ "countedOn", "countedQty", "expectedQtyAtCount", "id", "kind", "source" ],
         "type" : "object"
       },
       "CsrfToken" : {
@@ -1473,6 +1485,43 @@
           }
         },
         "required" : [ "email", "id", "name", "notifyEmail", "role", "status" ],
+        "type" : "object"
+      },
+      "VoidRequest" : {
+        "properties" : {
+          "newCountedQty" : {
+            "type" : [ "string", "null" ],
+            "format" : "decimal"
+          },
+          "reason" : {
+            "type" : [ "string", "null" ]
+          }
+        },
+        "type" : "object"
+      },
+      "VoidResult" : {
+        "properties" : {
+          "expectedQty" : {
+            "type" : "string",
+            "format" : "decimal"
+          },
+          "newCountId" : {
+            "format" : "uuid",
+            "type" : [ "string", "null" ]
+          },
+          "productId" : {
+            "format" : "uuid",
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "string"
+          },
+          "voidedCountId" : {
+            "format" : "uuid",
+            "type" : "string"
+          }
+        },
+        "required" : [ "expectedQty", "productId", "status", "voidedCountId" ],
         "type" : "object"
       }
     }
@@ -2682,6 +2731,43 @@
               }
             },
             "description" : "Created"
+          }
+        },
+        "tags" : [ "stock-controller" ]
+      }
+    },
+    "/api/stock-counts/{id}/void" : {
+      "post" : {
+        "operationId" : "void",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "format" : "uuid",
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/VoidRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/VoidResult"
+                }
+              }
+            },
+            "description" : "OK"
           }
         },
         "tags" : [ "stock-controller" ]

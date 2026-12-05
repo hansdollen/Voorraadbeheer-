@@ -1,4 +1,4 @@
-// implements: [A11, E11, N1, AC81, AC82] — voorraaddashboard: alles uit E11 + een gegroepeerde bewegingen-query, geen herberekening bij het lezen
+// implements: [A11, E11, N1, AC81, AC82, AC140, T40] — voorraaddashboard: alles uit E11 + een gegroepeerde bewegingen-query, geen herberekening bij het lezen
 package nl.voorraad.stock
 
 import com.fasterxml.jackson.annotation.JsonInclude
@@ -44,7 +44,7 @@ class DashboardService(private val jdbc: JdbcTemplate, private val clock: Clock)
             """SELECT p.id, p.name, p.category_id, c.name AS category_name, p.stock_unit, p.last_unit_price_cents,
                       e.expected_qty, e.daily_usage, e.method, e.count_inconsistent, e.reorder_point_qty, coalesce(e.stock_status, 'unknown') AS stock_status, e.predicted_stockout_on,
                       coalesce(r.orders_365, 0) AS orders_365, r.first_on, r.last_on, r.last_any,
-                      EXISTS (SELECT 1 FROM stock_count sc WHERE sc.product_id = p.id) AS counted,
+                      EXISTS (SELECT 1 FROM stock_count sc WHERE sc.product_id = p.id AND sc.voided_at IS NULL) AS counted,
                       coalesce((SELECT sum(m.qty_delta) FROM stock_movement m WHERE m.product_id = p.id), 0) AS on_hand
                FROM product p
                JOIN category c ON c.id = p.category_id

@@ -202,7 +202,8 @@ class J1JobTest : SpringIT() {
 
         // geen open meldingen -> geen mail
         sql("UPDATE alert SET status = 'resolved', resolved_at = now() WHERE practice_id = ? AND status = 'open'", p.id)
-        sql("UPDATE stock_count SET counted_qty = 9000 WHERE practice_id = ?", p.id)
+        // tellingen zijn onveranderlijk sinds V12 (PA4): een nieuwere telling van 9000 per product wordt het anker
+        sql("INSERT INTO stock_count(id, practice_id, product_id, kind, counted_qty, counted_on, user_id, expected_qty_at_count) SELECT gen_random_uuid(), practice_id, product_id, 'physical', 9000, counted_on, user_id, 0 FROM stock_count WHERE practice_id = ?", p.id)
         at("2026-12-06T06:00:00Z")
         val none = job.tick(listOf(p.id)).getValue(p.id)
         assertEquals(0, none.digestSent); assertEquals(0, mail.sent.size)

@@ -1,4 +1,4 @@
-// implements: [P1, P2, R1, R2, TH2, AC6, AC7, T10, A29, A30, T37, T38] — één tabel: route -> toegang (anon/sessie/beide rollen/alleen R1) + audit-acties
+// implements: [P1, P2, R1, R2, TH2, AC6, AC7, T10, A29, A30, A27, T37, T38, T40] — één tabel: route -> toegang (anon/sessie/beide rollen/alleen R1) + audit-acties
 package nl.voorraad.auth
 
 import nl.voorraad.audit.AuditAction
@@ -63,6 +63,7 @@ object Permissions {
         r("A11", GET, "/api/dashboard/stock", Access.BOTH),
         r("A12", POST, "/api/stock-counts", Access.BOTH, STOCK_COUNT),
         r("A13", POST, "/api/stock-adjustments", Access.BOTH, STOCK_ADJUST),
+        r("A27", POST, "/api/stock-counts/{id}/void", Access.BOTH, STOCK_COUNT_VOID),
         r("A15", GET, "/api/alerts", Access.BOTH),
         r("A16", POST, "/api/alerts/{id}/ack", Access.BOTH, ALERT_ACK),
         r("A16", POST, "/api/alerts/{id}/snooze", Access.BOTH, ALERT_SNOOZE),

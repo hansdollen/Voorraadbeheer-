@@ -569,6 +569,22 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/stock-counts/{id}/void': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['void'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/supplier-articles': {
     parameters: {
       query?: never;
@@ -777,7 +793,11 @@ export interface components {
       /** Format: uuid */
       id: string;
       kind: string;
+      source: string;
       userName?: string | null;
+      voidReason?: string | null;
+      voidedAt?: string | null;
+      voidedByName?: string | null;
     };
     CsrfToken: {
       headerName?: string;
@@ -1239,6 +1259,22 @@ export interface components {
       notifyEmail: boolean;
       role: string;
       status: string;
+    };
+    VoidRequest: {
+      /** Format: decimal */
+      newCountedQty?: string | null;
+      reason?: string | null;
+    };
+    VoidResult: {
+      /** Format: decimal */
+      expectedQty: string;
+      /** Format: uuid */
+      newCountId?: string | null;
+      /** Format: uuid */
+      productId: string;
+      status: string;
+      /** Format: uuid */
+      voidedCountId: string;
     };
   };
   responses: never;
@@ -2204,6 +2240,32 @@ export interface operations {
         };
         content: {
           '*/*': components['schemas']['CountResult'][];
+        };
+      };
+    };
+  };
+  void: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['VoidRequest'];
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['VoidResult'];
         };
       };
     };

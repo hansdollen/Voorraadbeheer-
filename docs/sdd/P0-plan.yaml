@@ -123,7 +123,7 @@ tasks:
   T37: {feature: F14, title: "A29 CSV-export (stock, movements, invoice-lines): nl-NL-formaat, CSV-injectie-schrijver, periode-regels, RBAC + audit export.csv, OpenAPI", status: done, batch: B3}
   T38: {feature: F14, title: "A30 volledige ZIP-export (gestreamd, zonder secrets, machineformaat, facturen/ + manifest, 1 per 10 min), audit export.full", status: done, batch: B3}
   T39: {feature: F14, title: "Frontend S7 blok Exporteren (3 CSV-knoppen met periode, ZIP-knop alleen P1)", status: done, batch: B3}
-  T40: {feature: F15, title: "Migratie V12 (E10 voided_*/source, E9 count_void, triggers) + DR1/DR2 negeren ingetrokken tellingen + A27 corrigeren/intrekken (laatste telling, new_counted_qty), audit stock.count_void", status: todo, batch: B3}
+  T40: {feature: F15, title: "Migratie V12 (E10 voided_*/source, E9 count_void, triggers) + DR1/DR2 negeren ingetrokken tellingen + A27 corrigeren/intrekken (laatste telling, new_counted_qty), audit stock.count_void", status: done, batch: B3}
   T41: {feature: F15, title: "A28 CSV-import beginvoorraad: dry-run + import_token, matching sku/naam, waarden, alles-of-niets via A12-logica, audit stock.count_import", status: todo, batch: B3}
   T42: {feature: F15, title: "Frontend S4 Corrigeren/Intrekken + doorgestreepte tellingen, S5 Importeren met voorbeeld en voorbeeldbestand", status: todo, batch: B3}
   T43: {feature: F16, title: "EInvoiceExtractor: Factur-X/ZUGFeRD-XML uit pdf + UBL 2.1, XXE-veilige parser (limieten 5 MB/diepte 64), A1 accepteert .xml, FileValidation + E4.mime", status: todo, batch: B3}

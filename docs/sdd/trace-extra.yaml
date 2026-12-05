@@ -1,5 +1,7 @@
 # implements: [T2] — handmatige feiten voor de trace (trace.md 'Manual facts'), toegepast door tools/trace_gen/post.py
 red_run:
+  backend/src/test/kotlin/nl/voorraad/stock/CountVoidTest.kt: {date: 2026-12-05, hash: cbf8ed439a8f8ca1, result: '5/5 rood: A27 had geen route (404) en V12 bestond niet', log: docs/sdd/runs/2026-12-05-red-T40/TEST-nl.voorraad.stock.CountVoidTest.xml}
+  backend/src/test/kotlin/nl/voorraad/db/CountVoidMigrationTest.kt: {date: 2026-12-05, hash: 9b588caf0fcc528d, result: '1/1 rood: V12 bestond niet (kolommen en trigger ontbraken)', log: docs/sdd/runs/2026-12-05-red-T40/TEST-nl.voorraad.db.CountVoidMigrationTest.xml}
   backend/src/test/kotlin/nl/voorraad/export/ExportCsvTest.kt: {date: 2026-12-05, hash: 89228b4ffec58a59, result: '6/6 rood: routes A29 bestonden niet (404)', log: docs/sdd/runs/2026-12-05-red-T37.xml}
   backend/src/test/kotlin/nl/voorraad/export/FullExportTest.kt: {date: 2026-12-05, hash: 31d39c7a99163358, result: '4/4 rood: A30 had geen route (404) en FullExportService was een stub', log: docs/sdd/runs/2026-12-05-red-T38.xml}
   frontend/src/app/admin/export-model.spec.ts: {date: 2026-12-05, hash: 9287f8b70ec8b055, result: '2/2 rood: skelet T39', log: docs/sdd/runs/2026-12-05-red-T39/TEST-frontend.xml}
@@ -133,6 +135,7 @@ broken_impl:
   - {date: 2026-12-05, phase: P6, source: docs/sdd/runs/2026-12-05-T37-broken-impl.yaml, summary: "28 breuken A29 (BOM, scheiding, = + - @ tab CR, getal als tekst, aanhalen, decimaalkomma, nullen, datumformaat, 7-jaargrens en inclusief, from na to, from = to, ontbrekende datum, alleen geboekt, periodefilter, audit en volgorde audit/validatie, statuslabels, kolomvolgorde, rol, leegdatum): 26 gevangen, 2 gelijkwaardig (euro-schaal, tenantfilter achter RLS); 1 overleefde eerst (ontbrekende begindatum) en is met een aangescherpte test gevangen (DV48)"}
   - {date: 2026-12-05, phase: P6, source: docs/sdd/runs/2026-12-05-T38-broken-impl.yaml, summary: "24 breuken A30 (rol, wachtwoordhash, TOTP-secret, auth_token, ontbrekende tabel, systeemcategorieën, decimale punt, UTC-ISO, RFC-aanhalen en verdubbelen, facturen, extensie, manifest, limiet 10 min en grens, audit, BOM, ZIP in geheugen) + 1 T37-auditbreuk: 21 gevangen, 3 gelijkwaardig (RLS laag 2 twee keer, Retry-After op hele seconden); 'geen aanhalen bij komma' overleefde eerst en is met een aangescherpte test gevangen (DV48)"}
   - {date: 2026-12-05, phase: P6, source: docs/sdd/runs/2026-12-05-T39-broken-impl.yaml, summary: "16 breuken S7 Exporteren (ZIP-knop P2, periodecheck weg of ook bij voorraad, aria-invalid, blob, bestandsnaam, dubbel klikken, fout-blob, standaardperiode, 7/8 jaar, grens inclusief, from na to, from = to, schrikkeldag, url, leeg): 16 gevangen"}
+  - {date: 2026-12-05, phase: P6, source: docs/sdd/runs/2026-12-05-T40-broken-impl.yaml, summary: "33 breuken A27/V12/DR1/DR2 (ingetrokken tellingen in DR1/DR2/dashboard, count_void teken/datum/ontbreekt, reden 2/201/niet getrimd, aantal -1/0/4 decimalen, al ingetrokken, merge, oudere telling, andere praktijk, nieuwe telling op vandaag of vóór intrekken, geen herberekening, voided_by, audit, A27 alleen R1, historie, 7 triggerbreuken V12): 33 gevangen"}
 accepted_changes:
   backend/src/test/kotlin/nl/voorraad/export/ExportCsvTest.kt: {hash: 8efde8c98b17dd22, deviation: DV48}
   backend/src/test/kotlin/nl/voorraad/export/FullExportTest.kt: {hash: d40c074eb26da818, deviation: DV48}
@@ -167,7 +170,7 @@ accepted_changes:
   backend/src/test/kotlin/nl/voorraad/stock/DashboardTest.kt: {hash: 8dae01aa1f9f029c, deviation: DV37}
   backend/src/test/kotlin/nl/voorraad/stock/StockCountTest.kt: {hash: 323d559cf9e020ba, deviation: DV38}
   backend/src/test/kotlin/nl/voorraad/product/MergeTest.kt: {hash: e578798cb8545b38, deviation: DV39}
-  backend/src/test/kotlin/nl/voorraad/job/J1JobTest.kt: {hash: 971ca9a1cd9d505e, deviation: DV40}
+  backend/src/test/kotlin/nl/voorraad/job/J1JobTest.kt: {hash: 1557d14b6656881b, deviation: DV50}
   backend/src/test/kotlin/nl/voorraad/alert/AlertTest.kt: {hash: 9fbf3cc254922d6a, deviation: DV41}
   backend/src/test/kotlin/nl/voorraad/security/CrossTenantIdTest.kt: {hash: 0a41bb0638a60082, deviation: DV41}
   backend/src/test/kotlin/nl/voorraad/stock/OrderListTest.kt: {hash: 1ad6a77150596e22, deviation: DV42}

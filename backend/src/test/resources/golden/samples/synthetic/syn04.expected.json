@@ -1,0 +1,79 @@
+{
+ "_meta": {
+  "generator": "tools/golden-samples/gen_synthetic.py",
+  "notes": "Als foto/scan: scheef, onscherp, ruis, schaduw, JPEG-compressie.",
+  "expected_sum_diff_cents": 0,
+  "pages": 1
+ },
+ "supplier_name": "MondZorg Groothandel Zuid B.V.",
+ "supplier_vat": "NL000099997B12",
+ "invoice_number": "F26-118977",
+ "invoice_date": "2026-11-21",
+ "is_credit_note": false,
+ "currency": "EUR",
+ "total_excl_cents": 26070,
+ "vat_cents": 5475,
+ "total_incl_cents": 31545,
+ "lines": [
+  {
+   "line_no": 1,
+   "description": "Composiet universeel kleur A2, spuit 4 g",
+   "supplier_sku": "COMP-A2",
+   "quantity": 2.0,
+   "unit": "stuk",
+   "unit_price_cents": 4150,
+   "discount_cents": null,
+   "line_total_cents": 8300,
+   "vat_rate": 21.0,
+   "line_type": "product"
+  },
+  {
+   "line_no": 2,
+   "description": "Bonding universeel flacon 5 ml",
+   "supplier_sku": "BOND-5",
+   "quantity": 1.0,
+   "unit": "flacon",
+   "unit_price_cents": 8995,
+   "discount_cents": null,
+   "line_total_cents": 8995,
+   "vat_rate": 21.0,
+   "line_type": "product"
+  },
+  {
+   "line_no": 3,
+   "description": "Etsgel fosforzuur 37%, 3 x 2 ml",
+   "supplier_sku": "ETS-37",
+   "quantity": 3.0,
+   "unit": "set",
+   "unit_price_cents": 1890,
+   "discount_cents": null,
+   "line_total_cents": 5670,
+   "vat_rate": 21.0,
+   "line_type": "product"
+  },
+  {
+   "line_no": 4,
+   "description": "Rubberdam latexvrij medium 15 x 15 cm",
+   "supplier_sku": "RD-MED",
+   "quantity": 1.0,
+   "unit": "doos 36 st",
+   "unit_price_cents": 2310,
+   "discount_cents": null,
+   "line_total_cents": 2310,
+   "vat_rate": 21.0,
+   "line_type": "product"
+  },
+  {
+   "line_no": 5,
+   "description": "Verzendkosten",
+   "supplier_sku": null,
+   "quantity": null,
+   "unit": null,
+   "unit_price_cents": null,
+   "discount_cents": null,
+   "line_total_cents": 795,
+   "vat_rate": 21.0,
+   "line_type": "shipping"
+  }
+ ]
+}

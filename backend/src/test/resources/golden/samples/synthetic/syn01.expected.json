@@ -1,0 +1,115 @@
+{
+ "_meta": {
+  "generator": "tools/golden-samples/gen_synthetic.py",
+  "notes": "Standaard factuur, 7 productregels + verzendkosten, gemengd 9%/21% btw.",
+  "expected_sum_diff_cents": 0,
+  "pages": 1
+ },
+ "supplier_name": "Dentaal Depot Noord B.V.",
+ "supplier_vat": "NL000099998B57",
+ "invoice_number": "DDN-2026-004711",
+ "invoice_date": "2026-11-03",
+ "is_credit_note": false,
+ "currency": "EUR",
+ "total_excl_cents": 36760,
+ "vat_cents": 6457,
+ "total_incl_cents": 43217,
+ "lines": [
+  {
+   "line_no": 1,
+   "description": "Nitril handschoenen poedervrij maat M",
+   "supplier_sku": "HS-NIT-M",
+   "quantity": 10.0,
+   "unit": "doos 100 st",
+   "unit_price_cents": 695,
+   "discount_cents": null,
+   "line_total_cents": 6950,
+   "vat_rate": 21.0,
+   "line_type": "product"
+  },
+  {
+   "line_no": 2,
+   "description": "Nitril handschoenen poedervrij maat S",
+   "supplier_sku": "HS-NIT-S",
+   "quantity": 4.0,
+   "unit": "doos 100 st",
+   "unit_price_cents": 695,
+   "discount_cents": null,
+   "line_total_cents": 2780,
+   "vat_rate": 21.0,
+   "line_type": "product"
+  },
+  {
+   "line_no": 3,
+   "description": "Mondmasker type IIR met elastiek",
+   "supplier_sku": "MK-IIR-50",
+   "quantity": 6.0,
+   "unit": "doos 50 st",
+   "unit_price_cents": 845,
+   "discount_cents": null,
+   "line_total_cents": 5070,
+   "vat_rate": 21.0,
+   "line_type": "product"
+  },
+  {
+   "line_no": 4,
+   "description": "Speekselzuigers wit/blauw",
+   "supplier_sku": "SZ-100",
+   "quantity": 5.0,
+   "unit": "zak 100 st",
+   "unit_price_cents": 389,
+   "discount_cents": null,
+   "line_total_cents": 1945,
+   "vat_rate": 21.0,
+   "line_type": "product"
+  },
+  {
+   "line_no": 5,
+   "description": "Articaine 4% adrenaline 1:100.000, 1,7 ml",
+   "supplier_sku": "ART-4",
+   "quantity": 2.0,
+   "unit": "doos 50 st",
+   "unit_price_cents": 5260,
+   "discount_cents": null,
+   "line_total_cents": 10520,
+   "vat_rate": 9.0,
+   "line_type": "product"
+  },
+  {
+   "line_no": 6,
+   "description": "Wattenrollen nr. 2",
+   "supplier_sku": "WR-2",
+   "quantity": 8.0,
+   "unit": "zak 300 g",
+   "unit_price_cents": 545,
+   "discount_cents": null,
+   "line_total_cents": 4360,
+   "vat_rate": 21.0,
+   "line_type": "product"
+  },
+  {
+   "line_no": 7,
+   "description": "Sterilisatiezakjes zelfklevend 90 x 250 mm",
+   "supplier_sku": "STZ-90",
+   "quantity": 3.0,
+   "unit": "doos 200 st",
+   "unit_price_cents": 1480,
+   "discount_cents": null,
+   "line_total_cents": 4440,
+   "vat_rate": 21.0,
+   "line_type": "product"
+  },
+  {
+   "line_no": 8,
+   "description": "Verzendkosten",
+   "supplier_sku": null,
+   "quantity": null,
+   "unit": null,
+   "unit_price_cents": null,
+   "discount_cents": null,
+   "line_total_cents": 695,
+   "vat_rate": 21.0,
+   "line_type": "shipping"
+  }
+ ]
+}

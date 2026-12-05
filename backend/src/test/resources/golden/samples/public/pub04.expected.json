@@ -1,0 +1,43 @@
+{
+ "_meta": {
+  "source_type_code": "389",
+  "pages": 2,
+  "expected_sum_diff_cents": 0,
+  "notes": "'Gutschrift' (389) = Duitse self-billing-factuur (afnemer factureert zichzelf), GEEN creditnota. Valkuil: model kan is_credit_note=true geven. Verwacht false."
+ },
+ "supplier_name": "Lieferant GmbH",
+ "supplier_vat": "DE123456789",
+ "invoice_number": "471102",
+ "invoice_date": "2018-03-05",
+ "is_credit_note": false,
+ "currency": "EUR",
+ "total_excl_cents": 47300,
+ "vat_cents": 5687,
+ "total_incl_cents": 52987,
+ "lines": [
+  {
+   "line_no": 1,
+   "description": "Trennblätter A4",
+   "supplier_sku": "TB100A4",
+   "quantity": 20.0,
+   "unit": "H87",
+   "unit_price_cents": 990,
+   "discount_cents": null,
+   "line_total_cents": 19800,
+   "vat_rate": 19.0,
+   "line_type": "product"
+  },
+  {
+   "line_no": 2,
+   "description": "Joghurt Banane",
+   "supplier_sku": "ARNR2",
+   "quantity": 50.0,
+   "unit": "H87",
+   "unit_price_cents": 550,
+   "discount_cents": null,
+   "line_total_cents": 27500,
+   "vat_rate": 7.0,
+   "line_type": "product"
+  }
+ ]
+}

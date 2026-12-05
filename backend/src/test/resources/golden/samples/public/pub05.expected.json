@@ -1,0 +1,150 @@
+{
+ "_meta": {
+  "source_type_code": "380",
+  "pages": 3,
+  "expected_sum_diff_cents": 0
+ },
+ "supplier_name": "MUSTERLIEFERANT GMBH",
+ "supplier_vat": "DE123456789",
+ "invoice_number": "R87654321012345",
+ "invoice_date": "2018-08-06",
+ "is_credit_note": false,
+ "currency": "EUR",
+ "total_excl_cents": 44899,
+ "vat_cents": 7000,
+ "total_incl_cents": 51899,
+ "lines": [
+  {
+   "line_no": 1,
+   "description": "Zitronensäure 100ml",
+   "supplier_sku": "ZS997",
+   "quantity": 100.0,
+   "unit": "C62",
+   "unit_price_cents": 100,
+   "discount_cents": null,
+   "line_total_cents": 10000,
+   "vat_rate": 19.0,
+   "line_type": "product"
+  },
+  {
+   "line_no": 2,
+   "description": "Gelierzucker Extra 250g",
+   "supplier_sku": "GZ250",
+   "quantity": 50.0,
+   "unit": "C62",
+   "unit_price_cents": 145,
+   "discount_cents": null,
+   "line_total_cents": 7250,
+   "vat_rate": 7.0,
+   "line_type": "product"
+  },
+  {
+   "line_no": 3,
+   "description": "Gelierzucker Extra 250g",
+   "supplier_sku": "GZ250",
+   "quantity": 10.0,
+   "unit": "C62",
+   "unit_price_cents": 0,
+   "discount_cents": null,
+   "line_total_cents": 0,
+   "vat_rate": 7.0,
+   "line_type": "product"
+  },
+  {
+   "line_no": 4,
+   "description": "Bierbrau Pils 20/0500",
+   "supplier_sku": "2031",
+   "quantity": 15.0,
+   "unit": "C62",
+   "unit_price_cents": 1200,
+   "discount_cents": null,
+   "line_total_cents": 18000,
+   "vat_rate": 19.0,
+   "line_type": "product"
+  },
+  {
+   "line_no": 5,
+   "description": "Leergutpfand 20 x 0,5l",
+   "supplier_sku": "1805",
+   "quantity": 15.0,
+   "unit": "C62",
+   "unit_price_cents": 310,
+   "discount_cents": null,
+   "line_total_cents": 4650,
+   "vat_rate": 19.0,
+   "line_type": "product"
+  },
+  {
+   "line_no": 6,
+   "description": "Mischpalette Joghurt Karton 3 x 20",
+   "supplier_sku": "MP107",
+   "quantity": 2.0,
+   "unit": "C62",
+   "unit_price_cents": 2910,
+   "discount_cents": null,
+   "line_total_cents": 5820,
+   "vat_rate": 7.0,
+   "line_type": "product"
+  },
+  {
+   "line_no": 7,
+   "description": "Rechnungsrabatt 1",
+   "supplier_sku": null,
+   "quantity": null,
+   "unit": null,
+   "unit_price_cents": null,
+   "discount_cents": null,
+   "line_total_cents": -560,
+   "vat_rate": 19.0,
+   "line_type": "discount"
+  },
+  {
+   "line_no": 8,
+   "description": "Rechnungsrabatt 1",
+   "supplier_sku": null,
+   "quantity": null,
+   "unit": null,
+   "unit_price_cents": null,
+   "discount_cents": null,
+   "line_total_cents": -261,
+   "vat_rate": 7.0,
+   "line_type": "discount"
+  },
+  {
+   "line_no": 9,
+   "description": "Rechnungsrabatt 2",
+   "supplier_sku": null,
+   "quantity": null,
+   "unit": null,
+   "unit_price_cents": null,
+   "discount_cents": null,
+   "line_total_cents": -250,
+   "vat_rate": 19.0,
+   "line_type": "discount"
+  },
+  {
+   "line_no": 10,
+   "description": "Rechnungsrabatt 2",
+   "supplier_sku": null,
+   "quantity": null,
+   "unit": null,
+   "unit_price_cents": null,
+   "discount_cents": null,
+   "line_total_cents": -50,
+   "vat_rate": 7.0,
+   "line_type": "discount"
+  },
+  {
+   "line_no": 11,
+   "description": "Transportkosten",
+   "supplier_sku": null,
+   "quantity": null,
+   "unit": null,
+   "unit_price_cents": null,
+   "discount_cents": null,
+   "line_total_cents": 300,
+   "vat_rate": null,
+   "line_type": "shipping"
+  }
+ ]
+}

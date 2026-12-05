@@ -34,7 +34,7 @@ test('AC58 W6: uitnodigen als R1, link uit de mail, wachtwoord + MFA, inloggen a
   await expect(a).toHaveURL(/inloggen\?klaar=uitnodiging/);
   await login(a, ASSISTANT.email, ASSISTANT.password);
   // P2 hoeft geen MFA (alleen P1, AC15): direct naar de app
-  await expect(a).toHaveURL(/\/facturen/);
+  await expect(a).toHaveURL(/\/voorraad/); // T34: startpagina
   await expect(a.getByRole('link', { name: /Facturen/ })).toBeVisible();
   await ctx.storageState({ path: assistantStatePath });
 

@@ -20,7 +20,7 @@ export async function login(page: Page, email: string, password: string): Promis
   await page.getByLabel('E-mailadres').fill(email);
   await page.getByLabel('Wachtwoord', { exact: true }).fill(password);
   await page.getByRole('button', { name: 'Inloggen' }).click();
-  await expect(page).toHaveURL(/\/(mfa|facturen)/);
+  await expect(page).toHaveURL(/\/(mfa|voorraad)/); // T34: /voorraad is de startpagina na inloggen
 }
 
 /** Na login: sleutel uit het scherm lezen (eerste keer) of met bekende sleutel bevestigen. Geeft de sleutel terug. */

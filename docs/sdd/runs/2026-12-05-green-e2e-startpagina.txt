@@ -1,0 +1,2 @@
+Lokaal, verse stack (stack.sh up, JDK 25), 2026-12-05 ~10:02 UTC, na fix DV46
+11 passed (1.0m): 01-w6, 02-w2, 03-w1, 04-w10, 05-w7, 06-a11y x6

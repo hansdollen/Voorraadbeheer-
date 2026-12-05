@@ -1,0 +1,43 @@
+{
+ "_meta": {
+  "generator": "tools/golden-samples/gen_synthetic.py",
+  "notes": "Creditnota met negatief gedrukte bedragen; schema verwacht is_credit_note=true en positieve bedragen (promptregel 5).",
+  "expected_sum_diff_cents": 0,
+  "pages": 1
+ },
+ "supplier_name": "Dentaal Depot Noord B.V.",
+ "supplier_vat": "NL000099998B57",
+ "invoice_number": "DDN-CN-2026-0093",
+ "invoice_date": "2026-11-10",
+ "is_credit_note": true,
+ "currency": "EUR",
+ "total_excl_cents": 3625,
+ "vat_cents": 761,
+ "total_incl_cents": 4386,
+ "lines": [
+  {
+   "line_no": 1,
+   "description": "Nitril handschoenen poedervrij maat S",
+   "supplier_sku": "HS-NIT-S",
+   "quantity": 4.0,
+   "unit": "doos 100 st",
+   "unit_price_cents": 695,
+   "discount_cents": null,
+   "line_total_cents": 2780,
+   "vat_rate": 21.0,
+   "line_type": "product"
+  },
+  {
+   "line_no": 2,
+   "description": "Mondmasker type IIR met elastiek",
+   "supplier_sku": "MK-IIR-50",
+   "quantity": 1.0,
+   "unit": "doos 50 st",
+   "unit_price_cents": 845,
+   "discount_cents": null,
+   "line_total_cents": 845,
+   "vat_rate": 21.0,
+   "line_type": "product"
+  }
+ ]
+}

@@ -4,7 +4,7 @@
 import re, subprocess, sys
 import yaml
 
-NO_HEADER = re.compile(r"(^spec/spec\.yaml$|^docs/sdd/|^\.claude/hooks/|^tools/(test_)?risk_lane\.py$|__pycache__|\.json$|\.jar$|\.properties$|\.bundle$|\.lock$|^gradlew(\.bat)?$|\.gitignore$|^docs/sdd/runs/|^docs/traceability\.md$|\.png$|\.md$)")
+NO_HEADER = re.compile(r"(^spec/spec\.yaml$|^docs/sdd/|^\.claude/hooks/|^tools/(test_)?risk_lane\.py$|__pycache__|\.json$|\.jar$|\.properties$|\.bundle$|\.lock$|^gradlew(\.bat)?$|\.gitignore$|^docs/sdd/runs/|^docs/traceability\.md$|\.png$|\.md$|\.pdf$|\.jpe?g$)")
 ID = re.compile(r"\b(E\d+|A\d+|J\d|W\d+|DR\d+|S\d|TH\d+|N\d|X\d|P1|P2|P_sys|R1|R2)\b")
 
 
